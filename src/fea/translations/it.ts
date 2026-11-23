@@ -3615,11 +3615,6 @@
         <translation>Genera mesh 3D</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="42"/>
-        <source>Mesh generator</source>
-        <translation>Generatore di mesh</translation>
-    </message>
-    <message>
         <location filename="../src/mesh_generator_dialog.cpp" line="57"/>
         <source>Element order</source>
         <translation>Ordine degli elementi</translation>
@@ -3683,11 +3678,6 @@
         <location filename="../src/mesh_generator_dialog.cpp" line="132"/>
         <source>Maximum edge length</source>
         <translation>Lunghezza massima del bordo</translation>
-    </message>
-    <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="142"/>
-        <source>TetGen parameters</source>
-        <translation>Parametri TetGen</translation>
     </message>
     <message>
         <location filename="../src/mesh_generator_dialog.cpp" line="157"/>

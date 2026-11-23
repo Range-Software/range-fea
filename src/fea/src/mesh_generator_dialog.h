@@ -18,8 +18,6 @@ class MeshGeneratorDialog : public QDialog
 
         //! Model ID.
         uint modelID;
-        //! Mesh generator combo box.
-        QComboBox *generatorComboBox;
         //! Order of generated elements combo box.
         QComboBox *elementOrderComboBox;
         //! Keep results check box.
@@ -40,10 +38,6 @@ class MeshGeneratorDialog : public QDialog
         QCheckBox *reconstructCheck;
         //! Keep results check box.
         QCheckBox *keepResultsCheck;
-        //! TetGen parameters group box.
-        QGroupBox *tetgenParamsGroupBox;
-        //! TetGen parameters line edit.
-        QLineEdit *tetgenParamsEdit;
 
         RMeshInput meshInput;
 
@@ -83,14 +77,8 @@ class MeshGeneratorDialog : public QDialog
         //! Keep results checkbox state changed.
         void onKeepResultsStateChanged(Qt::CheckState);
 
-        //! Mesh generator changed.
-        void onGeneratorChanged(int);
-
         //! Order of generated elements changed.
         void onElementOrderChanged(int);
-
-        //! Tetgen parameters group box clicked.
-        void onTetgenParamsGroupBoxClicked(bool);
 
 };
 

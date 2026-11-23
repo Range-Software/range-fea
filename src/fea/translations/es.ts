@@ -3615,11 +3615,6 @@
         <translation>Generar malla 3D</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="42"/>
-        <source>Mesh generator</source>
-        <translation>Generador de malla</translation>
-    </message>
-    <message>
         <location filename="../src/mesh_generator_dialog.cpp" line="57"/>
         <source>Element order</source>
         <translation>Orden de los elementos</translation>
@@ -3683,11 +3678,6 @@
         <location filename="../src/mesh_generator_dialog.cpp" line="132"/>
         <source>Maximum edge length</source>
         <translation>Longitud máxima de arista</translation>
-    </message>
-    <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="142"/>
-        <source>TetGen parameters</source>
-        <translation>Parámetros de TetGen</translation>
     </message>
     <message>
         <location filename="../src/mesh_generator_dialog.cpp" line="157"/>

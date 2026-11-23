@@ -15,10 +15,10 @@
   contention and update progress in batches. Intersection repair rebuilds its
   search after each splitting iteration; the log includes candidate counts and
   timings
-- **Mesh generator can be selected** in the *Generate 3D mesh* dialog. Next to TetGen
-  there is a new *Range* mesh generator, developed as a part of Range FEA
-  (`range-element-lib`). Range is the default. *TetGen parameters* apply only
-  to TetGen
+- **New Range mesh generator**, developed as a part of Range FEA
+  (`range-element-lib`), generates all tetrahedral meshes. TetGen has been
+  removed, together with the *Mesh generator* selection and *TetGen parameters*
+  in the *Generate 3D mesh* dialog
 - **Range mesh generation reports progress throughout the operation**, including
   model conversion, boundary recovery, refinement, optimization and quality checks.
   Fixed work lists show percentages; adaptive work pulses with pass, processed-cell,

@@ -36,21 +36,6 @@ MeshGeneratorDialog::MeshGeneratorDialog(uint modelID, QWidget *parent) :
     QVBoxLayout *mainLayout = new QVBoxLayout;
     this->setLayout (mainLayout);
 
-    QHBoxLayout *generatorLayout = new QHBoxLayout;
-    mainLayout->addLayout(generatorLayout);
-
-    QLabel *generatorLabel = new QLabel(tr("Mesh generator") + ":");
-    generatorLayout->addWidget(generatorLabel);
-
-    this->generatorComboBox = new QComboBox;
-    generatorLayout->addWidget(this->generatorComboBox,1);
-    for (int i=0;i<int(R_MESH_GENERATOR_N_TYPES);i++)
-    {
-        this->generatorComboBox->addItem(RMeshInput::getGeneratorName(RMeshGeneratorType(i)),QVariant(i));
-    }
-    this->generatorComboBox->setCurrentIndex(this->generatorComboBox->findData(QVariant(int(this->meshInput.getGeneratorType()))));
-
-    // Order of elements is an option of both generators.
     QHBoxLayout *elementOrderLayout = new QHBoxLayout;
     mainLayout->addLayout(elementOrderLayout);
 
@@ -139,18 +124,6 @@ MeshGeneratorDialog::MeshGeneratorDialog(uint modelID, QWidget *parent) :
     QLabel *meshSizeFunctionMaxValueUnitsLabel = new QLabel("[m]");
     meshSizeFunctionLayout->addWidget(meshSizeFunctionMaxValueUnitsLabel,2,2,1,1);
 
-    this->tetgenParamsGroupBox = new QGroupBox(tr("TetGen parameters"));
-    this->tetgenParamsGroupBox->setCheckable(true);
-    this->tetgenParamsGroupBox->setChecked(false);
-    this->tetgenParamsGroupBox->setEnabled(this->meshInput.getGeneratorType() == R_MESH_GENERATOR_TETGEN);
-    mainLayout->addWidget(this->tetgenParamsGroupBox);
-
-    QVBoxLayout *tetgenParamsLayout = new QVBoxLayout;
-    this->tetgenParamsGroupBox->setLayout(tetgenParamsLayout);
-
-    this->tetgenParamsEdit = new QLineEdit(Application::instance()->getSession()->getModel(this->modelID).generateMeshTetGenInputParams(this->meshInput));
-    tetgenParamsLayout->addWidget(this->tetgenParamsEdit);
-
     QDialogButtonBox *buttonBox = new QDialogButtonBox;
     mainLayout->addWidget(buttonBox);
 
@@ -163,7 +136,6 @@ MeshGeneratorDialog::MeshGeneratorDialog(uint modelID, QWidget *parent) :
     QObject::connect(buttonBox,&QDialogButtonBox::rejected,this,&QDialog::reject);
     QObject::connect(buttonBox,&QDialogButtonBox::accepted,this,&QDialog::accept);
 
-    QObject::connect(this->generatorComboBox,&QComboBox::currentIndexChanged,this,&MeshGeneratorDialog::onGeneratorChanged);
     QObject::connect(this->elementOrderComboBox,&QComboBox::currentIndexChanged,this,&MeshGeneratorDialog::onElementOrderChanged);
     QObject::connect(this->surfaceIntegrityCheck,&QCheckBox::checkStateChanged,this,&MeshGeneratorDialog::onSurfaceIntegrityStateChanged);
     QObject::connect(this->qualityMeshGroupBox,&QGroupBox::clicked,this,&MeshGeneratorDialog::onQualityMeshGroupBoxClicked);
@@ -172,7 +144,6 @@ MeshGeneratorDialog::MeshGeneratorDialog(uint modelID, QWidget *parent) :
     QObject::connect(this->meshSizeFunctionMaxValueEdit,&ValueLineEdit::valueChanged,this,&MeshGeneratorDialog::onVolumeConstraintValueChanged);
     QObject::connect(this->reconstructCheck,&QCheckBox::checkStateChanged,this,&MeshGeneratorDialog::onReconstructStateChanged);
     QObject::connect(this->keepResultsCheck,&QCheckBox::checkStateChanged,this,&MeshGeneratorDialog::onKeepResultsStateChanged);
-    QObject::connect(this->tetgenParamsGroupBox,&QGroupBox::clicked,this,&MeshGeneratorDialog::onTetgenParamsGroupBoxClicked);
 }
 
 int MeshGeneratorDialog::exec()
@@ -210,7 +181,6 @@ int MeshGeneratorDialog::exec()
 
 void MeshGeneratorDialog::updateMeshInput()
 {
-    this->meshInput.setGeneratorType(RMeshGeneratorType(this->generatorComboBox->currentData().toInt()));
     this->meshInput.setElementOrder(uint(this->elementOrderComboBox->currentData().toInt()));
     this->meshInput.setSurfaceIntegrityCheck(this->surfaceIntegrityCheck->isChecked());
     this->meshInput.setQualityMesh(this->qualityMeshGroupBox->isChecked());
@@ -230,20 +200,6 @@ void MeshGeneratorDialog::updateMeshInput()
     {
         this->meshSizeFunctionMinValueEdit->setValue(this->meshSizeFunctionMinValueEdit->getMaximum());
     }
-
-
-    // TetGen parameters are used only by TetGen.
-    const bool isTetGen = this->meshInput.getGeneratorType() == R_MESH_GENERATOR_TETGEN;
-    this->tetgenParamsGroupBox->setEnabled(isTetGen);
-    this->meshInput.setUseTetGenInputParams(isTetGen && this->tetgenParamsGroupBox->isChecked());
-    if (!this->tetgenParamsGroupBox->isChecked())
-    {
-        // Update TetGen parameters line edit.
-        bool oldState = this->tetgenParamsEdit->blockSignals(true);
-        this->tetgenParamsEdit->setText(Application::instance()->getSession()->getModel(this->modelID).generateMeshTetGenInputParams(this->meshInput));
-        this->tetgenParamsEdit->blockSignals(oldState);
-    }
-    this->meshInput.setTetGenInputParams(this->tetgenParamsEdit->text());
 }
 
 void MeshGeneratorDialog::onSurfaceIntegrityStateChanged(Qt::CheckState)
@@ -281,17 +237,7 @@ void MeshGeneratorDialog::onKeepResultsStateChanged(Qt::CheckState)
     this->updateMeshInput();
 }
 
-void MeshGeneratorDialog::onGeneratorChanged(int)
-{
-    this->updateMeshInput();
-}
-
 void MeshGeneratorDialog::onElementOrderChanged(int)
-{
-    this->updateMeshInput();
-}
-
-void MeshGeneratorDialog::onTetgenParamsGroupBoxClicked(bool)
 {
     this->updateMeshInput();
 }

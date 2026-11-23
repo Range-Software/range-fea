@@ -5,10 +5,8 @@ This document describes the tetrahedral mesh generator of Range FEA,
 geometry with elements, the meaning of its quality controls, the graphical user
 interface, and a worked meshing example.
 
-The **Range** generator is the default choice in **Generate 3D mesh**. It is
-separate from TetGen. Both produce tetrahedral volume meshes, but their recovery,
-refinement and optimization algorithms differ, so the same settings do not imply
-the same nodes, elements or running time.
+The **Range** generator is used by **Generate 3D mesh** to produce tetrahedral
+volume meshes.
 
 The generator prepares the discretization on which a physics problem is solved.
 It does not solve a field equation, assign materials or establish that a solution
@@ -386,11 +384,10 @@ Open `Geometry` -> `Volume` -> `Generate tetrahedral mesh` to display **Generate
 A material or problem type is not needed to generate the geometry. They are
 needed later for the analysis which uses it.
 
-### 2.1 Generator, order and geometry checks
+### 2.1 Order and geometry checks
 
 | Control | Meaning for the Range generator |
 |---|---|
-| Mesh generator | Select **Range**; TetGen is an independent alternative |
 | Element order | Linear or quadratic output; an existing volume mesh's order is preselected |
 | Check surface integrity | Attempt intersection splitting before generation; enabled by default for a model without volumes |
 | Reconstruct mesh (reuse current nodes) | Use existing tetrahedral regions and interfaces; available when volumes already exist |
@@ -452,9 +449,6 @@ application passes a minimum dihedral-angle target of **10 degrees** to the Rang
 generator. Radius/edge ratio, dihedral target, tolerance and the library node
 budget do not have separate controls in this dialog. Section 6 distinguishes
 the direct library defaults from application settings.
-
-**TetGen parameters** are disabled for Range. Switches such as `q`, `a` and `o2`
-are TetGen's interface; they do not override the Range generator's options.
 
 ### 2.3 Units and model scale
 
@@ -597,7 +591,7 @@ four faces. Dihedral-angle histograms have **six samples per valid tetrahedron**
 An internal face contributes through both incident cells; the face-angle
 histogram is not a histogram of unique boundary triangles.
 
-The bins are compatible with TetGen's report:
+The histogram bins are:
 
 - Aspect ratio: thresholds `1.5, 2, 2.5, 3, 4, 6, 10, 15, 25, 50, 100`, then the
   unbounded upper bin. An exact threshold is included in the lower bin.

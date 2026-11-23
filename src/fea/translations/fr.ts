@@ -3615,11 +3615,6 @@
         <translation>Générer un maillage 3D</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="42"/>
-        <source>Mesh generator</source>
-        <translation>Générateur de maillage</translation>
-    </message>
-    <message>
         <location filename="../src/mesh_generator_dialog.cpp" line="57"/>
         <source>Element order</source>
         <translation>Ordre des éléments</translation>
@@ -3683,11 +3678,6 @@
         <location filename="../src/mesh_generator_dialog.cpp" line="132"/>
         <source>Maximum edge length</source>
         <translation>Longueur d&apos;arête maximale</translation>
-    </message>
-    <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="142"/>
-        <source>TetGen parameters</source>
-        <translation>Paramètres TetGen</translation>
     </message>
     <message>
         <location filename="../src/mesh_generator_dialog.cpp" line="157"/>

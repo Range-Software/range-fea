@@ -3615,11 +3615,6 @@
         <translation>3D-Netz erzeugen</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="42"/>
-        <source>Mesh generator</source>
-        <translation>Netzgenerator</translation>
-    </message>
-    <message>
         <location filename="../src/mesh_generator_dialog.cpp" line="57"/>
         <source>Element order</source>
         <translation>Elementordnung</translation>
@@ -3683,11 +3678,6 @@
         <location filename="../src/mesh_generator_dialog.cpp" line="132"/>
         <source>Maximum edge length</source>
         <translation>Maximale Kantenlänge</translation>
-    </message>
-    <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="142"/>
-        <source>TetGen parameters</source>
-        <translation>TetGen-Parameter</translation>
     </message>
     <message>
         <location filename="../src/mesh_generator_dialog.cpp" line="157"/>

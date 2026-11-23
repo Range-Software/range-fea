@@ -3615,11 +3615,6 @@
         <translation>Створіть 3D-сітку</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="42"/>
-        <source>Mesh generator</source>
-        <translation>Генератор сітки</translation>
-    </message>
-    <message>
         <location filename="../src/mesh_generator_dialog.cpp" line="57"/>
         <source>Element order</source>
         <translation>Порядок елементів</translation>
@@ -3683,11 +3678,6 @@
         <location filename="../src/mesh_generator_dialog.cpp" line="132"/>
         <source>Maximum edge length</source>
         <translation>Максимальна довжина ребра</translation>
-    </message>
-    <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="142"/>
-        <source>TetGen parameters</source>
-        <translation>Параметри TetGen</translation>
     </message>
     <message>
         <location filename="../src/mesh_generator_dialog.cpp" line="157"/>
