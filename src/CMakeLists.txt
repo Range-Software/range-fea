@@ -28,12 +28,30 @@ set(BUILD_SHARED_LIBS OFF)
 
 # Open MP configuration -------------------------------------------------------
 if(APPLE AND (CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang"))
-    execute_process(COMMAND brew --prefix libomp
-                    OUTPUT_VARIABLE OMP_PREFIX
-                    OUTPUT_STRIP_TRAILING_WHITESPACE)
+    # GUI apps (Qt Creator, CLion, ...) do not inherit the shell PATH, so look
+    # for brew in the standard Homebrew locations as well.
+    find_program(BREW_EXECUTABLE brew
+                 HINTS /opt/homebrew/bin /usr/local/bin
+                 DOC "Homebrew executable")
+
+    if(NOT OMP_PREFIX AND BREW_EXECUTABLE)
+        execute_process(COMMAND "${BREW_EXECUTABLE}" --prefix libomp
+                        OUTPUT_VARIABLE OMP_PREFIX
+                        OUTPUT_STRIP_TRAILING_WHITESPACE
+                        ERROR_QUIET)
+    endif()
 
     if(NOT OMP_PREFIX)
-        message(FATAL_ERROR "brew --prefix libomp failed. Is libomp installed?")
+        foreach(_omp_candidate /opt/homebrew/opt/libomp /usr/local/opt/libomp)
+            if(EXISTS "${_omp_candidate}/include/omp.h")
+                set(OMP_PREFIX "${_omp_candidate}")
+                break()
+            endif()
+        endforeach()
+    endif()
+
+    if(NOT OMP_PREFIX)
+        message(FATAL_ERROR "libomp not found. Install it with 'brew install libomp' or pass -DOMP_PREFIX=<path>.")
     endif()
 
     message(STATUS "libomp prefix: ${OMP_PREFIX}")
