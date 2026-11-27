@@ -8,7 +8,7 @@ ApplicationSettingsWidget::ApplicationSettingsWidget(ApplicationSettings *applic
     , applicationSettings{applicationSettings}
 {
     QWidget *generalWidget = this->createGeneralTab();
-    this->tabWidget->addTab(generalWidget,tr("General"));
+    this->addPage(generalWidget,tr("Application"));
 }
 
 QWidget *ApplicationSettingsWidget::createGeneralTab()
@@ -16,6 +16,7 @@ QWidget *ApplicationSettingsWidget::createGeneralTab()
     QWidget *widget = new QWidget;
 
     QGridLayout *layout = new QGridLayout;
+    layout->setContentsMargins(0,0,0,0);
     widget->setLayout(layout);
 
     this->solverFileChooserButton = new RFileChooserButton(tr("Solver executable") + ":",
