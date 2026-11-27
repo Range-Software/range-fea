@@ -26,6 +26,19 @@
   the log, without the progress percentage
 - **Sliver warnings include counts by element category**, such as surface and volume,
   alongside the total. Categories with no slivers are omitted
+- **Application settings list their pages on the left side** instead of in tabs, so
+  no page name is cut off, and the dialog opens larger. *Appearance* is renamed to
+  *General*, and the solver, threads, undo history and rendering settings moved to
+  the new *Application* page. The *Network* page is more compact; units are shown in
+  the spin boxes, and *Days before expiry* is enabled only when the client
+  certificate is renewed
+- **New *Privacy* page** in the application settings holds *Send usage information*,
+  *Check for software update* and the new *AI services* group
+- **Permission is asked before data is sent to an AI service** for the first time.
+  The dialog names the service and lists the data to be sent; declining sends
+  nothing. Permissions are remembered per service and can be withdrawn on the
+  *Privacy* page or by restoring default settings. Store versions send usage
+  information only after it is turned on
 
 ### Bug fixes
 
@@ -38,6 +51,21 @@
   and split limit
 - Switching the main progress bar from pulsing to percentage progress stops the
   pulse timer. Pulsing phases show their status text without a misleading `0%`
+- The application could freeze when a message was logged while the log was being
+  written, e.g. by a dialog opened in response to a log message
+- Files synchronized with Cloud were stored there several times. Synchronization now
+  compares local files only with a fresh list of Cloud files, waits until local
+  changes settle, replaces files of the same name instead of adding new ones and
+  removes existing duplicates
+- Logs, temporary files, private keys, certificates and Cloud sessions were kept in
+  the *Documents* folder, which may be synchronized across devices (e.g. iCloud or
+  OneDrive) and mixed up their state. They are now kept in a local application
+  folder that is never synchronized. Existing certificates and sessions are copied
+  there on the first start
+- Saving a file failed in a sandboxed application when no temporary file could be
+  created next to it. The file is now written directly in that case
+- The placeholder text in the AI chat and the Cloud AI query read "an press Enter"
+  instead of "and press Enter"
 
 ---
 
