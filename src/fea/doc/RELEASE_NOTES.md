@@ -19,6 +19,9 @@
   transformed, neighbor search, intersection checks, shared-node splitting and
   near-node merging are skipped; only edge-element, sliver-element and mesh-input
   data are rebuilt
+- **Much faster surface and volume neighbor search** when opening, importing or
+  editing models. Only elements sharing a node are compared instead of all
+  element pairs, so the time grows with the model size rather than with its square
 - **New Range mesh generator**, developed as a part of Range FEA
   (`range-element-lib`), generates all tetrahedral meshes. TetGen has been
   removed, together with the *Mesh generator* selection and *TetGen parameters*
