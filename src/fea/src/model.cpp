@@ -874,14 +874,24 @@ void Model::syncSurfaceNormals()
 
 void Model::transformGeometry(const GeometryTransformInput &geometryTransformInput, const QList<SessionEntityID> &entityIDs)
 {
+    // When all entities are transformed the whole model moves as one body.
+    // Topology and relative positions are preserved, so there is no need to
+    // split shared nodes, merge near nodes, search for neighbors or check
+    // for intersected elements.
+    if (geometryTransformInput.getApplyTo() == GeometryTransformInput::ApplyToAll ||
+        uint(this->getElementIDs(entityIDs).size()) == this->getNElements())
+    {
+        this->transformAllGeometry(geometryTransformInput);
+        return;
+    }
+
     this->consolidate(Model::ConsolidateActionAll);
 
     QSet<uint> nodeIDs;
 
     uint nSweepSteps = 1;
 
-    if (geometryTransformInput.getApplyTo() != GeometryTransformInput::ApplyToAll &&
-        geometryTransformInput.getIncludeSharedNodes() &&
+    if (geometryTransformInput.getIncludeSharedNodes() &&
         geometryTransformInput.getSplitSharedNodes() &&
         geometryTransformInput.getSweepSharedNodes())
     {
@@ -931,15 +941,7 @@ void Model::transformGeometry(const GeometryTransformInput &geometryTransformInp
             }
         }
 
-        if (input.getApplyTo() == GeometryTransformInput::ApplyToAll)
-        {
-            nodeIDs.reserve(int(this->getNNodes()));
-            for (uint i=0;i<this->getNNodes();i++)
-            {
-                nodeIDs.insert(uint(i));
-            }
-        }
-        else if (input.getApplyTo() == GeometryTransformInput::ApplyToSelected ||
+        if (input.getApplyTo() == GeometryTransformInput::ApplyToSelected ||
                  input.getApplyTo() == GeometryTransformInput::ApplyToPicked ||
                  input.getApplyTo() == GeometryTransformInput::ApplyToVisible)
         {
@@ -1001,6 +1003,53 @@ void Model::transformGeometry(const GeometryTransformInput &geometryTransformInp
     this->invalidateConsolidationCache();
     this->mergeNearNodes();
     this->consolidate(Model::ConsolidateActionAll);
+}
+
+void Model::transformAllGeometry(const GeometryTransformInput &geometryTransformInput)
+{
+    QSet<uint> nodeIDs;
+    nodeIDs.reserve(int(this->getNNodes()));
+    for (uint i=0;i<this->getNNodes();i++)
+    {
+        nodeIDs.insert(i);
+    }
+
+    try
+    {
+        this->rotateGeometry(nodeIDs,geometryTransformInput.getRotation(),geometryTransformInput.getRotationCenter());
+    }
+    catch (const RError &error)
+    {
+        throw RError(RError::Type::Application,R_ERROR_REF,"Failed to rotate the geometry. %s", error.getMessage().toUtf8().constData());
+    }
+
+    try
+    {
+        this->scaleGeometry(nodeIDs,geometryTransformInput.getScale(),geometryTransformInput.getScaleCenter());
+    }
+    catch (const RError &error)
+    {
+        throw RError(RError::Type::Application,R_ERROR_REF,"Failed to scale the geometry. %s", error.getMessage().toUtf8().constData());
+    }
+
+    try
+    {
+        this->translateGeometry(nodeIDs,geometryTransformInput.getTranslation());
+    }
+    catch (const RError &error)
+    {
+        throw RError(RError::Type::Application,R_ERROR_REF,"Failed to translate the geometry. %s", error.getMessage().toUtf8().constData());
+    }
+
+    // Surface/volume neighbors, edge nodes, hole elements and intersected
+    // elements are topological (or invariant under affine transformation)
+    // and remain valid. Only caches depending on angles, edge ratios or
+    // model dimensions (non-uniform scaling) need to be rebuilt.
+    int cacheMask = Model::ConsolidateEdgeElements |
+                    Model::ConsolidateSliverElements |
+                    Model::ConsolidateMeshInput;
+    this->invalidateConsolidationCache(cacheMask);
+    this->consolidate(cacheMask);
 }
 
 uint Model::coarsenSurfaceElements(const std::vector<uint> surfaceIDs, double edgeLength, double elementArea)

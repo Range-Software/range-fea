@@ -15,6 +15,10 @@
   contention and update progress in batches. Intersection repair rebuilds its
   search after each splitting iteration; the log includes candidate counts and
   timings
+- **Faster scale, move and rotate of the whole model**. When all entities are
+  transformed, neighbor search, intersection checks, shared-node splitting and
+  near-node merging are skipped; only edge-element, sliver-element and mesh-input
+  data are rebuilt
 - **New Range mesh generator**, developed as a part of Range FEA
   (`range-element-lib`), generates all tetrahedral meshes. TetGen has been
   removed, together with the *Mesh generator* selection and *TetGen parameters*

@@ -92,6 +92,10 @@ class Model : public RModel
         //! Mark consolidation caches as invalid.
         void invalidateConsolidationCache(int cacheMask = Model::ConsolidateActionAll);
 
+        //! Transform geometry of the whole model.
+        //! Topological consolidation caches (neighbors, intersected elements) are kept.
+        void transformAllGeometry(const GeometryTransformInput &geometryTransformInput);
+
         //! Return const pointer to element group data.
         const REntityGroupData *getElementGroupData(REntityGroupType elementGroupType,
                                                      uint              position) const;
