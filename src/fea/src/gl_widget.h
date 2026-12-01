@@ -20,6 +20,7 @@
 #include "gl_model_list.h"
 #include "gl_shader_program.h"
 #include "gl_text_renderer.h"
+#include "screenshot_options.h"
 #include "session_entity_id.h"
 #include "session_node_id.h"
 
@@ -142,6 +143,14 @@ class GLWidget : public QWidget
         RenderOverlayWidget *overlayWidget;
         //! Background colour the render surface clears to.
         QColor clearColor;
+        //! Options remembered from the last interactive screenshot.
+        ScreenShotOptions screenShotOptions;
+        //! Valid while a screenshot is rendered with a solid background (no gradient).
+        QColor screenShotBgColor;
+        //! Hide global axis while a screenshot is rendered.
+        bool screenShotHideGlobalAxis;
+        //! Hide model dimensions while a screenshot is rendered.
+        bool screenShotHideModelDimensions;
 
     public:
 
@@ -194,7 +203,18 @@ class GLWidget : public QWidget
         void setHighlightSelected(bool highlightSelected);
 
         //! Take screenshot.
+        //! If file name is empty, user is asked for screenshot options and file name.
         void takeScreenShot(const QString &fileName);
+
+    protected:
+
+        //! Render and grab the scene without the 2D overlay according to screenshot options.
+        QImage grabScreenShotImage(const ScreenShotOptions &options);
+
+        //! Crop image to the smallest rectangle containing all non-transparent pixels.
+        static QImage cropTransparentArea(const QImage &image);
+
+    public:
 
         //! Return reference to the main (lit) shader program.
         GLShaderProgram &getMainShaderProgram();
@@ -232,6 +252,9 @@ class GLWidget : public QWidget
 
         //! Draw the 2D overlay on top of the rendered scene.
         void paintOverlay(QPainter &painter);
+
+        //! Draw the 2D overlay leaving out parts excluded by screenshot options.
+        void paintOverlay(QPainter &painter, const ScreenShotOptions &options);
 
         //! Drop backend resources held by the model lists.
         void releaseRenderResources();

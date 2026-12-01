@@ -39,6 +39,10 @@
   nothing. Permissions are remembered per service and can be withdrawn on the
   *Privacy* page or by restoring default settings. Store versions send usage
   information only after it is turned on
+- **Screenshot options** are offered before a screenshot is saved. The background
+  (saved as transparent), information boxes, results value ranges, local axis,
+  global axis and model dimensions can each be left out. With the background
+  removed, the transparent area around the model can be cropped away
 
 ### Bug fixes
 
@@ -66,6 +70,8 @@
   created next to it. The file is now written directly in that case
 - The placeholder text in the AI chat and the Cloud AI query read "an press Enter"
   instead of "and press Enter"
+- Screenshots, including those in reports and animations, were missing the
+  results value ranges, information boxes and text labels shown in the model view
 
 ---
 

@@ -15,6 +15,7 @@
 
 #include "color_scale.h"
 #include "gl_widget.h"
+#include "screenshot_options_dialog.h"
 #include "gl_arrow.h"
 #include "gl_axis.h"
 #include "gl_boundary_conditions.h"
@@ -101,7 +102,9 @@ GLWidget::GLWidget(uint modelID, QWidget *parent)
       currentGLColor(Qt::white),
       renderSurface(nullptr),
       overlayWidget(nullptr),
-      clearColor(Qt::black)
+      clearColor(Qt::black),
+      screenShotHideGlobalAxis(false),
+      screenShotHideModelDimensions(false)
 {
     // Initialise projMatrix to identity (column-major).
     for (int i = 0; i < 16; i++) this->projMatrix[i] = (i % 5 == 0) ? 1.0 : 0.0;
@@ -254,7 +257,9 @@ void GLWidget::resizeRender(int width, int height)
 void GLWidget::paintRender()
 {
     R_LOG_TRACE_IN;
-    this->qglClearColor(this->displayProperties.getBgColor());
+    // A screenshot may ask for a solid background of its own.
+    const bool useScreenShotBg = this->screenShotBgColor.isValid();
+    this->qglClearColor(useScreenShotBg ? this->screenShotBgColor : this->displayProperties.getBgColor());
 
     // Text labels are collected during the traversal below and drawn afterwards
     // by the 2D overlay, so the list from the previous frame is dropped here.
@@ -278,7 +283,7 @@ void GLWidget::paintRender()
     GLStateCache::instance().setBlend(GL_TRUE);
     GLStateCache::instance().setClipPlane(false);
 
-    if (this->displayProperties.getBgGradient())
+    if (this->displayProperties.getBgGradient() && !useScreenShotBg)
     {
         this->drawBackgroundGradient();
     }
@@ -305,15 +310,29 @@ void GLWidget::paintRender()
 
 void GLWidget::paintOverlay(QPainter &painter)
 {
+    this->paintOverlay(painter,ScreenShotOptions());
+}
+
+void GLWidget::paintOverlay(QPainter &painter, const ScreenShotOptions &options)
+{
     R_LOG_TRACE_IN;
     this->glTextRenderer.render(painter);
 
     painter.setFont(QGuiApplication::font());
 
-    this->drawValueRanges(painter);
-    this->drawMessageBox(painter);
-    this->drawInfoBox(painter);
-    this->drawLocalAxis(painter);
+    if (!options.removeValueRanges)
+    {
+        this->drawValueRanges(painter);
+    }
+    if (!options.removeInfoBoxes)
+    {
+        this->drawMessageBox(painter);
+        this->drawInfoBox(painter);
+    }
+    if (!options.removeLocalAxis)
+    {
+        this->drawLocalAxis(painter);
+    }
     R_LOG_TRACE_OUT;
 }
 
@@ -473,7 +492,7 @@ void GLWidget::drawModel()
     }
     RenderMatrixStack::loadMatrix(this->gMatrix);
 
-    if (this->displayProperties.getDrawGlobalAxis())
+    if (this->displayProperties.getDrawGlobalAxis() && !this->screenShotHideGlobalAxis)
     {
         RLogger::trace("Draw main axis\n");
         // Draw main axis
@@ -631,7 +650,7 @@ void GLWidget::drawModel()
     }
 
     // Draw model dimensions
-    if (this->displayProperties.getShowModelDimensions())
+    if (this->displayProperties.getShowModelDimensions() && !this->screenShotHideModelDimensions)
     {
         RLogger::trace("Draw model dimensions\n");
 
@@ -2992,15 +3011,32 @@ void GLWidget::setHighlightSelected(bool highlightSelected)
 void GLWidget::takeScreenShot(const QString &fileName)
 {
     R_LOG_TRACE_IN;
-    QPixmap screenShot(QPixmap::fromImage(this->renderSurface->grabImage()));
+    // Screenshots requested by the application (reports, animations) keep everything.
+    ScreenShotOptions options;
+    if (fileName.isEmpty())
+    {
+        ScreenShotOptionsDialog optionsDialog(this->screenShotOptions,Application::instance()->getMainWindow());
+        if (optionsDialog.exec() != QDialog::Accepted)
+        {
+            R_LOG_TRACE_OUT;
+            return;
+        }
+        options = this->screenShotOptions = optionsDialog.getOptions();
+    }
+
+    QImage image(this->grabScreenShotImage(options));
 
     // Grabbed image does not contain the overlay.
-    screenShot.setDevicePixelRatio(double(screenShot.width())/double(this->width()));
+    image.setDevicePixelRatio(double(image.width())/double(this->width()));
     {
-        QPainter screenShotPainter(&screenShot);
-        screenShotPainter.setFont(QGuiApplication::font());
-        this->drawLocalAxis(screenShotPainter);
+        QPainter screenShotPainter(&image);
+        this->paintOverlay(screenShotPainter,options);
     }
+    if (options.removeBackground && options.cropToContent)
+    {
+        image = GLWidget::cropTransparentArea(image);
+    }
+    QPixmap screenShot(QPixmap::fromImage(image));
 
     QString format = "PNG";
     QString saveFileName(fileName);
@@ -3052,6 +3088,106 @@ void GLWidget::takeScreenShot(const QString &fileName)
         screenShot.save(saveFileName, format.toUtf8().constData());
     }
     R_LOG_TRACE_OUT;
+}
+
+QImage GLWidget::grabScreenShotImage(const ScreenShotOptions &options)
+{
+    R_LOG_TRACE_IN;
+    // Grabbing the frame buffer renders a fresh frame with the flags below.
+    this->screenShotHideGlobalAxis = options.removeGlobalAxis;
+    this->screenShotHideModelDimensions = options.removeModelDimensions;
+
+    QImage image;
+    if (!options.removeBackground)
+    {
+        image = this->renderSurface->grabImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
+    }
+    else
+    {
+        // The frame buffer may not carry an alpha channel, so transparency is recovered
+        // from two renders over black and over white: the brighter the white render is
+        // compared to the black one, the more of the background shows through.
+        this->screenShotBgColor = QColor(0,0,0);
+        const QImage blackImage(this->renderSurface->grabImage().convertToFormat(QImage::Format_ARGB32));
+        this->screenShotBgColor = QColor(255,255,255);
+        const QImage whiteImage(this->renderSurface->grabImage().convertToFormat(QImage::Format_ARGB32));
+        this->screenShotBgColor = QColor();
+
+        if (blackImage.size() == whiteImage.size())
+        {
+            image = QImage(blackImage.size(),QImage::Format_ARGB32_Premultiplied);
+            for (int y=0;y<image.height();y++)
+            {
+                const QRgb *blackLine = reinterpret_cast<const QRgb*>(blackImage.constScanLine(y));
+                const QRgb *whiteLine = reinterpret_cast<const QRgb*>(whiteImage.constScanLine(y));
+                QRgb *imageLine = reinterpret_cast<QRgb*>(image.scanLine(y));
+                for (int x=0;x<image.width();x++)
+                {
+                    const QRgb b = blackLine[x];
+                    const QRgb w = whiteLine[x];
+                    const int diff = (qRed(w) - qRed(b)) + (qGreen(w) - qGreen(b)) + (qBlue(w) - qBlue(b));
+                    const int alpha = std::clamp(255 - (diff + 1)/3,0,255);
+                    // Render over black is the colour already multiplied by alpha.
+                    imageLine[x] = qRgba(std::min(qRed(b),alpha),
+                                         std::min(qGreen(b),alpha),
+                                         std::min(qBlue(b),alpha),
+                                         alpha);
+                }
+            }
+        }
+        else
+        {
+            image = blackImage.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+        }
+    }
+
+    this->screenShotHideGlobalAxis = false;
+    this->screenShotHideModelDimensions = false;
+    this->screenShotBgColor = QColor();
+
+    // Bring the view back to its regular look.
+    this->update();
+
+    R_LOG_TRACE_OUT;
+    return image;
+}
+
+QImage GLWidget::cropTransparentArea(const QImage &image)
+{
+    R_LOG_TRACE_IN;
+    const QImage argbImage(image.convertToFormat(QImage::Format_ARGB32_Premultiplied));
+
+    int left = argbImage.width();
+    int right = -1;
+    int top = argbImage.height();
+    int bottom = -1;
+
+    for (int y=0;y<argbImage.height();y++)
+    {
+        const QRgb *line = reinterpret_cast<const QRgb*>(argbImage.constScanLine(y));
+        for (int x=0;x<argbImage.width();x++)
+        {
+            if (qAlpha(line[x]) > 0)
+            {
+                left = std::min(left,x);
+                right = std::max(right,x);
+                top = std::min(top,y);
+                bottom = std::max(bottom,y);
+            }
+        }
+    }
+
+    if (right < 0)
+    {
+        // Nothing but transparent background - keep the image as it is.
+        R_LOG_TRACE_OUT;
+        return image;
+    }
+
+    QImage croppedImage(argbImage.copy(QRect(QPoint(left,top),QPoint(right,bottom))));
+    croppedImage.setDevicePixelRatio(image.devicePixelRatio());
+    R_LOG_TRACE_OUT;
+    return croppedImage;
 }
 
 GLShaderProgram &GLWidget::getMainShaderProgram()

@@ -166,6 +166,7 @@ qt_add_executable(fea
     src/rhi_render_surface.cpp
     src/rhi_renderer.cpp
     src/scalar_field_dialog.cpp
+    src/screenshot_options_dialog.cpp
     src/session.cpp
     src/session_entity_id.cpp
     src/session_node_id.cpp
@@ -358,6 +359,8 @@ qt_add_executable(fea
     src/rhi_render_surface.h
     src/rhi_renderer.h
     src/scalar_field_dialog.h
+    src/screenshot_options.h
+    src/screenshot_options_dialog.h
     src/session.h
     src/session_entity_id.h
     src/session_node_id.h

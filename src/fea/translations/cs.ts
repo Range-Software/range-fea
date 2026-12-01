@@ -72,959 +72,964 @@
 <context>
     <name>Action</name>
     <message>
-        <location filename="../src/action.cpp" line="244"/>
-        <location filename="../src/action.cpp" line="389"/>
-        <location filename="../src/action.cpp" line="470"/>
+        <location filename="../src/action.cpp" line="246"/>
+        <location filename="../src/action.cpp" line="392"/>
+        <location filename="../src/action.cpp" line="473"/>
         <source>Close session</source>
         <translation>Zavřít relaci</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="390"/>
-        <location filename="../src/action.cpp" line="471"/>
+        <location filename="../src/action.cpp" line="393"/>
+        <location filename="../src/action.cpp" line="474"/>
         <source>Are you sure you want to close the current session?</source>
         <translation>Opravdu zavřít aktuální relaci?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="241"/>
-        <location filename="../src/action.cpp" line="405"/>
+        <location filename="../src/action.cpp" line="243"/>
+        <location filename="../src/action.cpp" line="408"/>
         <source>Open session</source>
         <translation>Otevřít relaci</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="242"/>
-        <location filename="../src/action.cpp" line="433"/>
-        <location filename="../src/action.cpp" line="456"/>
+        <location filename="../src/action.cpp" line="244"/>
+        <location filename="../src/action.cpp" line="436"/>
+        <location filename="../src/action.cpp" line="459"/>
         <source>Save session</source>
         <translation>Uložit relaci</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="246"/>
-        <location filename="../src/action.cpp" line="499"/>
+        <location filename="../src/action.cpp" line="248"/>
+        <location filename="../src/action.cpp" line="502"/>
         <source>Open model</source>
         <translation>Otevřít model</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="584"/>
+        <location filename="../src/action.cpp" line="587"/>
         <source>Export model to MSH file</source>
         <translation>Exportovat model do souboru MSH</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="605"/>
+        <location filename="../src/action.cpp" line="608"/>
         <source>Export model to RAW file</source>
         <translation>Exportovat model do souboru RAW</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="626"/>
+        <location filename="../src/action.cpp" line="629"/>
         <source>Export model to STL (ASCII) file</source>
         <translation>Exportovat model do souboru STL (ASCII)</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="647"/>
+        <location filename="../src/action.cpp" line="650"/>
         <source>Export model to STL (binary) file</source>
         <translation>Exportovat model do souboru STL (binární)</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="668"/>
+        <location filename="../src/action.cpp" line="671"/>
         <source>Export model to STEP file</source>
         <translation>Exportovat model do souboru STEP</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="683"/>
+        <location filename="../src/action.cpp" line="686"/>
         <source>Close model?</source>
         <translation>Zavřít model?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="684"/>
+        <location filename="../src/action.cpp" line="687"/>
         <source>Are you sure you want to close selected models?</source>
         <translation>Opravdu zavřít vybrané modely?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="271"/>
-        <location filename="../src/action.cpp" line="852"/>
-        <location filename="../src/action.cpp" line="917"/>
+        <location filename="../src/action.cpp" line="273"/>
+        <location filename="../src/action.cpp" line="855"/>
+        <location filename="../src/action.cpp" line="920"/>
         <source>Create element</source>
         <translation>Vytvořit prvek</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="240"/>
+        <location filename="../src/action.cpp" line="242"/>
         <source>New session</source>
         <translation>Nová relace</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="243"/>
+        <location filename="../src/action.cpp" line="245"/>
         <source>Save session as</source>
         <translation>Uložit relaci jako</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="245"/>
+        <location filename="../src/action.cpp" line="247"/>
         <source>New model</source>
         <translation>Nový model</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="247"/>
+        <location filename="../src/action.cpp" line="249"/>
         <source>Save model</source>
         <translation>Uložit model</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="247"/>
+        <location filename="../src/action.cpp" line="249"/>
         <source>Save selected model.</source>
         <translation>Uložit vybraný model.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="248"/>
+        <location filename="../src/action.cpp" line="250"/>
         <source>Save model as</source>
         <translation>Uložit model jako</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="254"/>
+        <location filename="../src/action.cpp" line="256"/>
         <source>Close model</source>
         <translation>Zavřít model</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="255"/>
+        <location filename="../src/action.cpp" line="257"/>
         <source>Reload results</source>
         <translation>Načíst výsledky</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="256"/>
+        <location filename="../src/action.cpp" line="258"/>
         <source>Drop results</source>
         <translation>Zahodit výsledky</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="257"/>
+        <location filename="../src/action.cpp" line="259"/>
         <source>Rename model</source>
         <translation>Přejmenovat model</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="315"/>
+        <location filename="../src/action.cpp" line="318"/>
         <source>Select problem</source>
         <translation>Vybrat úlohu</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="853"/>
-        <location filename="../src/action.cpp" line="1256"/>
-        <location filename="../src/action.cpp" line="1300"/>
-        <location filename="../src/action.cpp" line="1353"/>
+        <location filename="../src/action.cpp" line="856"/>
+        <location filename="../src/action.cpp" line="1259"/>
+        <location filename="../src/action.cpp" line="1303"/>
+        <location filename="../src/action.cpp" line="1356"/>
         <source>No node selected.</source>
         <translation>Není vybrán žádný uzel.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="894"/>
+        <location filename="../src/action.cpp" line="897"/>
         <source>Quadrilateral</source>
         <translation>Čtyřúhelník</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="895"/>
+        <location filename="../src/action.cpp" line="898"/>
         <source>Tetrahedra</source>
         <translation>Čtyřstěn</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="897"/>
+        <location filename="../src/action.cpp" line="900"/>
         <source>Choose element type</source>
         <translation>Vyberte typ prvku</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="899"/>
+        <location filename="../src/action.cpp" line="902"/>
         <source>Which element type to create?</source>
         <translation>Jaký typ prvku vytvořit?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="918"/>
+        <location filename="../src/action.cpp" line="921"/>
         <source>Too many nodes selected.</source>
         <translation>Vybráno příliš mnoho uzlů.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1051"/>
-        <location filename="../src/action.cpp" line="1098"/>
-        <location filename="../src/action.cpp" line="1145"/>
-        <location filename="../src/action.cpp" line="1938"/>
-        <location filename="../src/action.cpp" line="1983"/>
+        <location filename="../src/action.cpp" line="1054"/>
+        <location filename="../src/action.cpp" line="1101"/>
+        <location filename="../src/action.cpp" line="1148"/>
+        <location filename="../src/action.cpp" line="1969"/>
+        <location filename="../src/action.cpp" line="2014"/>
         <source>Too few surfaces selected</source>
         <translation>Vybráno příliš málo povrchů</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1052"/>
+        <location filename="../src/action.cpp" line="1055"/>
         <source>To perform union boolean operation at least two surfaces must be selected.</source>
         <translation>Ke sjednocení (booleovská operace) musí být vybrány alespoň dva povrchy.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1063"/>
-        <location filename="../src/action.cpp" line="1110"/>
-        <location filename="../src/action.cpp" line="1157"/>
+        <location filename="../src/action.cpp" line="1066"/>
+        <location filename="../src/action.cpp" line="1113"/>
+        <location filename="../src/action.cpp" line="1160"/>
         <source>Surface is not closed</source>
         <translation>Povrch není uzavřený</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1064"/>
-        <location filename="../src/action.cpp" line="1111"/>
-        <location filename="../src/action.cpp" line="1158"/>
+        <location filename="../src/action.cpp" line="1067"/>
+        <location filename="../src/action.cpp" line="1114"/>
+        <location filename="../src/action.cpp" line="1161"/>
         <source>Surface</source>
         <translation>Povrch</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1065"/>
+        <location filename="../src/action.cpp" line="1068"/>
         <source>To perform union boolean operation all selected surfaces must be closed.</source>
         <translation>Booleovská operace sjednocení vyžaduje, aby všechny vybrané povrchy byly uzavřené.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1099"/>
+        <location filename="../src/action.cpp" line="1102"/>
         <source>To perform difference boolean operation at least two surfaces must be selected.</source>
         <translation>Booleovská operace rozdílu vyžaduje alespoň dva vybrané povrchy.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1112"/>
+        <location filename="../src/action.cpp" line="1115"/>
         <source>To perform difference boolean operation all selected surfaces must be closed.</source>
         <translation>Booleovská operace rozdílu vyžaduje, aby všechny vybrané povrchy byly uzavřené.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1146"/>
+        <location filename="../src/action.cpp" line="1149"/>
         <source>To perform intersection boolean operation at least two surfaces must be selected.</source>
         <translation>Booleovská operace průniku vyžaduje alespoň dva vybrané povrchy.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1159"/>
+        <location filename="../src/action.cpp" line="1162"/>
         <source>To perform intersection boolean operation all selected surfaces must be closed.</source>
         <translation>Booleovská operace průniku vyžaduje, aby všechny vybrané povrchy byly uzavřené.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="281"/>
-        <location filename="../src/action.cpp" line="1255"/>
+        <location filename="../src/action.cpp" line="283"/>
+        <location filename="../src/action.cpp" line="1258"/>
         <source>Move node</source>
         <translation>Posunout uzel</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1299"/>
-        <location filename="../src/action.cpp" line="1305"/>
-        <location filename="../src/action.cpp" line="1352"/>
-        <location filename="../src/action.cpp" line="1358"/>
+        <location filename="../src/action.cpp" line="1302"/>
+        <location filename="../src/action.cpp" line="1308"/>
+        <location filename="../src/action.cpp" line="1355"/>
+        <location filename="../src/action.cpp" line="1361"/>
         <source>Remove nodes</source>
         <translation>Odstranit uzly</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1306"/>
-        <location filename="../src/action.cpp" line="1359"/>
+        <location filename="../src/action.cpp" line="1309"/>
+        <location filename="../src/action.cpp" line="1362"/>
         <source>Are you sure you want to remove picked nodes?</source>
         <translation>Opravdu odstranit označené uzly?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1405"/>
-        <location filename="../src/action.cpp" line="1411"/>
+        <location filename="../src/action.cpp" line="1408"/>
+        <location filename="../src/action.cpp" line="1414"/>
         <source>Remove elements</source>
         <translation>Odstranit prvky</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1406"/>
-        <location filename="../src/action.cpp" line="1484"/>
+        <location filename="../src/action.cpp" line="1409"/>
+        <location filename="../src/action.cpp" line="1487"/>
         <source>No element selected.</source>
         <translation>Není vybrán žádný prvek.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1412"/>
+        <location filename="../src/action.cpp" line="1415"/>
         <source>Are you sure you want to remove picked elements?</source>
         <translation>Opravdu odstranit označené prvky?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="287"/>
-        <location filename="../src/action.cpp" line="1483"/>
+        <location filename="../src/action.cpp" line="289"/>
+        <location filename="../src/action.cpp" line="1486"/>
         <source>Swap element normal</source>
         <translation>Otočit normálu prvku</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="82"/>
+        <location filename="../src/action.cpp" line="83"/>
         <source>Session</source>
         <translation>Relace</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="84"/>
+        <location filename="../src/action.cpp" line="85"/>
         <source>Model</source>
         <translation>Model</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="86"/>
+        <location filename="../src/action.cpp" line="87"/>
         <source>Material</source>
         <translation>Materiál</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="88"/>
+        <location filename="../src/action.cpp" line="89"/>
         <source>Geometry</source>
         <translation>Geometrie</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="90"/>
+        <location filename="../src/action.cpp" line="91"/>
         <source>Problem</source>
         <translation>Úloha</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="92"/>
+        <location filename="../src/action.cpp" line="93"/>
         <source>Solver</source>
         <translation>Řešič</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="94"/>
+        <location filename="../src/action.cpp" line="95"/>
         <source>Report</source>
         <translation>Zprávy</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="96"/>
+        <location filename="../src/action.cpp" line="97"/>
         <source>Application</source>
         <translation>Aplikace</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="240"/>
+        <location filename="../src/action.cpp" line="242"/>
         <source>Create a new session.</source>
         <translation>Vytvořit novou relaci.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="241"/>
+        <location filename="../src/action.cpp" line="243"/>
         <source>Open previously saved session.</source>
         <translation>Otevřít dříve uloženou relaci.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="242"/>
+        <location filename="../src/action.cpp" line="244"/>
         <source>Save current session.</source>
         <translation>Uložit aktuální relaci.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="243"/>
+        <location filename="../src/action.cpp" line="245"/>
         <source>Save current session under different filename.</source>
         <translation>Uložit aktuální relaci pod jiným názvem souboru.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="244"/>
+        <location filename="../src/action.cpp" line="246"/>
         <source>Close current session.</source>
         <translation>Zavřít aktuální relaci.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="245"/>
+        <location filename="../src/action.cpp" line="247"/>
         <source>Create a new empty model.</source>
         <translation>Vytvořit nový prázdný model.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="246"/>
+        <location filename="../src/action.cpp" line="248"/>
         <source>Open previously saved model.</source>
         <translation>Otevřít dříve uložený model.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="248"/>
+        <location filename="../src/action.cpp" line="250"/>
         <source>Save selected model under a different filename.</source>
         <translation>Uložit vybraný model pod jiným názvem souboru.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="249"/>
+        <location filename="../src/action.cpp" line="251"/>
         <source>Export MSH model</source>
         <translation>Exportovat model MSH</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="250"/>
+        <location filename="../src/action.cpp" line="252"/>
         <source>Export RAW model</source>
         <translation>Exportovat model RAW</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="251"/>
+        <location filename="../src/action.cpp" line="253"/>
         <source>Export STL model (ASCII)</source>
         <translation>Exportovat model STL (ASCII)</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="252"/>
+        <location filename="../src/action.cpp" line="254"/>
         <source>Export STL model (binary)</source>
         <translation>Exportovat model STL (binární)</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="253"/>
+        <location filename="../src/action.cpp" line="255"/>
         <source>Export STEP model</source>
         <translation>Exportovat model STEP</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="258"/>
+        <location filename="../src/action.cpp" line="260"/>
         <source>Undo</source>
         <translation>Zpět</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="259"/>
+        <location filename="../src/action.cpp" line="261"/>
         <source>Redo</source>
         <translation>Znovu</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="260"/>
+        <location filename="../src/action.cpp" line="262"/>
         <source>Draw point</source>
         <translation>Nakreslit bod</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="261"/>
+        <location filename="../src/action.cpp" line="263"/>
         <source>Draw line</source>
         <translation>Nakreslit čáru</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="262"/>
+        <location filename="../src/action.cpp" line="264"/>
         <source>Draw triangle</source>
         <translation>Nakreslit trojúhelník</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="263"/>
+        <location filename="../src/action.cpp" line="265"/>
         <source>Draw quadrilateral</source>
         <translation>Nakreslit čtyřúhelník</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="264"/>
+        <location filename="../src/action.cpp" line="266"/>
         <source>Draw circle</source>
         <translation>Nakreslit kruh</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="265"/>
+        <location filename="../src/action.cpp" line="267"/>
         <source>Draw ellipse</source>
         <translation>Nakreslit elipsu</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="266"/>
+        <location filename="../src/action.cpp" line="268"/>
         <source>Draw tetrahedron</source>
         <translation>Nakreslit čtyřstěn</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="267"/>
+        <location filename="../src/action.cpp" line="269"/>
         <source>Draw hexahedron</source>
         <translation>Nakreslit kvádr</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="268"/>
+        <location filename="../src/action.cpp" line="270"/>
         <source>Draw cylinder</source>
         <translation>Nakreslit válec</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="269"/>
+        <location filename="../src/action.cpp" line="271"/>
         <source>Draw sphere</source>
         <translation>Nakreslit kouli</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="270"/>
+        <location filename="../src/action.cpp" line="272"/>
         <source>Draw RAW object</source>
         <translation>Nakreslit objekt RAW</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="272"/>
+        <location filename="../src/action.cpp" line="274"/>
         <source>Find sliver elements</source>
         <translation>Najít degenerované prvky</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="273"/>
+        <location filename="../src/action.cpp" line="275"/>
         <source>Fix sliver elements</source>
         <translation>Opravit degenerované prvky</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="274"/>
+        <location filename="../src/action.cpp" line="276"/>
         <source>Find intersected elements</source>
         <translation>Najít protínající se prvky</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="275"/>
+        <location filename="../src/action.cpp" line="277"/>
         <source>Break intersected elements</source>
         <translation>Rozdělit protínající se prvky</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="276"/>
+        <location filename="../src/action.cpp" line="278"/>
         <source>Union</source>
         <translation>Sjednocení</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="277"/>
+        <location filename="../src/action.cpp" line="279"/>
         <source>Difference</source>
         <translation>Rozdíl</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="278"/>
+        <location filename="../src/action.cpp" line="280"/>
         <source>Intersection</source>
         <translation>Průnik</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="279"/>
+        <location filename="../src/action.cpp" line="281"/>
         <source>Merge near nodes</source>
         <translation>Sloučit blízké uzly</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="280"/>
-        <location filename="../src/action.cpp" line="1241"/>
+        <location filename="../src/action.cpp" line="282"/>
+        <location filename="../src/action.cpp" line="1244"/>
         <source>Merge nodes</source>
         <translation>Sloučit uzly</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="282"/>
+        <location filename="../src/action.cpp" line="284"/>
         <source>Remove node</source>
         <translation>Odstranit uzel</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="283"/>
+        <location filename="../src/action.cpp" line="285"/>
         <source>Remove node and close hole</source>
         <translation>Odstranit uzel a uzavřít díru</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="284"/>
+        <location filename="../src/action.cpp" line="286"/>
         <source>Remove element</source>
         <translation>Odstranit prvek</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="285"/>
+        <location filename="../src/action.cpp" line="287"/>
         <source>Generate line(s) from surface edges</source>
         <translation>Vygenerovat čáru(y) z hran povrchu</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="286"/>
+        <location filename="../src/action.cpp" line="288"/>
         <source>Mark surface</source>
         <translation>Označit povrch</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="288"/>
+        <location filename="../src/action.cpp" line="290"/>
         <source>Swap normals</source>
         <translation>Otočit normály</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="289"/>
+        <location filename="../src/action.cpp" line="291"/>
         <source>Synchronize normals</source>
         <translation>Synchronizovat normály</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="290"/>
+        <location filename="../src/action.cpp" line="292"/>
         <source>Close hole</source>
         <translation>Uzavřít díru</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="291"/>
+        <location filename="../src/action.cpp" line="293"/>
         <source>Coarsen surface</source>
         <translation>Zhrubit povrch</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="292"/>
+        <location filename="../src/action.cpp" line="294"/>
+        <source>Reconstruct surface</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="295"/>
         <source>Generate tetrahedral mesh</source>
         <translation>Generovat čtyřstěnnou síť</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="293"/>
+        <location filename="../src/action.cpp" line="296"/>
         <source>Create vector field</source>
         <translation>Vytvořit vektorové pole</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="294"/>
+        <location filename="../src/action.cpp" line="297"/>
         <source>Edit vector field</source>
         <translation>Upravit vektorové pole</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="295"/>
+        <location filename="../src/action.cpp" line="298"/>
         <source>Create scalar field</source>
         <translation>Vytvořit skalární pole</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="296"/>
+        <location filename="../src/action.cpp" line="299"/>
         <source>Edit scalar field</source>
         <translation>Upravit skalární pole</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="297"/>
+        <location filename="../src/action.cpp" line="300"/>
         <source>Create stream line</source>
         <translation>Vytvořit proudnici</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="298"/>
+        <location filename="../src/action.cpp" line="301"/>
         <source>Edit stream line</source>
         <translation>Upravit proudnici</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="299"/>
+        <location filename="../src/action.cpp" line="302"/>
         <source>Create cut</source>
         <translation>Vytvořit řez</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="300"/>
+        <location filename="../src/action.cpp" line="303"/>
         <source>Edit cut</source>
         <translation>Upravit řez</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="301"/>
+        <location filename="../src/action.cpp" line="304"/>
         <source>Create iso</source>
         <translation>Vytvořit izoplochu</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="302"/>
+        <location filename="../src/action.cpp" line="305"/>
         <source>Edit iso</source>
         <translation>Upravit izoplochu</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="303"/>
+        <location filename="../src/action.cpp" line="306"/>
         <source>Merge selected entities</source>
         <translation>Sloučit vybrané entity</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="304"/>
+        <location filename="../src/action.cpp" line="307"/>
         <source>Remove selected entities</source>
         <translation>Odstranit vybrané entity</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="305"/>
+        <location filename="../src/action.cpp" line="308"/>
         <source>Scale, translate, rotate</source>
         <translation>Škálovat, posunout, otočit</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="306"/>
+        <location filename="../src/action.cpp" line="309"/>
         <source>Export sliver elements</source>
         <translation>Exportovat degenerované prvky</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="307"/>
+        <location filename="../src/action.cpp" line="310"/>
         <source>Export intersected elements</source>
         <translation>Exportovat protínající se prvky</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="308"/>
+        <location filename="../src/action.cpp" line="311"/>
         <source>Purge unused nodes</source>
         <translation>Vyčistit nepoužité uzly</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="309"/>
+        <location filename="../src/action.cpp" line="312"/>
         <source>Purge unused elements</source>
         <translation>Vyčistit nepoužité prvky</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="310"/>
+        <location filename="../src/action.cpp" line="313"/>
         <source>Remove duplicate nodes</source>
         <translation>Odstranit duplicitní uzly</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="311"/>
+        <location filename="../src/action.cpp" line="314"/>
         <source>Remove duplicate elements</source>
         <translation>Odstranit duplicitní prvky</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="312"/>
+        <location filename="../src/action.cpp" line="315"/>
         <source>Check if point is inside surface</source>
         <translation>Ověřit, zda je bod uvnitř povrchu</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="313"/>
+        <location filename="../src/action.cpp" line="316"/>
         <source>Tetrahedralize surface</source>
         <translation>Tetraedrizovat povrch</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="314"/>
+        <location filename="../src/action.cpp" line="317"/>
         <source>Consolidate geometry</source>
         <translation>Konsolidovat geometrii</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="316"/>
+        <location filename="../src/action.cpp" line="319"/>
         <source>Setup Problem(s) matrix solver</source>
         <translation>Nastavit maticový řešič úloh</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="317"/>
+        <location filename="../src/action.cpp" line="320"/>
         <source>Define monitoring points</source>
         <translation>Definovat monitorovací body</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="318"/>
+        <location filename="../src/action.cpp" line="321"/>
         <source>Reset setup</source>
         <translation>Vymazat nastavení</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="319"/>
+        <location filename="../src/action.cpp" line="322"/>
         <source>Start solver</source>
         <translation>Spustit řešič</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="322"/>
+        <location filename="../src/action.cpp" line="325"/>
         <source>Model statistics</source>
         <translation>Statistika modelu</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="323"/>
+        <location filename="../src/action.cpp" line="326"/>
         <source>Solver log file</source>
         <translation>Log soubor řešiče</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="324"/>
+        <location filename="../src/action.cpp" line="327"/>
         <source>Solver convergence</source>
         <translation>Konvergence řešiče</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="325"/>
+        <location filename="../src/action.cpp" line="328"/>
         <source>Monitoring points</source>
         <translation>Monitorovací body</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="326"/>
+        <location filename="../src/action.cpp" line="329"/>
         <source>Create report</source>
         <translation>Vytvořit zprávu</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="327"/>
+        <location filename="../src/action.cpp" line="330"/>
         <source>Certificates</source>
         <translation>Certifikáty</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="327"/>
+        <location filename="../src/action.cpp" line="330"/>
         <source>Open certificates folder in file browser.</source>
         <translation>Otevře složku s certifikáty v prohlížeči souborů.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="328"/>
+        <location filename="../src/action.cpp" line="331"/>
         <source>Data</source>
         <translation>Data</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="328"/>
+        <location filename="../src/action.cpp" line="331"/>
         <source>Open data folder in file browser.</source>
         <translation>Otevře datovou složku v prohlížeči souborů.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="329"/>
+        <location filename="../src/action.cpp" line="332"/>
         <source>Documents</source>
         <translation>Dokumenty</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="329"/>
+        <location filename="../src/action.cpp" line="332"/>
         <source>Open documents folder in file browser.</source>
         <translation>Otevře složku s dokumenty v prohlížeči souborů.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="330"/>
+        <location filename="../src/action.cpp" line="333"/>
         <source>Logs</source>
         <translation>Protokoly</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="330"/>
+        <location filename="../src/action.cpp" line="333"/>
         <source>Open log folder in file browser.</source>
         <translation>Otevře složku s protokoly v prohlížeči souborů.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="331"/>
+        <location filename="../src/action.cpp" line="334"/>
         <source>Materials</source>
         <translation>Materiály</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="331"/>
+        <location filename="../src/action.cpp" line="334"/>
         <source>Open materials folder in file browser.</source>
         <translation>Otevře složku s materiály v prohlížeči souborů.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="332"/>
+        <location filename="../src/action.cpp" line="335"/>
         <source>Sessions</source>
         <translation>Relace</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="332"/>
+        <location filename="../src/action.cpp" line="335"/>
         <source>Open session folder in file browser.</source>
         <translation>Otevře složku s relacemi v prohlížeči souborů.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="333"/>
+        <location filename="../src/action.cpp" line="336"/>
         <source>Temporary files</source>
         <translation>Dočasné soubory</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="333"/>
+        <location filename="../src/action.cpp" line="336"/>
         <source>Open temporary files folder in file browser.</source>
         <translation>Otevře složku s dočasnými soubory v prohlížeči souborů.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="334"/>
+        <location filename="../src/action.cpp" line="337"/>
         <source>Application settings</source>
         <translation>Nastavení aplikace</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="335"/>
+        <location filename="../src/action.cpp" line="338"/>
         <source>Ribbon layout</source>
         <translation>Rozložení s pásem karet</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="335"/>
+        <location filename="../src/action.cpp" line="338"/>
         <source>Show commands in a ribbon instead of menus and tool bars.</source>
         <translation>Zobrazit příkazy na pásu karet místo nabídek a panelů nástrojů.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="336"/>
+        <location filename="../src/action.cpp" line="339"/>
         <source>Compact ribbon</source>
         <translation>Kompaktní pás karet</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="336"/>
+        <location filename="../src/action.cpp" line="339"/>
         <source>Show the ribbon in less vertical space, with smaller buttons and no group titles.</source>
         <translation>Zobrazit pás karet s menší výškou, menšími tlačítky a bez názvů skupin.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="337"/>
+        <location filename="../src/action.cpp" line="340"/>
         <source>Check for updates</source>
         <translation>Zkontrolovat aktualizace</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="343"/>
-        <location filename="../src/action.cpp" line="2308"/>
+        <location filename="../src/action.cpp" line="346"/>
+        <location filename="../src/action.cpp" line="2339"/>
         <source>Help</source>
         <translation>Nápověda</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="344"/>
+        <location filename="../src/action.cpp" line="347"/>
         <source>Quit</source>
         <translation>Ukončit</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="345"/>
+        <location filename="../src/action.cpp" line="348"/>
         <source>Cloud session manager</source>
         <translation>Správce relací v Cloudu</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="346"/>
+        <location filename="../src/action.cpp" line="349"/>
         <source>Cloud file manager</source>
         <translation>Správce souborů v Cloudu</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="380"/>
-        <location filename="../src/action.cpp" line="381"/>
+        <location filename="../src/action.cpp" line="383"/>
+        <location filename="../src/action.cpp" line="384"/>
         <source>Failed to open folder</source>
         <translation>Nepodařilo se otevřít složku</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1242"/>
+        <location filename="../src/action.cpp" line="1245"/>
         <source>At least two nodes of one model must be selected.</source>
         <translation>Musí být vybrány alespoň dva uzly jednoho modelu.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1573"/>
+        <location filename="../src/action.cpp" line="1576"/>
         <source>Close surface hole</source>
         <translation>Uzavřít díru v povrchu</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1574"/>
+        <location filename="../src/action.cpp" line="1577"/>
         <source>No edge selected.</source>
         <translation>Není vybrána žádná hrana.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1939"/>
-        <location filename="../src/action.cpp" line="1984"/>
+        <location filename="../src/action.cpp" line="1970"/>
+        <location filename="../src/action.cpp" line="2015"/>
         <source>To perform point inside check at least one surface must be selected.</source>
         <translation>Ke kontrole, zda je bod uvnitř, musí být vybrán alespoň jeden povrch.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1948"/>
-        <location filename="../src/action.cpp" line="1993"/>
+        <location filename="../src/action.cpp" line="1979"/>
+        <location filename="../src/action.cpp" line="2024"/>
         <source>Unclosed surfaces</source>
         <translation>Neuzavřené povrchy</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1949"/>
-        <location filename="../src/action.cpp" line="1994"/>
+        <location filename="../src/action.cpp" line="1980"/>
+        <location filename="../src/action.cpp" line="2025"/>
         <source>Selected surfaces do not form closed surface.</source>
         <translation>Vybrané povrchy netvoří uzavřený povrch.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2071"/>
+        <location filename="../src/action.cpp" line="2102"/>
         <source>Reset problem setup</source>
         <translation>Vymazat nastavení úlohy</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2082"/>
+        <location filename="../src/action.cpp" line="2113"/>
         <source>Problem reset</source>
         <translation>Reset úlohy</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2303"/>
+        <location filename="../src/action.cpp" line="2334"/>
         <source>General</source>
         <translation>Obecné</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2304"/>
+        <location filename="../src/action.cpp" line="2335"/>
         <source>Tutorials</source>
         <translation>Návody</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2305"/>
+        <location filename="../src/action.cpp" line="2336"/>
         <source>Theory</source>
         <translation>Teorie</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="320"/>
-        <location filename="../src/action.cpp" line="2117"/>
+        <location filename="../src/action.cpp" line="323"/>
+        <location filename="../src/action.cpp" line="2148"/>
         <source>Stop solver</source>
         <translation>Zastavit řešič</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2118"/>
+        <location filename="../src/action.cpp" line="2149"/>
         <source>Are you sure you want to stop all running solvers?</source>
         <translation>Opravdu zastavit všechny běžící řešiče?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="321"/>
-        <location filename="../src/action.cpp" line="2140"/>
+        <location filename="../src/action.cpp" line="324"/>
+        <location filename="../src/action.cpp" line="2171"/>
         <source>Kill solver</source>
         <translation>Ukončit řešič násilím</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1064"/>
-        <location filename="../src/action.cpp" line="1111"/>
-        <location filename="../src/action.cpp" line="1158"/>
+        <location filename="../src/action.cpp" line="1067"/>
+        <location filename="../src/action.cpp" line="1114"/>
+        <location filename="../src/action.cpp" line="1161"/>
         <source>is not closed.</source>
         <translation>není uzavřený.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2072"/>
+        <location filename="../src/action.cpp" line="2103"/>
         <source>Are you sure you want to reset the problem setup including boundary, initial and environment conditions?</source>
         <translation>Opravdu chcete obnovit nastavení úlohy včetně okrajových, počátečních a environmentálních podmínek?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2141"/>
+        <location filename="../src/action.cpp" line="2172"/>
         <source>Are you sure you want to kill all running solvers?</source>
         <translation>Opravdu násilím ukončit všechny běžící řešiče?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2182"/>
+        <location filename="../src/action.cpp" line="2213"/>
         <source>No solver log file</source>
         <translation>Žádný log řešiče</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2182"/>
+        <location filename="../src/action.cpp" line="2213"/>
         <source>There is no file containing solver log.</source>
         <translation>Nebyl nalezen žádný soubor s logem řešiče.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2251"/>
+        <location filename="../src/action.cpp" line="2282"/>
         <source>No convergence file</source>
         <translation>Žádný soubor konvergence</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2251"/>
+        <location filename="../src/action.cpp" line="2282"/>
         <source>There is no file containing convergence values.</source>
         <translation>Nebyl nalezen žádný soubor s hodnotami konvergence.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2273"/>
+        <location filename="../src/action.cpp" line="2304"/>
         <source>No monitoring file</source>
         <translation>Žádný monitorovací soubor</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2273"/>
+        <location filename="../src/action.cpp" line="2304"/>
         <source>There is no file containing monitoring points.</source>
         <translation>Nebyl nalezen žádný soubor s monitorovacími body.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="338"/>
-        <location filename="../src/action.cpp" line="2404"/>
+        <location filename="../src/action.cpp" line="341"/>
+        <location filename="../src/action.cpp" line="2435"/>
         <source>About</source>
         <translation>O aplikaci</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="339"/>
-        <location filename="../src/action.cpp" line="2419"/>
+        <location filename="../src/action.cpp" line="342"/>
+        <location filename="../src/action.cpp" line="2450"/>
         <source>About Qt</source>
         <translation>O knihovně Qt</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="340"/>
-        <location filename="../src/action.cpp" line="2438"/>
+        <location filename="../src/action.cpp" line="343"/>
+        <location filename="../src/action.cpp" line="2469"/>
         <source>License</source>
         <translation>Licence</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="341"/>
-        <location filename="../src/action.cpp" line="2469"/>
+        <location filename="../src/action.cpp" line="344"/>
+        <location filename="../src/action.cpp" line="2500"/>
         <source>Privacy policy</source>
         <translation>Zásady ochrany osobních údajů</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="342"/>
+        <location filename="../src/action.cpp" line="345"/>
         <source>Release notes</source>
         <translation>Poznámky k vydání</translation>
     </message>
@@ -1057,7 +1062,7 @@
 <context>
     <name>ApplicationSettingsDialog</name>
     <message>
-        <location filename="../src/application_settings_dialog.cpp" line="11"/>
+        <location filename="../src/application_settings_dialog.cpp" line="15"/>
         <source>Application settings</source>
         <translation>Nastavení aplikace</translation>
     </message>
@@ -1075,47 +1080,51 @@
 <context>
     <name>ApplicationSettingsWidget</name>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="11"/>
         <source>General</source>
-        <translation>Obecné</translation>
+        <translation type="vanished">Obecné</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="21"/>
+        <location filename="../src/application_settings_widget.cpp" line="11"/>
+        <source>Application</source>
+        <translation type="unfinished">Aplikace</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="22"/>
         <source>Solver executable</source>
         <translation>Spustitelný soubor řešiče</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="23"/>
+        <location filename="../src/application_settings_widget.cpp" line="24"/>
         <source>Select Range solver executable</source>
         <translation>Vybrat spustitelný soubor řešiče Range</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="25"/>
+        <location filename="../src/application_settings_widget.cpp" line="26"/>
         <source>All files</source>
         <translation>Všechny soubory</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="28"/>
+        <location filename="../src/application_settings_widget.cpp" line="29"/>
         <source>Number of threads</source>
         <translation>Počet vláken</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="37"/>
+        <location filename="../src/application_settings_widget.cpp" line="38"/>
         <source>Number of history (undo) records</source>
         <translation>Počet záznamů historie (zpět)</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="46"/>
+        <location filename="../src/application_settings_widget.cpp" line="47"/>
         <source>Rendering backend</source>
         <translation>Vykreslovací jádro</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="58"/>
+        <location filename="../src/application_settings_widget.cpp" line="59"/>
         <source>Graphics API</source>
         <translation>Grafické API</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="72"/>
+        <location filename="../src/application_settings_widget.cpp" line="73"/>
         <source>The rendering backend is applied the next time the application starts.</source>
         <translation>Vykreslovací jádro se použije při příštím spuštění aplikace.</translation>
     </message>
@@ -1271,47 +1280,53 @@
 <context>
     <name>CentralTabWidget</name>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="95"/>
+        <location filename="../src/central_tab_widget.cpp" line="114"/>
         <source>Tile windows</source>
         <translation>Uspořádat okna vedle sebe</translation>
     </message>
     <message>
         <location filename="../src/central_tab_widget.cpp" line="71"/>
+        <location filename="../src/central_tab_widget.cpp" line="90"/>
         <source>Max lines</source>
         <translation>Max. řádků</translation>
     </message>
     <message>
         <location filename="../src/central_tab_widget.cpp" line="73"/>
+        <source>Maximum number of lines kept in application output. Oldest lines are removed first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/central_tab_widget.cpp" line="92"/>
         <source>Maximum number of lines kept in process output. Oldest lines are removed first.</source>
         <translation>Maximální počet řádků uchovávaných ve výstupu procesu. Nejstarší řádky se odstraňují jako první.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="107"/>
+        <location filename="../src/central_tab_widget.cpp" line="126"/>
         <source>Windows</source>
         <translation>Okna</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="183"/>
+        <location filename="../src/central_tab_widget.cpp" line="202"/>
         <source>Model</source>
         <translation>Model</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="188"/>
+        <location filename="../src/central_tab_widget.cpp" line="207"/>
         <source>Application output</source>
         <translation>Výstup aplikace</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="194"/>
+        <location filename="../src/central_tab_widget.cpp" line="213"/>
         <source>Process output</source>
         <translation>Výstup procesu</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="200"/>
+        <location filename="../src/central_tab_widget.cpp" line="219"/>
         <source>Pick details</source>
         <translation>Podrobnosti výběru</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="306"/>
+        <location filename="../src/central_tab_widget.cpp" line="325"/>
         <source>Notice</source>
         <translation>Upozornění</translation>
     </message>
@@ -2340,98 +2355,98 @@
 <context>
     <name>GLWidget</name>
     <message>
-        <location filename="../src/gl_widget.cpp" line="695"/>
+        <location filename="../src/gl_widget.cpp" line="714"/>
         <source>Stream line</source>
         <translation>Proudnice</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="710"/>
+        <location filename="../src/gl_widget.cpp" line="729"/>
         <source>Scale</source>
         <translation>Měřítko</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="725"/>
+        <location filename="../src/gl_widget.cpp" line="744"/>
         <source>Rotation</source>
         <translation>Rotace</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="1051"/>
+        <location filename="../src/gl_widget.cpp" line="1070"/>
         <source>Time-step</source>
         <translation>Časový krok</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="1056"/>
+        <location filename="../src/gl_widget.cpp" line="1075"/>
         <source>Mode</source>
         <translation>Mód</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="1061"/>
+        <location filename="../src/gl_widget.cpp" line="1080"/>
         <source>Steady state</source>
         <translation>Ustálený stav</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="1476"/>
+        <location filename="../src/gl_widget.cpp" line="1495"/>
         <source>Number of sliver elements</source>
         <translation>Počet degenerovaných prvků</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="1480"/>
+        <location filename="../src/gl_widget.cpp" line="1499"/>
         <source>Number of intersected elements</source>
         <translation>Počet protínajících se prvků</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="1484"/>
+        <location filename="../src/gl_widget.cpp" line="1503"/>
         <source>Number of hole elements</source>
         <translation>Počet hraničních prvků děr</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="1490"/>
+        <location filename="../src/gl_widget.cpp" line="1509"/>
         <source>Picked entities</source>
         <translation>Označené entity</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="1504"/>
+        <location filename="../src/gl_widget.cpp" line="1523"/>
         <source>Hole edge</source>
         <translation>Hrana díry</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="1582"/>
-        <location filename="../src/gl_widget.cpp" line="1583"/>
+        <location filename="../src/gl_widget.cpp" line="1601"/>
+        <location filename="../src/gl_widget.cpp" line="1602"/>
         <source>more</source>
         <translation>více</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="1072"/>
+        <location filename="../src/gl_widget.cpp" line="1091"/>
         <source>Smoothed. Element range: %1 to %2</source>
         <translation>Vyhlazeno. Rozsah prvků: %1 až %2</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="1610"/>
+        <location filename="../src/gl_widget.cpp" line="1629"/>
         <source>Boundary conditions</source>
         <translation>Okrajové podmínky</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="1802"/>
+        <location filename="../src/gl_widget.cpp" line="1821"/>
         <source>Action</source>
         <translation>Akce</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="1805"/>
+        <location filename="../src/gl_widget.cpp" line="1824"/>
         <source>Zoom</source>
         <translation>Přiblížení</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="1806"/>
+        <location filename="../src/gl_widget.cpp" line="1825"/>
         <source>Model draw time</source>
         <translation>Doba vykreslení modelu</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="3016"/>
+        <location filename="../src/gl_widget.cpp" line="3052"/>
         <source>Image files</source>
         <translation>Obrázkové soubory</translation>
     </message>
     <message>
-        <location filename="../src/gl_widget.cpp" line="3033"/>
+        <location filename="../src/gl_widget.cpp" line="3069"/>
         <source>Save screenshot as</source>
         <translation>Uložit snímek obrazovky jako</translation>
     </message>
@@ -2769,8 +2784,8 @@
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="139"/>
-        <location filename="../src/main_window.cpp" line="580"/>
-        <location filename="../src/main_window.cpp" line="821"/>
+        <location filename="../src/main_window.cpp" line="581"/>
+        <location filename="../src/main_window.cpp" line="824"/>
         <source>Problem</source>
         <translation>Úloha</translation>
     </message>
@@ -2791,13 +2806,13 @@
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="151"/>
-        <location filename="../src/main_window.cpp" line="840"/>
+        <location filename="../src/main_window.cpp" line="843"/>
         <source>Material</source>
         <translation>Materiál</translation>
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="154"/>
-        <location filename="../src/main_window.cpp" line="862"/>
+        <location filename="../src/main_window.cpp" line="865"/>
         <source>Results</source>
         <translation>Výsledky</translation>
     </message>
@@ -2813,7 +2828,7 @@
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="361"/>
-        <location filename="../src/main_window.cpp" line="746"/>
+        <location filename="../src/main_window.cpp" line="748"/>
         <source>File</source>
         <translation>Soubor</translation>
     </message>
@@ -2834,422 +2849,427 @@
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="474"/>
-        <location filename="../src/main_window.cpp" line="760"/>
+        <location filename="../src/main_window.cpp" line="762"/>
         <source>Geometry</source>
         <translation>Geometrie</translation>
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="479"/>
-        <location filename="../src/main_window.cpp" line="762"/>
+        <location filename="../src/main_window.cpp" line="764"/>
         <source>Draw</source>
         <translation>Kreslit</translation>
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="499"/>
-        <location filename="../src/main_window.cpp" line="764"/>
+        <location filename="../src/main_window.cpp" line="766"/>
         <source>Line</source>
         <translation>Čára</translation>
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="504"/>
-        <location filename="../src/main_window.cpp" line="795"/>
+        <location filename="../src/main_window.cpp" line="798"/>
         <source>Surface</source>
         <translation>Povrch</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="516"/>
+        <location filename="../src/main_window.cpp" line="517"/>
         <source>Boolean operations</source>
         <translation>Booleovské operace</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="524"/>
+        <location filename="../src/main_window.cpp" line="525"/>
         <source>Volume</source>
         <translation>Objem</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="530"/>
-        <location filename="../src/main_window.cpp" line="865"/>
+        <location filename="../src/main_window.cpp" line="531"/>
+        <location filename="../src/main_window.cpp" line="868"/>
         <source>Cut</source>
         <translation>Řez</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="536"/>
-        <location filename="../src/main_window.cpp" line="866"/>
+        <location filename="../src/main_window.cpp" line="537"/>
+        <location filename="../src/main_window.cpp" line="869"/>
         <source>Iso</source>
         <translation>Iso</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="542"/>
-        <location filename="../src/main_window.cpp" line="867"/>
+        <location filename="../src/main_window.cpp" line="543"/>
+        <location filename="../src/main_window.cpp" line="870"/>
         <source>Stream line</source>
         <translation>Proudnice</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="548"/>
-        <location filename="../src/main_window.cpp" line="868"/>
+        <location filename="../src/main_window.cpp" line="549"/>
+        <location filename="../src/main_window.cpp" line="871"/>
         <source>Scalar field</source>
         <translation>Skalární pole</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="554"/>
-        <location filename="../src/main_window.cpp" line="869"/>
+        <location filename="../src/main_window.cpp" line="555"/>
+        <location filename="../src/main_window.cpp" line="872"/>
         <source>Vector field</source>
         <translation>Vektorové pole</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="616"/>
+        <location filename="../src/main_window.cpp" line="617"/>
         <source>File and edit toolbar</source>
         <translation>Panel souborů a úprav</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="624"/>
+        <location filename="../src/main_window.cpp" line="625"/>
         <source>Workflow toolbar</source>
         <translation>Panel pracovního postupu</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="635"/>
+        <location filename="../src/main_window.cpp" line="636"/>
         <source>Application toolbar</source>
         <translation>Panel aplikace</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="649"/>
+        <location filename="../src/main_window.cpp" line="650"/>
         <source>Geometry toolbar</source>
         <translation>Panel geometrie</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="666"/>
+        <location filename="../src/main_window.cpp" line="667"/>
         <source>Mesh toolbar</source>
         <translation>Panel sítě</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="680"/>
+        <location filename="../src/main_window.cpp" line="682"/>
         <source>Results toolbar</source>
         <translation>Panel výsledků</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="763"/>
+        <location filename="../src/main_window.cpp" line="765"/>
         <source>Point</source>
         <translation>Bod</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="765"/>
+        <location filename="../src/main_window.cpp" line="767"/>
         <source>Triangle</source>
         <translation>Trojúhelník</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="766"/>
+        <location filename="../src/main_window.cpp" line="768"/>
         <source>Quadrilateral</source>
         <translation>Čtyřúhelník</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="767"/>
+        <location filename="../src/main_window.cpp" line="769"/>
         <source>Circle</source>
         <translation>Kružnice</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="768"/>
+        <location filename="../src/main_window.cpp" line="770"/>
         <source>Ellipse</source>
         <translation>Elipsa</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="769"/>
+        <location filename="../src/main_window.cpp" line="771"/>
         <source>Tetrahedron</source>
         <translation>Čtyřstěn</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="770"/>
+        <location filename="../src/main_window.cpp" line="772"/>
         <source>Hexahedron</source>
         <translation>Šestistěn</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="771"/>
+        <location filename="../src/main_window.cpp" line="773"/>
         <source>Cylinder</source>
         <translation>Válec</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="772"/>
+        <location filename="../src/main_window.cpp" line="774"/>
         <source>Sphere</source>
         <translation>Koule</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="773"/>
+        <location filename="../src/main_window.cpp" line="775"/>
         <source>RAW object</source>
         <translation>Objekt RAW</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="775"/>
+        <location filename="../src/main_window.cpp" line="777"/>
         <source>Boolean</source>
         <translation>Booleovské operace</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="780"/>
+        <location filename="../src/main_window.cpp" line="782"/>
         <source>Modify</source>
         <translation>Upravit</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="781"/>
+        <location filename="../src/main_window.cpp" line="783"/>
         <source>Transform</source>
         <translation>Transformovat</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="783"/>
+        <location filename="../src/main_window.cpp" line="785"/>
         <source>Entities</source>
         <translation>Entity</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="784"/>
+        <location filename="../src/main_window.cpp" line="786"/>
         <source>Line from edges</source>
         <translation>Čára z hran</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="785"/>
-        <location filename="../src/main_window.cpp" line="810"/>
+        <location filename="../src/main_window.cpp" line="787"/>
+        <location filename="../src/main_window.cpp" line="813"/>
         <source>Merge</source>
         <translation>Sloučit</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="786"/>
-        <location filename="../src/main_window.cpp" line="812"/>
-        <location filename="../src/main_window.cpp" line="817"/>
+        <location filename="../src/main_window.cpp" line="788"/>
+        <location filename="../src/main_window.cpp" line="815"/>
+        <location filename="../src/main_window.cpp" line="820"/>
         <source>Remove</source>
         <translation>Odstranit</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="789"/>
+        <location filename="../src/main_window.cpp" line="791"/>
         <source>Mesh</source>
         <translation>Síť</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="791"/>
+        <location filename="../src/main_window.cpp" line="793"/>
         <source>Generate</source>
         <translation>Generovat</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="792"/>
+        <location filename="../src/main_window.cpp" line="794"/>
         <source>Tetrahedra</source>
         <translation>Čtyřstěny</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="793"/>
+        <location filename="../src/main_window.cpp" line="795"/>
         <source>Coarsen</source>
         <translation>Zhrubit</translation>
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="796"/>
+        <source>Reconstruct</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/main_window.cpp" line="799"/>
         <source>Mark</source>
         <translation>Označit</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="799"/>
+        <location filename="../src/main_window.cpp" line="802"/>
         <source>Sync normals</source>
         <translation>Synchronizovat normály</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="802"/>
+        <location filename="../src/main_window.cpp" line="805"/>
         <source>Check and repair</source>
         <translation>Kontrola a oprava</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="803"/>
+        <location filename="../src/main_window.cpp" line="806"/>
         <source>Find intersected</source>
         <translation>Najít protínající se</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="804"/>
+        <location filename="../src/main_window.cpp" line="807"/>
         <source>Break intersected</source>
         <translation>Rozdělit protínající se</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="805"/>
+        <location filename="../src/main_window.cpp" line="808"/>
         <source>Find slivers</source>
         <translation>Najít degenerované</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="806"/>
+        <location filename="../src/main_window.cpp" line="809"/>
         <source>Fix slivers</source>
         <translation>Opravit degenerované</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="808"/>
+        <location filename="../src/main_window.cpp" line="811"/>
         <source>Nodes</source>
         <translation>Uzly</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="809"/>
+        <location filename="../src/main_window.cpp" line="812"/>
         <source>Merge near</source>
         <translation>Sloučit blízké</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="811"/>
+        <location filename="../src/main_window.cpp" line="814"/>
         <source>Move</source>
         <translation>Přesunout</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="813"/>
+        <location filename="../src/main_window.cpp" line="816"/>
         <source>Remove and close hole</source>
         <translation>Odstranit a uzavřít díru</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="815"/>
+        <location filename="../src/main_window.cpp" line="818"/>
         <source>Elements</source>
         <translation>Prvky</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="816"/>
+        <location filename="../src/main_window.cpp" line="819"/>
         <source>Create</source>
         <translation>Vytvořit</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="823"/>
+        <location filename="../src/main_window.cpp" line="826"/>
         <source>Setup</source>
         <translation>Nastavení</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="825"/>
+        <location filename="../src/main_window.cpp" line="828"/>
         <source>Matrix solver</source>
         <translation>Maticový řešič</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="826"/>
+        <location filename="../src/main_window.cpp" line="829"/>
         <source>Monitoring points</source>
         <translation>Monitorovací body</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="836"/>
+        <location filename="../src/main_window.cpp" line="839"/>
         <source>Conditions</source>
         <translation>Podmínky</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="837"/>
+        <location filename="../src/main_window.cpp" line="840"/>
         <source>Boundary</source>
         <translation>Okrajové</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="837"/>
+        <location filename="../src/main_window.cpp" line="840"/>
         <source>Show boundary conditions.</source>
         <translation>Zobrazit okrajové podmínky.</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="838"/>
+        <location filename="../src/main_window.cpp" line="841"/>
         <source>Initial</source>
         <translation>Počáteční</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="838"/>
+        <location filename="../src/main_window.cpp" line="841"/>
         <source>Show initial conditions.</source>
         <translation>Zobrazit počáteční podmínky.</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="839"/>
+        <location filename="../src/main_window.cpp" line="842"/>
         <source>Environment</source>
         <translation>Environmentální</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="839"/>
+        <location filename="../src/main_window.cpp" line="842"/>
         <source>Show environment conditions.</source>
         <translation>Zobrazit environmentální podmínky.</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="840"/>
+        <location filename="../src/main_window.cpp" line="843"/>
         <source>Show materials.</source>
         <translation>Zobrazit materiály.</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="842"/>
+        <location filename="../src/main_window.cpp" line="845"/>
         <source>Reset</source>
         <translation>Obnovit</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="846"/>
+        <location filename="../src/main_window.cpp" line="849"/>
         <source>Solve</source>
         <translation>Řešit</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="848"/>
+        <location filename="../src/main_window.cpp" line="851"/>
         <source>Run</source>
         <translation>Spuštění</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="849"/>
+        <location filename="../src/main_window.cpp" line="852"/>
         <source>Start</source>
         <translation>Spustit</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="850"/>
+        <location filename="../src/main_window.cpp" line="853"/>
         <source>Stop</source>
         <translation>Zastavit</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="851"/>
+        <location filename="../src/main_window.cpp" line="854"/>
         <source>Kill</source>
         <translation>Ukončit násilím</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="853"/>
+        <location filename="../src/main_window.cpp" line="856"/>
         <source>Monitor</source>
         <translation>Sledování</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="854"/>
+        <location filename="../src/main_window.cpp" line="857"/>
         <source>Convergence</source>
         <translation>Konvergence</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="855"/>
+        <location filename="../src/main_window.cpp" line="858"/>
         <source>Solver log</source>
         <translation>Log řešiče</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="857"/>
+        <location filename="../src/main_window.cpp" line="860"/>
         <source>Data</source>
         <translation>Data</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="864"/>
+        <location filename="../src/main_window.cpp" line="867"/>
         <source>Visualize</source>
         <translation>Vizualizace</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="871"/>
+        <location filename="../src/main_window.cpp" line="874"/>
         <source>Graphs</source>
         <translation>Grafy</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="875"/>
+        <location filename="../src/main_window.cpp" line="878"/>
         <source>Statistics</source>
         <translation>Statistika</translation>
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="415"/>
-        <location filename="../src/main_window.cpp" line="818"/>
+        <location filename="../src/main_window.cpp" line="821"/>
         <source>Special tools</source>
         <translation>Speciální nástroje</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="589"/>
+        <location filename="../src/main_window.cpp" line="590"/>
         <source>Solution</source>
         <translation>Řešení</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="597"/>
-        <location filename="../src/main_window.cpp" line="874"/>
+        <location filename="../src/main_window.cpp" line="598"/>
+        <location filename="../src/main_window.cpp" line="877"/>
         <source>Report</source>
         <translation>Zprávy</translation>
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="433"/>
-        <location filename="../src/main_window.cpp" line="751"/>
+        <location filename="../src/main_window.cpp" line="753"/>
         <source>Cloud</source>
         <translation>Cloud</translation>
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="444"/>
-        <location filename="../src/main_window.cpp" line="755"/>
+        <location filename="../src/main_window.cpp" line="757"/>
         <source>Help</source>
         <translation>Nápověda</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="1199"/>
+        <location filename="../src/main_window.cpp" line="1202"/>
         <source>If you quit now solver will continue executing in the background.</source>
         <translation>Pokud aplikaci nyní ukončíte, řešič poběží dál na pozadí.</translation>
     </message>
@@ -3615,77 +3635,77 @@
         <translation>Generovat 3D síť</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="57"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="42"/>
         <source>Element order</source>
         <translation>Řád prvků</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="62"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="47"/>
         <source>Linear (first order)</source>
         <translation>Lineární (první řád)</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="63"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="48"/>
         <source>Quadratic (second order)</source>
         <translation>Kvadratické (druhý řád)</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="64"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="49"/>
         <source>Quadratic elements have an additional node in the middle of each edge.</source>
         <translation>Kvadratické prvky mají navíc uzel uprostřed každé hrany.</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="67"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="52"/>
         <source>Check surface integrity</source>
         <translation>Zkontrolovat celistvost povrchu</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="71"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="56"/>
         <source>Reconstruct mesh (reuse current nodes)</source>
         <translation>Znovu vytvořit síť (zachovat stávající uzly)</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="76"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="61"/>
         <source>Keep computed results</source>
         <translation>Ponechat vypočtené výsledky</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="81"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="66"/>
         <source>Quality mesh</source>
         <translation>Kvalitní síť</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="89"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="74"/>
         <source>Maximum element volume</source>
         <translation>Maximální objem prvku</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="99"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="84"/>
         <source>Generate mesh size function</source>
         <translation>Generovat funkci velikosti sítě</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="108"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="93"/>
         <source>Source variable</source>
         <translation>Zdrojová proměnná</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="122"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="107"/>
         <source>Minimum edge length</source>
         <translation>Minimální délka hrany</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="132"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="117"/>
         <source>Maximum edge length</source>
         <translation>Maximální délka hrany</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="157"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="130"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="160"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="133"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -3906,26 +3926,31 @@
     </message>
     <message>
         <location filename="../src/model_action.cpp" line="163"/>
+        <source>Reconstruct surface</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/model_action.cpp" line="167"/>
         <source>Tetrahedralize surface</source>
         <translation>Tetraedrizovat povrch</translation>
     </message>
     <message>
-        <location filename="../src/model_action.cpp" line="167"/>
+        <location filename="../src/model_action.cpp" line="171"/>
         <source>Consolidate geometry</source>
         <translation>Konsolidovat geometrii</translation>
     </message>
     <message>
-        <location filename="../src/model_action.cpp" line="171"/>
+        <location filename="../src/model_action.cpp" line="175"/>
         <source>Transform geometry</source>
         <translation>Transformovat geometrii</translation>
     </message>
     <message>
-        <location filename="../src/model_action.cpp" line="175"/>
+        <location filename="../src/model_action.cpp" line="179"/>
         <source>Apply variable on nodes</source>
         <translation>Použít proměnnou na uzly</translation>
     </message>
     <message>
-        <location filename="../src/model_action.cpp" line="179"/>
+        <location filename="../src/model_action.cpp" line="183"/>
         <source>Remove variable</source>
         <translation>Odstranit proměnnou</translation>
     </message>
@@ -4927,6 +4952,115 @@
     </message>
 </context>
 <context>
+    <name>ReconstructSurfaceDialog</name>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="35"/>
+        <source>Reconstruct surface</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="40"/>
+        <source>Retriangulate selected surfaces: merge coplanar elements, remove nodes which do not define the shape (inside planar regions and on straight edges), tiny and sliver elements.
+Existing nodes are never moved, shared nodes and edges are preserved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="54"/>
+        <source>Maximum angle between normals of coplanar elements and between directions of collinear edges.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="55"/>
+        <source>Angle tolerance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="58"/>
+        <source>Maximum distance of a node from a plane (line) to be considered coplanar (collinear).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="59"/>
+        <source>Distance tolerance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="62"/>
+        <source>Edges shorter than this are collapsed. Features smaller than this value may be removed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="63"/>
+        <source>Minimum edge length</source>
+        <translation type="unfinished">Minimální délka hrany</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="70"/>
+        <source>Elements with smallest angle below this value are considered slivers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="71"/>
+        <source>Sliver angle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="73"/>
+        <source>Delaunay triangulation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="74"/>
+        <source>Finish with Delaunay triangulation of the surface - flip edges whose opposite angles sum to more than 180 degrees, provided the shape is preserved within distance tolerance.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="78"/>
+        <source>Quality mesh (insert nodes)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="79"/>
+        <source>Insert new nodes (Delaunay refinement) so that elements have smallest angle at least the quality angle and edges are not longer than the maximum edge length. New nodes are placed on the existing surface and on straight feature edges, so the shape is preserved. Edges shared with unselected entities are not split.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="89"/>
+        <source>Target smallest angle of elements. Values above 30 degrees may lead to excessive number of elements.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="90"/>
+        <source>Quality angle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="93"/>
+        <source>Maximum edge length of elements. Zero means no limit.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="94"/>
+        <source>Maximum edge length</source>
+        <translation type="unfinished">Maximální délka hrany</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="108"/>
+        <source>Defaults</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="111"/>
+        <source>Cancel</source>
+        <translation type="unfinished">Zrušit</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="114"/>
+        <source>OK</source>
+        <translation type="unfinished">OK</translation>
+    </message>
+</context>
+<context>
     <name>RemoveEntityDialog</name>
     <message>
         <location filename="../src/remove_entity_dialog.cpp" line="22"/>
@@ -5604,6 +5738,74 @@ Průměrování snižuje špičkové hodnoty, porovnejte je s rozsahem prvků uv
         <location filename="../src/scalar_field_dialog.cpp" line="213"/>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+</context>
+<context>
+    <name>ScreenShotOptionsDialog</name>
+    <message>
+        <location filename="../src/screenshot_options_dialog.cpp" line="16"/>
+        <source>Screenshot</source>
+        <translation type="unfinished">Snímek obrazovky</translation>
+    </message>
+    <message>
+        <location filename="../src/screenshot_options_dialog.cpp" line="21"/>
+        <source>Remove from screenshot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/screenshot_options_dialog.cpp" line="27"/>
+        <source>Background (transparent image)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/screenshot_options_dialog.cpp" line="29"/>
+        <source>Formats without transparency, such as JPEG, store the removed background as black.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/screenshot_options_dialog.cpp" line="32"/>
+        <source>Information boxes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/screenshot_options_dialog.cpp" line="36"/>
+        <source>Results value ranges</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/screenshot_options_dialog.cpp" line="40"/>
+        <source>Local axis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/screenshot_options_dialog.cpp" line="44"/>
+        <source>Global axis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/screenshot_options_dialog.cpp" line="48"/>
+        <source>Model dimensions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/screenshot_options_dialog.cpp" line="52"/>
+        <source>Crop transparent area</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/screenshot_options_dialog.cpp" line="55"/>
+        <source>Crop the image to the smallest size that keeps everything except the transparent background.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/screenshot_options_dialog.cpp" line="65"/>
+        <source>Cancel</source>
+        <translation type="unfinished">Zrušit</translation>
+    </message>
+    <message>
+        <location filename="../src/screenshot_options_dialog.cpp" line="68"/>
+        <source>OK</source>
+        <translation type="unfinished">OK</translation>
     </message>
 </context>
 <context>
