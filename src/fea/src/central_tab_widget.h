@@ -3,6 +3,7 @@
 
 #include <QTabWidget>
 #include <QMdiArea>
+#include <QStackedWidget>
 #include <QMenu>
 #include <QToolButton>
 
@@ -11,6 +12,9 @@
 #include <rgl_text_browser.h>
 
 #include "pick_details_tree.h"
+
+class ActionList;
+class WelcomeWidget;
 
 class CentralTabWidget : public QTabWidget
 {
@@ -42,6 +46,10 @@ class CentralTabWidget : public QTabWidget
         //! Process output last icon.
         QString processOutputLastIcon;
 
+        //! Model tab pages: welcome page while no model is open, MDI area otherwise.
+        QStackedWidget *modelStack;
+        //! Welcome page.
+        WelcomeWidget *welcomeWidget;
         //! MDI Area.
         QMdiArea *mdiArea;
         //! Application output browser.
@@ -72,7 +80,7 @@ class CentralTabWidget : public QTabWidget
     public:
 
         //! Constructor.
-        explicit CentralTabWidget(QWidget *parent = nullptr);
+        explicit CentralTabWidget(ActionList *actionList, QWidget *parent = nullptr);
 
         //! return MDI Area.
         QMdiArea *getMdiArea();
@@ -102,6 +110,9 @@ class CentralTabWidget : public QTabWidget
 
         //! Show window buttons when they can be used and model tab is displayed.
         void updateWindowButtons();
+
+        //! Show welcome page when no model is open, MDI area otherwise.
+        void updateModelPage();
 
         //! Set text and icon for given tab.
         void setTabTitle(CentralTabWidget::Type tabType, RMessage::Type messageType = RMessage::Type::None, const QString &additionalText = QString());

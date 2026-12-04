@@ -947,7 +947,7 @@ void MainWindow::createStatusBar()
 void MainWindow::createCentralWidget()
 {
     R_LOG_TRACE;
-    this->centralTabWidget = new CentralTabWidget(this);
+    this->centralTabWidget = new CentralTabWidget(this->actionList,this);
     this->setCentralWidget(this->centralTabWidget);
     this->modelSubWindows = new SubWindowManager(this->centralTabWidget->getMdiArea(), this);
     this->modelSubWindows->readLayout(this->applicationSettings);

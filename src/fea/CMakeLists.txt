@@ -13,6 +13,7 @@ qt_add_executable(fea
     src/bool_union_dialog.cpp
     src/break_intersected_elements_dialog.cpp
     src/central_tab_widget.cpp
+    src/welcome_widget.cpp
     src/clipping_plane_widget.cpp
     src/coarsen_surface_dialog.cpp
     src/color.cpp
@@ -208,6 +209,7 @@ qt_add_executable(fea
     src/bool_union_dialog.h
     src/break_intersected_elements_dialog.h
     src/central_tab_widget.h
+    src/welcome_widget.h
     src/clipping_plane_widget.h
     src/coarsen_surface_dialog.h
     src/color.h

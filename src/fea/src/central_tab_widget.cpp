@@ -14,6 +14,7 @@
 #include "solver_manager.h"
 #include "session.h"
 #include "pick_list.h"
+#include "welcome_widget.h"
 #include <rgl_icon.h>
 
 const QString CentralTabWidget::informationIconFile(":/icons/file/pixmaps/range-information.svg");
@@ -45,7 +46,7 @@ static void appendText(QTextEdit *browser, const QString &text, const QColor &fo
     browser->moveCursor(QTextCursor::End);
 }
 
-CentralTabWidget::CentralTabWidget(QWidget *parent)
+CentralTabWidget::CentralTabWidget(ActionList *actionList, QWidget *parent)
     : QTabWidget(parent)
 {
     this->setTabPosition(QTabWidget::South);
@@ -55,6 +56,12 @@ CentralTabWidget::CentralTabWidget(QWidget *parent)
     this->mdiArea->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     this->mdiArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     this->mdiArea->setBackground(this->palette().brush(QPalette::Active,QPalette::Window));
+
+    this->welcomeWidget = new WelcomeWidget(actionList);
+
+    this->modelStack = new QStackedWidget;
+    this->modelStack->addWidget(this->welcomeWidget);
+    this->modelStack->addWidget(this->mdiArea);
 
     this->applicationOutputBrowser = new RTextBrowser(true);
     this->processOutputBrowser = new RTextBrowser(true);
@@ -99,7 +106,7 @@ CentralTabWidget::CentralTabWidget(QWidget *parent)
     this->pickDetailsTree = new PickDetailsTree;
 
 
-    this->modelTabPosition = this->addTab(this->mdiArea,QString());
+    this->modelTabPosition = this->addTab(this->modelStack,QString());
     this->applicationOutputTabPosition = this->addTab(this->applicationOutputBrowser,QString());
     this->processOutputTabPosition = this->addTab(this->processOutputBrowser,QString());
     this->pickDetailsTabPosition = this->addTab(this->pickDetailsTree,QString());
@@ -140,6 +147,11 @@ CentralTabWidget::CentralTabWidget(QWidget *parent)
 
     QObject::connect(this,&QTabWidget::currentChanged,this,&CentralTabWidget::onCurrentChanged);
 
+    // Session signals
+    QObject::connect(Application::instance()->getSession(),&Session::modelAdded,this,&CentralTabWidget::updateModelPage);
+    QObject::connect(Application::instance()->getSession(),&Session::modelRemoved,this,&CentralTabWidget::updateModelPage);
+    this->updateModelPage();
+
     // Pick list signals
     QObject::connect(&Application::instance()->getSession()->getPickList(),&PickList::pickListChanged,this,&CentralTabWidget::onPickLostChanged);
 
@@ -174,6 +186,12 @@ void CentralTabWidget::updateWindowButtons()
     const bool modelTabShown = this->currentIndex() == this->modelTabPosition;
     this->tileWindowsButton->setVisible(this->tileWindowsAvailable && modelTabShown);
     this->windowsButton->setVisible(this->windowListAvailable && modelTabShown);
+}
+
+void CentralTabWidget::updateModelPage()
+{
+    const bool hasModels = Application::instance()->getSession()->getNModels() > 0;
+    this->modelStack->setCurrentWidget(hasModels ? static_cast<QWidget*>(this->mdiArea) : static_cast<QWidget*>(this->welcomeWidget));
 }
 
 void CentralTabWidget::changeEvent(QEvent *event)

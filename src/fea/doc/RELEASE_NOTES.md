@@ -39,6 +39,9 @@
   the new *Application* page. The *Network* page is more compact; units are shown in
   the spin boxes, and *Days before expiry* is enabled only when the client
   certificate is renewed
+- **Start page** is shown in the model area while no model is open, instead of an
+  empty area. It shows the application logo and version, with buttons to create a
+  new model, open an existing model and open the help
 - **Shorter command-line help**. `fea --help` leaves out sections which have no
   options, and the usage line lists only the kinds of arguments that are accepted
 - **The solver is started with the model file as a plain argument** instead of
