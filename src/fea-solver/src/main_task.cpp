@@ -29,7 +29,6 @@ void MainTask::run()
         // Process command line arguments.
         QList<RArgumentOption> validOptions;
 
-        validOptions.append(RArgumentOption("file",RArgumentOption::Path,QVariant(),"File name",RArgumentOption::Mandatory,false));
         validOptions.append(RArgumentOption("log-file",RArgumentOption::Path,QVariant(),"Log file name",RArgumentOption::Logger,false));
         validOptions.append(RArgumentOption("convergence-file",RArgumentOption::Path,QVariant(),"Convergence file name",RArgumentOption::Optional,false));
         validOptions.append(RArgumentOption("monitoring-file",RArgumentOption::Path,QVariant(),"Monitoring file name",RArgumentOption::Optional,false));
@@ -42,7 +41,7 @@ void MainTask::run()
         validOptions.append(RArgumentOption("log-ssl",RArgumentOption::Switch,QVariant(),"Enable Qt debug logging",RArgumentOption::Logger,false));
         validOptions.append(RArgumentOption("log-qt",RArgumentOption::Switch,QVariant(),"Enable Qt SSL debug logging",RArgumentOption::Logger,false));
 
-        RArgumentsParser argumentsParser(QCoreApplication::arguments(),validOptions,false);
+        RArgumentsParser argumentsParser(QCoreApplication::arguments(),validOptions,RArgumentsParser::Files::Single);
 
         if (argumentsParser.isSet("help"))
         {
@@ -105,7 +104,7 @@ void MainTask::run()
         // Command processor.
         new CommandProcessor(argumentsParser.getValue("task-id").toString(),application);
 
-        SolverInput solverInput(argumentsParser.getValue("file").toString());
+        SolverInput solverInput(argumentsParser.getFiles().constFirst());
         if (argumentsParser.isSet("convergence-file"))
         {
             solverInput.setConvergenceFileName(argumentsParser.getValue("convergence-file").toString());

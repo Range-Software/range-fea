@@ -28,12 +28,12 @@ SolverTask::SolverTask(const ApplicationSettings *applicationSettings, uint mode
     this->convergenceFileName = rModel.buildTmpFileName("cvg",this->taskID.toString());
     this->monitoringFileName = rModel.buildTmpFileName("mon",this->taskID.toString());
 
-    this->solverArguments.append("--file=" + this->modelFileName);
     this->solverArguments.append("--log-file=" + this->logFileName);
     this->solverArguments.append("--convergence-file=" + this->convergenceFileName);
     this->solverArguments.append("--monitoring-file=" + this->monitoringFileName);
     this->solverArguments.append("--nthreads=" + QString::number(this->applicationSettings->getNThreads()));
     this->solverArguments.append("--task-id=" + this->taskID.toString());
+    this->solverArguments.append(this->modelFileName);
 }
 
 uint SolverTask::getModelID() const

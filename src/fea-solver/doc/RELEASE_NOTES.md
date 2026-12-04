@@ -1,3 +1,25 @@
+## Version 1.5.0
+
+### Improvements
+
+#### Command line
+
+- The model file is given as a plain argument instead of `--file=<PATH>`, e.g.
+  `fea-solver model.rbm --nthreads=4`. Exactly one file must be given
+- `--help` leaves out empty sections, and the usage line lists only the kinds
+  of arguments the solver accepts
+
+### Upgrade notes
+
+- `--file` is no longer accepted. Scripts which start the solver have to pass
+  the model file without it. Range FEA 1.5.0 and newer start the solver this way
+
+### Submodules
+
+- range-base-lib @ v1.3.0
+
+---
+
 ## Version 1.3.2
 
 ### Improvements

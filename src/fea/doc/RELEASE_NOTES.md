@@ -39,6 +39,11 @@
   the new *Application* page. The *Network* page is more compact; units are shown in
   the spin boxes, and *Days before expiry* is enabled only when the client
   certificate is renewed
+- **Shorter command-line help**. `fea --help` leaves out sections which have no
+  options, and the usage line lists only the kinds of arguments that are accepted
+- **The solver is started with the model file as a plain argument** instead of
+  `--file=<PATH>`. A solver set in the application settings must be the
+  fea-solver 1.4.0 that comes with this version
 - **New *Privacy* page** in the application settings holds *Send usage information*,
   *Check for software update* and the new *AI services* group
 - **Permission is asked before data is sent to an AI service** for the first time.
