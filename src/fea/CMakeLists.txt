@@ -100,6 +100,7 @@ qt_add_executable(fea
     src/graph_widget.cpp
     src/help_dialog.cpp
     src/help_gl_action_event_widget.cpp
+    src/highlight_tab_bar.cpp
     src/ic_manager_tree.cpp
     src/ic_tree.cpp
     src/iso_dialog.cpp
@@ -294,6 +295,7 @@ qt_add_executable(fea
     src/graph_widget.h
     src/help_dialog.h
     src/help_gl_action_event_widget.h
+    src/highlight_tab_bar.h
     src/ic_manager_tree.h
     src/ic_tree.h
     src/iso_dialog.h

@@ -95,10 +95,13 @@
 
 - Warnings in the application output were hard to read in the dark color scheme
   (dark red text). They are now shown as black text on an amber background, which
-  is readable in both light and dark color schemes. When mesh quality targets are
-  not met, only that fact is reported as a warning; the numbers of elements failing
-  each target and of elements with geometry-constrained angles follow as regular
-  information lines
+  is readable in both light and dark color schemes. The *Application output* and
+  *Process output* tabs are filled with the same colors as the output, instead of
+  red text with exclamation marks: black on amber after a warning and white on
+  dark red after an error. New information only colors the tab text, without an
+  asterisk. When mesh quality targets are not met, only that fact
+  is reported as a warning; the numbers of elements failing each target and of
+  elements with geometry-constrained angles follow as regular information lines
 - Range mesh generation could repeatedly subdivide a valid planar surface until it
   reached the minimum split size and failed with a misleading intersection warning.
   Boundary recovery can now adopt the existing volume mesh's triangulation of a

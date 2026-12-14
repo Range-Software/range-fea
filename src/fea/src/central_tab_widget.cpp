@@ -10,6 +10,7 @@
 #include <rgl_message_box.h>
 
 #include "central_tab_widget.h"
+#include "highlight_tab_bar.h"
 #include "application.h"
 #include "solver_manager.h"
 #include "session.h"
@@ -25,6 +26,13 @@ const int CentralTabWidget::processOutputMinMaxLines = 100;
 const int CentralTabWidget::processOutputMaxMaxLines = 10000000;
 
 const bool useTabIcons = false;
+
+// Highlight colors of warnings and errors, shared by output text and tabs.
+// Text with its own background stays readable in both light and dark color scheme.
+static const QColor warningForeground(0,0,0);
+static const QColor warningBackground(255,190,0);
+static const QColor errorForeground(255,255,255);
+static const QColor errorBackground(170,0,0);
 
 //! Append text at the end of the browser. Colors are given only to highlight
 //! text, otherwise the text follows the palette, also after the color scheme
@@ -49,6 +57,8 @@ static void appendText(QTextEdit *browser, const QString &text, const QColor &fo
 CentralTabWidget::CentralTabWidget(ActionList *actionList, QWidget *parent)
     : QTabWidget(parent)
 {
+    // Tab bar must be set before tabs are added.
+    this->setTabBar(new HighlightTabBar);
     this->setTabPosition(QTabWidget::South);
 
     this->mdiArea = new QMdiArea(this);
@@ -285,6 +295,9 @@ void CentralTabWidget::setTabTitle(CentralTabWidget::Type tabType, RMessage::Typ
     // An invalid color lets the tab follow the palette, also after the color
     // scheme changes. The palette color at this moment would stay.
     QColor tabTextColor;
+    // Warnings and errors are shown in the tab with the same colors as in the output.
+    QColor highlightForeground;
+    QColor highlightBackground;
     if (!iconFile.isEmpty())
     {
         // TODO: For unknown reason this hangs if text is printed from QDialog::exec()
@@ -294,32 +307,24 @@ void CentralTabWidget::setTabTitle(CentralTabWidget::Type tabType, RMessage::Typ
         }
         if (iconFile == CentralTabWidget::informationIconFile)
         {
-            if (!useTabIcons)
-            {
-                defaultText.prepend("* ");
-            }
             tabTextColor = Qt::darkCyan;
         }
         else if (iconFile == CentralTabWidget::importantIconFile)
         {
-            if (!useTabIcons)
-            {
-                defaultText.prepend("! ");
-            }
-            tabTextColor = Qt::red;
+            highlightForeground = warningForeground;
+            highlightBackground = warningBackground;
         }
         else if (iconFile == CentralTabWidget::severeIconFile)
         {
-            if (!useTabIcons)
-            {
-                defaultText.prepend("!!! ");
-                defaultText.append(" !!!");
-            }
-            tabTextColor = Qt::red;
+            highlightForeground = errorForeground;
+            highlightBackground = errorBackground;
         }
     }
+
     this->tabBar()->setTabTextColor(tabPosition,tabTextColor);
     this->setTabText(tabPosition,defaultText);
+    // Whole tab is filled with the same colors as warnings and errors in the output.
+    static_cast<HighlightTabBar*>(this->tabBar())->setTabHighlight(tabPosition,highlightForeground,highlightBackground);
 }
 
 void CentralTabWidget::onInfoPrinted(const RMessage &message)
@@ -345,8 +350,7 @@ void CentralTabWidget::onNoticePrinted(const RMessage &message)
 
 void CentralTabWidget::onWarningPrinted(const RMessage &message)
 {
-    // Text with its own background stays readable in both light and dark color scheme.
-    appendText(this->applicationOutputBrowser,RMessage::messageToLogString(message),QColor(0,0,0),QColor(255,190,0));
+    appendText(this->applicationOutputBrowser,RMessage::messageToLogString(message),warningForeground,warningBackground);
     QScrollBar *sb = this->applicationOutputBrowser->verticalScrollBar();
     sb->setValue(sb->maximum());
     this->setTabTitle(CentralTabWidget::ApplicationOutput,RMessage::Type::Warning);
@@ -354,7 +358,7 @@ void CentralTabWidget::onWarningPrinted(const RMessage &message)
 
 void CentralTabWidget::onErrorPrinted(const RMessage &message)
 {
-    appendText(this->applicationOutputBrowser,RMessage::messageToLogString(message),QColor(255,255,255),QColor(170,0,0));
+    appendText(this->applicationOutputBrowser,RMessage::messageToLogString(message),errorForeground,errorBackground);
     QScrollBar *sb = this->applicationOutputBrowser->verticalScrollBar();
     sb->setValue(sb->maximum());
 //    this->setCurrentIndex(this->applicationOutputTabPosition);
@@ -379,7 +383,7 @@ void CentralTabWidget::onProcessReadyStandardOutput(const QString &message)
 
 void CentralTabWidget::onProcessReadyStandardError(const QString &message)
 {
-    appendText(this->processOutputBrowser,message,QColor(255,255,255),QColor(170,0,0));
+    appendText(this->processOutputBrowser,message,errorForeground,errorBackground);
     QScrollBar *sb = this->processOutputBrowser->verticalScrollBar();
     sb->setValue(sb->maximum());
     this->setCurrentIndex(this->processOutputTabPosition);
