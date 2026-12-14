@@ -2,15 +2,19 @@
 
 Najde degenerované prvky.
 
-Prvek je označen za degenerovaný podle poměru jeho nejdelší a nejkratší hrany.
+Prvek je považován za degenerovaný, pokud je jeho nejmenší úhel menší než **Úhel degenerovaného prvku**, nebo pokud se některé jeho rohové uzly shodují.
+
+* **Trojúhelníky a čtyřúhelníky** - nejmenší úhel ve vrcholu.
+* **Čtyřstěny** - nejmenší z úhlů ve vrcholech jejich stěn a z úhlů mezi jejich stěnami. Plochý čtyřstěn je nalezen, i když mají všechny jeho hrany podobnou délku.
+
+Výchozí úhel je hodnota, se kterou jsou degenerované prvky zvýrazněny v modelu, nastavená v *Nastavení aplikace* jako *Zvýraznit degenerované prvky pod úhlem* (výchozí 5°). Při změně úhlu dialog ukazuje, kolik prvků je degenerovaných, a nejmenší a mediánový úhel prvků v modelu.
 
 ```
   |\
   | \
-  |  \ c
-a |   \
-  |    \
+  |  \
+  |   \
+  | α  \
   |_____\
-     b
-  kde: poměr hran = c / b
+  kde: α = nejmenší úhel
 ```

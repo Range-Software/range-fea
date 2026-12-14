@@ -39,7 +39,6 @@ const int Model::ConsolidateActionAll = Model::ConsolidateSurfaceNeighbors |
                                         Model::ConsolidateIntersectedElements |
                                         Model::ConsolidateMeshInput;
 
-const double Model::SliverElementEdgeRatio = 30.0;
 
 namespace
 {
@@ -1214,9 +1213,9 @@ uint Model::removeDuplicateElements()
     return nMerged;
 }
 
-uint Model::fixSliverElements(double edgeRatio)
+uint Model::fixSliverElements(double minAngle)
 {
-    uint nAffected = this->RModel::fixSliverElements(edgeRatio);
+    uint nAffected = this->RModel::fixSliverElements(minAngle);
     if (nAffected == 0)
     {
         RLogger::info("No sliver elements were found.\n");
@@ -1234,9 +1233,33 @@ uint Model::fixSliverElements(double edgeRatio)
     return nAffected;
 }
 
-void Model::updateSliverElements(double edgeRatio)
+std::vector<double> Model::findElementMinAngles() const
 {
-    const QList<uint> sl = this->findSliverElements(edgeRatio);
+    std::vector<double> angles;
+    angles.reserve(this->getNElements());
+    for (uint i=0;i<this->getNElements();i++)
+    {
+        double angle = this->findElementMinAngle(i);
+        if (angle >= 0.0)
+        {
+            angles.push_back(angle);
+        }
+    }
+    std::sort(angles.begin(),angles.end());
+    return angles;
+}
+
+uint Model::countSliverElements(const std::vector<double> &sortedMinAngles, double minAngle)
+{
+    // Same rule as RModel::isSliverAngle: angles below minAngle and zero angles (coincident nodes) for any limit.
+    auto nBelow = std::lower_bound(sortedMinAngles.begin(),sortedMinAngles.end(),minAngle) - sortedMinAngles.begin();
+    auto nZero = std::upper_bound(sortedMinAngles.begin(),sortedMinAngles.end(),0.0) - sortedMinAngles.begin();
+    return uint(std::max(nBelow,nZero));
+}
+
+void Model::updateSliverElements(double minAngle)
+{
+    const QList<uint> sl = this->findSliverElements(minAngle);
     this->sliverElements = QSet<uint>(sl.begin(), sl.end());
     this->validConsolidationCacheMask |= Model::ConsolidateSliverElements;
     int ni = this->sliverElements.size();
@@ -3697,7 +3720,7 @@ void Model::consolidate(int consolidateActionMask)
         if ((consolidateActionMask & Model::ConsolidateEdgeElements) &&
             !cacheIsValid(Model::ConsolidateEdgeElements))
         {
-            this->edgeElements = this->findEdgeElements(30.0);
+            this->edgeElements = this->findEdgeElements(Model::EdgeElementAngle);
             this->validConsolidationCacheMask |= Model::ConsolidateEdgeElements;
             didWork = true;
         }
@@ -3711,7 +3734,7 @@ void Model::consolidate(int consolidateActionMask)
         if ((consolidateActionMask & Model::ConsolidateSliverElements) &&
             !cacheIsValid(Model::ConsolidateSliverElements))
         {
-            this->updateSliverElements(Model::SliverElementEdgeRatio);
+            this->updateSliverElements(R_DEG_TO_RAD(Application::instance()->getApplicationSettings()->getSliverAngle()));
             this->validConsolidationCacheMask |= Model::ConsolidateSliverElements;
             didWork = true;
         }

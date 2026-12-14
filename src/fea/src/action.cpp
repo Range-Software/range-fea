@@ -1457,7 +1457,7 @@ void Action::onGeometryLineGenerateFromEdges()
     for (int i=0;i<modelIDs.size();i++)
     {
         ModelActionInput modelActionInput(modelIDs[i]);
-        modelActionInput.setGenerateLinesFromEdges(40.0);
+        modelActionInput.setGenerateLinesFromEdges(Model::LineFromEdgesAngle);
 
         ModelAction *modelAction = new ModelAction;
         modelAction->setAutoDelete(true);

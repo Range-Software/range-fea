@@ -38,7 +38,11 @@ class Model : public RModel
 
         static const int ConsolidateActionAll;
 
-        static const double SliverElementEdgeRatio;
+        //! Separation angle [deg] between surface elements to highlight model edges.
+        static constexpr double EdgeElementAngle = 30.0;
+
+        //! Default separation angle [deg] between surface elements to generate lines from model edges.
+        static constexpr double LineFromEdgesAngle = 40.0;
 
     protected:
 
@@ -247,12 +251,18 @@ class Model : public RModel
         //! Merge duplicate elements.
         uint removeDuplicateElements();
 
-        //! Fix sliver elements.
+        //! Fix sliver elements (smallest angle below minAngle in radians).
         //! Return number of affected elements.
-        uint fixSliverElements(double edgeRatio);
+        uint fixSliverElements(double minAngle);
 
-        //! Update sliver elements list.
-        void updateSliverElements(double edgeRatio);
+        //! Update sliver elements list (smallest angle below minAngle in radians).
+        void updateSliverElements(double minAngle);
+
+        //! Return sorted smallest angles (in radians) of all elements which have an angle.
+        std::vector<double> findElementMinAngles() const;
+
+        //! Count sliver elements for minAngle (in radians) from sorted smallest angles (see findElementMinAngles).
+        static uint countSliverElements(const std::vector<double> &sortedMinAngles, double minAngle);
 
         //! Update intersected elements list.
         void updateIntersectedElements();

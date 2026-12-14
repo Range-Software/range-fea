@@ -27,6 +27,7 @@ class ApplicationSettings : public RApplicationSettings
         static const QString problemSelectorTileViewKey;
         static const QString resultsRangeFineAdjustKey;
         static const QString resultsScaleFineAdjustKey;
+        static const QString sliverAngleKey;
 
     public:
 
@@ -100,6 +101,12 @@ class ApplicationSettings : public RApplicationSettings
         //! Set whether fine adjustment of deformation scale is expanded in results.
         void setResultsScaleFineAdjust(bool expanded);
 
+        //! Return angle [deg] - elements with smallest angle below it are highlighted as slivers.
+        double getSliverAngle() const;
+
+        //! Set angle [deg] below which elements are highlighted as slivers.
+        void setSliverAngle(double sliverAngle);
+
         //! Return maximum number of Threads.
         static uint getMaxThreads();
 
@@ -122,6 +129,9 @@ class ApplicationSettings : public RApplicationSettings
         //! Return default graphics API for the QRhi rendering backend.
         static RenderBackend::RhiApi getDefaultRhiApi();
 
+        //! Return default angle [deg] below which elements are highlighted as slivers.
+        static double getDefaultSliverAngle();
+
     signals:
 
         //! Number of history records has changed.
@@ -132,6 +142,9 @@ class ApplicationSettings : public RApplicationSettings
 
         //! Graphics API of the QRhi rendering backend has changed.
         void rhiApiChanged(RenderBackend::RhiApi rhiApi);
+
+        //! Angle [deg] below which elements are highlighted as slivers has changed.
+        void sliverAngleChanged(double sliverAngle);
 
 };
 

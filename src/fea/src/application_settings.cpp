@@ -7,6 +7,8 @@
 #include <rbl_job.h>
 #include <rbl_job_settings.h>
 
+#include <rml_element.h>
+
 #include "application_settings.h"
 
 const QString ApplicationSettings::sessionFileNameKey = "session/fileName";
@@ -20,6 +22,7 @@ const QString ApplicationSettings::rhiApiKey = "application/rhiApi";
 const QString ApplicationSettings::problemSelectorTileViewKey = "application/problemSelectorTileView";
 const QString ApplicationSettings::resultsRangeFineAdjustKey = "application/resultsRangeFineAdjust";
 const QString ApplicationSettings::resultsScaleFineAdjustKey = "application/resultsScaleFineAdjust";
+const QString ApplicationSettings::sliverAngleKey = "application/sliverAngle";
 
 ApplicationSettings::ApplicationSettings(QObject *parent)
     : RApplicationSettings{parent}
@@ -188,6 +191,23 @@ void ApplicationSettings::setResultsScaleFineAdjust(bool expanded)
     this->setValue(ApplicationSettings::resultsScaleFineAdjustKey,expanded);
 }
 
+double ApplicationSettings::getSliverAngle() const
+{
+    return this->value(ApplicationSettings::sliverAngleKey,ApplicationSettings::getDefaultSliverAngle()).toDouble();
+}
+
+void ApplicationSettings::setSliverAngle(double sliverAngle)
+{
+    if (this->getSliverAngle() == sliverAngle)
+    {
+        return;
+    }
+
+    this->setValue(ApplicationSettings::sliverAngleKey,sliverAngle);
+
+    emit this->sliverAngleChanged(sliverAngle);
+}
+
 uint ApplicationSettings::getMaxThreads()
 {
     return uint(omp_get_num_procs());
@@ -238,4 +258,9 @@ RenderBackend::Type ApplicationSettings::getDefaultRenderBackend()
 RenderBackend::RhiApi ApplicationSettings::getDefaultRhiApi()
 {
     return RenderBackend::RhiApi::Auto;
+}
+
+double ApplicationSettings::getDefaultSliverAngle()
+{
+    return RElement::DefaultSliverAngle;
 }

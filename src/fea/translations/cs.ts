@@ -1115,16 +1115,26 @@
     </message>
     <message>
         <location filename="../src/application_settings_widget.cpp" line="47"/>
+        <source>Highlight sliver elements below angle</source>
+        <translation>Zvýraznit degenerované prvky pod úhlem</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="58"/>
+        <source>Elements with smallest angle below this value are highlighted as slivers in the model.</source>
+        <translation>Prvky s nejmenším úhlem pod touto hodnotou jsou v modelu zvýrazněny jako degenerované.</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="62"/>
         <source>Rendering backend</source>
         <translation>Vykreslovací jádro</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="59"/>
+        <location filename="../src/application_settings_widget.cpp" line="74"/>
         <source>Graphics API</source>
         <translation>Grafické API</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="73"/>
+        <location filename="../src/application_settings_widget.cpp" line="88"/>
         <source>The rendering backend is applied the next time the application starts.</source>
         <translation>Vykreslovací jádro se použije při příštím spuštění aplikace.</translation>
     </message>
@@ -1347,34 +1357,125 @@
 <context>
     <name>CoarsenSurfaceDialog</name>
     <message>
-        <location filename="../src/coarsen_surface_dialog.cpp" line="37"/>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="41"/>
         <source>Coarsen surface elements</source>
         <translation>Zhrubit prvky povrchu</translation>
     </message>
     <message>
-        <location filename="../src/coarsen_surface_dialog.cpp" line="42"/>
         <source>Coarsen selected surfaces.</source>
-        <translation>Zhrubit vybrané povrchy.</translation>
+        <translation type="vanished">Zhrubit vybrané povrchy.</translation>
     </message>
     <message>
-        <location filename="../src/coarsen_surface_dialog.cpp" line="50"/>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="99"/>
         <source>Edge length</source>
         <translation>Délka hrany</translation>
     </message>
     <message>
-        <location filename="../src/coarsen_surface_dialog.cpp" line="54"/>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="73"/>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="105"/>
         <source>Element area</source>
         <translation>Plocha prvku</translation>
     </message>
     <message>
-        <location filename="../src/coarsen_surface_dialog.cpp" line="59"/>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="48"/>
+        <source>Coarsen selected surfaces</source>
+        <translation>Zhrubit vybrané povrchy</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="50"/>
+        <source>Elements with shortest edge shorter than edge length or with area smaller than element area are removed.</source>
+        <translation>Prvky s nejkratší hranou kratší než délka hrany nebo s plochou menší než plocha prvku jsou odstraněny.</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="51"/>
+        <source>An element is removed by merging the two nodes of its shortest edge.</source>
+        <translation>Prvek je odstraněn sloučením obou uzlů jeho nejkratší hrany.</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="52"/>
+        <source>This is repeated until no such element remains.</source>
+        <translation>Opakuje se to, dokud nezůstane žádný takový prvek.</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="54"/>
+        <source>Merging nodes moves them, so the shape of the surface may change.</source>
+        <translation>Sloučením se uzly přesouvají, takže tvar povrchu se může změnit.</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="66"/>
+        <source>Elements</source>
+        <translation>Prvky</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="67"/>
+        <source>Size</source>
+        <translation>Velikost</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="70"/>
+        <source>Shortest element edge</source>
+        <translation>Nejkratší hrana prvku</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="72"/>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="75"/>
+        <source>median</source>
+        <translation>medián</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="77"/>
+        <source>Selected surfaces</source>
+        <translation>Vybrané povrchy</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="98"/>
+        <source>Elements with shortest edge shorter than this value are removed.</source>
+        <translation>Prvky s nejkratší hranou kratší než tato hodnota jsou odstraněny.</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="104"/>
+        <source>Elements with area smaller than this value are removed.</source>
+        <translation>Prvky s plochou menší než tato hodnota jsou odstraněny.</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="119"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../src/coarsen_surface_dialog.cpp" line="62"/>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="122"/>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="258"/>
+        <source>of</source>
+        <translation>z</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="279"/>
+        <source>Elements with shorter edge</source>
+        <translation>Prvky s kratší hranou</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="285"/>
+        <source>Elements with smaller area</source>
+        <translation>Prvky s menší plochou</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="286"/>
+        <source>Equilateral triangle with this area has edge</source>
+        <translation>Rovnostranný trojúhelník s touto plochou má hranu</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="296"/>
+        <source>Elements to be removed in first pass</source>
+        <translation>Prvky odstraněné v prvním průchodu</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="297"/>
+        <source>More elements may be removed in later passes, as merged nodes change their neighbors.</source>
+        <translation>V dalších průchodech mohou být odstraněny další prvky, protože sloučené uzly mění sousední prvky.</translation>
     </message>
 </context>
 <context>
@@ -2163,27 +2264,51 @@
 <context>
     <name>FindSliverElementsDialog</name>
     <message>
-        <location filename="../src/find_sliver_elements_dialog.cpp" line="23"/>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="30"/>
         <source>Find sliver elements</source>
         <translation>Najít degenerované prvky</translation>
     </message>
     <message>
-        <location filename="../src/find_sliver_elements_dialog.cpp" line="28"/>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="35"/>
         <source>Find sliver elements for model</source>
         <translation>Najít degenerované prvky v modelu</translation>
     </message>
     <message>
-        <location filename="../src/find_sliver_elements_dialog.cpp" line="34"/>
-        <source>Edge length ratio</source>
-        <translation>Poměr délek hran</translation>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="49"/>
+        <source>Sliver angle</source>
+        <translation>Úhel degenerovaného prvku</translation>
     </message>
     <message>
-        <location filename="../src/find_sliver_elements_dialog.cpp" line="44"/>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="95"/>
+        <source>Sliver elements: %1 of %2</source>
+        <translation>Degenerované prvky: %1 z %2</translation>
+    </message>
+    <message>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="98"/>
+        <source>Smallest element angle</source>
+        <translation>Nejmenší úhel prvku</translation>
+    </message>
+    <message>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="99"/>
+        <source>median</source>
+        <translation>medián</translation>
+    </message>
+    <message>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="48"/>
+        <source>Elements with smallest angle below this value are considered slivers.</source>
+        <translation>Prvky s nejmenším úhlem pod touto hodnotou jsou považovány za degenerované.</translation>
+    </message>
+    <message>
+        <source>Edge length ratio</source>
+        <translation type="vanished">Poměr délek hran</translation>
+    </message>
+    <message>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="59"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../src/find_sliver_elements_dialog.cpp" line="47"/>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="62"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -2191,27 +2316,56 @@
 <context>
     <name>FixSliverElementsDialog</name>
     <message>
-        <location filename="../src/fix_sliver_elements_dialog.cpp" line="24"/>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="30"/>
         <source>Fix sliver elements</source>
         <translation>Opravit degenerované prvky</translation>
     </message>
     <message>
-        <location filename="../src/fix_sliver_elements_dialog.cpp" line="29"/>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="35"/>
         <source>Fix sliver elements for model</source>
         <translation>Opravit degenerované prvky v modelu</translation>
     </message>
     <message>
-        <location filename="../src/fix_sliver_elements_dialog.cpp" line="37"/>
-        <source>Edge length ratio</source>
-        <translation>Poměr délek hran</translation>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="48"/>
+        <source>Elements with smallest angle below this value are considered slivers. A sliver is fixed by merging the nodes of its shortest edge.</source>
+        <translation>Prvky s nejmenším úhlem pod touto hodnotou jsou považovány za degenerované. Degenerovaný prvek se opraví sloučením obou uzlů jeho nejkratší hrany.</translation>
     </message>
     <message>
-        <location filename="../src/fix_sliver_elements_dialog.cpp" line="42"/>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="50"/>
+        <source>Sliver angle</source>
+        <translation>Úhel degenerovaného prvku</translation>
+    </message>
+    <message>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="96"/>
+        <source>Elements to be fixed: %1 of %2</source>
+        <translation>Prvky k opravě: %1 z %2</translation>
+    </message>
+    <message>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="99"/>
+        <source>Merging nodes also changes neighboring elements, so the final number of fixed elements may differ.</source>
+        <translation>Sloučení uzlů mění i sousední prvky, takže konečný počet opravených prvků se může lišit.</translation>
+    </message>
+    <message>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="103"/>
+        <source>Smallest element angle</source>
+        <translation>Nejmenší úhel prvku</translation>
+    </message>
+    <message>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="104"/>
+        <source>median</source>
+        <translation>medián</translation>
+    </message>
+    <message>
+        <source>Edge length ratio</source>
+        <translation type="vanished">Poměr délek hran</translation>
+    </message>
+    <message>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="60"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../src/fix_sliver_elements_dialog.cpp" line="45"/>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="63"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -5140,42 +5294,42 @@
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="401"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="390"/>
         <source>of</source>
         <translation>z</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="425"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="414"/>
         <source>Neighboring elements treated as coplanar</source>
         <translation>Sousední prvky považované za koplanární</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="428"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="417"/>
         <source>Relative to size of selected surfaces</source>
         <translation>Vzhledem k velikosti vybraných povrchů</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="437"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="426"/>
         <source>Edges to be collapsed</source>
         <translation>Hrany, které budou zrušeny</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="441"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="430"/>
         <source>Sliver elements</source>
         <translation>Degenerované prvky</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="445"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="434"/>
         <source>Elements with smaller angle now</source>
         <translation>Prvky s menším úhlem nyní</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="451"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="440"/>
         <source>Edges longer now</source>
         <translation>Delší hrany nyní</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="455"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="444"/>
         <source>Edge length is not limited.</source>
         <translation>Délka hrany není omezena.</translation>
     </message>
@@ -5931,12 +6085,12 @@ Průměrování snižuje špičkové hodnoty, porovnejte je s rozsahem prvků uv
 <context>
     <name>Session</name>
     <message>
-        <location filename="../src/session.cpp" line="880"/>
+        <location filename="../src/session.cpp" line="885"/>
         <source>Undo</source>
         <translation>Zpět</translation>
     </message>
     <message>
-        <location filename="../src/session.cpp" line="899"/>
+        <location filename="../src/session.cpp" line="904"/>
         <source>Redo</source>
         <translation>Znovu</translation>
     </message>

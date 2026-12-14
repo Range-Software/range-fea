@@ -69,6 +69,23 @@
   means for them, updated while typing: how many element pairs are treated as
   coplanar, how many edges will be collapsed, how many elements are slivers and
   how many elements and edges do not yet meet the quality targets
+- **Sliver elements are defined by their smallest angle** instead of the longest to
+  shortest edge ratio. *Find sliver elements* and *Fix sliver elements* ask for a
+  *Sliver angle* (default 5°), the same measure as in *Reconstruct surface*. For
+  tetrahedra the smallest face and dihedral angles are used, so flat tetrahedra
+  and cap triangles, whose edges have similar lengths, are found as well.
+  Highlighted sliver elements in the model use the same 5° limit, which can be
+  changed in *Application settings* as *Highlight sliver elements below angle*. *Find sliver
+  elements* and *Fix sliver elements* start from that angle and show, while the
+  angle is being typed, how many elements are slivers and the smallest and median
+  element angle in the model, so the number of slivers is known before *Fix*
+  merges any nodes
+- **Clearer Coarsen surface dialog**, in the same way. The description explains
+  that small elements are removed by merging the nodes of their shortest edge,
+  which can change the shape. The dialog shows the size, element count, shortest
+  edges and areas of the selected surfaces, and how many elements are below each
+  value and will be removed in the first pass. The help page described the action
+  as merging coplanar elements, which it does not do; it is corrected
 - **One progress bar for mesh repair and optimization sweeps**. Delaunay repair
   and quality sweeps of the Range mesh generator share a single progress bar
   instead of showing a new one for each sweep. The log has one summary line per

@@ -2,15 +2,21 @@
 
 Wykrywa i automatycznie naprawia elementy zdegenerowane.
 
-Element uznaje się za zdegenerowany na podstawie stosunku jego najdłuższej krawędzi do najkrótszej.
+Element jest uznawany za zdegenerowany, gdy jego najmniejszy kąt jest mniejszy niż **Kąt degeneracji** lub gdy niektóre z jego węzłów narożnych pokrywają się.
+
+* **Trójkąty i czworokąty** - najmniejszy kąt w wierzchołku.
+* **Czworościany** - najmniejszy z kątów w wierzchołkach ich ścian i kątów dwuściennych między ścianami. Płaski czworościan zostanie znaleziony, nawet gdy wszystkie jego krawędzie mają podobną długość.
+
+Element zdegenerowany jest naprawiany przez scalenie obu węzłów jego najkrótszej krawędzi. Scalanie przesuwa węzły, więc kształt może się nieznacznie zmienić.
+
+Początkowy kąt to wartość, z jaką elementy zdegenerowane są wyróżniane w modelu, ustawiona w *Ustawieniach aplikacji* jako *Wyróżnij elementy zdegenerowane poniżej kąta* (domyślnie 5°). Podczas zmiany kąta okno pokazuje, ile elementów jest zdegenerowanych, oraz najmniejszy i medianowy kąt elementów w modelu.
 
 ```
   |\
   | \
-  |  \ c
-a |   \
-  |    \
+  |  \
+  |   \
+  | α  \
   |_____\
-     b
-  gdzie: stosunek krawędzi = c / b
+  gdzie: α = najmniejszy kąt
 ```

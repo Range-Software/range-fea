@@ -382,6 +382,9 @@ class Session : public QObject
         //! Called when number of history records has changed.
         void onNHistoryRecordsChanged(uint nHistoryRecords);
 
+        //! Called when angle [deg] below which elements are highlighted as slivers has changed.
+        void onSliverAngleChanged(double sliverAngle);
+
 };
 
 #endif /* SESSION_H */

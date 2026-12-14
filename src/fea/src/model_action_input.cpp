@@ -1,3 +1,5 @@
+#include <rbl_utils.h>
+
 #include "model_action_input.h"
 
 void ModelActionInput::_init(const ModelActionInput *pModelActionInput)
@@ -15,7 +17,7 @@ void ModelActionInput::_init(const ModelActionInput *pModelActionInput)
         this->elementIDs = pModelActionInput->elementIDs;
         this->entityIDs = pModelActionInput->entityIDs;
         this->point = pModelActionInput->point;
-        this->edgeRatio = pModelActionInput->edgeRatio;
+        this->sliverAngle = pModelActionInput->sliverAngle;
         this->edgeLength = pModelActionInput->edgeLength;
         this->elementArea = pModelActionInput->elementArea;
         this->reconstructOptions = pModelActionInput->reconstructOptions;
@@ -37,7 +39,7 @@ ModelActionInput::ModelActionInput(uint modelID, uint priority)
     , elementIDs(QList<uint>())
     , entityIDs(QList<SessionEntityID>())
     , point(RR3Vector(0.0,0.0,0.0))
-    , edgeRatio(6.0)
+    , sliverAngle(R_DEG_TO_RAD(RElement::DefaultSliverAngle))
     , edgeLength(RConstants::eps)
     , elementArea(RConstants::eps)
     , tolerance(RConstants::findMachineDoubleEpsilon())
@@ -116,9 +118,9 @@ const RR3Vector &ModelActionInput::getPoint() const
     return this->point;
 }
 
-double ModelActionInput::getEdgeRatio() const
+double ModelActionInput::getSliverAngle() const
 {
-    return this->edgeRatio;
+    return this->sliverAngle;
 }
 
 double ModelActionInput::getEdgeLength() const
@@ -241,16 +243,16 @@ void ModelActionInput::setGenerateLinesFromEdges(double separationAngle)
     this->separationAngle = separationAngle;
 }
 
-void ModelActionInput::setFindSliverElements(double edgeRatio)
+void ModelActionInput::setFindSliverElements(double sliverAngle)
 {
     this->type = MODEL_ACTION_FIND_SLIVER_ELEMENTS;
-    this->edgeRatio = edgeRatio;
+    this->sliverAngle = sliverAngle;
 }
 
-void ModelActionInput::setFixSliverElements(double edgeRatio)
+void ModelActionInput::setFixSliverElements(double sliverAngle)
 {
     this->type = MODEL_ACTION_FIX_SLIVER_ELEMENTS;
-    this->edgeRatio = edgeRatio;
+    this->sliverAngle = sliverAngle;
 }
 
 void ModelActionInput::setFindIntersectedElements()

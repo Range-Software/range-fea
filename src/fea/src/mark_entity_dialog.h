@@ -16,7 +16,9 @@ class MarkEntityDialog : public QDialog
 
     protected:
 
-        //! Separation angle.
+        //! Default separation angle [deg] between surface elements.
+        static constexpr double DefaultSeparationAngle = 45.0;
+        //! Last used separation angle [deg].
         static double separationAngle;
         //! Entity type.
         REntityGroupType entityType;

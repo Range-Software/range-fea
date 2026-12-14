@@ -138,7 +138,7 @@ ReconstructSurfaceDialog::ReconstructSurfaceDialog(uint modelID, const QList<Ses
     formLayout->addRow(this->refineCheck);
 
     this->qualityAngleSpin = new QDoubleSpinBox;
-    this->qualityAngleSpin->setRange(0.0,34.0);
+    this->qualityAngleSpin->setRange(0.0,RSurfaceReconstructor::Options::MaxQualityAngle);
     this->qualityAngleSpin->setDecimals(1);
     this->qualityAngleSpin->setSingleStep(1.0);
     this->qualityAngleSpin->setSuffix(QString(" %1").arg(QChar(0x00B0)));

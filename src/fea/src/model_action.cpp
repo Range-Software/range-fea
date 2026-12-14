@@ -489,7 +489,7 @@ void ModelAction::findSliverElements(const ModelActionInput &modelActionInput)
     RLogger::info("Finding sliver elements\n");
     RLogger::indent();
 
-    rModel.updateSliverElements(modelActionInput.getEdgeRatio());
+    rModel.updateSliverElements(modelActionInput.getSliverAngle());
 
     RLogger::unindent();
 
@@ -503,7 +503,7 @@ void ModelAction::fixSliverElements(const ModelActionInput &modelActionInput)
     RLogger::info("Fixing sliver elements\n");
     RLogger::indent();
 
-    rModel.fixSliverElements(modelActionInput.getEdgeRatio());
+    rModel.fixSliverElements(modelActionInput.getSliverAngle());
 
     RLogger::unindent();
 

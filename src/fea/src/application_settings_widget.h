@@ -4,6 +4,7 @@
 #include <QWidget>
 #include <QSpinBox>
 #include <QComboBox>
+#include <QDoubleSpinBox>
 
 #include <rgl_application_settings_widget.h>
 #include <rgl_file_chooser_button.h>
@@ -30,6 +31,8 @@ class ApplicationSettingsWidget : public RApplicationSettingsWidget
         QComboBox *renderBackendCombo;
         //! QRhi graphics API combo box.
         QComboBox *rhiApiCombo;
+        //! Sliver element highlight angle spin button.
+        QDoubleSpinBox *sliverAngleSpin;
 
     public:
 
@@ -65,6 +68,9 @@ class ApplicationSettingsWidget : public RApplicationSettingsWidget
 
         //! QRhi graphics API changed.
         void onRhiApiChanged(int index);
+
+        //! Sliver element highlight angle changed.
+        void onSliverAngleChanged(double sliverAngle);
 
 };
 

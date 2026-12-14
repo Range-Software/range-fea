@@ -4,6 +4,7 @@
 #include <QDesktopServices>
 
 #include <rbl_job_manager.h>
+#include <rbl_utils.h>
 
 #include <rml_file_io.h>
 
@@ -27,6 +28,10 @@ Session::Session(QObject *parent)
                      &ApplicationSettings::nHistoryRecordsChanged,
                      this,
                      &Session::onNHistoryRecordsChanged);
+    QObject::connect(Application::instance()->getApplicationSettings(),
+                     &ApplicationSettings::sliverAngleChanged,
+                     this,
+                     &Session::onSliverAngleChanged);
     R_LOG_TRACE_OUT;
 }
 
@@ -1004,6 +1009,17 @@ void Session::onSoftwareUpdateFileSaved(uint downloadID, const QString &fileName
     if (!QDesktopServices::openUrl(QUrl("file:///" + fileName)))
     {
         RLogger::error("Failed to open the file \'%s\'\n",fileName.toUtf8().constData());
+    }
+    R_LOG_TRACE_OUT;
+}
+
+void Session::onSliverAngleChanged(double sliverAngle)
+{
+    R_LOG_TRACE_IN;
+    for (uint i=0;i<this->getNModels();i++)
+    {
+        this->getModel(i).updateSliverElements(R_DEG_TO_RAD(sliverAngle));
+        this->setModelChanged(i);
     }
     R_LOG_TRACE_OUT;
 }

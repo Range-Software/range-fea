@@ -1115,16 +1115,26 @@
     </message>
     <message>
         <location filename="../src/application_settings_widget.cpp" line="47"/>
+        <source>Highlight sliver elements below angle</source>
+        <translation>Degenerierte Elemente unter Winkel hervorheben</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="58"/>
+        <source>Elements with smallest angle below this value are highlighted as slivers in the model.</source>
+        <translation>Elemente mit einem kleinsten Winkel unter diesem Wert werden im Modell als degeneriert hervorgehoben.</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="62"/>
         <source>Rendering backend</source>
         <translation>Rendering-Backend</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="59"/>
+        <location filename="../src/application_settings_widget.cpp" line="74"/>
         <source>Graphics API</source>
         <translation>Grafik-API</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="73"/>
+        <location filename="../src/application_settings_widget.cpp" line="88"/>
         <source>The rendering backend is applied the next time the application starts.</source>
         <translation>Das Rendering-Backend wird beim nächsten Start der Anwendung angewendet.</translation>
     </message>
@@ -1347,34 +1357,125 @@
 <context>
     <name>CoarsenSurfaceDialog</name>
     <message>
-        <location filename="../src/coarsen_surface_dialog.cpp" line="37"/>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="41"/>
         <source>Coarsen surface elements</source>
         <translation>Flächenelemente vergröbern</translation>
     </message>
     <message>
-        <location filename="../src/coarsen_surface_dialog.cpp" line="42"/>
         <source>Coarsen selected surfaces.</source>
-        <translation>Ausgewählte Flächen vergröbern.</translation>
+        <translation type="vanished">Ausgewählte Flächen vergröbern.</translation>
     </message>
     <message>
-        <location filename="../src/coarsen_surface_dialog.cpp" line="50"/>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="99"/>
         <source>Edge length</source>
         <translation>Kantenlänge</translation>
     </message>
     <message>
-        <location filename="../src/coarsen_surface_dialog.cpp" line="54"/>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="73"/>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="105"/>
         <source>Element area</source>
         <translation>Elementfläche</translation>
     </message>
     <message>
-        <location filename="../src/coarsen_surface_dialog.cpp" line="59"/>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="48"/>
+        <source>Coarsen selected surfaces</source>
+        <translation>Ausgewählte Flächen vergröbern</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="50"/>
+        <source>Elements with shortest edge shorter than edge length or with area smaller than element area are removed.</source>
+        <translation>Elemente, deren kürzeste Kante kürzer als die Kantenlänge oder deren Fläche kleiner als die Elementfläche ist, werden entfernt.</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="51"/>
+        <source>An element is removed by merging the two nodes of its shortest edge.</source>
+        <translation>Ein Element wird entfernt, indem die beiden Knoten seiner kürzesten Kante zusammengeführt werden.</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="52"/>
+        <source>This is repeated until no such element remains.</source>
+        <translation>Dies wird wiederholt, bis kein solches Element mehr übrig ist.</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="54"/>
+        <source>Merging nodes moves them, so the shape of the surface may change.</source>
+        <translation>Beim Zusammenführen werden Knoten verschoben, daher kann sich die Form der Fläche ändern.</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="66"/>
+        <source>Elements</source>
+        <translation>Elemente</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="67"/>
+        <source>Size</source>
+        <translation>Größe</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="70"/>
+        <source>Shortest element edge</source>
+        <translation>Kürzeste Elementkante</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="72"/>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="75"/>
+        <source>median</source>
+        <translation>Median</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="77"/>
+        <source>Selected surfaces</source>
+        <translation>Ausgewählte Flächen</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="98"/>
+        <source>Elements with shortest edge shorter than this value are removed.</source>
+        <translation>Elemente, deren kürzeste Kante kürzer als dieser Wert ist, werden entfernt.</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="104"/>
+        <source>Elements with area smaller than this value are removed.</source>
+        <translation>Elemente mit einer Fläche kleiner als dieser Wert werden entfernt.</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="119"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/coarsen_surface_dialog.cpp" line="62"/>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="122"/>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="258"/>
+        <source>of</source>
+        <translation>von</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="279"/>
+        <source>Elements with shorter edge</source>
+        <translation>Elemente mit kürzerer Kante</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="285"/>
+        <source>Elements with smaller area</source>
+        <translation>Elemente mit kleinerer Fläche</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="286"/>
+        <source>Equilateral triangle with this area has edge</source>
+        <translation>Ein gleichseitiges Dreieck mit dieser Fläche hat die Kante</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="296"/>
+        <source>Elements to be removed in first pass</source>
+        <translation>Im ersten Durchgang entfernte Elemente</translation>
+    </message>
+    <message>
+        <location filename="../src/coarsen_surface_dialog.cpp" line="297"/>
+        <source>More elements may be removed in later passes, as merged nodes change their neighbors.</source>
+        <translation>In späteren Durchgängen können weitere Elemente entfernt werden, da zusammengeführte Knoten ihre Nachbarn verändern.</translation>
     </message>
 </context>
 <context>
@@ -2163,27 +2264,51 @@
 <context>
     <name>FindSliverElementsDialog</name>
     <message>
-        <location filename="../src/find_sliver_elements_dialog.cpp" line="23"/>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="30"/>
         <source>Find sliver elements</source>
         <translation>Degenerierte Elemente suchen</translation>
     </message>
     <message>
-        <location filename="../src/find_sliver_elements_dialog.cpp" line="28"/>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="35"/>
         <source>Find sliver elements for model</source>
         <translation>Degenerierte Elemente im Modell suchen</translation>
     </message>
     <message>
-        <location filename="../src/find_sliver_elements_dialog.cpp" line="34"/>
-        <source>Edge length ratio</source>
-        <translation>Kantenlängenverhältnis</translation>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="49"/>
+        <source>Sliver angle</source>
+        <translation>Degenerationswinkel</translation>
     </message>
     <message>
-        <location filename="../src/find_sliver_elements_dialog.cpp" line="44"/>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="95"/>
+        <source>Sliver elements: %1 of %2</source>
+        <translation>Degenerierte Elemente: %1 von %2</translation>
+    </message>
+    <message>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="98"/>
+        <source>Smallest element angle</source>
+        <translation>Kleinster Elementwinkel</translation>
+    </message>
+    <message>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="99"/>
+        <source>median</source>
+        <translation>Median</translation>
+    </message>
+    <message>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="48"/>
+        <source>Elements with smallest angle below this value are considered slivers.</source>
+        <translation>Elemente mit einem kleinsten Winkel unter diesem Wert gelten als degeneriert.</translation>
+    </message>
+    <message>
+        <source>Edge length ratio</source>
+        <translation type="vanished">Kantenlängenverhältnis</translation>
+    </message>
+    <message>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="59"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/find_sliver_elements_dialog.cpp" line="47"/>
+        <location filename="../src/find_sliver_elements_dialog.cpp" line="62"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -2191,27 +2316,56 @@
 <context>
     <name>FixSliverElementsDialog</name>
     <message>
-        <location filename="../src/fix_sliver_elements_dialog.cpp" line="24"/>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="30"/>
         <source>Fix sliver elements</source>
         <translation>Degenerierte Elemente reparieren</translation>
     </message>
     <message>
-        <location filename="../src/fix_sliver_elements_dialog.cpp" line="29"/>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="35"/>
         <source>Fix sliver elements for model</source>
         <translation>Degenerierte Elemente im Modell reparieren</translation>
     </message>
     <message>
-        <location filename="../src/fix_sliver_elements_dialog.cpp" line="37"/>
-        <source>Edge length ratio</source>
-        <translation>Kantenlängenverhältnis</translation>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="48"/>
+        <source>Elements with smallest angle below this value are considered slivers. A sliver is fixed by merging the nodes of its shortest edge.</source>
+        <translation>Elemente mit einem kleinsten Winkel unter diesem Wert gelten als degeneriert. Ein degeneriertes Element wird korrigiert, indem die beiden Knoten seiner kürzesten Kante zusammengeführt werden.</translation>
     </message>
     <message>
-        <location filename="../src/fix_sliver_elements_dialog.cpp" line="42"/>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="50"/>
+        <source>Sliver angle</source>
+        <translation>Degenerationswinkel</translation>
+    </message>
+    <message>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="96"/>
+        <source>Elements to be fixed: %1 of %2</source>
+        <translation>Zu korrigierende Elemente: %1 von %2</translation>
+    </message>
+    <message>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="99"/>
+        <source>Merging nodes also changes neighboring elements, so the final number of fixed elements may differ.</source>
+        <translation>Das Zusammenführen von Knoten verändert auch benachbarte Elemente, daher kann die endgültige Anzahl korrigierter Elemente abweichen.</translation>
+    </message>
+    <message>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="103"/>
+        <source>Smallest element angle</source>
+        <translation>Kleinster Elementwinkel</translation>
+    </message>
+    <message>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="104"/>
+        <source>median</source>
+        <translation>Median</translation>
+    </message>
+    <message>
+        <source>Edge length ratio</source>
+        <translation type="vanished">Kantenlängenverhältnis</translation>
+    </message>
+    <message>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="60"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/fix_sliver_elements_dialog.cpp" line="45"/>
+        <location filename="../src/fix_sliver_elements_dialog.cpp" line="63"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
@@ -5139,42 +5293,42 @@
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="401"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="390"/>
         <source>of</source>
         <translation>von</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="425"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="414"/>
         <source>Neighboring elements treated as coplanar</source>
         <translation>Als koplanar behandelte Nachbarelemente</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="428"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="417"/>
         <source>Relative to size of selected surfaces</source>
         <translation>Bezogen auf die Größe der ausgewählten Flächen</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="437"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="426"/>
         <source>Edges to be collapsed</source>
         <translation>Zusammenzuziehende Kanten</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="441"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="430"/>
         <source>Sliver elements</source>
         <translation>Degenerierte Elemente</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="445"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="434"/>
         <source>Elements with smaller angle now</source>
         <translation>Elemente mit derzeit kleinerem Winkel</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="451"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="440"/>
         <source>Edges longer now</source>
         <translation>Derzeit längere Kanten</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="455"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="444"/>
         <source>Edge length is not limited.</source>
         <translation>Die Kantenlänge ist nicht begrenzt.</translation>
     </message>
@@ -5930,12 +6084,12 @@ Die Mittelung senkt Spitzenwerte, vergleichen Sie diese mit dem im Wertebereich 
 <context>
     <name>Session</name>
     <message>
-        <location filename="../src/session.cpp" line="880"/>
+        <location filename="../src/session.cpp" line="885"/>
         <source>Undo</source>
         <translation>Rückgängig</translation>
     </message>
     <message>
-        <location filename="../src/session.cpp" line="899"/>
+        <location filename="../src/session.cpp" line="904"/>
         <source>Redo</source>
         <translation>Wiederholen</translation>
     </message>

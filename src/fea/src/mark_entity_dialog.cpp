@@ -16,7 +16,7 @@
 #include <rml_element_group.h>
 #include <rbl_logger.h>
 
-double MarkEntityDialog::separationAngle = 45.0;
+double MarkEntityDialog::separationAngle = MarkEntityDialog::DefaultSeparationAngle;
 
 MarkEntityDialog::MarkEntityDialog(REntityGroupType entityType, QWidget *parent)
     : QDialog(parent)

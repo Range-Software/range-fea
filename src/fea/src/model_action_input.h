@@ -77,8 +77,8 @@ class ModelActionInput
         QList<SessionEntityID> entityIDs;
         //! Point.
         RR3Vector point;
-        //! Edge ration.
-        double edgeRatio;
+        //! Sliver angle (in radians).
+        double sliverAngle;
         //! Edge length.
         double edgeLength;
         //! Element area.
@@ -144,8 +144,8 @@ class ModelActionInput
         //! Return point.
         const RR3Vector &getPoint() const;
 
-        //! Return edge ration.
-        double getEdgeRatio() const;
+        //! Return sliver angle (in radians).
+        double getSliverAngle() const;
 
         //! Return edge length.
         double getEdgeLength() const;
@@ -211,10 +211,10 @@ class ModelActionInput
         void setGenerateLinesFromEdges(double separationAngle);
 
         //! Set find sliver elements.
-        void setFindSliverElements(double edgeRatio);
+        void setFindSliverElements(double sliverAngle);
 
         //! Set fix sliver elements.
-        void setFixSliverElements(double edgeRatio);
+        void setFixSliverElements(double sliverAngle);
 
         //! Set find intersected surface elements.
         void setFindIntersectedElements();

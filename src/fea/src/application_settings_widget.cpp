@@ -44,8 +44,23 @@ QWidget *ApplicationSettingsWidget::createGeneralTab()
     this->nHistoryRecordsSpin->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Minimum);
     layout->addWidget(this->nHistoryRecordsSpin,2,1,1,1);
 
+    QLabel *sliverAngleLabel = new QLabel(tr("Highlight sliver elements below angle") + ":");
+    layout->addWidget(sliverAngleLabel,3,0,1,1);
+
+    this->sliverAngleSpin = new QDoubleSpinBox;
+    this->sliverAngleSpin->setRange(0.0,60.0);
+    this->sliverAngleSpin->setDecimals(2);
+    this->sliverAngleSpin->setSingleStep(1.0);
+    this->sliverAngleSpin->setSuffix(QString(" %1").arg(QChar(0x00B0)));
+    this->sliverAngleSpin->setValue(this->applicationSettings->getSliverAngle());
+    // Do not search for slivers in all models on every key stroke.
+    this->sliverAngleSpin->setKeyboardTracking(false);
+    this->sliverAngleSpin->setToolTip(tr("Elements with smallest angle below this value are highlighted as slivers in the model."));
+    this->sliverAngleSpin->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Minimum);
+    layout->addWidget(this->sliverAngleSpin,3,1,1,1);
+
     QLabel *renderBackendLabel = new QLabel(tr("Rendering backend") + ":");
-    layout->addWidget(renderBackendLabel,3,0,1,1);
+    layout->addWidget(renderBackendLabel,4,0,1,1);
 
     this->renderBackendCombo = new QComboBox;
     foreach (RenderBackend::Type renderBackend, RenderBackend::getTypes())
@@ -54,10 +69,10 @@ QWidget *ApplicationSettingsWidget::createGeneralTab()
     }
     ApplicationSettingsWidget::selectComboValue(this->renderBackendCombo,int(this->applicationSettings->getRenderBackend()));
     this->renderBackendCombo->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Minimum);
-    layout->addWidget(this->renderBackendCombo,3,1,1,1);
+    layout->addWidget(this->renderBackendCombo,4,1,1,1);
 
     QLabel *rhiApiLabel = new QLabel(tr("Graphics API") + ":");
-    layout->addWidget(rhiApiLabel,4,0,1,1);
+    layout->addWidget(rhiApiLabel,5,0,1,1);
 
     this->rhiApiCombo = new QComboBox;
     foreach (RenderBackend::RhiApi rhiApi, RenderBackend::getAvailableRhiApis())
@@ -68,20 +83,21 @@ QWidget *ApplicationSettingsWidget::createGeneralTab()
     this->rhiApiCombo->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Minimum);
     // The graphics API only matters for the QRhi backend.
     this->rhiApiCombo->setEnabled(this->applicationSettings->getRenderBackend() == RenderBackend::Type::Rhi);
-    layout->addWidget(this->rhiApiCombo,4,1,1,1);
+    layout->addWidget(this->rhiApiCombo,5,1,1,1);
 
     QLabel *renderBackendNoteLabel = new QLabel(tr("The rendering backend is applied the next time the application starts."));
     renderBackendNoteLabel->setWordWrap(true);
     renderBackendNoteLabel->setEnabled(false);
-    layout->addWidget(renderBackendNoteLabel,5,0,1,2);
+    layout->addWidget(renderBackendNoteLabel,6,0,1,2);
 
     QWidget *spacer = new QWidget();
     spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    layout->addWidget(spacer,6,0,1,2);
+    layout->addWidget(spacer,7,0,1,2);
 
     QObject::connect(this->solverFileChooserButton,&RFileChooserButton::fileNameChanged,this,&ApplicationSettingsWidget::onSolverPathChanged);
     QObject::connect(this->nThreadsSpin,&QSpinBox::valueChanged,this,&ApplicationSettingsWidget::onNThreadsChanged);
     QObject::connect(this->nHistoryRecordsSpin,&QSpinBox::valueChanged,this,&ApplicationSettingsWidget::onNHistoryRecordsChanged);
+    QObject::connect(this->sliverAngleSpin,&QDoubleSpinBox::valueChanged,this,&ApplicationSettingsWidget::onSliverAngleChanged);
     QObject::connect(this->renderBackendCombo,&QComboBox::currentIndexChanged,this,&ApplicationSettingsWidget::onRenderBackendChanged);
     QObject::connect(this->rhiApiCombo,&QComboBox::currentIndexChanged,this,&ApplicationSettingsWidget::onRhiApiChanged);
 
@@ -104,6 +120,7 @@ void ApplicationSettingsWidget::setDefaultValues()
     this->solverFileChooserButton->setFileName(ApplicationSettings::getDefaultSolverPath());
     this->nThreadsSpin->setValue(ApplicationSettings::getDefaultNThreads());
     this->nHistoryRecordsSpin->setValue(ApplicationSettings::getDefaultNHistoryRecords());
+    this->sliverAngleSpin->setValue(ApplicationSettings::getDefaultSliverAngle());
     ApplicationSettingsWidget::selectComboValue(this->renderBackendCombo,int(ApplicationSettings::getDefaultRenderBackend()));
     ApplicationSettingsWidget::selectComboValue(this->rhiApiCombo,int(ApplicationSettings::getDefaultRhiApi()));
 }
@@ -146,3 +163,8 @@ void ApplicationSettingsWidget::onRhiApiChanged(int index)
     this->applicationSettings->setRhiApi(RenderBackend::RhiApi(this->rhiApiCombo->itemData(index).toInt()));
 }
 
+
+void ApplicationSettingsWidget::onSliverAngleChanged(double sliverAngle)
+{
+    this->applicationSettings->setSliverAngle(sliverAngle);
+}
