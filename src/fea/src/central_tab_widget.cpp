@@ -345,7 +345,8 @@ void CentralTabWidget::onNoticePrinted(const RMessage &message)
 
 void CentralTabWidget::onWarningPrinted(const RMessage &message)
 {
-    appendText(this->applicationOutputBrowser,RMessage::messageToLogString(message),QColor(170,0,0));
+    // Text with its own background stays readable in both light and dark color scheme.
+    appendText(this->applicationOutputBrowser,RMessage::messageToLogString(message),QColor(0,0,0),QColor(255,190,0));
     QScrollBar *sb = this->applicationOutputBrowser->verticalScrollBar();
     sb->setValue(sb->maximum());
     this->setTabTitle(CentralTabWidget::ApplicationOutput,RMessage::Type::Warning);

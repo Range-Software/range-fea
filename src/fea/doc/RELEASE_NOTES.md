@@ -66,6 +66,9 @@
 
 ### Bug fixes
 
+- Warnings in the application output were hard to read in the dark color scheme
+  (dark red text). They are now shown as black text on an amber background, which
+  is readable in both light and dark color schemes
 - Range mesh generation could repeatedly subdivide a valid planar surface until it
   reached the minimum split size and failed with a misleading intersection warning.
   Boundary recovery can now adopt the existing volume mesh's triangulation of a
