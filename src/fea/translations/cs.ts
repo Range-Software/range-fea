@@ -1290,53 +1290,53 @@
 <context>
     <name>CentralTabWidget</name>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="121"/>
+        <location filename="../src/central_tab_widget.cpp" line="131"/>
         <source>Tile windows</source>
         <translation>Uspořádat okna vedle sebe</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="78"/>
-        <location filename="../src/central_tab_widget.cpp" line="97"/>
+        <location filename="../src/central_tab_widget.cpp" line="88"/>
+        <location filename="../src/central_tab_widget.cpp" line="107"/>
         <source>Max lines</source>
         <translation>Max. řádků</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="80"/>
+        <location filename="../src/central_tab_widget.cpp" line="90"/>
         <source>Maximum number of lines kept in application output. Oldest lines are removed first.</source>
         <translation>Maximální počet řádků uchovaných ve výstupu aplikace. Nejstarší řádky jsou odstraněny jako první.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="99"/>
+        <location filename="../src/central_tab_widget.cpp" line="109"/>
         <source>Maximum number of lines kept in process output. Oldest lines are removed first.</source>
         <translation>Maximální počet řádků uchovávaných ve výstupu procesu. Nejstarší řádky se odstraňují jako první.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="133"/>
+        <location filename="../src/central_tab_widget.cpp" line="143"/>
         <source>Windows</source>
         <translation>Okna</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="220"/>
+        <location filename="../src/central_tab_widget.cpp" line="230"/>
         <source>Model</source>
         <translation>Model</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="225"/>
+        <location filename="../src/central_tab_widget.cpp" line="235"/>
         <source>Application output</source>
         <translation>Výstup aplikace</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="231"/>
+        <location filename="../src/central_tab_widget.cpp" line="241"/>
         <source>Process output</source>
         <translation>Výstup procesu</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="237"/>
+        <location filename="../src/central_tab_widget.cpp" line="247"/>
         <source>Pick details</source>
         <translation>Podrobnosti výběru</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="343"/>
+        <location filename="../src/central_tab_widget.cpp" line="348"/>
         <source>Notice</source>
         <translation>Upozornění</translation>
     </message>

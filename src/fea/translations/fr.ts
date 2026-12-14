@@ -1290,53 +1290,53 @@
 <context>
     <name>CentralTabWidget</name>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="121"/>
+        <location filename="../src/central_tab_widget.cpp" line="131"/>
         <source>Tile windows</source>
         <translation>Disposer les fenêtres en mosaïque</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="78"/>
-        <location filename="../src/central_tab_widget.cpp" line="97"/>
+        <location filename="../src/central_tab_widget.cpp" line="88"/>
+        <location filename="../src/central_tab_widget.cpp" line="107"/>
         <source>Max lines</source>
         <translation>Lignes max.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="80"/>
+        <location filename="../src/central_tab_widget.cpp" line="90"/>
         <source>Maximum number of lines kept in application output. Oldest lines are removed first.</source>
         <translation>Nombre maximal de lignes conservées dans la sortie de l&apos;application. Les lignes les plus anciennes sont supprimées en premier.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="99"/>
+        <location filename="../src/central_tab_widget.cpp" line="109"/>
         <source>Maximum number of lines kept in process output. Oldest lines are removed first.</source>
         <translation>Nombre maximal de lignes conservées dans la sortie du processus. Les lignes les plus anciennes sont supprimées en premier.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="133"/>
+        <location filename="../src/central_tab_widget.cpp" line="143"/>
         <source>Windows</source>
         <translation>Fenêtres</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="220"/>
+        <location filename="../src/central_tab_widget.cpp" line="230"/>
         <source>Model</source>
         <translation>Modèle</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="225"/>
+        <location filename="../src/central_tab_widget.cpp" line="235"/>
         <source>Application output</source>
         <translation>Sortie de l&apos;application</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="231"/>
+        <location filename="../src/central_tab_widget.cpp" line="241"/>
         <source>Process output</source>
         <translation>Sortie du processus</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="237"/>
+        <location filename="../src/central_tab_widget.cpp" line="247"/>
         <source>Pick details</source>
         <translation>Détails de la sélection</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="343"/>
+        <location filename="../src/central_tab_widget.cpp" line="348"/>
         <source>Notice</source>
         <translation>Avis</translation>
     </message>

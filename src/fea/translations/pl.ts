@@ -1290,53 +1290,53 @@
 <context>
     <name>CentralTabWidget</name>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="121"/>
+        <location filename="../src/central_tab_widget.cpp" line="131"/>
         <source>Tile windows</source>
         <translation>Ułóż okna obok siebie</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="78"/>
-        <location filename="../src/central_tab_widget.cpp" line="97"/>
+        <location filename="../src/central_tab_widget.cpp" line="88"/>
+        <location filename="../src/central_tab_widget.cpp" line="107"/>
         <source>Max lines</source>
         <translation>Maks. liczba wierszy</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="80"/>
+        <location filename="../src/central_tab_widget.cpp" line="90"/>
         <source>Maximum number of lines kept in application output. Oldest lines are removed first.</source>
         <translation>Maksymalna liczba wierszy przechowywanych w wyjściu aplikacji. Najstarsze wiersze są usuwane jako pierwsze.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="99"/>
+        <location filename="../src/central_tab_widget.cpp" line="109"/>
         <source>Maximum number of lines kept in process output. Oldest lines are removed first.</source>
         <translation>Maksymalna liczba wierszy przechowywanych w wyjściu procesu. Najstarsze wiersze są usuwane jako pierwsze.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="133"/>
+        <location filename="../src/central_tab_widget.cpp" line="143"/>
         <source>Windows</source>
         <translation>Okna</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="220"/>
+        <location filename="../src/central_tab_widget.cpp" line="230"/>
         <source>Model</source>
         <translation>Model</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="225"/>
+        <location filename="../src/central_tab_widget.cpp" line="235"/>
         <source>Application output</source>
         <translation>Wyjście aplikacji</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="231"/>
+        <location filename="../src/central_tab_widget.cpp" line="241"/>
         <source>Process output</source>
         <translation>Wyjście procesu</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="237"/>
+        <location filename="../src/central_tab_widget.cpp" line="247"/>
         <source>Pick details</source>
         <translation>Szczegóły wskazania</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="343"/>
+        <location filename="../src/central_tab_widget.cpp" line="348"/>
         <source>Notice</source>
         <translation>Uwaga</translation>
     </message>
