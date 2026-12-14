@@ -4,6 +4,9 @@
 #include <QDialog>
 #include <QCheckBox>
 #include <QDoubleSpinBox>
+#include <QLabel>
+
+#include <vector>
 
 #include "session_entity_id.h"
 #include "value_line_edit.h"
@@ -28,6 +31,23 @@ class ReconstructSurfaceDialog : public QDialog
             double maxEdgeLength;
         };
 
+        //! Statistics of selected surfaces used to put dialog values into perspective.
+        struct Statistics
+        {
+            //! Number of elements.
+            uint nElements = 0;
+            //! Size of bounding box.
+            double size[3] = {0.0,0.0,0.0};
+            //! Diagonal of bounding box.
+            double diagonal = 0.0;
+            //! Sorted lengths of unique edges.
+            std::vector<double> edgeLengths;
+            //! Sorted smallest angles of elements [deg].
+            std::vector<double> elementAngles;
+            //! Sorted angles between normals of neighboring elements [deg].
+            std::vector<double> neighborAngles;
+        };
+
     protected:
 
         //! Model ID.
@@ -50,6 +70,15 @@ class ReconstructSurfaceDialog : public QDialog
         QDoubleSpinBox *qualityAngleSpin;
         //! Maximum edge length.
         ValueLineEdit *maxEdgeLengthEdit;
+        //! Hints with effect of values on selected surfaces.
+        QLabel *angleToleranceHint;
+        QLabel *distanceToleranceHint;
+        QLabel *minEdgeLengthHint;
+        QLabel *sliverAngleHint;
+        QLabel *qualityAngleHint;
+        QLabel *maxEdgeLengthHint;
+        //! Statistics of selected surfaces.
+        Statistics statistics;
 
     public:
 
@@ -64,6 +93,15 @@ class ReconstructSurfaceDialog : public QDialog
         //! Find default values for selected surfaces.
         Values findDefaultValues() const;
 
+        //! Find statistics of selected surfaces.
+        Statistics findStatistics() const;
+
+        //! Format count of items as "count of total (percent %)".
+        static QString formatCount(size_t count, size_t total);
+
+        //! Format length with units.
+        static QString formatLength(double length);
+
         //! Set values to widgets.
         void setValues(const Values &values);
 
@@ -77,6 +115,9 @@ class ReconstructSurfaceDialog : public QDialog
 
         //! Quality mesh check box toggled.
         void onRefineToggled(bool checked);
+
+        //! Update hints with effect of current values on selected surfaces.
+        void updateHints();
 
 };
 

@@ -4983,110 +4983,200 @@
 <context>
     <name>ReconstructSurfaceDialog</name>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="35"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="40"/>
         <source>Reconstruct surface</source>
         <translation>Ricostruisci superficie</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="40"/>
-        <source>Retriangulate selected surfaces: merge coplanar elements, remove nodes which do not define the shape (inside planar regions and on straight edges), tiny and sliver elements.
-Existing nodes are never moved, shared nodes and edges are preserved.</source>
-        <translation>Ricostruisci superficie</translation>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="47"/>
+        <source>Retriangulate selected surfaces</source>
+        <translation>Ritriangola le superfici selezionate</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="54"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="49"/>
+        <source>Merge coplanar elements.</source>
+        <translation>Unisci gli elementi complanari.</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="50"/>
+        <source>Remove nodes which do not define the shape (inside planar regions and on straight edges).</source>
+        <translation>Rimuovi i nodi che non definiscono la forma (all&apos;interno di regioni piane e su bordi rettilinei).</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="51"/>
+        <source>Remove tiny and sliver elements.</source>
+        <translation>Rimuovi gli elementi minuscoli e degeneri.</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="53"/>
+        <source>Existing nodes are never moved, shared nodes and edges are preserved.</source>
+        <translation>I nodi esistenti non vengono mai spostati, i nodi e i bordi condivisi vengono preservati.</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="64"/>
+        <source>Elements</source>
+        <translation>Elementi</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="65"/>
+        <source>Size</source>
+        <translation>Dimensione</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="71"/>
+        <source>Edge length</source>
+        <translation>Lunghezza del bordo</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="73"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="79"/>
+        <source>median</source>
+        <translation>mediana</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="78"/>
+        <source>Smallest element angle</source>
+        <translation>Angolo minimo degli elementi</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="82"/>
+        <source>Selected surfaces</source>
+        <translation>Superfici selezionate</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="106"/>
         <source>Maximum angle between normals of coplanar elements and between directions of collinear edges.</source>
         <translation>Angolo massimo tra le normali di elementi complanari e tra le direzioni di bordi collineari.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="55"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="107"/>
         <source>Angle tolerance</source>
         <translation>Tolleranza angolare</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="58"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="111"/>
         <source>Maximum distance of a node from a plane (line) to be considered coplanar (collinear).</source>
         <translation>Distanza massima di un nodo da un piano (retta) per essere considerato complanare (collineare).</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="59"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="112"/>
         <source>Distance tolerance</source>
         <translation>Tolleranza di distanza</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="62"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="116"/>
         <source>Edges shorter than this are collapsed. Features smaller than this value may be removed.</source>
         <translation>I bordi più corti vengono collassati. I dettagli più piccoli di questo valore possono essere rimossi.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="63"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="117"/>
         <source>Minimum edge length</source>
         <translation>Lunghezza minima del bordo</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="70"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="125"/>
         <source>Elements with smallest angle below this value are considered slivers.</source>
         <translation>Gli elementi con angolo minimo inferiore a questo valore sono considerati degeneri.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="71"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="126"/>
         <source>Sliver angle</source>
         <translation>Angolo di degenerazione</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="73"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="129"/>
         <source>Delaunay triangulation</source>
         <translation>Triangolazione di Delaunay</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="74"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="130"/>
         <source>Finish with Delaunay triangulation of the surface - flip edges whose opposite angles sum to more than 180 degrees, provided the shape is preserved within distance tolerance.</source>
         <translation>Termina con la triangolazione di Delaunay della superficie - ribalta i bordi i cui angoli opposti sommano più di 180 gradi, purché la forma sia preservata entro la tolleranza di distanza.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="78"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="134"/>
         <source>Quality mesh (insert nodes)</source>
         <translation>Mesh di qualità (inserisci nodi)</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="79"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="135"/>
         <source>Insert new nodes (Delaunay refinement) so that elements have smallest angle at least the quality angle and edges are not longer than the maximum edge length. New nodes are placed on the existing surface and on straight feature edges, so the shape is preserved. Edges shared with unselected entities are not split.</source>
         <translation>Inserisci nuovi nodi (raffinamento di Delaunay) in modo che l&apos;angolo minimo degli elementi sia almeno l&apos;angolo di qualità e i bordi non siano più lunghi della lunghezza massima del bordo. I nuovi nodi vengono posti sulla superficie esistente e sui bordi caratteristici rettilinei, quindi la forma viene preservata. I bordi condivisi con entità non selezionate non vengono divisi.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="89"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="145"/>
         <source>Target smallest angle of elements. Values above 30 degrees may lead to excessive number of elements.</source>
         <translation>Angolo minimo desiderato degli elementi. Valori superiori a 30 gradi possono portare a un numero eccessivo di elementi.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="90"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="146"/>
         <source>Quality angle</source>
         <translation>Angolo di qualità</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="93"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="150"/>
         <source>Maximum edge length of elements. Zero means no limit.</source>
         <translation>Lunghezza massima del bordo degli elementi. Zero significa nessun limite.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="94"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="151"/>
         <source>Maximum edge length</source>
         <translation>Lunghezza massima del bordo</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="108"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="166"/>
         <source>Defaults</source>
         <translation>Valori predefiniti</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="111"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="169"/>
         <source>Cancel</source>
         <translation>Annulla</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="114"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="172"/>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="401"/>
+        <source>of</source>
+        <translation>di</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="425"/>
+        <source>Neighboring elements treated as coplanar</source>
+        <translation>Elementi adiacenti trattati come complanari</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="428"/>
+        <source>Relative to size of selected surfaces</source>
+        <translation>Rispetto alla dimensione delle superfici selezionate</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="437"/>
+        <source>Edges to be collapsed</source>
+        <translation>Bordi da collassare</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="441"/>
+        <source>Sliver elements</source>
+        <translation>Elementi degeneri</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="445"/>
+        <source>Elements with smaller angle now</source>
+        <translation>Elementi con angolo attualmente minore</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="451"/>
+        <source>Edges longer now</source>
+        <translation>Bordi attualmente più lunghi</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="455"/>
+        <source>Edge length is not limited.</source>
+        <translation>La lunghezza del bordo non è limitata.</translation>
     </message>
 </context>
 <context>

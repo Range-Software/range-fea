@@ -4983,110 +4983,200 @@
 <context>
     <name>ReconstructSurfaceDialog</name>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="35"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="40"/>
         <source>Reconstruct surface</source>
         <translation>Fläche rekonstruieren</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="40"/>
-        <source>Retriangulate selected surfaces: merge coplanar elements, remove nodes which do not define the shape (inside planar regions and on straight edges), tiny and sliver elements.
-Existing nodes are never moved, shared nodes and edges are preserved.</source>
-        <translation>Fläche rekonstruieren</translation>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="47"/>
+        <source>Retriangulate selected surfaces</source>
+        <translation>Ausgewählte Flächen neu triangulieren</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="54"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="49"/>
+        <source>Merge coplanar elements.</source>
+        <translation>Koplanare Elemente zusammenführen.</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="50"/>
+        <source>Remove nodes which do not define the shape (inside planar regions and on straight edges).</source>
+        <translation>Knoten entfernen, die die Form nicht bestimmen (innerhalb ebener Bereiche und auf geraden Kanten).</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="51"/>
+        <source>Remove tiny and sliver elements.</source>
+        <translation>Winzige und degenerierte Elemente entfernen.</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="53"/>
+        <source>Existing nodes are never moved, shared nodes and edges are preserved.</source>
+        <translation>Bestehende Knoten werden nie verschoben, gemeinsame Knoten und Kanten bleiben erhalten.</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="64"/>
+        <source>Elements</source>
+        <translation>Elemente</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="65"/>
+        <source>Size</source>
+        <translation>Größe</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="71"/>
+        <source>Edge length</source>
+        <translation>Kantenlänge</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="73"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="79"/>
+        <source>median</source>
+        <translation>Median</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="78"/>
+        <source>Smallest element angle</source>
+        <translation>Kleinster Elementwinkel</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="82"/>
+        <source>Selected surfaces</source>
+        <translation>Ausgewählte Flächen</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="106"/>
         <source>Maximum angle between normals of coplanar elements and between directions of collinear edges.</source>
         <translation>Maximaler Winkel zwischen den Normalen koplanarer Elemente und zwischen den Richtungen kollinearer Kanten.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="55"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="107"/>
         <source>Angle tolerance</source>
         <translation>Winkeltoleranz</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="58"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="111"/>
         <source>Maximum distance of a node from a plane (line) to be considered coplanar (collinear).</source>
         <translation>Maximaler Abstand eines Knotens von einer Ebene (Geraden), bei dem er als koplanar (kollinear) gilt.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="59"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="112"/>
         <source>Distance tolerance</source>
         <translation>Abstandstoleranz</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="62"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="116"/>
         <source>Edges shorter than this are collapsed. Features smaller than this value may be removed.</source>
         <translation>Kürzere Kanten werden zusammengezogen. Details kleiner als dieser Wert können entfernt werden.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="63"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="117"/>
         <source>Minimum edge length</source>
         <translation>Minimale Kantenlänge</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="70"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="125"/>
         <source>Elements with smallest angle below this value are considered slivers.</source>
         <translation>Elemente mit einem kleinsten Winkel unter diesem Wert gelten als degeneriert.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="71"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="126"/>
         <source>Sliver angle</source>
         <translation>Degenerationswinkel</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="73"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="129"/>
         <source>Delaunay triangulation</source>
         <translation>Delaunay-Triangulation</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="74"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="130"/>
         <source>Finish with Delaunay triangulation of the surface - flip edges whose opposite angles sum to more than 180 degrees, provided the shape is preserved within distance tolerance.</source>
         <translation>Mit einer Delaunay-Triangulation der Fläche abschließen - Kanten umklappen, deren gegenüberliegende Winkel zusammen mehr als 180 Grad ergeben, sofern die Form innerhalb der Abstandstoleranz erhalten bleibt.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="78"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="134"/>
         <source>Quality mesh (insert nodes)</source>
         <translation>Qualitätsnetz (Knoten einfügen)</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="79"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="135"/>
         <source>Insert new nodes (Delaunay refinement) so that elements have smallest angle at least the quality angle and edges are not longer than the maximum edge length. New nodes are placed on the existing surface and on straight feature edges, so the shape is preserved. Edges shared with unselected entities are not split.</source>
         <translation>Neue Knoten einfügen (Delaunay-Verfeinerung), sodass der kleinste Winkel der Elemente mindestens dem Qualitätswinkel entspricht und Kanten nicht länger als die maximale Kantenlänge sind. Neue Knoten werden auf der bestehenden Fläche und auf geraden Merkmalskanten platziert, sodass die Form erhalten bleibt. Kanten, die mit nicht ausgewählten Entitäten geteilt werden, werden nicht geteilt.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="89"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="145"/>
         <source>Target smallest angle of elements. Values above 30 degrees may lead to excessive number of elements.</source>
         <translation>Angestrebter kleinster Winkel der Elemente. Werte über 30 Grad können zu einer übermäßigen Anzahl von Elementen führen.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="90"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="146"/>
         <source>Quality angle</source>
         <translation>Qualitätswinkel</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="93"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="150"/>
         <source>Maximum edge length of elements. Zero means no limit.</source>
         <translation>Maximale Kantenlänge der Elemente. Null bedeutet keine Begrenzung.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="94"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="151"/>
         <source>Maximum edge length</source>
         <translation>Maximale Kantenlänge</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="108"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="166"/>
         <source>Defaults</source>
         <translation>Standardwerte</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="111"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="169"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="114"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="172"/>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="401"/>
+        <source>of</source>
+        <translation>von</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="425"/>
+        <source>Neighboring elements treated as coplanar</source>
+        <translation>Als koplanar behandelte Nachbarelemente</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="428"/>
+        <source>Relative to size of selected surfaces</source>
+        <translation>Bezogen auf die Größe der ausgewählten Flächen</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="437"/>
+        <source>Edges to be collapsed</source>
+        <translation>Zusammenzuziehende Kanten</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="441"/>
+        <source>Sliver elements</source>
+        <translation>Degenerierte Elemente</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="445"/>
+        <source>Elements with smaller angle now</source>
+        <translation>Elemente mit derzeit kleinerem Winkel</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="451"/>
+        <source>Edges longer now</source>
+        <translation>Derzeit längere Kanten</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="455"/>
+        <source>Edge length is not limited.</source>
+        <translation>Die Kantenlänge ist nicht begrenzt.</translation>
     </message>
 </context>
 <context>

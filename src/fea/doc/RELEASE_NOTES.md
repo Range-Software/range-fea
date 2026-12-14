@@ -63,6 +63,12 @@
   (saved as transparent), information boxes, results value ranges, local axis,
   global axis and model dimensions can each be left out. With the background
   removed, the transparent area around the model can be cropped away
+- **Clearer Reconstruct surface dialog**. The description is a short list of what
+  the action does. The dialog shows the size, element count, edge lengths and
+  smallest element angles of the selected surfaces, and below each value what it
+  means for them, updated while typing: how many element pairs are treated as
+  coplanar, how many edges will be collapsed, how many elements are slivers and
+  how many elements and edges do not yet meet the quality targets
 - **One progress bar for mesh repair and optimization sweeps**. Delaunay repair
   and quality sweeps of the Range mesh generator share a single progress bar
   instead of showing a new one for each sweep. The log has one summary line per

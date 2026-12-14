@@ -4984,110 +4984,200 @@
 <context>
     <name>ReconstructSurfaceDialog</name>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="35"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="40"/>
         <source>Reconstruct surface</source>
         <translation>Rekonštruovať povrch</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="40"/>
-        <source>Retriangulate selected surfaces: merge coplanar elements, remove nodes which do not define the shape (inside planar regions and on straight edges), tiny and sliver elements.
-Existing nodes are never moved, shared nodes and edges are preserved.</source>
-        <translation>Rekonštruovať povrch</translation>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="47"/>
+        <source>Retriangulate selected surfaces</source>
+        <translation>Pretriangulovať vybrané povrchy</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="54"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="49"/>
+        <source>Merge coplanar elements.</source>
+        <translation>Zlúčiť koplanárne prvky.</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="50"/>
+        <source>Remove nodes which do not define the shape (inside planar regions and on straight edges).</source>
+        <translation>Odstrániť uzly, ktoré neurčujú tvar (vnútri rovinných oblastí a na priamych hranách).</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="51"/>
+        <source>Remove tiny and sliver elements.</source>
+        <translation>Odstrániť drobné a degenerované prvky.</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="53"/>
+        <source>Existing nodes are never moved, shared nodes and edges are preserved.</source>
+        <translation>Existujúce uzly sa nikdy nepresúvajú, zdieľané uzly a hrany sa zachovajú.</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="64"/>
+        <source>Elements</source>
+        <translation>Prvky</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="65"/>
+        <source>Size</source>
+        <translation>Veľkosť</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="71"/>
+        <source>Edge length</source>
+        <translation>Dĺžka hrany</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="73"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="79"/>
+        <source>median</source>
+        <translation>medián</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="78"/>
+        <source>Smallest element angle</source>
+        <translation>Najmenší uhol prvku</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="82"/>
+        <source>Selected surfaces</source>
+        <translation>Vybrané povrchy</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="106"/>
         <source>Maximum angle between normals of coplanar elements and between directions of collinear edges.</source>
         <translation>Maximálny uhol medzi normálami koplanárnych prvkov a medzi smermi kolineárnych hrán.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="55"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="107"/>
         <source>Angle tolerance</source>
         <translation>Uhlová tolerancia</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="58"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="111"/>
         <source>Maximum distance of a node from a plane (line) to be considered coplanar (collinear).</source>
         <translation>Maximálna vzdialenosť uzla od roviny (priamky), aby bol považovaný za koplanárny (kolineárny).</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="59"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="112"/>
         <source>Distance tolerance</source>
         <translation>Tolerancia vzdialenosti</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="62"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="116"/>
         <source>Edges shorter than this are collapsed. Features smaller than this value may be removed.</source>
         <translation>Kratšie hrany sa zrušia. Detaily menšie ako táto hodnota môžu byť odstránené.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="63"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="117"/>
         <source>Minimum edge length</source>
         <translation>Minimálna dĺžka hrany</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="70"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="125"/>
         <source>Elements with smallest angle below this value are considered slivers.</source>
         <translation>Prvky s najmenším uhlom pod touto hodnotou sa považujú za degenerované.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="71"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="126"/>
         <source>Sliver angle</source>
         <translation>Uhol degenerovaného prvku</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="73"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="129"/>
         <source>Delaunay triangulation</source>
         <translation>Delaunayova triangulácia</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="74"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="130"/>
         <source>Finish with Delaunay triangulation of the surface - flip edges whose opposite angles sum to more than 180 degrees, provided the shape is preserved within distance tolerance.</source>
         <translation>Dokončiť Delaunayovou trianguláciou povrchu - preklopiť hrany, ktorých protiľahlé uhly majú súčet väčší ako 180 stupňov, ak je tvar zachovaný v rámci tolerancie vzdialenosti.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="78"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="134"/>
         <source>Quality mesh (insert nodes)</source>
         <translation>Kvalitná sieť (vložiť uzly)</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="79"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="135"/>
         <source>Insert new nodes (Delaunay refinement) so that elements have smallest angle at least the quality angle and edges are not longer than the maximum edge length. New nodes are placed on the existing surface and on straight feature edges, so the shape is preserved. Edges shared with unselected entities are not split.</source>
         <translation>Vložiť nové uzly (Delaunayovo zjemnenie) tak, aby najmenší uhol prvkov bol aspoň uhol kvality a hrany neboli dlhšie ako maximálna dĺžka hrany. Nové uzly sa umiestnia na existujúci povrch a na priame charakteristické hrany, takže tvar sa zachová. Hrany zdieľané s nevybranými entitami sa nedelia.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="89"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="145"/>
         <source>Target smallest angle of elements. Values above 30 degrees may lead to excessive number of elements.</source>
         <translation>Požadovaný najmenší uhol prvkov. Hodnoty nad 30 stupňov môžu viesť k nadmernému počtu prvkov.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="90"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="146"/>
         <source>Quality angle</source>
         <translation>Uhol kvality</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="93"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="150"/>
         <source>Maximum edge length of elements. Zero means no limit.</source>
         <translation>Maximálna dĺžka hrany prvkov. Nula znamená bez obmedzenia.</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="94"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="151"/>
         <source>Maximum edge length</source>
         <translation>Maximálna dĺžka hrany</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="108"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="166"/>
         <source>Defaults</source>
         <translation>Predvolené hodnoty</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="111"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="169"/>
         <source>Cancel</source>
         <translation>Zrušiť</translation>
     </message>
     <message>
-        <location filename="../src/reconstruct_surface_dialog.cpp" line="114"/>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="172"/>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="401"/>
+        <source>of</source>
+        <translation>z</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="425"/>
+        <source>Neighboring elements treated as coplanar</source>
+        <translation>Susedné prvky považované za koplanárne</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="428"/>
+        <source>Relative to size of selected surfaces</source>
+        <translation>Vzhľadom na veľkosť vybraných povrchov</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="437"/>
+        <source>Edges to be collapsed</source>
+        <translation>Hrany, ktoré sa zrušia</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="441"/>
+        <source>Sliver elements</source>
+        <translation>Degenerované prvky</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="445"/>
+        <source>Elements with smaller angle now</source>
+        <translation>Prvky s menším uhlom teraz</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="451"/>
+        <source>Edges longer now</source>
+        <translation>Dlhšie hrany teraz</translation>
+    </message>
+    <message>
+        <location filename="../src/reconstruct_surface_dialog.cpp" line="455"/>
+        <source>Edge length is not limited.</source>
+        <translation>Dĺžka hrany nie je obmedzená.</translation>
     </message>
 </context>
 <context>
