@@ -63,6 +63,10 @@
   (saved as transparent), information boxes, results value ranges, local axis,
   global axis and model dimensions can each be left out. With the background
   removed, the transparent area around the model can be cropped away
+- **One progress bar for mesh repair and optimization sweeps**. Delaunay repair
+  and quality sweeps of the Range mesh generator share a single progress bar
+  instead of showing a new one for each sweep. The log has one summary line per
+  stage with the number of sweeps and changes instead of a line for each sweep
 
 ### Bug fixes
 
