@@ -593,7 +593,7 @@
     <message>
         <location filename="../src/action.cpp" line="294"/>
         <source>Reconstruct surface</source>
-        <translation type="unfinished"></translation>
+        <translation>Реконструювати поверхню</translation>
     </message>
     <message>
         <location filename="../src/action.cpp" line="295"/>
@@ -1086,7 +1086,7 @@
     <message>
         <location filename="../src/application_settings_widget.cpp" line="11"/>
         <source>Application</source>
-        <translation type="unfinished">Програма</translation>
+        <translation>Програма</translation>
     </message>
     <message>
         <location filename="../src/application_settings_widget.cpp" line="22"/>
@@ -1280,53 +1280,53 @@
 <context>
     <name>CentralTabWidget</name>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="114"/>
+        <location filename="../src/central_tab_widget.cpp" line="121"/>
         <source>Tile windows</source>
         <translation>Розташувати вікна поруч</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="71"/>
-        <location filename="../src/central_tab_widget.cpp" line="90"/>
+        <location filename="../src/central_tab_widget.cpp" line="78"/>
+        <location filename="../src/central_tab_widget.cpp" line="97"/>
         <source>Max lines</source>
         <translation>Максимальна кількість рядків</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="73"/>
+        <location filename="../src/central_tab_widget.cpp" line="80"/>
         <source>Maximum number of lines kept in application output. Oldest lines are removed first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Максимальна кількість рядків, що зберігаються у виводі програми. Найстаріші рядки видаляються першими.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="92"/>
+        <location filename="../src/central_tab_widget.cpp" line="99"/>
         <source>Maximum number of lines kept in process output. Oldest lines are removed first.</source>
         <translation>Максимальна кількість рядків, що зберігаються у виводі процесу. Першими видаляються найстаріші рядки.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="126"/>
+        <location filename="../src/central_tab_widget.cpp" line="133"/>
         <source>Windows</source>
         <translation>Вікна</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="202"/>
+        <location filename="../src/central_tab_widget.cpp" line="220"/>
         <source>Model</source>
         <translation>Модель</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="207"/>
+        <location filename="../src/central_tab_widget.cpp" line="225"/>
         <source>Application output</source>
         <translation>Вивід програми</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="213"/>
+        <location filename="../src/central_tab_widget.cpp" line="231"/>
         <source>Process output</source>
         <translation>Вивід процесу</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="219"/>
+        <location filename="../src/central_tab_widget.cpp" line="237"/>
         <source>Pick details</source>
         <translation>Виберіть деталі</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="325"/>
+        <location filename="../src/central_tab_widget.cpp" line="343"/>
         <source>Notice</source>
         <translation>Примітка</translation>
     </message>
@@ -3052,7 +3052,7 @@
     <message>
         <location filename="../src/main_window.cpp" line="796"/>
         <source>Reconstruct</source>
-        <translation type="unfinished"></translation>
+        <translation>Реконструювати</translation>
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="799"/>
@@ -3630,84 +3630,114 @@
 <context>
     <name>MeshGeneratorDialog</name>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="31"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="36"/>
         <source>Generate 3D mesh</source>
         <translation>Створіть 3D-сітку</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="42"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="47"/>
         <source>Element order</source>
         <translation>Порядок елементів</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="47"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="52"/>
         <source>Linear (first order)</source>
         <translation>Лінійні (перший порядок)</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="48"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="53"/>
         <source>Quadratic (second order)</source>
         <translation>Квадратичні (другий порядок)</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="49"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="54"/>
         <source>Quadratic elements have an additional node in the middle of each edge.</source>
         <translation>Квадратичні елементи мають додатковий вузол посередині кожного ребра.</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="52"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="57"/>
         <source>Check surface integrity</source>
         <translation>Перевірте цілісність поверхні</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="56"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="61"/>
         <source>Reconstruct mesh (reuse current nodes)</source>
         <translation>Реконструювати сітку (повторне використання поточних вузлів)</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="61"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="66"/>
         <source>Keep computed results</source>
         <translation>Зберігайте обчислені результати</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="66"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="71"/>
         <source>Quality mesh</source>
         <translation>Якісна сітка</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="74"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="79"/>
         <source>Maximum element volume</source>
         <translation>Максимальний об’єм елемента</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="84"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="91"/>
+        <source>Edge length of a regular tetrahedron with maximum element volume and rough estimate of number of generated elements.</source>
+        <translation>Довжина ребра правильного тетраедра з максимальним об’ємом елемента та приблизна оцінка кількості згенерованих елементів.</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="92"/>
+        <source>Thin parts, small features and fine surface triangulation increase number of elements.</source>
+        <translation>Тонкі частини, дрібні деталі та дрібна тріангуляція поверхні збільшують кількість елементів.</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="116"/>
         <source>Generate mesh size function</source>
         <translation>Створення функції розміру сітки</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="93"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="125"/>
         <source>Source variable</source>
         <translation>Вихідна змінна</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="107"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="139"/>
         <source>Minimum edge length</source>
         <translation>Мінімальна довжина ребра</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="117"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="149"/>
         <source>Maximum edge length</source>
         <translation>Максимальна довжина ребра</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="130"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="162"/>
         <source>Cancel</source>
         <translation>Скасувати</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="133"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="165"/>
         <source>OK</source>
         <translation>Гаразд</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="248"/>
+        <source>Element volume is not limited.</source>
+        <translation>Об’єм елемента не обмежений.</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="254"/>
+        <source>Edge length</source>
+        <translation>Довжина ребра</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="258"/>
+        <source>Number of elements is controlled by mesh size function.</source>
+        <translation>Кількість елементів визначається функцією розміру сітки.</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="276"/>
+        <source>Estimated number of elements</source>
+        <translation>Орієнтовна кількість елементів</translation>
     </message>
 </context>
 <context>
@@ -3927,7 +3957,7 @@
     <message>
         <location filename="../src/model_action.cpp" line="163"/>
         <source>Reconstruct surface</source>
-        <translation type="unfinished"></translation>
+        <translation>Реконструювати поверхню</translation>
     </message>
     <message>
         <location filename="../src/model_action.cpp" line="167"/>
@@ -4956,108 +4986,108 @@
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="35"/>
         <source>Reconstruct surface</source>
-        <translation type="unfinished"></translation>
+        <translation>Реконструювати поверхню</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="40"/>
         <source>Retriangulate selected surfaces: merge coplanar elements, remove nodes which do not define the shape (inside planar regions and on straight edges), tiny and sliver elements.
 Existing nodes are never moved, shared nodes and edges are preserved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Реконструювати поверхню</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="54"/>
         <source>Maximum angle between normals of coplanar elements and between directions of collinear edges.</source>
-        <translation type="unfinished"></translation>
+        <translation>Максимальний кут між нормалями компланарних елементів і між напрямками колінеарних ребер.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="55"/>
         <source>Angle tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Допуск кута</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="58"/>
         <source>Maximum distance of a node from a plane (line) to be considered coplanar (collinear).</source>
-        <translation type="unfinished"></translation>
+        <translation>Максимальна відстань вузла від площини (прямої), за якої він вважається компланарним (колінеарним).</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="59"/>
         <source>Distance tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Допуск відстані</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="62"/>
         <source>Edges shorter than this are collapsed. Features smaller than this value may be removed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Коротші ребра стягуються. Деталі, менші за це значення, можуть бути видалені.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="63"/>
         <source>Minimum edge length</source>
-        <translation type="unfinished">Мінімальна довжина ребра</translation>
+        <translation>Мінімальна довжина ребра</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="70"/>
         <source>Elements with smallest angle below this value are considered slivers.</source>
-        <translation type="unfinished"></translation>
+        <translation>Елементи з найменшим кутом, меншим за це значення, вважаються виродженими.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="71"/>
         <source>Sliver angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Кут виродження</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="73"/>
         <source>Delaunay triangulation</source>
-        <translation type="unfinished"></translation>
+        <translation>Тріангуляція Делоне</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="74"/>
         <source>Finish with Delaunay triangulation of the surface - flip edges whose opposite angles sum to more than 180 degrees, provided the shape is preserved within distance tolerance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Завершити тріангуляцією Делоне поверхні - перевернути ребра, сума протилежних кутів яких перевищує 180 градусів, якщо форма зберігається в межах допуску відстані.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="78"/>
         <source>Quality mesh (insert nodes)</source>
-        <translation type="unfinished"></translation>
+        <translation>Якісна сітка (вставити вузли)</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="79"/>
         <source>Insert new nodes (Delaunay refinement) so that elements have smallest angle at least the quality angle and edges are not longer than the maximum edge length. New nodes are placed on the existing surface and on straight feature edges, so the shape is preserved. Edges shared with unselected entities are not split.</source>
-        <translation type="unfinished"></translation>
+        <translation>Вставити нові вузли (подрібнення Делоне) так, щоб найменший кут елементів був не меншим за кут якості, а ребра не були довшими за максимальну довжину ребра. Нові вузли розміщуються на наявній поверхні та на прямих характерних ребрах, тому форма зберігається. Ребра, спільні з невибраними об’єктами, не розділяються.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="89"/>
         <source>Target smallest angle of elements. Values above 30 degrees may lead to excessive number of elements.</source>
-        <translation type="unfinished"></translation>
+        <translation>Цільовий найменший кут елементів. Значення понад 30 градусів можуть призвести до надмірної кількості елементів.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="90"/>
         <source>Quality angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Кут якості</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="93"/>
         <source>Maximum edge length of elements. Zero means no limit.</source>
-        <translation type="unfinished"></translation>
+        <translation>Максимальна довжина ребра елементів. Нуль означає без обмеження.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="94"/>
         <source>Maximum edge length</source>
-        <translation type="unfinished">Максимальна довжина ребра</translation>
+        <translation>Максимальна довжина ребра</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="108"/>
         <source>Defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Значення за замовчуванням</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="111"/>
         <source>Cancel</source>
-        <translation type="unfinished">Скасувати</translation>
+        <translation>Скасувати</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="114"/>
         <source>OK</source>
-        <translation type="unfinished">Гаразд</translation>
+        <translation>Гаразд</translation>
     </message>
 </context>
 <context>
@@ -5745,67 +5775,67 @@ Averaging lowers peak values, compare them with the element range shown in the v
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="16"/>
         <source>Screenshot</source>
-        <translation type="unfinished">Скріншот</translation>
+        <translation>Скріншот</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="21"/>
         <source>Remove from screenshot</source>
-        <translation type="unfinished"></translation>
+        <translation>Видалити зі скріншота</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="27"/>
         <source>Background (transparent image)</source>
-        <translation type="unfinished"></translation>
+        <translation>Тло (прозоре зображення)</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="29"/>
         <source>Formats without transparency, such as JPEG, store the removed background as black.</source>
-        <translation type="unfinished"></translation>
+        <translation>Формати без прозорості, наприклад JPEG, зберігають видалене тло як чорне.</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="32"/>
         <source>Information boxes</source>
-        <translation type="unfinished"></translation>
+        <translation>Інформаційні блоки</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="36"/>
         <source>Results value ranges</source>
-        <translation type="unfinished"></translation>
+        <translation>Діапазони значень результатів</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="40"/>
         <source>Local axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Локальна вісь</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="44"/>
         <source>Global axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Глобальна вісь</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="48"/>
         <source>Model dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Розміри моделі</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="52"/>
         <source>Crop transparent area</source>
-        <translation type="unfinished"></translation>
+        <translation>Обрізати прозору область</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="55"/>
         <source>Crop the image to the smallest size that keeps everything except the transparent background.</source>
-        <translation type="unfinished"></translation>
+        <translation>Обрізати зображення до найменшого розміру, що зберігає все, крім прозорого тла.</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="65"/>
         <source>Cancel</source>
-        <translation type="unfinished">Скасувати</translation>
+        <translation>Скасувати</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="68"/>
         <source>OK</source>
-        <translation type="unfinished">Гаразд</translation>
+        <translation>Гаразд</translation>
     </message>
 </context>
 <context>
@@ -6271,6 +6301,14 @@ When unchecked, the back side is shown in a different color.</source>
             <numerusform>%1 с (%n записи)</numerusform>
             <numerusform>%1 с (%n записів)</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>WelcomeWidget</name>
+    <message>
+        <location filename="../src/welcome_widget.cpp" line="29"/>
+        <source>Finite Element Analysis</source>
+        <translation>Аналіз методом скінченних елементів</translation>
     </message>
 </context>
 </TS>

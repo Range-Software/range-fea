@@ -593,7 +593,7 @@
     <message>
         <location filename="../src/action.cpp" line="294"/>
         <source>Reconstruct surface</source>
-        <translation type="unfinished"></translation>
+        <translation>Rekonštruovať povrch</translation>
     </message>
     <message>
         <location filename="../src/action.cpp" line="295"/>
@@ -1086,7 +1086,7 @@
     <message>
         <location filename="../src/application_settings_widget.cpp" line="11"/>
         <source>Application</source>
-        <translation type="unfinished">Program</translation>
+        <translation>Program</translation>
     </message>
     <message>
         <location filename="../src/application_settings_widget.cpp" line="22"/>
@@ -1280,53 +1280,53 @@
 <context>
     <name>CentralTabWidget</name>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="114"/>
+        <location filename="../src/central_tab_widget.cpp" line="121"/>
         <source>Tile windows</source>
         <translation>Usporiadať okná vedľa seba</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="71"/>
-        <location filename="../src/central_tab_widget.cpp" line="90"/>
+        <location filename="../src/central_tab_widget.cpp" line="78"/>
+        <location filename="../src/central_tab_widget.cpp" line="97"/>
         <source>Max lines</source>
         <translation>Max. riadkov</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="73"/>
+        <location filename="../src/central_tab_widget.cpp" line="80"/>
         <source>Maximum number of lines kept in application output. Oldest lines are removed first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximálny počet riadkov uchovávaných vo výstupe programu. Najstaršie riadky sa odstránia ako prvé.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="92"/>
+        <location filename="../src/central_tab_widget.cpp" line="99"/>
         <source>Maximum number of lines kept in process output. Oldest lines are removed first.</source>
         <translation>Maximálny počet riadkov uchovaných vo výstupe procesu. Najstaršie riadky sa odstraňujú ako prvé.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="126"/>
+        <location filename="../src/central_tab_widget.cpp" line="133"/>
         <source>Windows</source>
         <translation>Okná</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="202"/>
+        <location filename="../src/central_tab_widget.cpp" line="220"/>
         <source>Model</source>
         <translation>Model</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="207"/>
+        <location filename="../src/central_tab_widget.cpp" line="225"/>
         <source>Application output</source>
         <translation>Výstup aplikácie</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="213"/>
+        <location filename="../src/central_tab_widget.cpp" line="231"/>
         <source>Process output</source>
         <translation>Výstup procesu</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="219"/>
+        <location filename="../src/central_tab_widget.cpp" line="237"/>
         <source>Pick details</source>
         <translation>Detaily vyznačenia</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="325"/>
+        <location filename="../src/central_tab_widget.cpp" line="343"/>
         <source>Notice</source>
         <translation>Upozornenie</translation>
     </message>
@@ -3052,7 +3052,7 @@
     <message>
         <location filename="../src/main_window.cpp" line="796"/>
         <source>Reconstruct</source>
-        <translation type="unfinished"></translation>
+        <translation>Rekonštruovať</translation>
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="799"/>
@@ -3630,84 +3630,114 @@
 <context>
     <name>MeshGeneratorDialog</name>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="31"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="36"/>
         <source>Generate 3D mesh</source>
         <translation>Vygenerovať 3D sieť</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="42"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="47"/>
         <source>Element order</source>
         <translation>Rád prvkov</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="47"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="52"/>
         <source>Linear (first order)</source>
         <translation>Lineárne (prvý rád)</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="48"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="53"/>
         <source>Quadratic (second order)</source>
         <translation>Kvadratické (druhý rád)</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="49"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="54"/>
         <source>Quadratic elements have an additional node in the middle of each edge.</source>
         <translation>Kvadratické prvky majú navyše uzol v strede každej hrany.</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="52"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="57"/>
         <source>Check surface integrity</source>
         <translation>Overiť celistvosť povrchu</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="56"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="61"/>
         <source>Reconstruct mesh (reuse current nodes)</source>
         <translation>Znovu vygenerovať sieť (zachovať existujúce uzly)</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="61"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="66"/>
         <source>Keep computed results</source>
         <translation>Ponechať vypočítané výsledky</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="66"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="71"/>
         <source>Quality mesh</source>
         <translation>Kvalitná sieť</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="74"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="79"/>
         <source>Maximum element volume</source>
         <translation>Maximálny objem prvku</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="84"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="91"/>
+        <source>Edge length of a regular tetrahedron with maximum element volume and rough estimate of number of generated elements.</source>
+        <translation>Dĺžka hrany pravidelného štvorstena s maximálnym objemom prvku a hrubý odhad počtu vygenerovaných prvkov.</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="92"/>
+        <source>Thin parts, small features and fine surface triangulation increase number of elements.</source>
+        <translation>Tenké časti, malé detaily a jemná triangulácia povrchu zvyšujú počet prvkov.</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="116"/>
         <source>Generate mesh size function</source>
         <translation>Vygenerovať funkciu veľkosti siete</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="93"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="125"/>
         <source>Source variable</source>
         <translation>Zdrojová premenná</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="107"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="139"/>
         <source>Minimum edge length</source>
         <translation>Minimálna dĺžka hrany</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="117"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="149"/>
         <source>Maximum edge length</source>
         <translation>Maximálna dĺžka hrany</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="130"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="162"/>
         <source>Cancel</source>
         <translation>Zrušiť</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="133"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="165"/>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="248"/>
+        <source>Element volume is not limited.</source>
+        <translation>Objem prvku nie je obmedzený.</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="254"/>
+        <source>Edge length</source>
+        <translation>Dĺžka hrany</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="258"/>
+        <source>Number of elements is controlled by mesh size function.</source>
+        <translation>Počet prvkov je riadený funkciou veľkosti siete.</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="276"/>
+        <source>Estimated number of elements</source>
+        <translation>Odhadovaný počet prvkov</translation>
     </message>
 </context>
 <context>
@@ -3927,7 +3957,7 @@
     <message>
         <location filename="../src/model_action.cpp" line="163"/>
         <source>Reconstruct surface</source>
-        <translation type="unfinished"></translation>
+        <translation>Rekonštruovať povrch</translation>
     </message>
     <message>
         <location filename="../src/model_action.cpp" line="167"/>
@@ -4956,108 +4986,108 @@
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="35"/>
         <source>Reconstruct surface</source>
-        <translation type="unfinished"></translation>
+        <translation>Rekonštruovať povrch</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="40"/>
         <source>Retriangulate selected surfaces: merge coplanar elements, remove nodes which do not define the shape (inside planar regions and on straight edges), tiny and sliver elements.
 Existing nodes are never moved, shared nodes and edges are preserved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rekonštruovať povrch</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="54"/>
         <source>Maximum angle between normals of coplanar elements and between directions of collinear edges.</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximálny uhol medzi normálami koplanárnych prvkov a medzi smermi kolineárnych hrán.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="55"/>
         <source>Angle tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Uhlová tolerancia</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="58"/>
         <source>Maximum distance of a node from a plane (line) to be considered coplanar (collinear).</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximálna vzdialenosť uzla od roviny (priamky), aby bol považovaný za koplanárny (kolineárny).</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="59"/>
         <source>Distance tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Tolerancia vzdialenosti</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="62"/>
         <source>Edges shorter than this are collapsed. Features smaller than this value may be removed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kratšie hrany sa zrušia. Detaily menšie ako táto hodnota môžu byť odstránené.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="63"/>
         <source>Minimum edge length</source>
-        <translation type="unfinished">Minimálna dĺžka hrany</translation>
+        <translation>Minimálna dĺžka hrany</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="70"/>
         <source>Elements with smallest angle below this value are considered slivers.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prvky s najmenším uhlom pod touto hodnotou sa považujú za degenerované.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="71"/>
         <source>Sliver angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Uhol degenerovaného prvku</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="73"/>
         <source>Delaunay triangulation</source>
-        <translation type="unfinished"></translation>
+        <translation>Delaunayova triangulácia</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="74"/>
         <source>Finish with Delaunay triangulation of the surface - flip edges whose opposite angles sum to more than 180 degrees, provided the shape is preserved within distance tolerance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dokončiť Delaunayovou trianguláciou povrchu - preklopiť hrany, ktorých protiľahlé uhly majú súčet väčší ako 180 stupňov, ak je tvar zachovaný v rámci tolerancie vzdialenosti.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="78"/>
         <source>Quality mesh (insert nodes)</source>
-        <translation type="unfinished"></translation>
+        <translation>Kvalitná sieť (vložiť uzly)</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="79"/>
         <source>Insert new nodes (Delaunay refinement) so that elements have smallest angle at least the quality angle and edges are not longer than the maximum edge length. New nodes are placed on the existing surface and on straight feature edges, so the shape is preserved. Edges shared with unselected entities are not split.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vložiť nové uzly (Delaunayovo zjemnenie) tak, aby najmenší uhol prvkov bol aspoň uhol kvality a hrany neboli dlhšie ako maximálna dĺžka hrany. Nové uzly sa umiestnia na existujúci povrch a na priame charakteristické hrany, takže tvar sa zachová. Hrany zdieľané s nevybranými entitami sa nedelia.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="89"/>
         <source>Target smallest angle of elements. Values above 30 degrees may lead to excessive number of elements.</source>
-        <translation type="unfinished"></translation>
+        <translation>Požadovaný najmenší uhol prvkov. Hodnoty nad 30 stupňov môžu viesť k nadmernému počtu prvkov.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="90"/>
         <source>Quality angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Uhol kvality</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="93"/>
         <source>Maximum edge length of elements. Zero means no limit.</source>
-        <translation type="unfinished"></translation>
+        <translation>Maximálna dĺžka hrany prvkov. Nula znamená bez obmedzenia.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="94"/>
         <source>Maximum edge length</source>
-        <translation type="unfinished">Maximálna dĺžka hrany</translation>
+        <translation>Maximálna dĺžka hrany</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="108"/>
         <source>Defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Predvolené hodnoty</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="111"/>
         <source>Cancel</source>
-        <translation type="unfinished">Zrušiť</translation>
+        <translation>Zrušiť</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="114"/>
         <source>OK</source>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -6271,6 +6301,14 @@ Ak nie je zaškrtnuté, zadná strana je zobrazená inou farbou.</translation>
         <location filename="../src/video_settings_dialog.cpp" line="79"/>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+</context>
+<context>
+    <name>WelcomeWidget</name>
+    <message>
+        <location filename="../src/welcome_widget.cpp" line="29"/>
+        <source>Finite Element Analysis</source>
+        <translation>Metóda konečných prvkov</translation>
     </message>
 </context>
 </TS>

@@ -5,8 +5,10 @@
 #include <QCheckBox>
 #include <QGroupBox>
 #include <QComboBox>
+#include <QLabel>
 
 #include <rml_mesh_input.h>
+#include <rml_model.h>
 
 #include "value_line_edit.h"
 
@@ -26,6 +28,14 @@ class MeshGeneratorDialog : public QDialog
         QGroupBox *qualityMeshGroupBox;
         //! Volume constraint.
         ValueLineEdit *volumeConstraintEdit;
+        //! Equivalent edge length and estimated number of elements.
+        QLabel *meshEstimateLabel;
+        //! Lower and upper estimate of the volume to be meshed.
+        double domainVolumeMin;
+        double domainVolumeMax;
+        //! Lower and upper ratio between number of elements and domain volume / maximum element volume.
+        double elementFactorMin;
+        double elementFactorMax;
         //! Mesh size function group box.
         QGroupBox *meshSizeFunctionGroupBox;
         //! Mesh size source variable.
@@ -53,6 +63,15 @@ class MeshGeneratorDialog : public QDialog
 
         //! Update mesh generator input.
         void updateMeshInput();
+
+        //! Update equivalent edge length and estimated number of elements.
+        void updateMeshEstimate();
+
+        //! Find lower and upper estimate of the volume enclosed by surfaces (or of existing volume mesh).
+        static void findDomainVolume(const RModel &rModel, double &volumeMin, double &volumeMax);
+
+        //! Find edge length of a regular tetrahedron with given volume.
+        static double findEdgeLength(double volume);
 
     private slots:
 

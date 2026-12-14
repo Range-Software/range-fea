@@ -1276,53 +1276,53 @@
 <context>
     <name>CentralTabWidget</name>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="114"/>
+        <location filename="../src/central_tab_widget.cpp" line="121"/>
         <source>Tile windows</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="71"/>
-        <location filename="../src/central_tab_widget.cpp" line="90"/>
+        <location filename="../src/central_tab_widget.cpp" line="78"/>
+        <location filename="../src/central_tab_widget.cpp" line="97"/>
         <source>Max lines</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="73"/>
+        <location filename="../src/central_tab_widget.cpp" line="80"/>
         <source>Maximum number of lines kept in application output. Oldest lines are removed first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="92"/>
+        <location filename="../src/central_tab_widget.cpp" line="99"/>
         <source>Maximum number of lines kept in process output. Oldest lines are removed first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="126"/>
+        <location filename="../src/central_tab_widget.cpp" line="133"/>
         <source>Windows</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="202"/>
+        <location filename="../src/central_tab_widget.cpp" line="220"/>
         <source>Model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="207"/>
+        <location filename="../src/central_tab_widget.cpp" line="225"/>
         <source>Application output</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="213"/>
+        <location filename="../src/central_tab_widget.cpp" line="231"/>
         <source>Process output</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="219"/>
+        <location filename="../src/central_tab_widget.cpp" line="237"/>
         <source>Pick details</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="325"/>
+        <location filename="../src/central_tab_widget.cpp" line="343"/>
         <source>Notice</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3626,83 +3626,113 @@
 <context>
     <name>MeshGeneratorDialog</name>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="31"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="36"/>
         <source>Generate 3D mesh</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="42"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="47"/>
         <source>Element order</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="47"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="52"/>
         <source>Linear (first order)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="48"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="53"/>
         <source>Quadratic (second order)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="49"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="54"/>
         <source>Quadratic elements have an additional node in the middle of each edge.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="52"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="57"/>
         <source>Check surface integrity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="56"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="61"/>
         <source>Reconstruct mesh (reuse current nodes)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="61"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="66"/>
         <source>Keep computed results</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="66"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="71"/>
         <source>Quality mesh</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="74"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="79"/>
         <source>Maximum element volume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="84"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="91"/>
+        <source>Edge length of a regular tetrahedron with maximum element volume and rough estimate of number of generated elements.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="92"/>
+        <source>Thin parts, small features and fine surface triangulation increase number of elements.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="116"/>
         <source>Generate mesh size function</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="93"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="125"/>
         <source>Source variable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="107"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="139"/>
         <source>Minimum edge length</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="117"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="149"/>
         <source>Maximum edge length</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="130"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="162"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="133"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="165"/>
         <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="248"/>
+        <source>Element volume is not limited.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="254"/>
+        <source>Edge length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="258"/>
+        <source>Number of elements is controlled by mesh size function.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="276"/>
+        <source>Estimated number of elements</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6263,6 +6293,14 @@ When unchecked, the back side is shown in a different color.</source>
             <numerusform></numerusform>
             <numerusform></numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>WelcomeWidget</name>
+    <message>
+        <location filename="../src/welcome_widget.cpp" line="29"/>
+        <source>Finite Element Analysis</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

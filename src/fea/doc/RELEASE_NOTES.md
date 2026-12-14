@@ -42,6 +42,11 @@
 - **Start page** is shown in the model area while no model is open, instead of an
   empty area. It shows the application logo and version, with buttons to create a
   new model, open an existing model and open the help
+- **Mesh size preview in the Generate 3D mesh dialog**. Below *Maximum element
+  volume* the dialog shows the equivalent element edge length and an estimated
+  range of the number of elements, updated while typing. The estimate uses the
+  volume enclosed by the surfaces, or the existing volume mesh, and is calibrated
+  on the current mesh when it was generated with a volume limit only
 - **Shorter command-line help**. `fea --help` leaves out sections which have no
   options, and the usage line lists only the kinds of arguments that are accepted
 - **The solver is started with the model file as a plain argument** instead of

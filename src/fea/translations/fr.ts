@@ -593,7 +593,7 @@
     <message>
         <location filename="../src/action.cpp" line="294"/>
         <source>Reconstruct surface</source>
-        <translation type="unfinished"></translation>
+        <translation>Reconstruire la surface</translation>
     </message>
     <message>
         <location filename="../src/action.cpp" line="295"/>
@@ -1086,7 +1086,7 @@
     <message>
         <location filename="../src/application_settings_widget.cpp" line="11"/>
         <source>Application</source>
-        <translation type="unfinished">Application</translation>
+        <translation>Application</translation>
     </message>
     <message>
         <location filename="../src/application_settings_widget.cpp" line="22"/>
@@ -1280,53 +1280,53 @@
 <context>
     <name>CentralTabWidget</name>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="114"/>
+        <location filename="../src/central_tab_widget.cpp" line="121"/>
         <source>Tile windows</source>
         <translation>Disposer les fenêtres en mosaïque</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="71"/>
-        <location filename="../src/central_tab_widget.cpp" line="90"/>
+        <location filename="../src/central_tab_widget.cpp" line="78"/>
+        <location filename="../src/central_tab_widget.cpp" line="97"/>
         <source>Max lines</source>
         <translation>Lignes max.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="73"/>
+        <location filename="../src/central_tab_widget.cpp" line="80"/>
         <source>Maximum number of lines kept in application output. Oldest lines are removed first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nombre maximal de lignes conservées dans la sortie de l&apos;application. Les lignes les plus anciennes sont supprimées en premier.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="92"/>
+        <location filename="../src/central_tab_widget.cpp" line="99"/>
         <source>Maximum number of lines kept in process output. Oldest lines are removed first.</source>
         <translation>Nombre maximal de lignes conservées dans la sortie du processus. Les lignes les plus anciennes sont supprimées en premier.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="126"/>
+        <location filename="../src/central_tab_widget.cpp" line="133"/>
         <source>Windows</source>
         <translation>Fenêtres</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="202"/>
+        <location filename="../src/central_tab_widget.cpp" line="220"/>
         <source>Model</source>
         <translation>Modèle</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="207"/>
+        <location filename="../src/central_tab_widget.cpp" line="225"/>
         <source>Application output</source>
         <translation>Sortie de l&apos;application</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="213"/>
+        <location filename="../src/central_tab_widget.cpp" line="231"/>
         <source>Process output</source>
         <translation>Sortie du processus</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="219"/>
+        <location filename="../src/central_tab_widget.cpp" line="237"/>
         <source>Pick details</source>
         <translation>Détails de la sélection</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="325"/>
+        <location filename="../src/central_tab_widget.cpp" line="343"/>
         <source>Notice</source>
         <translation>Avis</translation>
     </message>
@@ -3052,7 +3052,7 @@
     <message>
         <location filename="../src/main_window.cpp" line="796"/>
         <source>Reconstruct</source>
-        <translation type="unfinished"></translation>
+        <translation>Reconstruire</translation>
     </message>
     <message>
         <location filename="../src/main_window.cpp" line="799"/>
@@ -3630,84 +3630,114 @@
 <context>
     <name>MeshGeneratorDialog</name>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="31"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="36"/>
         <source>Generate 3D mesh</source>
         <translation>Générer un maillage 3D</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="42"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="47"/>
         <source>Element order</source>
         <translation>Ordre des éléments</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="47"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="52"/>
         <source>Linear (first order)</source>
         <translation>Linéaire (premier ordre)</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="48"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="53"/>
         <source>Quadratic (second order)</source>
         <translation>Quadratique (second ordre)</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="49"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="54"/>
         <source>Quadratic elements have an additional node in the middle of each edge.</source>
         <translation>Les éléments quadratiques ont un nœud supplémentaire au milieu de chaque arête.</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="52"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="57"/>
         <source>Check surface integrity</source>
         <translation>Vérifier l&apos;intégrité de la surface</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="56"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="61"/>
         <source>Reconstruct mesh (reuse current nodes)</source>
         <translation>Reconstruire le maillage (réutiliser les nœuds actuels)</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="61"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="66"/>
         <source>Keep computed results</source>
         <translation>Conserver les résultats calculés</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="66"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="71"/>
         <source>Quality mesh</source>
         <translation>Maillage de qualité</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="74"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="79"/>
         <source>Maximum element volume</source>
         <translation>Volume maximal des éléments</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="84"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="91"/>
+        <source>Edge length of a regular tetrahedron with maximum element volume and rough estimate of number of generated elements.</source>
+        <translation>Longueur d&apos;arête d&apos;un tétraèdre régulier ayant le volume maximal des éléments et estimation approximative du nombre d&apos;éléments générés.</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="92"/>
+        <source>Thin parts, small features and fine surface triangulation increase number of elements.</source>
+        <translation>Les parties minces, les petits détails et une triangulation fine de la surface augmentent le nombre d&apos;éléments.</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="116"/>
         <source>Generate mesh size function</source>
         <translation>Générer une fonction de taille de maillage</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="93"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="125"/>
         <source>Source variable</source>
         <translation>Variable source</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="107"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="139"/>
         <source>Minimum edge length</source>
         <translation>Longueur d&apos;arête minimale</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="117"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="149"/>
         <source>Maximum edge length</source>
         <translation>Longueur d&apos;arête maximale</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="130"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="162"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../src/mesh_generator_dialog.cpp" line="133"/>
+        <location filename="../src/mesh_generator_dialog.cpp" line="165"/>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="248"/>
+        <source>Element volume is not limited.</source>
+        <translation>Le volume des éléments n&apos;est pas limité.</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="254"/>
+        <source>Edge length</source>
+        <translation>Longueur d&apos;arête</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="258"/>
+        <source>Number of elements is controlled by mesh size function.</source>
+        <translation>Le nombre d&apos;éléments est contrôlé par la fonction de taille de maillage.</translation>
+    </message>
+    <message>
+        <location filename="../src/mesh_generator_dialog.cpp" line="276"/>
+        <source>Estimated number of elements</source>
+        <translation>Nombre estimé d&apos;éléments</translation>
     </message>
 </context>
 <context>
@@ -3927,7 +3957,7 @@
     <message>
         <location filename="../src/model_action.cpp" line="163"/>
         <source>Reconstruct surface</source>
-        <translation type="unfinished"></translation>
+        <translation>Reconstruire la surface</translation>
     </message>
     <message>
         <location filename="../src/model_action.cpp" line="167"/>
@@ -4955,108 +4985,108 @@
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="35"/>
         <source>Reconstruct surface</source>
-        <translation type="unfinished"></translation>
+        <translation>Reconstruire la surface</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="40"/>
         <source>Retriangulate selected surfaces: merge coplanar elements, remove nodes which do not define the shape (inside planar regions and on straight edges), tiny and sliver elements.
 Existing nodes are never moved, shared nodes and edges are preserved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reconstruire la surface</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="54"/>
         <source>Maximum angle between normals of coplanar elements and between directions of collinear edges.</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle maximal entre les normales d&apos;éléments coplanaires et entre les directions d&apos;arêtes colinéaires.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="55"/>
         <source>Angle tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Tolérance angulaire</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="58"/>
         <source>Maximum distance of a node from a plane (line) to be considered coplanar (collinear).</source>
-        <translation type="unfinished"></translation>
+        <translation>Distance maximale d&apos;un nœud à un plan (une droite) pour être considéré comme coplanaire (colinéaire).</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="59"/>
         <source>Distance tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation>Tolérance de distance</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="62"/>
         <source>Edges shorter than this are collapsed. Features smaller than this value may be removed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les arêtes plus courtes sont fusionnées. Les détails plus petits que cette valeur peuvent être supprimés.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="63"/>
         <source>Minimum edge length</source>
-        <translation type="unfinished">Longueur d&apos;arête minimale</translation>
+        <translation>Longueur d&apos;arête minimale</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="70"/>
         <source>Elements with smallest angle below this value are considered slivers.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les éléments dont le plus petit angle est inférieur à cette valeur sont considérés comme dégénérés.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="71"/>
         <source>Sliver angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle de dégénérescence</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="73"/>
         <source>Delaunay triangulation</source>
-        <translation type="unfinished"></translation>
+        <translation>Triangulation de Delaunay</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="74"/>
         <source>Finish with Delaunay triangulation of the surface - flip edges whose opposite angles sum to more than 180 degrees, provided the shape is preserved within distance tolerance.</source>
-        <translation type="unfinished"></translation>
+        <translation>Terminer par une triangulation de Delaunay de la surface - basculer les arêtes dont la somme des angles opposés dépasse 180 degrés, à condition que la forme soit conservée dans la tolérance de distance.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="78"/>
         <source>Quality mesh (insert nodes)</source>
-        <translation type="unfinished"></translation>
+        <translation>Maillage de qualité (insérer des nœuds)</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="79"/>
         <source>Insert new nodes (Delaunay refinement) so that elements have smallest angle at least the quality angle and edges are not longer than the maximum edge length. New nodes are placed on the existing surface and on straight feature edges, so the shape is preserved. Edges shared with unselected entities are not split.</source>
-        <translation type="unfinished"></translation>
+        <translation>Insérer de nouveaux nœuds (raffinement de Delaunay) afin que le plus petit angle des éléments soit au moins égal à l&apos;angle de qualité et que les arêtes ne dépassent pas la longueur d&apos;arête maximale. Les nouveaux nœuds sont placés sur la surface existante et sur les arêtes caractéristiques droites, la forme est donc conservée. Les arêtes partagées avec des entités non sélectionnées ne sont pas divisées.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="89"/>
         <source>Target smallest angle of elements. Values above 30 degrees may lead to excessive number of elements.</source>
-        <translation type="unfinished"></translation>
+        <translation>Plus petit angle visé des éléments. Des valeurs supérieures à 30 degrés peuvent conduire à un nombre excessif d&apos;éléments.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="90"/>
         <source>Quality angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle de qualité</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="93"/>
         <source>Maximum edge length of elements. Zero means no limit.</source>
-        <translation type="unfinished"></translation>
+        <translation>Longueur d&apos;arête maximale des éléments. Zéro signifie aucune limite.</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="94"/>
         <source>Maximum edge length</source>
-        <translation type="unfinished">Longueur d&apos;arête maximale</translation>
+        <translation>Longueur d&apos;arête maximale</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="108"/>
         <source>Defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Valeurs par défaut</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="111"/>
         <source>Cancel</source>
-        <translation type="unfinished">Annuler</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <location filename="../src/reconstruct_surface_dialog.cpp" line="114"/>
         <source>OK</source>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -5744,67 +5774,67 @@ La moyenne réduit les valeurs de pic, comparez-les à la plage des éléments i
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="16"/>
         <source>Screenshot</source>
-        <translation type="unfinished">Capture d&apos;écran</translation>
+        <translation>Capture d&apos;écran</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="21"/>
         <source>Remove from screenshot</source>
-        <translation type="unfinished"></translation>
+        <translation>Retirer de la capture d&apos;écran</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="27"/>
         <source>Background (transparent image)</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrière-plan (image transparente)</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="29"/>
         <source>Formats without transparency, such as JPEG, store the removed background as black.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les formats sans transparence, comme JPEG, enregistrent l&apos;arrière-plan retiré en noir.</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="32"/>
         <source>Information boxes</source>
-        <translation type="unfinished"></translation>
+        <translation>Encadrés d&apos;information</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="36"/>
         <source>Results value ranges</source>
-        <translation type="unfinished"></translation>
+        <translation>Plages de valeurs des résultats</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="40"/>
         <source>Local axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Axes locaux</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="44"/>
         <source>Global axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Axes globaux</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="48"/>
         <source>Model dimensions</source>
-        <translation type="unfinished"></translation>
+        <translation>Dimensions du modèle</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="52"/>
         <source>Crop transparent area</source>
-        <translation type="unfinished"></translation>
+        <translation>Rogner la zone transparente</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="55"/>
         <source>Crop the image to the smallest size that keeps everything except the transparent background.</source>
-        <translation type="unfinished"></translation>
+        <translation>Rogner l&apos;image à la plus petite taille qui conserve tout sauf l&apos;arrière-plan transparent.</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="65"/>
         <source>Cancel</source>
-        <translation type="unfinished">Annuler</translation>
+        <translation>Annuler</translation>
     </message>
     <message>
         <location filename="../src/screenshot_options_dialog.cpp" line="68"/>
         <source>OK</source>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -6269,6 +6299,14 @@ Si elle est décochée, la face arrière est affichée dans une autre couleur.</
         <location filename="../src/video_settings_dialog.cpp" line="79"/>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+</context>
+<context>
+    <name>WelcomeWidget</name>
+    <message>
+        <location filename="../src/welcome_widget.cpp" line="29"/>
+        <source>Finite Element Analysis</source>
+        <translation>Analyse par éléments finis</translation>
     </message>
 </context>
 </TS>

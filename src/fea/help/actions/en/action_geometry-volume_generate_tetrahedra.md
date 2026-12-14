@@ -30,7 +30,7 @@ example, see the [Range Mesh Generator - Theory Manual and User Guide](../../the
 - **Reconstruct mesh (reuse current nodes)** - keep current nodes and only add new ones if needed.
 - **Keep computed results** - all computed results will be mapped/interpolated to new nodes and elements.
 - **Quality mesh** - generate 3D mesh to conform with quality criteria.
-    - **Maximum element volume** - maximum volume of each generated element. No element should have higher volume than specified.
+    - **Maximum element volume** - maximum volume of each generated element. No element should have higher volume than specified. Below the field the dialog shows the edge length of a regular tetrahedron with this volume and an estimated range of the number of generated elements (typically about twice the enclosed volume divided by the maximum element volume). Thin parts, small features and a fine surface triangulation give more elements than estimated.
     - **Generate mesh size function** - refine where the selected result changes rapidly per unit distance, including changes in vector direction. Constant or negligible-gradient regions use the maximum requested size. The maximum element volume and quality criteria still apply; use a coarse volume limit or `0` to let the size field control resolution.
 
 Following picture shows difference on mesh resolution when adaptive meshing is used.
