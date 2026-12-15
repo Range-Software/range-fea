@@ -1,22 +1,39 @@
 ## Version 1.5.0
 
+### Compatibility
+
+- The model file is given as a plain argument and `--file` is no longer accepted.
+  Scripts which start the solver have to pass the model file without it, e.g.
+  `fea-solver model.rbm --nthreads=4`. Exactly one file must be given
+- Range FEA 1.5.0 and newer start the solver this way
+
 ### Improvements
+
+#### Solver run
+
+- Models with second order elements can be solved. Heat, stress and potential problems
+  compute with 10-node tetrahedra, 6-node triangles and 3-node lines; other problems use
+  the corner nodes and interpolate the results to the nodes in the middle of edges
+- Volume meshes generated during the solution use the Range mesh generator instead of
+  TetGen and keep the element order of the model
 
 #### Command line
 
-- The model file is given as a plain argument instead of `--file=<PATH>`, e.g.
-  `fea-solver model.rbm --nthreads=4`. Exactly one file must be given
-- `--help` leaves out empty sections, and the usage line lists only the kinds
-  of arguments the solver accepts
+- `--help` leaves out empty sections, and the usage line lists only the kinds of
+  arguments the solver accepts
 
-### Upgrade notes
+### Bug fixes
 
-- `--file` is no longer accepted. Scripts which start the solver have to pass
-  the model file without it. Range FEA 1.5.0 and newer start the solver this way
+- Prescribed temperatures, electric and velocity potentials and particle concentrations
+  could be replaced by initial or environment values on nodes shared with an entity
+  without the condition
 
 ### Submodules
 
 - range-base-lib @ v1.3.0
+- range-element-lib @ v1.0.0
+- range-model-lib @ v1.4.0
+- range-solver-lib @ v1.3.0
 
 ---
 
