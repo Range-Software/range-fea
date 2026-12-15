@@ -10,6 +10,8 @@ Generate volume (tetrahedral) mesh.
 1. Model contains enclosed (watertight) surface.
 2. Surface elements do not intersect each other.
 
+A surface with many sliver elements leads to many small and badly shaped volume elements, and the generation may take very long or fail. If more than 1 % of the elements are slivers, a warning is shown before the mesh is generated, with an option to open **Remesh surface** first. Generate the volume mesh again once remeshing has finished.
+
 
 To generate multiple volume meshes to represent composite material model a separation surface must be included.
 

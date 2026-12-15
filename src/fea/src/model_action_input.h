@@ -3,6 +3,7 @@
 
 #include <rml_element.h>
 #include <rml_surface_reconstructor.h>
+#include <rml_surface_remesher.h>
 
 #include "geometry_transform_input.h"
 #include "pick_list.h"
@@ -42,6 +43,7 @@ typedef enum _ModelActionType
     MODEL_ACTION_SYNC_SURFACE_NORMALS,
     MODEL_ACTION_COARSEN_SURFACE,
     MODEL_ACTION_RECONSTRUCT_SURFACE,
+    MODEL_ACTION_REMESH_SURFACE,
     MODEL_ACTION_TETRAHEDRALIZE_SURFACE,
     MODEL_ACTION_CONSOLIDATE,
     MODEL_ACTION_GEOMETRY_TRANSFORM,
@@ -85,6 +87,8 @@ class ModelActionInput
         double elementArea;
         //! Surface reconstruction options.
         RSurfaceReconstructor::Options reconstructOptions;
+        //! Surface remeshing options.
+        RSurfaceRemesher::Options remeshOptions;
         //! Tomerance.
         double tolerance;
         //! Geometry transform input.
@@ -155,6 +159,9 @@ class ModelActionInput
 
         //! Return surface reconstruction options.
         const RSurfaceReconstructor::Options &getReconstructOptions() const;
+
+        //! Return surface remeshing options.
+        const RSurfaceRemesher::Options &getRemeshOptions() const;
 
         //! Return tolerance.
         double getTolerance() const;
@@ -260,6 +267,9 @@ class ModelActionInput
 
         //! Set reconstruct surface.
         void setReconstructSurface(const QList<SessionEntityID> &entityIDs, const RSurfaceReconstructor::Options &options);
+
+        //! Set to remesh surface.
+        void setRemeshSurface(const QList<SessionEntityID> &entityIDs, const RSurfaceRemesher::Options &options);
 
         //! Set tetrahedralize surface.
         void setTetrahedralizeSurface(const QList<SessionEntityID> &entityIDs);

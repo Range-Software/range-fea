@@ -163,6 +163,10 @@ void ModelAction::executeAction(const ModelActionInput &modelActionInput)
                 Application::instance()->getSession()->storeCurentModelVersion(modelActionInput.getModelID(),tr("Reconstruct surface"));
                 this->reconstructSurface(modelActionInput);
                 break;
+            case MODEL_ACTION_REMESH_SURFACE:
+                Application::instance()->getSession()->storeCurentModelVersion(modelActionInput.getModelID(),tr("Remesh surface"));
+                this->remeshSurface(modelActionInput);
+                break;
             case MODEL_ACTION_TETRAHEDRALIZE_SURFACE:
                 Application::instance()->getSession()->storeCurentModelVersion(modelActionInput.getModelID(),tr("Tetrahedralize surface"));
                 this->tetrahedralizeSurface(modelActionInput);
@@ -797,10 +801,16 @@ void ModelAction::coarsenSurface(const ModelActionInput &modelActionInput)
         }
     }
 
+    uint nRemaining = 0;
     uint nDeleted = rModel.coarsenSurfaceElements(surfaceIDs,
                                                   modelActionInput.getEdgeLength(),
-                                                  modelActionInput.getElementArea());
+                                                  modelActionInput.getElementArea(),
+                                                  &nRemaining);
     RLogger::info("Number of deleted surface elements = %u.\n",nDeleted);
+    if (nRemaining > 0)
+    {
+        RLogger::warning("%u small elements were kept to preserve the surface.\n",nRemaining);
+    }
 
     RLogger::unindent();
 
@@ -854,8 +864,38 @@ void ModelAction::reconstructSurface(const ModelActionInput &modelActionInput)
     {
         RLogger::info("Elements kept unchanged to avoid self-intersections: %u\n",statistics.nFrozenTriangles);
     }
+    if (statistics.nUnsplitStrips > 0)
+    {
+        RLogger::warning("%u narrow elements of curved surfaces are longer than maximum edge length, because splitting them would create sliver elements. Use Remesh surface instead.\n",statistics.nUnsplitStrips);
+    }
 
     RLogger::unindent();
+
+    Application::instance()->getSession()->setModelChanged(modelActionInput.getModelID());
+}
+
+void ModelAction::remeshSurface(const ModelActionInput &modelActionInput)
+{
+    uint modelID = modelActionInput.getModelID();
+
+    Model &rModel = Application::instance()->getSession()->getModel(modelID);
+
+    std::vector<uint> surfaceIDs;
+    for (const SessionEntityID &entityID : modelActionInput.getEntityIDs())
+    {
+        if (entityID.getType() == R_ENTITY_GROUP_SURFACE)
+        {
+            surfaceIDs.push_back(entityID.getEid());
+        }
+    }
+
+    const RSurfaceRemesher::Statistics statistics = rModel.remeshSurfaces(surfaceIDs,modelActionInput.getRemeshOptions());
+
+    RLogger::info("Number of surface elements: %u -> %u\n",statistics.nInputTriangles,statistics.nOutputTriangles);
+    if (statistics.nFrozenTriangles > 0)
+    {
+        RLogger::warning("%u elements were kept unchanged to preserve the shape or to avoid self-intersections.\n",statistics.nFrozenTriangles);
+    }
 
     Application::instance()->getSession()->setModelChanged(modelActionInput.getModelID());
 }

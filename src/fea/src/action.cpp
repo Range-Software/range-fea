@@ -1,7 +1,9 @@
 #include <QString>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QLocale>
 #include <QMessageBox>
+#include <QPushButton>
 
 #include <rbl_error.h>
 #include <rbl_logger.h>
@@ -22,6 +24,7 @@
 #include "action.h"
 
 #include "application.h"
+#include "application_settings.h"
 #include "application_settings_dialog.h"
 #include "bool_difference_dialog.h"
 #include "bool_intersection_dialog.h"
@@ -32,6 +35,7 @@
 #include "new_model_dialog.h"
 #include "coarsen_surface_dialog.h"
 #include "reconstruct_surface_dialog.h"
+#include "remesh_surface_dialog.h"
 #include "cut_dialog.h"
 #include "iso_dialog.h"
 #include "find_sliver_elements_dialog.h"
@@ -157,6 +161,7 @@ QString Action::getName(Type type)
         case ACTION_GEOMETRY_SURFACE_CLOSE_HOLE:              return "geometry-surface_close_hole";
         case ACTION_GEOMETRY_SURFACE_COARSEN:                 return "geometry-surface_coarsen";
         case ACTION_GEOMETRY_SURFACE_RECONSTRUCT:             return "geometry-surface_reconstruct";
+        case ACTION_GEOMETRY_SURFACE_REMESH:                  return "geometry-surface_remesh";
         case ACTION_GEOMETRY_VOLUME_GENERATE_TETRAHEDRA:      return "geometry-volume_generate_tetrahedra";
         case ACTION_GEOMETRY_VECTOR_FIELD_CREATE:             return "geometry-vector_field_create";
         case ACTION_GEOMETRY_VECTOR_FIELD_EDIT:               return "geometry-vector_field_edit";
@@ -292,6 +297,7 @@ QList<RAction::Definition> Action::generateActionDefinitionList()
     Action::regDef(actionDef, ACTION_GROUP_GEOMETRY, ACTION_GEOMETRY_SURFACE_CLOSE_HOLE, tr("Close hole"), "", "", ":/icons/geometry/pixmaps/range-entity_surface_close_hole.svg",static_cast<PointerToMemberTrigger>(&Action::onGeometrySurfaceCloseHole));
     Action::regDef(actionDef, ACTION_GROUP_GEOMETRY, ACTION_GEOMETRY_SURFACE_COARSEN, tr("Coarsen surface"), "", "", ":/icons/geometry/pixmaps/range-entity_surface_coarsen.svg",static_cast<PointerToMemberTrigger>(&Action::onGeometrySurfaceCoarsen));
     Action::regDef(actionDef, ACTION_GROUP_GEOMETRY, ACTION_GEOMETRY_SURFACE_RECONSTRUCT, tr("Reconstruct surface"), "", "", ":/icons/geometry/pixmaps/range-entity_surface_reconstruct.svg",static_cast<PointerToMemberTrigger>(&Action::onGeometrySurfaceReconstruct));
+    Action::regDef(actionDef, ACTION_GROUP_GEOMETRY, ACTION_GEOMETRY_SURFACE_REMESH, tr("Remesh surface"), "", "", ":/icons/geometry/pixmaps/range-entity_surface_remesh.svg",static_cast<PointerToMemberTrigger>(&Action::onGeometrySurfaceRemesh));
     Action::regDef(actionDef, ACTION_GROUP_GEOMETRY, ACTION_GEOMETRY_VOLUME_GENERATE_TETRAHEDRA, tr("Generate tetrahedral mesh"), "", "Ctrl+G", ":/icons/geometry/pixmaps/range-generate_volume_mesh.svg",static_cast<PointerToMemberTrigger>(&Action::onGeometryGenerateTetrahedra));
     Action::regDef(actionDef, ACTION_GROUP_GEOMETRY, ACTION_GEOMETRY_VECTOR_FIELD_CREATE, tr("Create vector field"), "", "", ":/icons/geometry/pixmaps/range-entity_vector_field_create.svg",static_cast<PointerToMemberTrigger>(&Action::onGeometryVectorFieldCreate));
     Action::regDef(actionDef, ACTION_GROUP_GEOMETRY, ACTION_GEOMETRY_VECTOR_FIELD_EDIT, tr("Edit vector field"), "", "", ":/icons/geometry/pixmaps/range-entity_vector_field_edit.svg",static_cast<PointerToMemberTrigger>(&Action::onGeometryVectorFieldEdit));
@@ -1660,6 +1666,34 @@ void Action::onGeometrySurfaceReconstruct()
     R_LOG_TRACE_OUT;
 }
 
+void Action::onGeometrySurfaceRemesh()
+{
+    R_LOG_TRACE_IN;
+    QList<SessionEntityID> selectedEntityIDs = Application::instance()->getSession()->getSelectedEntityIDs();
+    QList<uint> selectedModelIDs = Application::instance()->getSession()->getSelectedModelIDs();
+
+    for (int i=0;i<selectedModelIDs.size();i++)
+    {
+        QList<SessionEntityID> entityIDs;
+
+        for (int j=0;j<selectedEntityIDs.size();j++)
+        {
+            if (selectedEntityIDs.at(j).getMid() == selectedModelIDs.at(i) && selectedEntityIDs.at(j).getType() == R_ENTITY_GROUP_SURFACE)
+            {
+                entityIDs.push_back(selectedEntityIDs.at(j));
+            }
+        }
+        if (entityIDs.isEmpty())
+        {
+            continue;
+        }
+
+        RemeshSurfaceDialog remeshSurfaceDialog(selectedModelIDs[i],entityIDs,Application::instance()->getMainWindow());
+        remeshSurfaceDialog.exec();
+    }
+    R_LOG_TRACE_OUT;
+}
+
 void Action::onGeometryVectorFieldCreate()
 {
     R_LOG_TRACE_IN;
@@ -1825,6 +1859,54 @@ void Action::onGeometryEntityRemove()
     R_LOG_TRACE_OUT;
 }
 
+bool Action::checkSliverElements(uint modelID)
+{
+    // Share of sliver elements above which the user is warned.
+    const double maxSliverRatio = 0.01;
+
+    const Model &rModel = Application::instance()->getSession()->getModel(modelID);
+    if (rModel.getNSurfaces() == 0 || rModel.getNVolumes() > 0)
+    {
+        return true;
+    }
+
+    const double sliverAngle = Application::instance()->getApplicationSettings()->getSliverAngle();
+    const std::vector<double> minAngles = rModel.findElementMinAngles();
+    const uint nSlivers = Model::countSliverElements(minAngles,R_DEG_TO_RAD(sliverAngle));
+    if (double(nSlivers) <= maxSliverRatio * double(minAngles.size()))
+    {
+        return true;
+    }
+
+    QLocale locale;
+    QMessageBox msgBox(Application::instance()->getMainWindow());
+    msgBox.setIcon(QMessageBox::Warning);
+    msgBox.setWindowTitle(tr("Generate tetrahedral mesh"));
+    msgBox.setText(tr("%1 of %2 elements of model %3 are slivers (smallest angle below %4).")
+                   .arg(locale.toString(nSlivers),locale.toString(qulonglong(minAngles.size())),rModel.getName(),locale.toString(sliverAngle) + " °"));
+    msgBox.setInformativeText(tr("Volume mesh may contain many small and badly shaped elements, or its generation may take very long or fail. "
+                                 "It is recommended to remesh the surface first."));
+    QPushButton *remeshButton = msgBox.addButton(tr("Remesh surface"),QMessageBox::ActionRole);
+    QPushButton *continueButton = msgBox.addButton(tr("Generate mesh anyway"),QMessageBox::AcceptRole);
+    msgBox.addButton(QMessageBox::Cancel);
+    msgBox.setDefaultButton(remeshButton);
+    msgBox.exec();
+
+    if (msgBox.clickedButton() == remeshButton)
+    {
+        QList<SessionEntityID> entityIDs;
+        for (uint i=0;i<rModel.getNSurfaces();i++)
+        {
+            entityIDs.push_back(SessionEntityID(modelID,R_ENTITY_GROUP_SURFACE,i));
+        }
+        // Remeshing runs in background, volume mesh can be generated once it has finished.
+        RemeshSurfaceDialog remeshSurfaceDialog(modelID,entityIDs,Application::instance()->getMainWindow());
+        remeshSurfaceDialog.exec();
+        return false;
+    }
+    return (msgBox.clickedButton() == continueButton);
+}
+
 void Action::onGeometryGenerateTetrahedra()
 {
     R_LOG_TRACE_IN;
@@ -1832,6 +1914,10 @@ void Action::onGeometryGenerateTetrahedra()
 
     for (int i=0;i<modelIDs.size();i++)
     {
+        if (!Action::checkSliverElements(modelIDs[i]))
+        {
+            continue;
+        }
         MeshGeneratorDialog meshGeneratorDialog(modelIDs[i],Application::instance()->getMainWindow());
         meshGeneratorDialog.exec();
     }

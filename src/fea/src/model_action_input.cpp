@@ -21,6 +21,7 @@ void ModelActionInput::_init(const ModelActionInput *pModelActionInput)
         this->edgeLength = pModelActionInput->edgeLength;
         this->elementArea = pModelActionInput->elementArea;
         this->reconstructOptions = pModelActionInput->reconstructOptions;
+        this->remeshOptions = pModelActionInput->remeshOptions;
         this->tolerance = pModelActionInput->tolerance;
         this->geometryTransformInput = pModelActionInput->geometryTransformInput;
         this->variableType = pModelActionInput->variableType;
@@ -136,6 +137,11 @@ double ModelActionInput::getElementArea() const
 const RSurfaceReconstructor::Options &ModelActionInput::getReconstructOptions() const
 {
     return this->reconstructOptions;
+}
+
+const RSurfaceRemesher::Options &ModelActionInput::getRemeshOptions() const
+{
+    return this->remeshOptions;
 }
 
 double ModelActionInput::getTolerance() const
@@ -342,6 +348,13 @@ void ModelActionInput::setReconstructSurface(const QList<SessionEntityID> &entit
     this->type = MODEL_ACTION_RECONSTRUCT_SURFACE;
     this->entityIDs = entityIDs;
     this->reconstructOptions = options;
+}
+
+void ModelActionInput::setRemeshSurface(const QList<SessionEntityID> &entityIDs, const RSurfaceRemesher::Options &options)
+{
+    this->type = MODEL_ACTION_REMESH_SURFACE;
+    this->entityIDs = entityIDs;
+    this->remeshOptions = options;
 }
 
 void ModelActionInput::setTetrahedralizeSurface(const QList<SessionEntityID> &entityIDs)

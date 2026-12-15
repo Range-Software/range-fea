@@ -1051,9 +1051,9 @@ void Model::transformAllGeometry(const GeometryTransformInput &geometryTransform
     this->consolidate(cacheMask);
 }
 
-uint Model::coarsenSurfaceElements(const std::vector<uint> surfaceIDs, double edgeLength, double elementArea)
+uint Model::coarsenSurfaceElements(const std::vector<uint> &surfaceIDs, double edgeLength, double elementArea, uint *nRemaining)
 {
-    uint nDeleted = this->RModel::coarsenSurfaceElements(surfaceIDs,edgeLength,elementArea);
+    uint nDeleted = this->RModel::coarsenSurfaceElements(surfaceIDs,edgeLength,elementArea,nRemaining);
 
     if (nDeleted > 0)
     {
@@ -1067,6 +1067,16 @@ uint Model::coarsenSurfaceElements(const std::vector<uint> surfaceIDs, double ed
 RSurfaceReconstructor::Statistics Model::reconstructSurfaces(const std::vector<uint> &surfaceIDs, const RSurfaceReconstructor::Options &options)
 {
     RSurfaceReconstructor::Statistics statistics = this->RModel::reconstructSurfaces(surfaceIDs,options);
+
+    this->invalidateConsolidationCache();
+    this->consolidate(Model::ConsolidateActionAll);
+
+    return statistics;
+}
+
+RSurfaceRemesher::Statistics Model::remeshSurfaces(const std::vector<uint> &surfaceIDs, const RSurfaceRemesher::Options &options)
+{
+    RSurfaceRemesher::Statistics statistics = this->RModel::remeshSurfaces(surfaceIDs,options);
 
     this->invalidateConsolidationCache();
     this->consolidate(Model::ConsolidateActionAll);
@@ -1215,19 +1225,25 @@ uint Model::removeDuplicateElements()
 
 uint Model::fixSliverElements(double minAngle)
 {
-    uint nAffected = this->RModel::fixSliverElements(minAngle);
-    if (nAffected == 0)
+    uint nRemaining = 0;
+    uint nAffected = this->RModel::fixSliverElements(minAngle,0.0,&nRemaining);
+    if (nAffected == 0 && nRemaining == 0)
     {
         RLogger::info("No sliver elements were found.\n");
     }
     else
     {
-        RLogger::info("Total number of sliver elements that were affected = %d.\n", nAffected);
+        RLogger::info("Total number of sliver elements that were fixed = %u.\n", nAffected);
 
         RMeshInput tmpInput = this->getMeshInput();
         this->invalidateConsolidationCache();
         this->consolidate(Model::ConsolidateActionAll);
         this->setMeshInput(tmpInput);
+    }
+
+    if (nRemaining > 0)
+    {
+        RLogger::warning("%u sliver elements could not be fixed without changing the shape. Use Remesh surface to remove them.\n",nRemaining);
     }
 
     return nAffected;

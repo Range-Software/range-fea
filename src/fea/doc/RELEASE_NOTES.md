@@ -2,6 +2,19 @@
 
 ### Improvements
 
+- **New Remesh surface action** replaces elements of selected surfaces with well
+  shaped ones, small in curved areas and large in flat ones. It removes the long
+  narrow elements on cylinders and fillets of imported models, which *Reconstruct
+  surface* has to keep. The new surface stays within the given *Maximum deviation*
+  of the original one; sharp edges, borders of surfaces and shared nodes are preserved
+- **Warning about sliver elements before generating a volume mesh**. If more than
+  1 % of surface elements are slivers, *Generate tetrahedral mesh* offers to remesh
+  the surface first
+- **Fix sliver elements and Coarsen surface no longer damage the surface**. Edges
+  are collapsed only if the surface stays closed, does not fold and keeps its shape
+  within a limit. Elements which have to be kept are reported in the application output
+- **Reconstruct surface does not split narrow curved elements** to even more slivers
+  when *Maximum edge length* is set. Their number is reported in the application output
 - **Result-driven mesh refinement follows spatial gradients**, including vector
   direction changes. Constant and negligible-gradient regions use the largest
   requested mesh size; global volume and element-quality limits still apply
@@ -93,6 +106,8 @@
 
 ### Bug fixes
 
+- *Fix sliver elements* no longer leaves line elements in place of removed surface
+  elements
 - Warnings in the application output were hard to read in the dark color scheme
   (dark red text). They are now shown as black text on an amber background, which
   is readable in both light and dark color schemes. The *Application output* and

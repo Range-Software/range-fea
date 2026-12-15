@@ -101,6 +101,7 @@ class Action : public RAction
             ACTION_GEOMETRY_SURFACE_CLOSE_HOLE,
             ACTION_GEOMETRY_SURFACE_COARSEN,
             ACTION_GEOMETRY_SURFACE_RECONSTRUCT,
+            ACTION_GEOMETRY_SURFACE_REMESH,
             ACTION_GEOMETRY_VOLUME_GENERATE_TETRAHEDRA,
             ACTION_GEOMETRY_VECTOR_FIELD_CREATE,
             ACTION_GEOMETRY_VECTOR_FIELD_EDIT,
@@ -202,6 +203,10 @@ class Action : public RAction
 
         //! Open given folder in the platform file browser.
         static void openFolder(const QString &dirPath);
+
+        //! Warn about sliver elements in surfaces before generating volume mesh and offer surface remeshing.
+        //! Return true if volume mesh should be generated.
+        static bool checkSliverElements(uint modelID);
 
     public slots:
 
@@ -363,6 +368,9 @@ class Action : public RAction
 
         //! Reconstruct surface.
         void onGeometrySurfaceReconstruct();
+
+        //! Remesh surface.
+        void onGeometrySurfaceRemesh();
 
         //! Create vector field.
         void onGeometryVectorFieldCreate();

@@ -222,10 +222,13 @@ class Model : public RModel
         void transformGeometry(const GeometryTransformInput &geometryTransformInput, const QList<SessionEntityID> &entityIDs);
 
         //! Coarsen surface elements.
-        uint coarsenSurfaceElements(const std::vector<uint> surfaceIDs, double edgeLength, double elementArea);
+        uint coarsenSurfaceElements(const std::vector<uint> &surfaceIDs, double edgeLength, double elementArea, uint *nRemaining = nullptr);
 
         //! Reconstruct (retriangulate) surfaces.
         RSurfaceReconstructor::Statistics reconstructSurfaces(const std::vector<uint> &surfaceIDs, const RSurfaceReconstructor::Options &options);
+
+        //! Remesh surfaces.
+        RSurfaceRemesher::Statistics remeshSurfaces(const std::vector<uint> &surfaceIDs, const RSurfaceRemesher::Options &options);
 
         //! Tetrahedralize surface.
         uint tetrahedralizeSurface(const std::vector<uint> surfaceIDs);

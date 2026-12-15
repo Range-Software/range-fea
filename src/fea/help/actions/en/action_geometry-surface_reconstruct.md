@@ -9,7 +9,7 @@ Existing nodes are never moved, new nodes are created only by the quality mesh o
 * **Minimum edge length** - edges shorter than this value are collapsed. Features smaller than this value may be removed.
 * **Sliver angle** - elements with the smallest angle below this value are considered slivers.
 * **Delaunay triangulation** - finish with Delaunay triangulation of the surface: edges whose opposite angles sum to more than 180 degrees are flipped, provided the shape is preserved within the distance tolerance.
-* **Quality mesh (insert nodes)** - insert new nodes (Delaunay refinement) so that elements have the smallest angle of at least the **Quality angle** and edges are not longer than the **Maximum edge length** (zero means no limit). New nodes are placed on the existing surface and on straight feature edges, so the shape is preserved. Edges shared with unselected entities are not split. Curved surfaces made of individually tilted facets can be improved only partially.
+* **Quality mesh (insert nodes)** - insert new nodes (Delaunay refinement) so that elements have the smallest angle of at least the **Quality angle** and edges are not longer than the **Maximum edge length** (zero means no limit). New nodes are placed on the existing surface and on straight feature edges, so the shape is preserved. Edges shared with unselected entities are not split. Curved surfaces made of individually tilted facets can be improved only partially: narrow facets longer than the maximum edge length are not split, because their pieces would be slivers. Use **Remesh surface** for them.
 
 Default tolerances are relative to the size of the selected surfaces. Larger tolerances result in more simplified surfaces.
 

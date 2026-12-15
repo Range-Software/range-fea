@@ -129,6 +129,9 @@ class ModelAction : public RJob
         //! Reconstruct surface.
         void reconstructSurface(const ModelActionInput &modelActionInput);
 
+        //! Remesh surface.
+        void remeshSurface(const ModelActionInput &modelActionInput);
+
         //! Tetrahedralize surface.
         void tetrahedralizeSurface(const ModelActionInput &modelActionInput);
 

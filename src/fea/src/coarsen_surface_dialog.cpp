@@ -49,9 +49,9 @@ CoarsenSurfaceDialog::CoarsenSurfaceDialog(uint modelID, const QList<SessionEnti
                       + "<ul style=\"margin-top:4px; margin-bottom:4px; -qt-list-indent:1;\">"
                       + "<li>" + tr("Elements with shortest edge shorter than edge length or with area smaller than element area are removed.") + "</li>"
                       + "<li>" + tr("An element is removed by merging the two nodes of its shortest edge.") + "</li>"
-                      + "<li>" + tr("This is repeated until no such element remains.") + "</li>"
+                      + "<li>" + tr("This is repeated until no such element can be removed.") + "</li>"
                       + "</ul>"
-                      + tr("Merging nodes moves them, so the shape of the surface may change.");
+                      + tr("The shape of the surface may change by a half of edge length. Elements are kept if removing them would damage the surface.");
     QLabel *messageLabel = new QLabel(message);
     messageLabel->setTextFormat(Qt::RichText);
     messageLabel->setWordWrap(true);

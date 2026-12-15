@@ -46,7 +46,7 @@ FixSliverElementsDialog::FixSliverElementsDialog(uint modelID, QWidget *parent)
     // Same angle as used to highlight sliver elements in the model.
     this->sliverAngleSpin->setValue(Application::instance()->getApplicationSettings()->getSliverAngle());
     this->sliverAngleSpin->setToolTip(tr("Elements with smallest angle below this value are considered slivers. "
-                                         "A sliver is fixed by merging the nodes of its shortest edge."));
+                                         "A sliver is fixed by flipping or collapsing its edges, if the shape is preserved."));
     toleranceLayout->addRow(tr("Sliver angle") + ":",this->sliverAngleSpin);
 
     this->sliverCountHint = new QLabel;
@@ -96,7 +96,7 @@ void FixSliverElementsDialog::updateHint()
     QString text = tr("Elements to be fixed: %1 of %2").arg(locale.toString(nSlivers),locale.toString(qulonglong(this->minAngles.size())));
     if (nSlivers > 0)
     {
-        text += "\n" + tr("Merging nodes also changes neighboring elements, so the final number of fixed elements may differ.");
+        text += "\n" + tr("Slivers which can not be fixed without changing the shape are kept. Use Remesh surface to remove them.");
     }
     if (!this->minAngles.empty())
     {
