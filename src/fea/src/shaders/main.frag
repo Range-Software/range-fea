@@ -22,7 +22,7 @@ const float highlightAmount = 0.2;
 // Glow added to a highlighted entity, strongest where its surface turns away from the viewer.
 const vec3  glowColor    = vec3(0.4, 0.75, 1.0);
 const float glowStrength = 0.8;
-// Glow of elements without a surface normal (lines, points).
+// Glow of elements which are not lit (lines, points) - their normal says nothing about how they face the viewer.
 const float glowFlat     = 0.25;
 
 uniform int   uNumLights;
@@ -93,7 +93,7 @@ void main()
         color = mix(color, vec3(1.0), highlightAmount);
         // Projection is orthographic, the viewer looks along the eye space z axis.
         float rim = glowFlat;
-        if (length(vNormal) > 1.0e-6)
+        if (uUseLighting && length(vNormal) > 1.0e-6)
         {
             rim = pow(1.0 - abs(normalize(vNormal).z), 2.0);
         }

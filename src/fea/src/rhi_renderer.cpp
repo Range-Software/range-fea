@@ -624,6 +624,12 @@ int RhiRenderer::recordUniformBlock(bool useTexture, bool useLighting, float poi
     QMatrix4x4 normalMatrix(modelView);
     normalMatrix.setColumn(3, QVector4D(0.0f, 0.0f, 0.0f, 1.0f));
     normalMatrix.setRow(3, QVector4D(0.0f, 0.0f, 0.0f, 1.0f));
+    if (!useLighting)
+    {
+        // Lines and points have no surface normal. With zero normal the shader gives highlighted ones
+        // a constant glow, otherwise their color would change when the model is rotated.
+        normalMatrix.fill(0.0f);
+    }
     writeMatrix(block.normalMatrix, normalMatrix);
 
     const double *plane = stateCache.getClipPlane();

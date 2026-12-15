@@ -106,6 +106,8 @@
 
 ### Bug fixes
 
+- Selected entities shown as wireframe changed their brightness when the model was
+  rotated. The highlight of lines and points no longer depends on the view direction
 - *Fix sliver elements* no longer leaves line elements in place of removed surface
   elements
 - Warnings in the application output were hard to read in the dark color scheme
