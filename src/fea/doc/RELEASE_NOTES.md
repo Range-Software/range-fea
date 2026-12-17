@@ -24,6 +24,8 @@
 - **Much faster work with large models** - neighbor search, intersection checks and
   transformations
 - **Start page, reorganized application settings** and **screenshot options**
+- **AI chat** - ask an AI agent about Range FEA, with answers based on the help of the
+  selected topic
 - **Control over data sent out** - a new *Privacy* page and a permission request before
   an AI service is used for the first time
 
@@ -90,6 +92,32 @@
 - Scaling, moving or rotating all entities of a model skips neighbor search,
   intersection checks, shared node splitting and merging of near nodes
 - The material library is loaded in the background, so it does not delay the start
+
+#### AI chat
+
+- New **AI chat** (*AI* menu, application tool bar, ribbon) answers questions about Range
+  FEA with an AI agent of your choice, set up in the new **AI settings manager**. AI
+  services are now offered in the application settings
+- The AI settings manager offers a **Model preset** list of well known models: Anthropic
+  Claude, OpenAI GPT, Google Gemini, Mistral, xAI Grok, DeepSeek and a local Ollama
+  server. A preset fills the API type, URL and model; the API key is entered by the user.
+  A new agent is named after the chosen model. Any other model can still be set up by
+  hand. The *Temperature* setting is shown only for chat completions APIs, the only
+  ones that use it
+- A **topic** has to be selected before asking. It decides which help documents are sent
+  to the agent with the questions, together with instructions for that topic:
+  - *Using Range FEA* - general help, help on actions, tutorials and 3D view controls
+  - *Problem setup* - help on problem types, conditions, materials and the solver, and
+    tutorials
+  - *Postprocessing* - help on results, cuts, isos, stream lines, scalar and vector
+    fields, monitoring points and reports, and tutorials
+  - *Theory* - the theory manual, all chapters or the selected one
+  - *Other* - the general help
+- Help documents are taken in the application language when available. Their number and
+  estimated size in tokens are shown below the topic. Changing the topic or chapter
+  starts a new conversation
+- Only the questions and the help documents are sent; models and results are not.
+  Anthropic agents cache the documents between questions of a conversation
 
 #### Application settings and privacy
 
@@ -171,12 +199,12 @@
 
 ### Submodules
 
-- range-ai-lib @ v1.2.0
+- range-ai-lib @ v1.3.0
 - range-base-lib @ v1.3.0
 - range-build-tools @ v1.2.0
 - range-cloud-lib @ v1.5.0
 - range-element-lib @ v1.0.0
-- range-gui-lib @ v1.4.1
+- range-gui-lib @ v1.4.2
 - range-model-lib @ v1.4.0
 - range-solver-lib @ v1.3.0
 

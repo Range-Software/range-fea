@@ -16,7 +16,8 @@
     Action::ACTION_GROUP_SOLVER      | \
     Action::ACTION_GROUP_REPORT      | \
     Action::ACTION_GROUP_APPLICATION | \
-    Action::ACTION_GROUP_CLOUD         \
+    Action::ACTION_GROUP_CLOUD       | \
+    Action::ACTION_GROUP_AI            \
     )
 
 class Action : public RAction
@@ -39,7 +40,8 @@ class Action : public RAction
             ACTION_GROUP_SOLVER      = 1 << 5,
             ACTION_GROUP_REPORT      = 1 << 6,
             ACTION_GROUP_APPLICATION = 1 << 7,
-            ACTION_GROUP_CLOUD       = 1 << 8
+            ACTION_GROUP_CLOUD       = 1 << 8,
+            ACTION_GROUP_AI          = 1 << 9
         };
 
         enum Type
@@ -157,6 +159,8 @@ class Action : public RAction
             ACTION_APPLICATION_QUIT,
             ACTION_CLOUD_SESSION_MANAGER,
             ACTION_CLOUD_FILE_MANAGER,
+            ACTION_AI_SETTINGS_MANAGER,
+            ACTION_AI_CHAT,
             ACTION_N_TYPES
         };
 
@@ -536,6 +540,12 @@ class Action : public RAction
 
         //! Cloud file manager.
         void onCloudFileManager();
+
+        //! AI settings manager.
+        void onAiSettingsManager();
+
+        //! Show or hide AI chat.
+        void onAiChat(bool checked);
 
 };
 

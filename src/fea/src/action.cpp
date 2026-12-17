@@ -11,6 +11,7 @@
 
 #include <rml_file_utils.h>
 
+#include <rgl_ai_agent_settings_manager_dialog.h>
 #include <rgl_application_settings_dialog.h>
 #include <rgl_cloud_file_manager_dialog.h>
 #include <rgl_cloud_session_dialog.h>
@@ -99,6 +100,8 @@ QString Action::getGroupName(GroupType groupType)
             return tr("Report");
         case ACTION_GROUP_APPLICATION:
             return tr("Application");
+        case ACTION_GROUP_AI:
+            return tr("AI");
         default:
             return QString();
     }
@@ -217,6 +220,8 @@ QString Action::getName(Type type)
         case ACTION_APPLICATION_QUIT:                         return "application-quit";
         case ACTION_CLOUD_SESSION_MANAGER:                    return "cloud-sessiion_manager";
         case ACTION_CLOUD_FILE_MANAGER:                       return "cloud-file_manager";
+        case ACTION_AI_SETTINGS_MANAGER:                      return "ai-settings_manager";
+        case ACTION_AI_CHAT:                                  return "ai-chat";
         default: return QString();
     }
 }
@@ -233,6 +238,7 @@ QList<Action::GroupType> Action::getGroupTypes(GroupTypeMask groupTypeMask)
     if (groupTypeMask & ACTION_GROUP_PROBLEM) groupTypes.append(ACTION_GROUP_PROBLEM);
     if (groupTypeMask & ACTION_GROUP_SOLVER) groupTypes.append(ACTION_GROUP_SOLVER);
     if (groupTypeMask & ACTION_GROUP_REPORT) groupTypes.append(ACTION_GROUP_REPORT);
+    if (groupTypeMask & ACTION_GROUP_AI) groupTypes.append(ACTION_GROUP_AI);
 
     return groupTypes;
 }
@@ -353,6 +359,8 @@ QList<RAction::Definition> Action::generateActionDefinitionList()
     Action::regDef(actionDef, ACTION_GROUP_APPLICATION, ACTION_APPLICATION_QUIT, tr("Quit"), "", "Q", ":/icons/application/pixmaps/range-quit.svg",static_cast<PointerToMemberTrigger>(&Action::onQuit), QAction::QuitRole);
     Action::regDef(actionDef, ACTION_GROUP_CLOUD, ACTION_CLOUD_SESSION_MANAGER, tr("Cloud session manager"), "", "", ":/icons/cloud/pixmaps/range-session_manager.svg", static_cast<PointerToMemberTrigger>(&Action::onCloudSessionManager));
     Action::regDef(actionDef, ACTION_GROUP_CLOUD, ACTION_CLOUD_FILE_MANAGER, tr("Cloud file manager"), "", "", ":/icons/cloud/pixmaps/range-file_manager.svg", static_cast<PointerToMemberTrigger>(&Action::onCloudFileManager));
+    Action::regDef(actionDef, ACTION_GROUP_AI, ACTION_AI_SETTINGS_MANAGER, tr("AI settings manager"), tr("Add, edit and remove AI agents used by the AI chat."), "", ":/icons/ai/pixmaps/range-ai_settings_manager.svg", static_cast<PointerToMemberTrigger>(&Action::onAiSettingsManager));
+    Action::regDef(actionDef, ACTION_GROUP_AI, ACTION_AI_CHAT, tr("AI chat"), tr("Show or hide the AI chat."), "", ":/icons/ai/pixmaps/range-ai_chat.svg", static_cast<PointerToMemberToggle>(&Action::onAiChat));
 
     return actionDef;
 }
@@ -2629,5 +2637,25 @@ void Action::onCloudFileManager()
                                                    false,
                                                    Application::instance()->getMainWindow());
     cloudFileManagerDialog.exec();
+    R_LOG_TRACE_OUT;
+}
+
+void Action::onAiSettingsManager()
+{
+    R_LOG_TRACE_IN;
+    RAiAgentSettingsManagerDialog aiAgentSettingsManagerDialog(Application::instance()->getAiAgentSettingsManager(),
+                                                               Application::instance()->getMainWindow());
+    aiAgentSettingsManagerDialog.exec();
+    R_LOG_TRACE_OUT;
+}
+
+void Action::onAiChat(bool checked)
+{
+    R_LOG_TRACE_IN;
+    MainWindow *mainWindow = qobject_cast<MainWindow*>(Application::instance()->getMainWindow());
+    if (mainWindow)
+    {
+        mainWindow->setAiChatVisible(checked);
+    }
     R_LOG_TRACE_OUT;
 }

@@ -24,6 +24,8 @@ Application::Application(int &argc, char **argv)
 
     this->applicationSettings = new ApplicationSettings(this);
     this->applicationSettings->setDirApplicationPath(this->applicationDirPath());
+    // AI chat is implemented, so AI settings are offered and AI agent settings are loaded and stored.
+    this->applicationSettings->setAiSupported(true);
 
     RJobSettings defaultJobSettings = RJob::getDefaultJobSettings();
     defaultJobSettings.registerEmitMutex(Application::instance()->getSession()->getMutex());

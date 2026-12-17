@@ -53,7 +53,7 @@ function arrow(x1, y1, x2, y2, s, h = 2.6) {
 }
 function arrow2(x1, y1, x2, y2, s, h = 2.4) { return arrow(x1, y1, x2, y2, s, h) + arrow(x2, y2, x1, y1, s, h); }
 
-function gear(cx, cy, ro, ri, rh, teeth, s, fill) {
+function gearPath(cx, cy, ro, ri, teeth) {
   let d = '';
   const n = teeth * 4;
   for (let i = 0; i < n; i++) {
@@ -61,8 +61,18 @@ function gear(cx, cy, ro, ri, rh, teeth, s, fill) {
     const r = (i % 4 === 0 || i % 4 === 1) ? ro : ri;
     d += (i ? 'L' : 'M') + f(cx + r * Math.cos(a)) + ' ' + f(cy + r * Math.sin(a));
   }
-  return P(d + 'Z', s, fill) + circ(cx, cy, rh, s, C.hole);
+  return d + 'Z';
 }
+function gear(cx, cy, ro, ri, rh, teeth, s, fill) { return P(gearPath(cx, cy, ro, ri, teeth), s, fill) + circ(cx, cy, rh, s, C.hole); }
+
+// Four-pointed AI sparkle centered at (cx,cy) with radius r (shared with the Range Family icon set).
+const sparkle = (cx, cy, r, s, fill) => {
+  const k = r * 0.22;
+  return P(`M${f(cx)} ${f(cy - r)}C${f(cx + k)} ${f(cy - k)} ${f(cx + k)} ${f(cy - k)} ${f(cx + r)} ${f(cy)}`
+    + `C${f(cx + k)} ${f(cy + k)} ${f(cx + k)} ${f(cy + k)} ${f(cx)} ${f(cy + r)}`
+    + `C${f(cx - k)} ${f(cy + k)} ${f(cx - k)} ${f(cy + k)} ${f(cx - r)} ${f(cy)}`
+    + `C${f(cx - k)} ${f(cy - k)} ${f(cx - k)} ${f(cy - k)} ${f(cx)} ${f(cy - r)}z`, s, fill);
+};
 
 // ---- Badges (bottom-right, white knock-out ring) ----
 const BX = 18, BY = 18;
@@ -79,6 +89,7 @@ const badges = {
   replace: () => badgeBase(C.amber) + P('M15.6 16.8h4.6l-1.2-1.2M20.4 19.2h-4.6l1.2 1.2', W, 'none', ' stroke-width="1.25"'),
   search: () => badgeBase(C.blue) + circ(17.4, 17.4, 1.8, W, 'none', ' stroke-width="1.25"') + P('M18.7 18.7l1.6 1.6', W),
   cloud: () => badgeBase(C.blue) + F('M16.2 20.2a1.45 1.45 0 0 1-.1-2.9 2 2 0 0 1 3.75-.6 1.75 1.75 0 0 1 .1 3.5z', W),
+  gear: () => badgeBase(C.ink) + F(gearPath(BX, BY, 3.6, 2.6, 6), W) + dot(BX, BY, 1.1, C.ink),
 };
 
 // ---- Base glyphs ----
@@ -102,6 +113,8 @@ const G = {
     + P('M7 6.25l3.25 11.5 3.5-11.5 3.25 11.5', C.blue, 'none', thin),
   triangle: () => P('M4 18.5L11 4.5l7 11z', C.blue, C.blueL) + node(4, 18.5) + node(11, 4.5) + node(18, 15.5),
   tray: () => P('M3.75 14.75v3.5a2 2 0 0 0 2 2h12.5a2 2 0 0 0 2-2v-3.5', C.ink),
+  bubble: () => P('M5.25 3.75h13.5a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5H11.5l-4.75 3.75v-3.75h-1.5a2.5 2.5 0 0 1-2.5-2.5v-8a2.5 2.5 0 0 1 2.5-2.5z', C.violet, C.violetL),
+  aiChat: () => G.bubble() + sparkle(12, 10.25, 4.25, C.violet, C.violet),
   cloud: () => P('M7 19a4.5 4.5 0 0 1-.55-8.97 6 6 0 0 1 11.55 1.02A4 4 0 0 1 17.5 19z', C.blue, C.blueL),
   circle: (cx, cy, r, s, fill) => circ(cx, cy, r, s, fill),
   power: s => P('M12 3.5v8', s) + P('M7.2 6.3a7.5 7.5 0 1 0 9.6 0', s),
@@ -298,6 +311,11 @@ I.upload_replace = withBadge(G.tray() + arrow(10.5, 14.5, 10.5, 3.5, C.blue), 'r
 I.upload_update = withBadge(G.tray() + arrow(10.5, 14.5, 10.5, 3.5, C.blue), 'update');
 I.file_manager = withBadge(G.folder(), 'cloud');
 I.session_manager = withBadge(G.session(), 'cloud');
+
+// AI
+I.ai_chat = G.aiChat();
+I.ai_settings_manager = withBadge(sparkle(10, 10, 7.25, C.violet, C.violetL) + sparkle(19, 4.75, 2.25, C.violet, C.violet), 'gear');
+
 I.generic_action = P('M13.25 2.75L5 13.5h6.25l-1.5 7.75L19 10.25h-6.25z', C.amber, C.amberL);
 
 // Geometry - draw

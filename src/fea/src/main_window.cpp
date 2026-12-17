@@ -19,6 +19,7 @@
 #include <rgl_split_tool_button.h>
 
 #include "action.h"
+#include "ai_chat_widget.h"
 #include "application.h"
 #include "bc_manager_tree.h"
 #include "bc_tree.h"
@@ -59,6 +60,8 @@ MainWindow::MainWindow(Session *session,
     , cloudSession{cloudSession}
     , applicationSettings{applicationSettings}
     , actionList{actionList}
+    , aiChatDock{nullptr}
+    , aiChatWidget{nullptr}
     , isFirstRun{true}
 {
     R_LOG_TRACE_IN;
@@ -153,6 +156,33 @@ MainWindow::MainWindow(Session *session,
     this->resultsTab = this->createResultsTab();
     this->solverDockTabWidget->addTab(this->resultsTab,tr("Results"));
 
+    // AI chat is created when it is shown for the first time.
+    this->aiChatDock = new QDockWidget(tr("AI chat"),this);
+    this->aiChatDock->setObjectName(QString::fromUtf8("aiChatDock"));
+    this->addDockWidget(Qt::RightDockWidgetArea, this->aiChatDock);
+    this->aiChatDock->hide();
+    QObject::connect(this->aiChatDock,&QDockWidget::visibilityChanged,this,[this](bool visible)
+    {
+        if (visible && !this->aiChatWidget)
+        {
+            this->aiChatWidget = new AiChatWidget(Application::instance()->getAiAgentSettingsManager(),this->applicationSettings);
+            this->aiChatDock->setWidget(this->aiChatWidget);
+            // Share the right side with the solver dock instead of being squeezed below it.
+            QDockWidget *solverDock = this->findCustomDockWidget(QString::fromUtf8("solverDock"));
+            if (solverDock && !this->aiChatDock->isFloating() && this->dockWidgetArea(this->aiChatDock) == this->dockWidgetArea(solverDock))
+            {
+                const int height = (solverDock->height() + this->aiChatDock->height()) / 2;
+                this->resizeDocks({solverDock,this->aiChatDock},{height,height},Qt::Vertical);
+            }
+        }
+    });
+    // AI chat action follows the dock closed by its button or restored with the window state.
+    RAction *aiChatAction = this->actionList->getAction(Action::ACTION_AI_CHAT);
+    QObject::connect(this->aiChatDock->toggleViewAction(),&QAction::toggled,aiChatAction,[this,aiChatAction]()
+    {
+        aiChatAction->setChecked(!this->aiChatDock->isHidden());
+    });
+
     if (this->isFirstRun || !this->restoreGeometry(this->applicationSettings->value("mainWindow/geometry").toByteArray()))
     {
         // First run of this version or no stored geometry: use 70 % of the screen and center the window.
@@ -192,6 +222,11 @@ MainWindow::MainWindow(Session *session,
         this->actionList->getAction(Action::ACTION_APPLICATION_RIBBON_COMPACT)->setChecked(ribbonCompact);
     }
     this->ribbonBar->setCompact(ribbonCompact);
+
+    {
+        const QSignalBlocker aiChatActionBlocker(this->actionList->getAction(Action::ACTION_AI_CHAT));
+        this->actionList->getAction(Action::ACTION_AI_CHAT)->setChecked(!this->aiChatDock->isHidden());
+    }
 
     this->ribbonBar->setCollapsed(this->applicationSettings->value("mainWindow/ribbonCollapsed",false).toBool());
     this->ribbonBar->setCurrentPage(this->applicationSettings->value("mainWindow/ribbonPage",0).toInt());
@@ -246,6 +281,31 @@ MainWindow::MainWindow(Session *session,
         });
     }
 
+    R_LOG_TRACE_OUT;
+}
+
+void MainWindow::setAiChatVisible(bool visible)
+{
+    R_LOG_TRACE_IN;
+    // Nothing to do if the action only follows the dock.
+    if (this->aiChatDock->isHidden() == visible)
+    {
+        if (visible)
+        {
+            this->aiChatDock->show();
+            this->aiChatDock->raise();
+        }
+        else if (!this->tabifiedDockWidgets(this->aiChatDock).isEmpty() && this->aiChatDock->visibleRegion().isEmpty())
+        {
+            // AI chat is shown, but behind another tab. Bring it to the front instead of hiding it.
+            this->aiChatDock->raise();
+            this->actionList->getAction(Action::ACTION_AI_CHAT)->setChecked(true);
+        }
+        else
+        {
+            this->aiChatDock->hide();
+        }
+    }
     R_LOG_TRACE_OUT;
 }
 
@@ -437,6 +497,17 @@ QMenu *MainWindow::createCloudMenu(QWidget *parent)
     return menuCloud;
 }
 
+QMenu *MainWindow::createAiMenu(QWidget *parent)
+{
+    R_LOG_TRACE_IN;
+    QMenu *menuAi = new QMenu(parent);
+    menuAi->setTitle(tr("AI"));
+    menuAi->addAction(this->actionList->getAction(Action::ACTION_AI_CHAT));
+    menuAi->addAction(this->actionList->getAction(Action::ACTION_AI_SETTINGS_MANAGER));
+    R_LOG_TRACE_OUT;
+    return menuAi;
+}
+
 QMenu *MainWindow::createHelpMenu(QWidget *parent)
 {
     R_LOG_TRACE_IN;
@@ -605,6 +676,7 @@ void MainWindow::createMenus()
     menuBar->addAction(menuReport->menuAction());
 
     menuBar->addAction(this->createCloudMenu(menuBar)->menuAction());
+    menuBar->addAction(this->createAiMenu(menuBar)->menuAction());
     menuBar->addAction(this->createHelpMenu(menuBar)->menuAction());
     R_LOG_TRACE_OUT;
 }
@@ -642,6 +714,7 @@ void MainWindow::createToolBars()
     applicationToolBar->addWidget(spacer);
 
     applicationToolBar->addAction(action(Action::ACTION_CLOUD_FILE_MANAGER));
+    applicationToolBar->addAction(action(Action::ACTION_AI_CHAT));
     applicationToolBar->addSeparator();
     applicationToolBar->addAction(action(Action::ACTION_APPLICATION_RIBBON_LAYOUT));
     applicationToolBar->addAction(action(Action::ACTION_APPLICATION_SETTINGS));
@@ -753,6 +826,7 @@ void MainWindow::createRibbon()
     this->ribbonBar->addLeadingAction(action(Action::ACTION_GEOMETRY_REDO));
 
     this->ribbonBar->addTrailingMenu(tr("Cloud"),action(Action::ACTION_CLOUD_FILE_MANAGER)->icon(),this->createCloudMenu(this->ribbonBar));
+    this->ribbonBar->addTrailingMenu(tr("AI"),action(Action::ACTION_AI_CHAT)->icon(),this->createAiMenu(this->ribbonBar));
     this->ribbonBar->addTrailingAction(action(Action::ACTION_APPLICATION_RIBBON_LAYOUT));
     this->ribbonBar->addTrailingAction(action(Action::ACTION_APPLICATION_RIBBON_COMPACT));
     this->ribbonBar->addTrailingAction(action(Action::ACTION_APPLICATION_SETTINGS));

@@ -14,6 +14,7 @@
 #include "central_tab_widget.h"
 
 class ActionList;
+class AiChatWidget;
 class ModelTree;
 class QMenuBar;
 class RCloudSessionManager;
@@ -74,6 +75,10 @@ class MainWindow : public QMainWindow
         ModelTree *modelManagerTree;
         //! Progress bar.
         RProgressBar* mainProgressBar;
+        //! AI chat dock.
+        QDockWidget *aiChatDock;
+        //! AI chat, created when it is shown for the first time.
+        AiChatWidget *aiChatWidget;
         //! First run flag.
         bool isFirstRun;
 
@@ -94,6 +99,9 @@ class MainWindow : public QMainWindow
 
         //! Switch between compact and regular ribbon and remember the choice.
         void setRibbonCompact(bool ribbonCompact);
+
+        //! Show or hide AI chat.
+        void setAiChatVisible(bool visible);
 
         //! Show transform geometry dock widget.
         void showTransformGeometryWidget();
@@ -134,6 +142,9 @@ class MainWindow : public QMainWindow
 
         //! Create file menu.
         QMenu *createFileMenu(QWidget *parent);
+
+        //! Create AI menu.
+        QMenu *createAiMenu(QWidget *parent);
 
         //! Create menu of special geometry tools.
         QMenu *createSpecialToolsMenu(QWidget *parent);
