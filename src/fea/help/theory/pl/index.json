@@ -36,6 +36,10 @@
         {
             "title": "9. Przepływ przez ośrodki porowate",
             "file":  "theory_potential.md"
+        },
+        {
+            "title": "10. Generator siatki Range",
+            "file":  "theory_range_mesh.md"
         }
     ]
 }

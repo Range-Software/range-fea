@@ -613,10 +613,10 @@ Alles Relevante befindet sich im Panel **Löser** (Registerkarten `Problem`,
 
 ### 2.1 Auswahl des Problems
 
-`Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`) öffnet den Dialog für den
-Aufgabenablauf des Problems. Fügen Sie eine Aufgabe hinzu und wählen Sie
-**Incompressible viscous flow** - „Steady-state and transient flow of newtonian
-fluids“ (stationäre und transiente Strömung newtonscher Fluide).
+`Problem` -> `Problem auswählen` (`Ctrl+P`) öffnet den Dialog zur
+Problemauswahl. Wählen Sie **Incompressible viscous flow** - „Steady-state and
+transient flow of newtonian fluids“ (stationäre und transiente Strömung
+newtonscher Fluide).
 
 Eine Strömungsaufgabe gehört in eine **Aufgabengruppe**, die die beiden Werte
 trägt, die die nichtlineare Iteration aus 1.6 steuern. Doppelklicken Sie auf
@@ -664,11 +664,11 @@ deaktiviert.
 
 Der Strömungs-Problemtyp hat kein eigenes Einstellungs-Gruppenfeld; das
 Gruppenfeld *Einstellungen der Schadstoffausbreitung* wird im Handbuch
-[Schadstoffausbreitung](theory_fluid_particle.md) beschrieben.
-Alles andere wird pro Entität auf den Registerkarten der Bedingungen zugewiesen,
-und die Anzahl der Iterationen - die hier wichtiger ist als irgendwo sonst in
-Range FEA - befindet sich im Dialog für den Aufgabenablauf des Problems und
-nicht auf dieser Registerkarte.
+[Schadstoffausbreitung](theory_fluid_particle.md) beschrieben. Alles andere wird
+pro Entität auf den Registerkarten der Bedingungen zugewiesen, und die Anzahl
+der Iterationen - die hier wichtiger ist als irgendwo sonst in Range FEA -
+befindet sich im Dialog **Problem auswählen** und nicht auf dieser
+Registerkarte.
 
 ### 2.3 Registerkarte Material
 
@@ -803,13 +803,11 @@ Flächenentitäten, damit ihnen Bedingungen zugewiesen werden können.
 
 ### Schritt 1 - Problem auswählen
 
-1. `Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`).
-2. Fügen Sie eine **Aufgabengruppe** hinzu und setzen Sie ihre **Anzahl
-   Iterationen** per Doppelklick auf den Wert auf `2000`.
-3. Lassen Sie ihre **Konvergenz** auf dem Standardwert `1e-5`.
-4. Fügen Sie innerhalb der Gruppe eine Aufgabe **Incompressible viscous flow**
-   hinzu.
-5. Bestätigen Sie mit `OK`.
+1. `Problem` -> `Problem auswählen` (`Ctrl+P`).
+2. Wählen Sie **Incompressible viscous flow**. **Maximale Iterationen** wird auf
+   `2000` gesetzt.
+3. Lassen Sie **Konvergenz** auf dem Standardwert `1e-5`.
+4. Bestätigen Sie mit `OK`.
 
 Die beiden Werte sind der eigentliche Sinn dieses Schritts. Der Lauf benötigt
 bis zu 2000 Durchläufe und hält an, sobald sich das Feld unter `1e-5`

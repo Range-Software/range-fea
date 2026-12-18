@@ -8,7 +8,7 @@
 
 Napríklad výsledková premenná **Temperature** obsahuje vektor teplôt pre každý uzol, kým **Displacement** obsahuje vektor vektorov posunu pre každý uzol.
 
-Všetky výsledkové premenné vybraného modelu sú uvedené v rozbaľovacej ponuke v hornej časti záložky **Výsledky** spolu so svojím druhom (**Scalar** alebo **Vector**).
+Všetky výsledkové premenné vybraného modelu sú uvedené v rozbaľovacej ponuke v hornej časti záložky **Výsledky** spolu so svojím druhom (**Skalár** alebo **Vektor**).
 
 ![Výsledkové premenné](image-Results_variables.png)
 

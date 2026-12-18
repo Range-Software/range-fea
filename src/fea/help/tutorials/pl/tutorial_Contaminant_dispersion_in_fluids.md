@@ -119,7 +119,7 @@ W symulacji przejściowej problemy są rozwiązywane raz na krok czasowy. **Inco
 
 1. Kliknij kafelek **Contaminant dispersion** (**Incompressible viscous flow** pozostaje wybrany i jest oznaczony jako **Wymagany**), a następnie kliknij **Dostosuj…**, aby wyświetlić kolejność zadań.
 2. Zaznacz **Incompressible viscous flow** i kliknij przycisk **>**. Przeniesie to zadanie do nowej, zagnieżdżonej grupy iteracji.
-3. Kliknij dwukrotnie wartość zewnętrznego **# of iterations:** i zmień ją z **2000** na **1**. Następnie zmień wewnętrzne (zagnieżdżone) **# of iterations:** z **1** na **10**.
+3. Kliknij dwukrotnie wartość zewnętrznego **Liczba iteracji:** i zmień ją z **2000** na **1**. Następnie zmień wewnętrzne (zagnieżdżone) **Liczba iteracji:** z **1** na **10**.
 
 ![CFD – Kolejność zadań](image-CFD-Problem_task_flow.png)
 
@@ -167,7 +167,7 @@ Między dwoma zadanymi chwilami czasu wartość jest interpolowana liniowo, a po
 
 W oknie **Uruchom solver** zaznacz **Uruchom solver ponownie / kontynuuj** i kliknij **OK**. Solver użyje wtedy obliczonego już przepływu ustalonego jako punktu wyjścia i będzie kontynuował symulację z krokami czasowymi.
 
-Ostrzeżenie **Contaminant dispersion: No implicit boundary condition assigned.** jest oczekiwane i można je zignorować.
+Ostrzeżenie **Contaminant dispersion: Nie przypisano żadnego niejawnego warunku brzegowego.** jest oczekiwane i można je zignorować.
 
 ![CFD – Restart solvera](image-CFD-Solver_restart.png)
 
@@ -178,7 +178,7 @@ Solver przejściowy działa w tle, więc wyniki można przeglądać jeszcze w tr
 ### 13.1 Stężenie zanieczyszczenia na przekroju
 
 1. W **drzewie modelu** rozwiń **Przekroje**, zaznacz pole wyboru **Cut 1**, aby był widoczny, i zaznacz go.
-2. Otwórz zakładkę **Wyniki** i z menu rozwijanego u góry wybierz **Particle concentration - Scalar**. Jeśli lista zawiera tylko **Velocity** i **Pressure**, nie wczytano jeszcze żadnego rekordu obliczeń przejściowych.
+2. Otwórz zakładkę **Wyniki** i z menu rozwijanego u góry wybierz **Particle concentration - Skalar**. Jeśli lista zawiera tylko **Velocity** i **Pressure**, nie wczytano jeszcze żadnego rekordu obliczeń przejściowych.
 3. W sekcji **Pokaż na wybranych encjach** zaznacz **Mapa kolorów**. Przekrój jest teraz pokolorowany według stężenia zanieczyszczenia.
 4. W sekcji **Zakres kolorów** ustaw **Maks.** na **1** i **Min.** na **0** (wpisz wartość i naciśnij _Enter_). Odpowiada to zakresowi stężenia na wlocie, więc te same kolory oznaczają to samo stężenie w każdym kroku czasowym.
 5. Zaznacz **Pokaż legendę**, aby wyświetlić skalę kolorów w **obszarze 3D modelu**.

@@ -359,9 +359,9 @@ v menu **Úloha** a v paneli **Model**.
 
 ### 2.1 Výber akustickej úlohy
 
-`Úloha` -> `Poradie krokov úloh` (`Ctrl+P`) otvorí dialóg poradia krokov úloh.
-Pridajte krok a vyberte **Akustika** (*Acoustics*) - "Upravená vlnová rovnica na
-riešenie akustických úloh".
+`Úloha` -> `Vybrať úlohu` (`Ctrl+P`) otvorí dialóg výberu úlohy. Vyberte
+**Akustika** (*Acoustics*) - "Upravená vlnová rovnica na riešenie akustických
+úloh".
 
 Akustika sa vzájomne vylučuje s úlohou **Vlna - všeobecná** (*Wave - general*) a
 s **Modálnou analýzou**. Možno ju kombinovať s inými fyzikami, pričom poradie
@@ -496,8 +496,8 @@ tutoriál *Kresliť kocku*.
 
 ### Krok 1 - výber úlohy
 
-1. `Úloha` -> `Poradie krokov úloh` (`Ctrl+P`).
-2. Pridajte krok a vyberte **Akustika**.
+1. `Úloha` -> `Vybrať úlohu` (`Ctrl+P`).
+2. Vyberte **Akustika**.
 3. Potvrďte tlačidlom `OK`.
 
 Záložka `Úloha` panela Riešič teraz zobrazuje skupiny *Riešič v čase* a
@@ -597,7 +597,7 @@ hladiny akustického tlaku pri každej frekvencii.
 
 ### Krok 1 - výber úlohy
 
-`Úloha` -> `Poradie krokov úloh` (`Ctrl+P`), pridajte krok, vyberte **Akustika**.
+`Úloha` -> `Vybrať úlohu` (`Ctrl+P`), vyberte **Akustika**.
 
 ### Krok 2 - priradenie materiálu
 

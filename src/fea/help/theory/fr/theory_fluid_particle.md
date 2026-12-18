@@ -322,11 +322,11 @@ menu **Problème** et le dock **Modèle**.
 
 ### 2.1 Choix du problème
 
-`Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`) ouvre la
-fenêtre d'enchaînement des tâches du problème. Placez une tâche **Contaminant
-dispersion** dans le même groupe de tâches qu'une tâche **Incompressible viscous
-flow** - la dispersion sur l'écoulement, l'association transitoire classique. Ce
-type de problème nécessite la présence de la tâche d'écoulement.
+`Problème` -> `Sélectionner le problème` (`Ctrl+P`) ouvre la fenêtre de
+sélection du problème. Sélectionnez **Contaminant dispersion**, ce qui
+sélectionne aussi **Incompressible viscous flow** - la dispersion sur
+l'écoulement, l'association transitoire classique. Les deux sont résolus dans un
+même groupe de tâches.
 
 Les valeurs du groupe de tâches - **Nb d'itérations** et **Convergence** -
 pilotent l'itération non linéaire de l'écoulement et sont décrites dans le
@@ -446,15 +446,15 @@ d'écoulement au lieu de transporter quoi que ce soit.
 
 ### Étape 2 - ajouter la tâche de dispersion
 
-1. `Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`).
-2. Conservez le groupe de tâches et la tâche **Incompressible viscous flow**.
-3. Ajoutez une tâche **Contaminant dispersion** dans le même groupe.
-4. Réduisez le **Nb d'itérations** du groupe à une valeur comme `20` - ce sont
-   désormais les itérations non linéaires *par pas de temps*, et non les
-   itérations d'une résolution stationnaire. Ne modifiez pas la valeur
-   **Convergence** ; la plupart des pas se stabiliseront avant le vingtième
-   passage et se termineront plus tôt, et ceux qui ne le font pas sont ceux qui
-   méritent les vingt passages.
+1. `Problème` -> `Sélectionner le problème` (`Ctrl+P`).
+2. Gardez **Incompressible viscous flow** sélectionné et sélectionnez
+   **Contaminant dispersion**.
+3. Réglez **Itérations maximales** sur une valeur comme `20` - ce sont désormais
+   les itérations non linéaires *par pas de temps*, et non les itérations d'une
+   résolution stationnaire. Ne modifiez pas la valeur **Convergence** ; la
+   plupart des pas se stabiliseront avant le vingtième passage et se termineront
+   plus tôt, et ceux qui ne le font pas sont ceux qui méritent les vingt
+   passages.
 
 *Contaminant dispersion* nécessite la présence de la tâche d'écoulement ; elle
 lit le champ de vitesse et ne le calcule jamais.

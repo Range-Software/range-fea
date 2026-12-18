@@ -208,7 +208,7 @@ void DrawInputWidget::onOkClicked()
     }
     message += "</ul>";
 
-    int response = RMessageBox::question(this,"Draw objects(s)?",message);
+    int response = RMessageBox::question(this,tr("Draw objects(s)?"),message);
     if (response == RMessageBox::No)
     {
         return;

@@ -373,10 +373,10 @@ Tutto ciò che riguarda l'acustica si trova nel pannello **Solutore** (schede
 
 ### 2.1 Selezione del problema acustico
 
-`Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`) apre la finestra del
-flusso dei task del problema. Aggiungi un task e scegli **Acoustics** -
-"Customized wave equation for solving acoustic problems" (equazione delle onde
-personalizzata per la risoluzione di problemi acustici).
+`Problema` -> `Seleziona problema` (`Ctrl+P`) apre la finestra di selezione del
+problema. Seleziona **Acoustics** - "Customized wave equation for solving
+acoustic problems" (equazione delle onde personalizzata per la risoluzione di
+problemi acustici).
 
 L'acustica è mutuamente esclusiva con **Wave - general** e con **Modal
 analysis**. Può essere combinata con altre fisiche, nel qual caso il flusso dei
@@ -523,8 +523,8 @@ passaggi.
 
 ### Passo 1 - selezionare il problema
 
-1. `Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`).
-2. Aggiungi un task e seleziona **Acoustics**.
+1. `Problema` -> `Seleziona problema` (`Ctrl+P`).
+2. Seleziona **Acoustics**.
 3. Conferma con `OK`.
 
 La scheda `Problema` del pannello Solutore mostra ora i riquadri *Solutore
@@ -624,8 +624,7 @@ anecoica e una mappa del livello di pressione sonora a ogni frequenza.
 
 ### Passo 1 - selezionare il problema
 
-`Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`), aggiungi un task e
-seleziona **Acoustics**.
+`Problema` -> `Seleziona problema` (`Ctrl+P`), seleziona **Acoustics**.
 
 ### Passo 2 - assegnare il materiale
 

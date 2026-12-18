@@ -80,7 +80,7 @@ Umgebungsbedingungen gelten für das gesamte Modell und werden nicht wie Randbed
 
 Das Modell muss gespeichert sein, bevor der Löser starten kann. Das Modell **Beam** wurde aus einer Datei geöffnet und wird daher automatisch dort gespeichert; ein Modell, das noch nie gespeichert wurde, zeigt zuerst den Dialog **Modell speichern**. Danach wird der Dialog **Löser starten** angezeigt.
 
-Der Dialog listet drei Warnungen auf: **Electro-statics: No implicit boundary condition assigned.**, **Heat transfer: No explicit boundary condition assigned.** und **Stress analysis: No implicit boundary condition assigned.** Sie sind für diese Einrichtung zu erwarten und können ignoriert werden. Klicken Sie auf **OK**, um den Löser zu starten.
+Der Dialog listet drei Warnungen auf: **Electro-statics: Keine implizite Randbedingung zugewiesen.**, **Heat transfer: Keine explizite Randbedingung zugewiesen.** und **Stress analysis: Keine implizite Randbedingung zugewiesen.** Sie sind für diese Einrichtung zu erwarten und können ignoriert werden. Klicken Sie auf **OK**, um den Löser zu starten.
 
 Der Löser läuft im Hintergrund, und seine Ausgabe wird in der Registerkarte **Prozessausgabe** angezeigt. Die Probleme werden nacheinander in der Reihenfolge des Aufgabenablaufs gelöst; die Berechnung ist beendet, wenn die Ausgabe mit **SOLVER - END** endet.
 
@@ -103,9 +103,9 @@ Ergebnisse werden in der Registerkarte **Ergebnisse** auf der im **Modellbaum** 
 ### 9.1. Temperatur und Verformung des Volumens
 
 1. Aktivieren Sie im **Modellbaum** **Volumen** (die Flächen bleiben deaktiviert) und wählen Sie dann **Volume 1** aus.
-2. Wählen Sie in der Registerkarte **Ergebnisse** im Dropdown-Menü **Temperature - Scalar**, aktivieren Sie **Farbkarte** und **Legende anzeigen**. Passt der angezeigte Bereich nicht zu den Ergebnissen, klicken Sie auf **Auf Daten zurücksetzen**.
-3. Wählen Sie im Dropdown-Menü **Displacement - Vector [3]**, aktivieren Sie **Verformte Form** und setzen Sie **Maßstab für Verformung und Pfeile** auf **20**, damit die Verformung sichtbar wird (die berechneten Verschiebungen betragen nur etwa 1,2 mm).
-4. Wählen Sie erneut **Temperature - Scalar**, damit die Legende die Temperatur zeigt.
+2. Wählen Sie in der Registerkarte **Ergebnisse** im Dropdown-Menü **Temperature - Skalar**, aktivieren Sie **Farbkarte** und **Legende anzeigen**. Passt der angezeigte Bereich nicht zu den Ergebnissen, klicken Sie auf **Auf Daten zurücksetzen**.
+3. Wählen Sie im Dropdown-Menü **Displacement - Vektor [3]**, aktivieren Sie **Verformte Form** und setzen Sie **Maßstab für Verformung und Pfeile** auf **20**, damit die Verformung sichtbar wird (die berechneten Verschiebungen betragen nur etwa 1,2 mm).
+4. Wählen Sie erneut **Temperature - Skalar**, damit die Legende die Temperatur zeigt.
 
 Die Temperatur reicht von etwa 468 K bis 558 K; der Balken ist in der Mitte seiner beiden äußeren Abschnitte am wärmsten und biegt sich nach oben, weil die festen Enden ihn sich nicht frei ausdehnen lassen.
 
@@ -114,7 +114,7 @@ Die Temperatur reicht von etwa 468 K bis 558 K; der Balken ist in der Mitte sein
 ### 9.2. Temperatur auf dem Vektorfeld
 
 1. Deaktivieren Sie im **Modellbaum** **Volumen**, aktivieren Sie **Vektorfelder** und wählen Sie **Electric field** aus.
-2. Wählen Sie in der Registerkarte **Ergebnisse** **Temperature - Scalar**, aktivieren Sie **Farbkarte** und **Legende anzeigen** (falls noch nicht aktiviert). Die Pfeile sind nun nach der Temperatur an ihrer Position eingefärbt.
+2. Wählen Sie in der Registerkarte **Ergebnisse** **Temperature - Skalar**, aktivieren Sie **Farbkarte** und **Legende anzeigen** (falls noch nicht aktiviert). Die Pfeile sind nun nach der Temperatur an ihrer Position eingefärbt.
 3. Aktivieren Sie in den **Anzeigeeigenschaften** unter dem Baum **Pfeilspitzen**, um die Richtung des elektrischen Feldes zu zeigen. Das elektrische Feld zeigt von der Mitte des Balkens (höheres Potential) zu beiden Enden.
 
 ![Temperatur auf dem Vektorfeld](image-Applied_temperature_on_vector_field.png)

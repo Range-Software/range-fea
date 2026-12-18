@@ -153,8 +153,8 @@ Wszystko, co istotne, znajduje się w panelu **Solver** (karty `Problem`,
 
 ### 2.1 Wybór problemu
 
-`Problem` -> `Przebieg zadań problemów` (`Ctrl+P`) otwiera okno przebiegu zadań
-problemu. Warto znać następujące kombinacje:
+`Problem` -> `Wybierz problem` (`Ctrl+P`) otwiera okno wyboru problemu. Warto
+znać następujące kombinacje:
 
 - *Incompressible viscous flow* i *Heat transfer in fluids* w jednej grupie:
   ogrzewany lub chłodzony przepływ. Nadaj grupie kilka iteracji, gdy przepływ

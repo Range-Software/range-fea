@@ -163,8 +163,8 @@ Alles Relevante befindet sich im Panel **Löser** (Registerkarten `Problem`,
 
 ### 2.1 Auswahl des Problems
 
-`Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`) öffnet den Dialog für den
-Aufgabenablauf des Problems. Wissenswerte Kombinationen:
+`Problem` -> `Problem auswählen` (`Ctrl+P`) öffnet den Dialog zur
+Problemauswahl. Wissenswerte Kombinationen:
 
 - *Incompressible viscous flow* und *Heat transfer in fluids* in einer Gruppe -
   eine beheizte oder gekühlte Strömung. Geben Sie der Gruppe mehrere

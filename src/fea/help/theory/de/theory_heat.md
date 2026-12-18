@@ -558,10 +558,9 @@ Alles Relevante befindet sich im Panel **Löser** (Registerkarten `Problem`,
 
 ### 2.1 Auswahl des Problems
 
-`Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`) öffnet den Dialog für den
-Aufgabenablauf des Problems. Fügen Sie eine Aufgabe hinzu und wählen Sie **Heat
-transfer** - „Steady-state and transient Heat-transfer“ (stationäre und
-transiente Wärmeübertragung).
+`Problem` -> `Problem auswählen` (`Ctrl+P`) öffnet den Dialog zur
+Problemauswahl. Wählen Sie **Heat transfer** - „Steady-state and transient
+Heat-transfer“ (stationäre und transiente Wärmeübertragung).
 
 Wärmeübertragung lässt sich frei mit jeder anderen Physik außer *Modal analysis*
 kombinieren. Wissenswerte Ketten sind:
@@ -571,9 +570,9 @@ kombinieren. Wissenswerte Ketten sind:
   Aufgabengruppe - Wärmeleitung plus Strahlung im Hohlraum;
 - *Electro-statics*, dann *Heat transfer* - Widerstandserwärmung.
 
-Um ein gekoppeltes Paar zu iterieren, fügen Sie eine Aufgabengruppe hinzu und
-setzen Sie ihre Anzahl von Iterationen; die Gruppe hält vorzeitig an, wenn jede
-darin enthaltene Aufgabe Konvergenz meldet.
+Um ein gekoppeltes Paar zu iterieren, verwenden Sie **Anpassen**, um es in eine
+Aufgabengruppe zu setzen, und legen Sie die Anzahl der Iterationen fest; die
+Gruppe hält vorzeitig an, wenn jede darin enthaltene Aufgabe Konvergenz meldet.
 
 ### 2.2 Registerkarte Problem
 
@@ -717,8 +716,8 @@ separate Flächenentitäten, damit ihnen Bedingungen zugewiesen werden können.
 
 ### Schritt 1 - Problem auswählen
 
-1. `Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`).
-2. Fügen Sie eine Aufgabe hinzu und wählen Sie **Heat transfer**.
+1. `Problem` -> `Problem auswählen` (`Ctrl+P`).
+2. Wählen Sie **Heat transfer**.
 3. Bestätigen Sie mit `OK`.
 
 ### Schritt 2 - Material zuweisen

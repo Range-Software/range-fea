@@ -189,7 +189,7 @@ void PickDetailsTree::populate()
         if (resultsValues.size() > 0)
         {
             QTreeWidgetItem *childItem = new QTreeWidgetItem(topItem);
-            childItem->setText(PICK_DETAILS_TREE_COLUMN_1,"Computed results");
+            childItem->setText(PICK_DETAILS_TREE_COLUMN_1,tr("Computed results"));
             childItem->setFirstColumnSpanned(true);
 
             QMultiMap<RVariableType, PickValue>::iterator iter;

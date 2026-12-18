@@ -40,7 +40,7 @@ void ReportGenerator::generateTitle()
     blockFormat.setAlignment(Qt::AlignCenter);
 
     cursor.insertBlock(blockFormat);
-    cursor.insertText("Analysis Report",ReportGenerator::getH1Format());
+    cursor.insertText(tr("Analysis Report"),ReportGenerator::getH1Format());
     cursor.insertBlock();
     cursor.insertText(rModel.getName(),ReportGenerator::getH2Format());
     cursor.insertBlock(blockFormat);

@@ -568,8 +568,7 @@ Vše podstatné se nachází v panelu **Řešič** (záložky `Úloha`,
 
 ### 2.1 Výběr úlohy
 
-`Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`) otevře dialog pořadí kroků úlohy.
-Přidejte krok a vyberte buď:
+`Úloha` -> `Vybrat úlohu` (`Ctrl+P`) otevře dialog výběru úlohy. Vyberte buď:
 
 - **Stress analysis** - „Stress and linear elasto-dynamics analysis including
   modal analysis“ (analýza napětí a lineární elastodynamiky včetně modální
@@ -755,8 +754,8 @@ samostatné povrchové entity, aby jim bylo možné přiřadit okrajové podmín
 
 ### Krok 1 - vyberte úlohu
 
-1. `Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`).
-2. Přidejte krok a vyberte **Stress analysis**.
+1. `Úloha` -> `Vybrat úlohu` (`Ctrl+P`).
+2. Vyberte **Stress analysis**.
 3. Potvrďte tlačítkem `OK`.
 
 ### Krok 2 - přiřaďte materiál
@@ -857,8 +856,7 @@ přidá člen tepelné roztažnosti.
 
 ### Krok 1 - vyberte úlohu
 
-`Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`), přidejte krok, vyberte
-**Modal analysis**.
+`Úloha` -> `Vybrat úlohu` (`Ctrl+P`), vyberte **Modal analysis**.
 
 Modální analýzu nelze kombinovat s jinými fyzikami, s jedinou výjimkou analýzy
 napětí umístěné před ní, která z ní udělá modální analýzu s předpětím.

@@ -41,7 +41,7 @@ LightPropertiesWidget::LightPropertiesWidget(const QString &title, const RGLLigh
     specularColorComboBox->setColor(glLight.getSpecular());
     lightLayout->addWidget(specularColorComboBox,2,1,1,1);
 
-    PositionWidget *positionWidget = new PositionWidget("Position",glLight.getPosition());
+    PositionWidget *positionWidget = new PositionWidget(tr("Position"),glLight.getPosition());
     positionWidget->hideButtons();
     positionWidget->hidePickButton();
     positionWidget->setXRange(-10.0,10.0);
@@ -49,7 +49,7 @@ LightPropertiesWidget::LightPropertiesWidget(const QString &title, const RGLLigh
     positionWidget->setZRange(0.0,10.0);
     lightLayout->addWidget(positionWidget,3,0,1,2);
 
-    DirectionWidget *directionWidget = new DirectionWidget("Direction",glLight.getDirection());
+    DirectionWidget *directionWidget = new DirectionWidget(tr("Direction"),glLight.getDirection());
     directionWidget->hideButtons();
     lightLayout->addWidget(directionWidget,4,0,1,2);
 

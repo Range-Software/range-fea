@@ -309,10 +309,10 @@ Wszystko, co istotne, znajduje się w panelu **Solver** (karty `Problem`,
 
 ### 2.1 Wybór problemu
 
-`Problem` -> `Przebieg zadań problemów` (`Ctrl+P`) otwiera okno przebiegu zadań
-problemu. Umieść zadanie **Contaminant dispersion** w tej samej grupie zadań co
-zadanie **Incompressible viscous flow** - dyspersja na przepływie, klasyczne
-połączenie przejściowe. Ten typ problemu wymaga obecności zadania przepływu.
+`Problem` -> `Wybierz problem` (`Ctrl+P`) otwiera okno wyboru problemu. Wybierz
+**Contaminant dispersion**, co zaznacza także **Incompressible viscous flow** -
+dyspersja na przepływie, klasyczne połączenie przejściowe. Oba są rozwiązywane w
+jednej grupie zadań.
 
 Wartości grupy zadań - **Liczba iteracji** i **Zbieżność** - sterują iteracją
 nieliniową przepływu i są opisane w podręczniku
@@ -429,10 +429,10 @@ przepływu, zamiast cokolwiek transportować.
 
 ### Krok 2 - dodaj zadanie dyspersji
 
-1. `Problem` -> `Przebieg zadań problemów` (`Ctrl+P`).
-2. Zachowaj grupę zadań i zadanie **Incompressible viscous flow**.
-3. Dodaj zadanie **Contaminant dispersion** w tej samej grupie.
-4. Zmniejsz **Liczbę iteracji** grupy do wartości około `20` - są to teraz
+1. `Problem` -> `Wybierz problem` (`Ctrl+P`).
+2. Pozostaw zaznaczone **Incompressible viscous flow** i wybierz **Contaminant
+   dispersion**.
+3. Ustaw **Maksymalna liczba iteracji** na wartość około `20` - są to teraz
    iteracje nieliniowe *na krok czasowy*, a nie iteracje rozwiązania ustalonego.
    Nie zmieniaj wartości **Zbieżność**; większość kroków ustabilizuje się przed
    dwudziestym przebiegiem i zakończy wcześniej, a te, które tego nie zrobią, są

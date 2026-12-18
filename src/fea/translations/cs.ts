@@ -915,6 +915,65 @@
         <translation>Nepodařilo se otevřít složku</translation>
     </message>
     <message>
+        <location filename="../src/action.cpp" line="420"/>
+        <location filename="../src/action.cpp" line="443"/>
+        <location filename="../src/action.cpp" line="465"/>
+        <source>Range session files</source>
+        <translation>Soubory relace Range</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="420"/>
+        <location filename="../src/action.cpp" line="443"/>
+        <location filename="../src/action.cpp" line="465"/>
+        <location filename="../src/action.cpp" line="514"/>
+        <location filename="../src/action.cpp" line="603"/>
+        <location filename="../src/action.cpp" line="624"/>
+        <location filename="../src/action.cpp" line="645"/>
+        <location filename="../src/action.cpp" line="666"/>
+        <location filename="../src/action.cpp" line="687"/>
+        <source>Any files</source>
+        <translation>Všechny soubory</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="508"/>
+        <source>All supported files</source>
+        <translation>Všechny podporované soubory</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="509"/>
+        <source>Range model files</source>
+        <translation>Soubory modelu Range</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="510"/>
+        <source>Old Range model mesh files</source>
+        <translation>Staré soubory sítě modelu Range</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="511"/>
+        <location filename="../src/action.cpp" line="624"/>
+        <source>RAW triangle files</source>
+        <translation>Soubory trojúhelníků RAW</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="512"/>
+        <location filename="../src/action.cpp" line="645"/>
+        <location filename="../src/action.cpp" line="666"/>
+        <source>STL triangle files</source>
+        <translation>Soubory trojúhelníků STL</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="513"/>
+        <location filename="../src/action.cpp" line="687"/>
+        <source>STEP files</source>
+        <translation>Soubory STEP</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="603"/>
+        <source>Range mesh files</source>
+        <translation>Soubory sítě Range</translation>
+    </message>
+    <message>
         <location filename="../src/action.cpp" line="1259"/>
         <source>At least two nodes of one model must be selected.</source>
         <translation>Musí být vybrány alespoň dva uzly jednoho modelu.</translation>
@@ -1292,6 +1351,16 @@
         <source>Name</source>
         <translation>Název</translation>
     </message>
+    <message>
+        <location filename="../src/bc_manager_tree.cpp" line="239"/>
+        <source>Following boundary condition(s) will be deselected</source>
+        <translation>Následující okrajové podmínky budou odznačeny</translation>
+    </message>
+    <message>
+        <location filename="../src/bc_manager_tree.cpp" line="264"/>
+        <source>Remove boundary condition(s)?</source>
+        <translation>Odstranit okrajové podmínky?</translation>
+    </message>
 </context>
 <context>
     <name>BCTree</name>
@@ -1626,6 +1695,11 @@
         <location filename="../src/color_combo_box.cpp" line="10"/>
         <source>Custom color ...</source>
         <translation>Vlastní barva ...</translation>
+    </message>
+    <message>
+        <location filename="../src/color_combo_box.cpp" line="100"/>
+        <source>Choose entity color</source>
+        <translation>Vyberte barvu entity</translation>
     </message>
 </context>
 <context>
@@ -2296,6 +2370,14 @@
     </message>
 </context>
 <context>
+    <name>DrawInputTree</name>
+    <message>
+        <location filename="../src/draw_input_tree.cpp" line="291"/>
+        <source>content (%1 lines)</source>
+        <translation>obsah (počet řádků: %1)</translation>
+    </message>
+</context>
+<context>
     <name>DrawInputWidget</name>
     <message>
         <location filename="../src/draw_input_widget.cpp" line="18"/>
@@ -2341,6 +2423,11 @@
         <location filename="../src/draw_input_widget.cpp" line="203"/>
         <source>Prepared objects will be added to following (selected) models</source>
         <translation>Připravené objekty budou přidány do následujících (vybraných) modelů</translation>
+    </message>
+    <message>
+        <location filename="../src/draw_input_widget.cpp" line="211"/>
+        <source>Draw objects(s)?</source>
+        <translation>Kreslit objekty?</translation>
     </message>
 </context>
 <context>
@@ -2638,6 +2725,11 @@
         <location filename="../src/gl_display_properties_dialog.cpp" line="149"/>
         <source>Gradient</source>
         <translation>Přechod</translation>
+    </message>
+    <message>
+        <location filename="../src/gl_display_properties_dialog.cpp" line="162"/>
+        <source>Light</source>
+        <translation>Světlo</translation>
     </message>
 </context>
 <context>
@@ -3013,6 +3105,16 @@
         <location filename="../src/light_properties_widget.cpp" line="36"/>
         <source>Specular</source>
         <translation>Zrcadlové</translation>
+    </message>
+    <message>
+        <location filename="../src/light_properties_widget.cpp" line="44"/>
+        <source>Position</source>
+        <translation>Poloha</translation>
+    </message>
+    <message>
+        <location filename="../src/light_properties_widget.cpp" line="52"/>
+        <source>Direction</source>
+        <translation>Směr</translation>
     </message>
 </context>
 <context>
@@ -3693,22 +3795,57 @@
         <translation>Některé materiály se nepodařilo načíst. Podrobnosti najdete v protokolu aplikace.</translation>
     </message>
     <message>
-        <location filename="../src/material_manager_tree.cpp" line="629"/>
+        <location filename="../src/material_manager_tree.cpp" line="545"/>
+        <source>Following materials are not present in your database</source>
+        <translation>Následující materiály nejsou ve vaší databázi</translation>
+    </message>
+    <message>
+        <location filename="../src/material_manager_tree.cpp" line="547"/>
+        <source>Do you want to add them to the material list?</source>
+        <translation>Chcete je přidat do seznamu materiálů?</translation>
+    </message>
+    <message>
+        <location filename="../src/material_manager_tree.cpp" line="548"/>
+        <source>Unknown materials</source>
+        <translation>Neznámé materiály</translation>
+    </message>
+    <message>
+        <location filename="../src/material_manager_tree.cpp" line="617"/>
+        <source>Model contains following materials which already exist in your database and have different properties</source>
+        <translation>Model obsahuje následující materiály, které již ve vaší databázi existují a mají odlišné vlastnosti</translation>
+    </message>
+    <message>
+        <location filename="../src/material_manager_tree.cpp" line="619"/>
+        <source>Do you want to add them to the material list with different names?</source>
+        <translation>Chcete je přidat do seznamu materiálů pod jinými názvy?</translation>
+    </message>
+    <message>
+        <location filename="../src/material_manager_tree.cpp" line="620"/>
+        <source>If not material from database will be applied.</source>
+        <translation>Pokud ne, použije se materiál z databáze.</translation>
+    </message>
+    <message>
+        <location filename="../src/material_manager_tree.cpp" line="621"/>
+        <source>Different materials</source>
+        <translation>Odlišné materiály</translation>
+    </message>
+    <message>
+        <location filename="../src/material_manager_tree.cpp" line="630"/>
         <source>Imported</source>
         <translation>Importovaný</translation>
     </message>
     <message>
-        <location filename="../src/material_manager_tree.cpp" line="845"/>
+        <location filename="../src/material_manager_tree.cpp" line="846"/>
         <source>New material</source>
         <translation>Nový materiál</translation>
     </message>
     <message>
-        <location filename="../src/material_manager_tree.cpp" line="868"/>
+        <location filename="../src/material_manager_tree.cpp" line="869"/>
         <source>Are you sure you want to delete selected material?</source>
         <translation>Opravdu smazat vybraný materiál?</translation>
     </message>
     <message>
-        <location filename="../src/material_manager_tree.cpp" line="871"/>
+        <location filename="../src/material_manager_tree.cpp" line="872"/>
         <source>Remove material</source>
         <translation>Odstranit materiál</translation>
     </message>
@@ -4398,6 +4535,26 @@
 <context>
     <name>ModelIO</name>
     <message>
+        <location filename="../src/model_io.cpp" line="54"/>
+        <source>Range model files</source>
+        <translation>Soubory modelu Range</translation>
+    </message>
+    <message>
+        <location filename="../src/model_io.cpp" line="54"/>
+        <source>Any files</source>
+        <translation>Všechny soubory</translation>
+    </message>
+    <message>
+        <location filename="../src/model_io.cpp" line="74"/>
+        <source>Save model as</source>
+        <translation>Uložit model jako</translation>
+    </message>
+    <message>
+        <location filename="../src/model_io.cpp" line="83"/>
+        <source>Save model</source>
+        <translation>Uložit model</translation>
+    </message>
+    <message>
         <location filename="../src/model_io.cpp" line="138"/>
         <source>Newer file format</source>
         <translation>Novější formát souboru</translation>
@@ -4415,6 +4572,38 @@
 </context>
 <context>
     <name>ModelRecordsSelector</name>
+    <message>
+        <location filename="../src/model_records_selector.cpp" line="46"/>
+        <source>First</source>
+        <translation>První</translation>
+    </message>
+    <message>
+        <location filename="../src/model_records_selector.cpp" line="49"/>
+        <source>Backward</source>
+        <translation>Zpět</translation>
+    </message>
+    <message>
+        <location filename="../src/model_records_selector.cpp" line="52"/>
+        <location filename="../src/model_records_selector.cpp" line="291"/>
+        <location filename="../src/model_records_selector.cpp" line="320"/>
+        <source>Play</source>
+        <translation>Přehrát</translation>
+    </message>
+    <message>
+        <location filename="../src/model_records_selector.cpp" line="57"/>
+        <source>Forward</source>
+        <translation>Vpřed</translation>
+    </message>
+    <message>
+        <location filename="../src/model_records_selector.cpp" line="60"/>
+        <source>Last</source>
+        <translation>Poslední</translation>
+    </message>
+    <message>
+        <location filename="../src/model_records_selector.cpp" line="71"/>
+        <source>Record</source>
+        <translation>Nahrávat</translation>
+    </message>
     <message>
         <location filename="../src/model_records_selector.cpp" line="83"/>
         <source>From</source>
@@ -4434,6 +4623,11 @@
         <location filename="../src/model_records_selector.cpp" line="91"/>
         <source>Last record to play / record</source>
         <translation>Poslední záznam k přehrání / nahrání</translation>
+    </message>
+    <message>
+        <location filename="../src/model_records_selector.cpp" line="284"/>
+        <source>Pause</source>
+        <translation>Pozastavit</translation>
     </message>
 </context>
 <context>
@@ -4667,11 +4861,69 @@
     </message>
 </context>
 <context>
+    <name>ModelTreeSimple</name>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="75"/>
+        <source>Model</source>
+        <translation>Model</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="149"/>
+        <source>Points</source>
+        <translation>Body</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="170"/>
+        <source>Lines</source>
+        <translation>Čáry</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="191"/>
+        <source>Surfaces</source>
+        <translation>Povrchy</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="212"/>
+        <source>Volumes</source>
+        <translation>Objemy</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="233"/>
+        <source>Cuts</source>
+        <translation>Řezy</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="254"/>
+        <source>ISOs</source>
+        <translation>ISO</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="275"/>
+        <source>Stream lines</source>
+        <translation>Proudnice</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="296"/>
+        <source>Scalar fields</source>
+        <translation>Skalární pole</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="317"/>
+        <source>Vector fields</source>
+        <translation>Vektorová pole</translation>
+    </message>
+</context>
+<context>
     <name>MonitoringPointGraphDialog</name>
     <message>
         <location filename="../src/monitoring_point_graph_dialog.cpp" line="30"/>
         <source>Monitoring point</source>
         <translation>Monitorovací bod</translation>
+    </message>
+    <message>
+        <location filename="../src/monitoring_point_graph_dialog.cpp" line="36"/>
+        <source>Source</source>
+        <translation>Zdroj</translation>
     </message>
     <message>
         <location filename="../src/monitoring_point_graph_dialog.cpp" line="55"/>
@@ -4861,6 +5113,11 @@
         <location filename="../src/pick_details_tree.cpp" line="172"/>
         <source>Interpolated node</source>
         <translation>Interpolovaný uzel</translation>
+    </message>
+    <message>
+        <location filename="../src/pick_details_tree.cpp" line="192"/>
+        <source>Computed results</source>
+        <translation>Vypočtené výsledky</translation>
     </message>
     <message>
         <location filename="../src/pick_details_tree.cpp" line="115"/>
@@ -5079,6 +5336,7 @@
     </message>
     <message>
         <location filename="../src/problem_task_tree.cpp" line="203"/>
+        <location filename="../src/problem_task_tree.cpp" line="506"/>
         <source># of iterations</source>
         <translation>počet iterací</translation>
     </message>
@@ -5148,6 +5406,11 @@
         <location filename="../src/solver_setup_checker.cpp" line="97"/>
         <source>should be solved after</source>
         <translation>by se mělo řešit po</translation>
+    </message>
+    <message>
+        <location filename="../src/solver_setup_checker.cpp" line="107"/>
+        <source>Empty model.</source>
+        <translation>Prázdný model.</translation>
     </message>
     <message>
         <location filename="../src/solver_setup_checker.cpp" line="113"/>
@@ -5861,6 +6124,11 @@
         <translation>Autor</translation>
     </message>
     <message>
+        <location filename="../src/report_generator.cpp" line="43"/>
+        <source>Analysis Report</source>
+        <translation>Zpráva o analýze</translation>
+    </message>
+    <message>
         <location filename="../src/report_generator.cpp" line="425"/>
         <source>Screenshot</source>
         <translation>Snímek obrazovky</translation>
@@ -6070,6 +6338,24 @@
     </message>
 </context>
 <context>
+    <name>ResultsVariableSelector</name>
+    <message>
+        <location filename="../src/results_variable_selector.cpp" line="41"/>
+        <source>Scalar</source>
+        <translation>Skalár</translation>
+    </message>
+    <message>
+        <location filename="../src/results_variable_selector.cpp" line="45"/>
+        <source>Vector</source>
+        <translation>Vektor</translation>
+    </message>
+    <message>
+        <location filename="../src/results_variable_selector.cpp" line="49"/>
+        <source>Unknown</source>
+        <translation>Neznámé</translation>
+    </message>
+</context>
+<context>
     <name>ResultsVariableTree</name>
     <message>
         <location filename="../src/results_variable_tree.cpp" line="278"/>
@@ -6227,6 +6513,16 @@ Průměrování snižuje špičkové hodnoty, porovnejte je s rozsahem prvků uv
         <location filename="../src/results_variable_tree.cpp" line="640"/>
         <source>Are you sure you want to remove selected variable?</source>
         <translation>Opravdu odstranit vybranou proměnnou?</translation>
+    </message>
+    <message>
+        <location filename="../src/results_variable_tree.cpp" line="866"/>
+        <source>Value</source>
+        <translation>Hodnota</translation>
+    </message>
+    <message>
+        <location filename="../src/results_variable_tree.cpp" line="867"/>
+        <source>Population</source>
+        <translation>Četnost</translation>
     </message>
 </context>
 <context>
@@ -6430,6 +6726,11 @@ Průměrování snižuje špičkové hodnoty, porovnejte je s rozsahem prvků uv
         <location filename="../src/stream_line_dialog.cpp" line="91"/>
         <source>Modify stream line</source>
         <translation>Upravit proudnici</translation>
+    </message>
+    <message>
+        <location filename="../src/stream_line_dialog.cpp" line="137"/>
+        <source>Stream line position</source>
+        <translation>Poloha proudnice</translation>
     </message>
     <message>
         <location filename="../src/stream_line_dialog.cpp" line="147"/>
@@ -6675,6 +6976,16 @@ Není-li zaškrtnuto, zadní strana se zobrazuje jinou barvou.</translation>
 <context>
     <name>ValueTable</name>
     <message>
+        <location filename="../src/value_table.cpp" line="38"/>
+        <source>Key</source>
+        <translation>Klíč</translation>
+    </message>
+    <message>
+        <location filename="../src/value_table.cpp" line="39"/>
+        <source>Value</source>
+        <translation>Hodnota</translation>
+    </message>
+    <message>
         <location filename="../src/value_table.cpp" line="48"/>
         <source>Insert</source>
         <translation>Vložit</translation>
@@ -6703,6 +7014,11 @@ Není-li zaškrtnuto, zadní strana se zobrazuje jinou barvou.</translation>
         <location filename="../src/value_table.cpp" line="258"/>
         <source>Open data file</source>
         <translation>Otevřít datový soubor</translation>
+    </message>
+    <message>
+        <location filename="../src/value_table.cpp" line="260"/>
+        <source>Any files</source>
+        <translation>Všechny soubory</translation>
     </message>
     <message>
         <location filename="../src/value_table.cpp" line="315"/>

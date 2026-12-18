@@ -450,11 +450,10 @@ Alles Relevante befindet sich im Panel **Löser** (Registerkarten `Problem`,
 
 ### 2.1 Auswahl des Problems
 
-`Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`) öffnet den Dialog für den
-Aufgabenablauf des Problems. Fügen Sie eine Aufgabe hinzu und wählen Sie
-**Electro-statics** - „Calculate electric field, current density and generated
-Joule's heat“ (elektrisches Feld, Stromdichte und erzeugte Joulesche Wärme
-berechnen).
+`Problem` -> `Problem auswählen` (`Ctrl+P`) öffnet den Dialog zur
+Problemauswahl. Wählen Sie **Electro-statics** - „Calculate electric field,
+current density and generated Joule's heat“ (elektrisches Feld, Stromdichte und
+erzeugte Joulesche Wärme berechnen).
 
 Elektrostatik lässt sich frei mit jeder anderen Physik außer *Modal analysis*
 kombinieren. Wissenswerte Ketten sind:
@@ -592,8 +591,8 @@ nachzuvollziehen sind.
 
 ### Schritt 1 - Problem auswählen
 
-1. `Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`).
-2. Fügen Sie eine Aufgabe hinzu und wählen Sie **Electro-statics**.
+1. `Problem` -> `Problem auswählen` (`Ctrl+P`).
+2. Wählen Sie **Electro-statics**.
 3. Bestätigen Sie mit `OK`.
 
 Die Registerkarte `Problem` bleibt leer - es gibt nichts einzurichten.
@@ -707,10 +706,10 @@ verkettet werden.
 
 ### Schritt 1 - Aufgabenablauf aufbauen
 
-1. `Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`).
-2. Fügen Sie eine Aufgabe **Electro-statics** hinzu.
-3. Fügen Sie **danach** eine Aufgabe **Heat transfer** hinzu.
-4. Bestätigen Sie mit `OK`.
+1. `Problem` -> `Problem auswählen` (`Ctrl+P`).
+2. Wählen Sie **Electro-statics** und **Heat transfer**. Die Lösungsreihenfolge
+   wird automatisch festgelegt.
+3. Bestätigen Sie mit `OK`.
 
 Die Reihenfolge ist wichtig: Der Wärmelöser liest die vom Elektrostatik-Löser
 hinterlassene Joulesche Wärme, daher muss die Elektrostatik-Aufgabe zuerst

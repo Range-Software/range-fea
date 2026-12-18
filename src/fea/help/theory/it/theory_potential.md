@@ -365,8 +365,8 @@ Tutto ciò che serve si trova nel pannello **Solutore** (schede `Problema`,
 
 ### 2.1 Scelta del problema
 
-`Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`) apre la finestra del flusso
-dei task. Aggiungete un task e scegliete **Flow through porous media**.
+`Problema` -> `Seleziona problema` (`Ctrl+P`) apre la finestra di selezione del
+problema. Seleziona **Flow through porous media**.
 
 Il tipo di problema non può essere combinato con *Incompressible viscous flow* né
 con *Modal analysis*. Un task *Heat transfer* posto prima di esso fa seguire alle
@@ -477,8 +477,8 @@ Prendete il filtro lungo `1 m` lungo l'asse X con una sezione di `0.1 m` per
 
 ### Passo 1 - scegliere il problema
 
-1. `Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`).
-2. Aggiungete un task e selezionate **Flow through porous media**.
+1. `Problema` -> `Seleziona problema` (`Ctrl+P`).
+2. Seleziona **Flow through porous media**.
 3. Confermate con `OK`.
 
 Lasciate disattivato il *Solutore temporale* - la risposta è un unico stato

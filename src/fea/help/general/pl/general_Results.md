@@ -8,7 +8,7 @@
 
 Na przykład zmienna wynikowa **Temperature** zawiera wektor temperatur dla każdego węzła, natomiast **Displacement** zawiera wektor wektorów przemieszczeń dla każdego węzła.
 
-Wszystkie zmienne wynikowe zaznaczonego modelu są wymienione w menu rozwijanym u góry zakładki **Wyniki**, wraz z ich rodzajem (**Scalar** lub **Vector**).
+Wszystkie zmienne wynikowe zaznaczonego modelu są wymienione w menu rozwijanym u góry zakładki **Wyniki**, wraz z ich rodzajem (**Skalar** lub **Wektor**).
 
 ![Zmienne wynikowe](image-Results_variables.png)
 

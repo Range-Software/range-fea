@@ -8,7 +8,7 @@ Eine **Ergebnisvariable** ist ein Satz von Werten, die vom **Löser** berechnet 
 
 Die Ergebnisvariable **Temperature** enthält zum Beispiel einen Vektor der Temperaturen für jeden Knoten, während **Displacement** einen Vektor der Verschiebungsvektoren für jeden Knoten enthält.
 
-Alle Ergebnisvariablen des ausgewählten Modells sind im Dropdown-Menü oben in der Registerkarte **Ergebnisse** zusammen mit ihrer Art (**Scalar** oder **Vector**) aufgeführt.
+Alle Ergebnisvariablen des ausgewählten Modells sind im Dropdown-Menü oben in der Registerkarte **Ergebnisse** zusammen mit ihrer Art (**Skalar** oder **Vektor**) aufgeführt.
 
 ![Ergebnisvariablen](image-Results_variables.png)
 

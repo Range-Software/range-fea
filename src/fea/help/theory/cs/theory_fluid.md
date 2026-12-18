@@ -556,10 +556,9 @@ Vše podstatné se nachází v panelu **Řešič** (záložky `Úloha`,
 
 ### 2.1 Výběr úlohy
 
-`Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`) otevře dialog pořadí kroků úlohy.
-Přidejte krok a vyberte **Incompressible viscous flow** - „Steady-state and
-transient flow of newtonian fluids“ (ustálené a přechodové proudění
-newtonovských tekutin).
+`Úloha` -> `Vybrat úlohu` (`Ctrl+P`) otevře dialog výběru úlohy. Vyberte
+**Incompressible viscous flow** - „Steady-state and transient flow of newtonian
+fluids“ (ustálené a přechodové proudění newtonovských tekutin).
 
 Krok proudění patří do **skupiny kroků**, která nese obě hodnoty řídící
 nelineární iteraci z 1.6. Kteroukoli z nich upravíte dvojitým kliknutím:
@@ -603,10 +602,11 @@ všechny jsou časově závislé. Pro ustálený výpočet proudění ho nechte 
 | Frekvence výstupu | zapsat soubor výsledků každých N kroků; `0` zapíše pouze poslední krok |
 
 Typ úlohy proudění nemá vlastní skupinu nastavení; skupinu *Nastavení rozptylu
-kontaminantu* popisuje příručka [Rozptyl kontaminantu](theory_fluid_particle.md).
-Vše ostatní se přiřazuje pro každou entitu v záložkách podmínek a počet
-iterací - na kterém zde záleží víc než kdekoli jinde v Range FEA - se nastavuje v
-dialogu pořadí kroků úlohy, nikoli v této záložce.
+kontaminantu* popisuje příručka [Rozptyl
+kontaminantu](theory_fluid_particle.md). Vše ostatní se přiřazuje pro každou
+entitu v záložkách podmínek a počet iterací - na kterém zde záleží víc než
+kdekoli jinde v Range FEA - se nastavuje v dialogu **Vybrat úlohu**, nikoli v
+této záložce.
 
 ### 2.3 Záložka Materiál
 
@@ -723,12 +723,11 @@ entity, aby jim bylo možné přiřadit podmínky.
 
 ### Krok 1 - vyberte úlohu
 
-1. `Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`).
-2. Přidejte **skupinu kroků** a dvojitým kliknutím na hodnotu nastavte její
-   **počet iterací** na `2000`.
+1. `Úloha` -> `Vybrat úlohu` (`Ctrl+P`).
+2. Vyberte **Incompressible viscous flow**. **Maximum iterací** se nastaví na
+   `2000`.
 3. Hodnotu **Konvergence** ponechte na výchozím `1e-5`.
-4. Do skupiny přidejte krok **Incompressible viscous flow**.
-5. Potvrďte tlačítkem `OK`.
+4. Potvrďte tlačítkem `OK`.
 
 Obě hodnoty jsou celým smyslem tohoto kroku. Výpočet provede až 2000 průchodů a
 zastaví se, jakmile se pole ustálí pod `1e-5` - viz 1.6. Počet nastavte

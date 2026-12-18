@@ -111,7 +111,7 @@ Wählen Sie im Dropdown-Menü **Displacement** (falls nicht bereits ausgewählt)
 
 ### 7.2. Von-Mises-Spannung
 
-Zeigen Sie wie bei **Displacement** **Von Mises stress** auf der ausgewählten Entität **Volumen** an: Wählen Sie im Dropdown-Menü **Von Mises stress - Scalar** und aktivieren Sie **Farbkarte**. Die für **Displacement** eingestellte verformte Form bleibt sichtbar. Aktivieren Sie zusätzlich **Legende anzeigen**, um den Wertebereich im 3D-Bereich anzuzeigen.
+Zeigen Sie wie bei **Displacement** **Von Mises stress** auf der ausgewählten Entität **Volumen** an: Wählen Sie im Dropdown-Menü **Von Mises stress - Skalar** und aktivieren Sie **Farbkarte**. Die für **Displacement** eingestellte verformte Form bleibt sichtbar. Aktivieren Sie zusätzlich **Legende anzeigen**, um den Wertebereich im 3D-Bereich anzuzeigen.
 
 **Von Mises stress** wird auf Elementen berechnet, daher wird jedes Element in einer Farbe gezeichnet. Aktivieren Sie **Geglättete Anzeige**, um die Elementwerte an den Knoten zu mitteln und ein stetiges Bild zu erhalten; dies ändert nur die Anzeige, nicht die Ergebnisse.
 

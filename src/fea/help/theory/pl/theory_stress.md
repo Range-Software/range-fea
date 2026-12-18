@@ -595,8 +595,8 @@ Wszystko, co istotne, znajduje się w panelu **Solver** (karty `Problem`,
 
 ### 2.1 Wybór problemu
 
-`Problem` -> `Przebieg zadań problemów` (`Ctrl+P`) otwiera okno przebiegu zadań
-problemu. Dodaj zadanie i wybierz jedną z opcji:
+`Problem` -> `Wybierz problem` (`Ctrl+P`) otwiera okno wyboru problemu. Wybierz
+jedną z opcji:
 
 - **Stress analysis** - „Stress and linear elasto-dynamics analysis including
   modal analysis” (analiza naprężeń i liniowej elastodynamiki, w tym analiza
@@ -794,8 +794,8 @@ można było przypisać im warunki brzegowe.
 
 ### Krok 1 - wybierz problem
 
-1. `Problem` -> `Przebieg zadań problemów` (`Ctrl+P`).
-2. Dodaj zadanie i wybierz **Stress analysis**.
+1. `Problem` -> `Wybierz problem` (`Ctrl+P`).
+2. Wybierz **Stress analysis**.
 3. Zatwierdź przyciskiem `OK`.
 
 ### Krok 2 - przypisz materiał
@@ -896,8 +896,7 @@ wspornika.
 
 ### Krok 1 - wybierz problem
 
-`Problem` -> `Przebieg zadań problemów` (`Ctrl+P`), dodaj zadanie, wybierz
-**Modal analysis**.
+`Problem` -> `Wybierz problem` (`Ctrl+P`), wybierz **Modal analysis**.
 
 Analizy modalnej nie można łączyć z innymi fizykami z jednym wyjątkiem:
 poprzedzającej ją analizy naprężeń, która czyni z niej analizę modalną ze

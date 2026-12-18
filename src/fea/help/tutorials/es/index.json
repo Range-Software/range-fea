@@ -20,6 +20,10 @@
         {
             "title": "5. Multifísica",
             "file":  "tutorial_Multiphysics.md"
+        },
+        {
+            "title": "6. Electrostática y magnetostática",
+            "file":  "tutorial_Electrostatics_and_magnetostatics.md"
         }
     ]
 }

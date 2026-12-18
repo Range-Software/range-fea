@@ -388,10 +388,10 @@ Tout ce qui concerne l'acoustique se trouve dans le dock **Solveur** (onglets
 
 ### 2.1 Choix du problème acoustique
 
-`Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`) ouvre la
-fenêtre d'enchaînement des tâches du problème. Ajoutez une tâche et choisissez
-**Acoustics** - « Customized wave equation for solving acoustic problems »
-(équation des ondes adaptée à la résolution des problèmes acoustiques).
+`Problème` -> `Sélectionner le problème` (`Ctrl+P`) ouvre la fenêtre de
+sélection du problème. Sélectionnez **Acoustics** - « Customized wave equation
+for solving acoustic problems » (équation des ondes adaptée à la résolution des
+problèmes acoustiques).
 
 Acoustics est mutuellement exclusif avec **Wave - general** et avec **Modal
 analysis**. Il peut être combiné avec d'autres physiques ; l'enchaînement des
@@ -538,8 +538,8 @@ tutoriel *Dessiner un cube* couvre ce sujet.
 
 ### Étape 1 - choisir le problème
 
-1. `Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`).
-2. Ajoutez une tâche et sélectionnez **Acoustics**.
+1. `Problème` -> `Sélectionner le problème` (`Ctrl+P`).
+2. Sélectionnez **Acoustics**.
 3. Confirmez avec `OK`.
 
 L'onglet `Problème` du dock Solveur affiche maintenant les groupes *Solveur
@@ -643,8 +643,7 @@ anéchoïque, et une carte du niveau de pression acoustique à chaque fréquence
 
 ### Étape 1 - choisir le problème
 
-`Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`), ajoutez une
-tâche, sélectionnez **Acoustics**.
+`Problème` -> `Sélectionner le problème` (`Ctrl+P`), sélectionnez **Acoustics**.
 
 ### Étape 2 - affecter le matériau
 

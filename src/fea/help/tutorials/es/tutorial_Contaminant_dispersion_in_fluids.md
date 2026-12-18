@@ -119,7 +119,7 @@ En una simulación transitoria los problemas se resuelven una vez por paso de ti
 
 1. Haga clic en el mosaico **Contaminant dispersion** (**Incompressible viscous flow** sigue seleccionado y aparece marcado como **Requerido**) y después haga clic en **Personalizar…** para mostrar el flujo de tareas.
 2. Seleccione **Incompressible viscous flow** y haga clic en el botón **>**. Así se mueve a un nuevo grupo de iteraciones anidado.
-3. Haga doble clic en el valor del **# of iterations:** exterior y cámbielo de **2000** a **1**. Después cambie el **# of iterations:** interior (anidado) de **1** a **10**.
+3. Haga doble clic en el valor del **N.º de iteraciones:** exterior y cámbielo de **2000** a **1**. Después cambie el **N.º de iteraciones:** interior (anidado) de **1** a **10**.
 
 ![CFD – Flujo de tareas](image-CFD-Problem_task_flow.png)
 
@@ -167,7 +167,7 @@ Entre dos instantes especificados el valor se interpola linealmente y, después 
 
 En el diálogo **Iniciar solver** marque **Reiniciar el solver / continuar** y haga clic en **Aceptar**. El solver usa entonces el flujo estacionario ya calculado como punto de partida y continúa con la simulación de avance en el tiempo.
 
-La advertencia **Contaminant dispersion: No implicit boundary condition assigned.** es esperable y puede ignorarse.
+La advertencia **Contaminant dispersion: No hay ninguna condición de contorno implícita asignada.** es esperable y puede ignorarse.
 
 ![CFD – Reinicio del solver](image-CFD-Solver_restart.png)
 
@@ -178,7 +178,7 @@ El solver transitorio se ejecuta en segundo plano, por lo que los resultados pue
 ### 13.1 Concentración del contaminante en el corte
 
 1. En el **árbol del modelo** expanda **Cortes**, marque **Cut 1** para que sea visible y selecciónelo.
-2. Abra la pestaña **Resultados** y elija **Particle concentration - Scalar** en el menú desplegable superior. Si la lista solo ofrece **Velocity** y **Pressure**, todavía no se ha cargado ningún registro del cálculo transitorio.
+2. Abra la pestaña **Resultados** y elija **Particle concentration - Escalar** en el menú desplegable superior. Si la lista solo ofrece **Velocity** y **Pressure**, todavía no se ha cargado ningún registro del cálculo transitorio.
 3. En **Mostrar en las entidades seleccionadas** marque **Mapa de colores**. El corte se colorea ahora según la concentración del contaminante.
 4. En **Rango de colores** establezca **Máx** en **1** y **Mín** en **0** (escriba el valor y pulse _Intro_). Esto coincide con el rango de la concentración de entrada, de modo que los mismos colores significan la misma concentración en cada paso de tiempo.
 5. Marque **Mostrar leyenda** para mostrar la escala de colores en el **área 3D del modelo**.

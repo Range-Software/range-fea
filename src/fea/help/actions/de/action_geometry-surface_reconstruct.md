@@ -1,14 +1,16 @@
 # Fläche rekonstruieren
 
-Diese Aktion trianguliert die ausgewählten Flächen neu. Sie führt koplanare Elemente zusammen, entfernt Knoten, die die Form nicht bestimmen (Knoten innerhalb ebener Bereiche und auf geraden Kanten), und entfernt sehr kleine und schmale Elemente.
+Diese Aktion trianguliert die ausgewählten Flächen neu. Sie führt koplanare Elemente zusammen, entfernt Knoten, die die Form nicht bestimmen (Knoten innerhalb ebener Bereiche und auf geraden Kanten), und entfernt winzige Elemente und Splitterelemente.
 
-Bestehende Knoten werden nie verschoben, neue Knoten werden nur durch die Option Qualitätsnetz erzeugt. Knoten und Kanten, die mit anderen Entitäten geteilt werden (Punkte, Linien, nicht ausgewählte Flächen), bleiben erhalten, geschlossene Flächen bleiben geschlossen und es entstehen keine neuen Selbstdurchdringungen. Es werden nur lineare Dreiecke verarbeitet und das Volumennetz muss zuerst entfernt werden.
+Vorhandene Knoten werden nie verschoben; neue Knoten erzeugt nur die Option für das Qualitätsnetz. Mit anderen Entitäten (Punkten, Linien, nicht ausgewählten Flächen) geteilte Knoten und Kanten bleiben erhalten, geschlossene Flächen bleiben geschlossen, und es entstehen keine neuen Selbstdurchdringungen. Nur lineare Dreiecke werden verarbeitet, und das Volumennetz muss zuvor entfernt werden.
 
-* **Winkeltoleranz** - größter Winkel zwischen den Normalen koplanarer Elemente und zwischen den Richtungen kollinearer Kanten.
-* **Abstandstoleranz** - größter Abstand eines Knotens von einer Ebene (Linie), damit er als koplanar (kollinear) gilt.
-* **Minimale Kantenlänge** - kürzere Kanten werden zusammengezogen. Details, die kleiner als dieser Wert sind, können entfernt werden.
-* **Splitterwinkel** - Elemente mit dem kleinsten Winkel unter diesem Wert gelten als Splitter.
-* **Delaunay-Triangulierung** - abschließend wird die Fläche Delaunay-trianguliert: Kanten, deren gegenüberliegende Winkel zusammen mehr als 180 Grad ergeben, werden geklappt, sofern die Form innerhalb der Abstandstoleranz erhalten bleibt.
-* **Qualitätsnetz (Knoten einfügen)** - fügt neue Knoten ein (Delaunay-Verfeinerung), sodass der kleinste Winkel der Elemente mindestens den **Qualitätswinkel** erreicht und Kanten nicht länger als die **Maximale Kantenlänge** sind (null bedeutet keine Begrenzung). Neue Knoten werden auf der bestehenden Fläche und auf geraden Kanten platziert, sodass die Form erhalten bleibt. Kanten, die mit nicht ausgewählten Entitäten geteilt werden, werden nicht geteilt. Gekrümmte Flächen aus einzeln geneigten Facetten lassen sich nur teilweise verbessern.
+* **Winkeltoleranz** - maximaler Winkel zwischen den Normalen koplanarer Elemente und zwischen den Richtungen kollinearer Kanten.
+* **Abstandstoleranz** - maximaler Abstand eines Knotens von einer Ebene (Geraden), bei dem er noch als koplanar (kollinear) gilt.
+* **Minimale Kantenlänge** - kürzere Kanten als dieser Wert werden zusammengezogen. Details, die kleiner als dieser Wert sind, können verschwinden.
+* **Degenerationswinkel** - Elemente, deren kleinster Winkel unter diesem Wert liegt, gelten als Splitterelemente.
+* **Delaunay-Triangulation** - führt abschließend eine Delaunay-Triangulierung der Fläche aus: Kanten, deren gegenüberliegende Winkel zusammen mehr als 180 Grad ergeben, werden gekippt, sofern die Form innerhalb der Abstandstoleranz erhalten bleibt.
+* **Qualitätsnetz (Knoten einfügen)** - fügt neue Knoten ein (Delaunay-Verfeinerung), sodass der kleinste Winkel der Elemente mindestens dem **Qualitätswinkel** entspricht und die Kanten nicht länger als **Maximale Kantenlänge** sind (null bedeutet keine Begrenzung). Neue Knoten werden auf der vorhandenen Fläche und auf geraden Formkanten platziert, sodass die Form erhalten bleibt. Mit nicht ausgewählten Entitäten geteilte Kanten werden nicht geteilt. Gekrümmte Flächen aus einzeln geneigten Facetten lassen sich nur teilweise verbessern: Schmale Facetten, die länger als die maximale Kantenlänge sind, werden nicht geteilt, da ihre Teile Splitterelemente wären. Verwenden Sie dafür **Fläche neu vernetzen**.
 
-Die Standardtoleranzen beziehen sich auf die Größe der ausgewählten Flächen. Größere Toleranzen führen zu stärker vereinfachten Flächen.
+Die Standardtoleranzen sind relativ zur Größe der ausgewählten Flächen. Größere Toleranzen ergeben stärker vereinfachte Flächen.
+
+Zur Einordnung der Werte zeigt der Dialog die Größe der ausgewählten Flächen, die Anzahl ihrer Elemente sowie Bereich und Median ihrer Kantenlängen und der kleinsten Elementwinkel. Unter jedem Wert wird während der Eingabe angezeigt, was er für die ausgewählten Flächen bedeutet: wie viele benachbarte Elemente als koplanar behandelt werden, die Abstandstoleranz im Verhältnis zur Größe der ausgewählten Flächen, wie viele Kanten zusammengezogen werden, wie viele Elemente Splitterelemente sind und wie viele Elemente und Kanten den Qualitätswinkel und die maximale Kantenlänge noch nicht einhalten.

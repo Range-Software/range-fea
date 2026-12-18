@@ -569,10 +569,9 @@ et le dock **Modèle**.
 
 ### 2.1 Choix du problème
 
-`Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`) ouvre la
-fenêtre d'enchaînement des tâches du problème. Ajoutez une tâche et choisissez
-**Heat transfer** - « Steady-state and transient Heat-transfer » (transfert de
-chaleur stationnaire et transitoire).
+`Problème` -> `Sélectionner le problème` (`Ctrl+P`) ouvre la fenêtre de
+sélection du problème. Sélectionnez **Heat transfer** - « Steady-state and
+transient Heat-transfer » (transfert de chaleur stationnaire et transitoire).
 
 Le transfert de chaleur se combine librement avec toutes les autres physiques
 sauf *Modal analysis*. Les chaînes à connaître sont :
@@ -582,9 +581,9 @@ sauf *Modal analysis*. Les chaînes à connaître sont :
   itératif - conduction plus rayonnement d'enceinte ;
 - *Electro-statics* puis *Heat transfer* - échauffement résistif.
 
-Pour faire itérer un couple de tâches couplées, ajoutez un groupe de tâches et
-réglez son nombre d'itérations ; le groupe s'arrête plus tôt lorsque toutes ses
-tâches indiquent la convergence.
+Pour faire itérer un couple de tâches couplées, utilisez **Personnaliser** pour
+le placer dans un groupe de tâches et réglez le nombre d'itérations ; le groupe
+s'arrête plus tôt lorsque toutes ses tâches indiquent la convergence.
 
 ### 2.2 Onglet Problème
 
@@ -729,8 +728,8 @@ entités surface distinctes afin de pouvoir leur affecter des conditions.
 
 ### Étape 1 - choisir le problème
 
-1. `Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`).
-2. Ajoutez une tâche et sélectionnez **Heat transfer**.
+1. `Problème` -> `Sélectionner le problème` (`Ctrl+P`).
+2. Sélectionnez **Heat transfer**.
 3. Confirmez avec `OK`.
 
 ### Étape 2 - affecter le matériau

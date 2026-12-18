@@ -503,7 +503,7 @@ void ProblemTaskTree::onIndentButtonClicked()
     item = parent->takeChild(index);
     QTreeWidgetItem *newItem = new QTreeWidgetItem;
 
-    newItem->setText(ProblemTaskTree::C_NAME,"# of iterations:");
+    newItem->setText(ProblemTaskTree::C_NAME,tr("# of iterations") + ":");
     newItem->setText(ProblemTaskTree::C_VALUE,QLocale().toString(1));
     newItem->setText(ProblemTaskTree::C_CVG_NAME,tr("Convergence") + ":");
     newItem->setText(ProblemTaskTree::C_CVG_VALUE,QLocale().toString(RProblemTaskItem::defaultCvgValue,'g',6));

@@ -119,7 +119,7 @@ In einer transienten Simulation werden die Probleme einmal pro Zeitschritt gelö
 
 1. Klicken Sie auf die Kachel **Contaminant dispersion** (**Incompressible viscous flow** bleibt ausgewählt und ist als **Erforderlich** gekennzeichnet) und dann auf **Anpassen…**, um den Aufgabenablauf anzuzeigen.
 2. Wählen Sie **Incompressible viscous flow** aus und klicken Sie auf die Schaltfläche **>**. Damit wird die Aufgabe in eine neue, verschachtelte Iterationsgruppe verschoben.
-3. Doppelklicken Sie auf den Wert des äußeren **# of iterations:** und ändern Sie ihn von **2000** auf **1**. Ändern Sie dann das innere (verschachtelte) **# of iterations:** von **1** auf **10**.
+3. Doppelklicken Sie auf den Wert des äußeren **Anzahl Iterationen:** und ändern Sie ihn von **2000** auf **1**. Ändern Sie dann das innere (verschachtelte) **Anzahl Iterationen:** von **1** auf **10**.
 
 ![CFD – Aufgabenablauf](image-CFD-Problem_task_flow.png)
 
@@ -167,7 +167,7 @@ Zwischen zwei angegebenen Zeiten wird der Wert linear interpoliert, und nach der
 
 Aktivieren Sie im Dialog **Löser starten** **Löser neu starten / fortsetzen** und klicken Sie auf **OK**. Der Löser verwendet dann die bereits berechnete stationäre Strömung als Ausgangspunkt und setzt mit der zeitschrittweisen Simulation fort.
 
-Die Warnung **Contaminant dispersion: No implicit boundary condition assigned.** ist zu erwarten und kann ignoriert werden.
+Die Warnung **Contaminant dispersion: Keine implizite Randbedingung zugewiesen.** ist zu erwarten und kann ignoriert werden.
 
 ![CFD – Löser-Neustart](image-CFD-Solver_restart.png)
 
@@ -178,7 +178,7 @@ Der transiente Löser läuft im Hintergrund, sodass Ergebnisse schon während de
 ### 13.1 Schadstoffkonzentration auf dem Schnitt
 
 1. Klappen Sie im **Modellbaum** **Schnitte** auf, aktivieren Sie **Cut 1**, damit er sichtbar ist, und wählen Sie ihn aus.
-2. Öffnen Sie die Registerkarte **Ergebnisse** und wählen Sie im Dropdown-Menü oben **Particle concentration - Scalar**. Bietet die Liste nur **Velocity** und **Pressure** an, wurde noch kein Datensatz der transienten Berechnung geladen.
+2. Öffnen Sie die Registerkarte **Ergebnisse** und wählen Sie im Dropdown-Menü oben **Particle concentration - Skalar**. Bietet die Liste nur **Velocity** und **Pressure** an, wurde noch kein Datensatz der transienten Berechnung geladen.
 3. Aktivieren Sie unter **Auf ausgewählten Entitäten anzeigen** **Farbkarte**. Der Schnitt ist nun nach der Schadstoffkonzentration eingefärbt.
 4. Setzen Sie unter **Farbbereich** **Max** auf **1** und **Min** auf **0** (Wert eingeben und _Enter_ drücken). Das entspricht dem Bereich der Einlasskonzentration, sodass gleiche Farben in jedem Zeitschritt dieselbe Konzentration bedeuten.
 5. Aktivieren Sie **Legende anzeigen**, um die Farbskala im **3D-Modellbereich** anzuzeigen.

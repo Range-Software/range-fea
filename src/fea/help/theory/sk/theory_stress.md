@@ -567,8 +567,7 @@ Všetko podstatné sa nachádza v paneli **Riešič** (záložky `Úloha`,
 
 ### 2.1 Výber úlohy
 
-`Úloha` -> `Poradie krokov úloh` (`Ctrl+P`) otvorí dialóg poradia krokov úloh.
-Pridajte krok a vyberte buď:
+`Úloha` -> `Vybrať úlohu` (`Ctrl+P`) otvorí dialóg výberu úlohy. Vyberte buď:
 
 - **Analýza napätia** - "Analýza napätia a lineárnej elastodynamiky vrátane
   modálnej analýzy";
@@ -755,8 +754,8 @@ podmienky.
 
 ### Krok 1 - výber úlohy
 
-1. `Úloha` -> `Poradie krokov úloh` (`Ctrl+P`).
-2. Pridajte krok a vyberte **Analýza napätia**.
+1. `Úloha` -> `Vybrať úlohu` (`Ctrl+P`).
+2. Vyberte **Analýza napätia**.
 3. Potvrďte tlačidlom `OK`.
 
 ### Krok 2 - priradenie materiálu
@@ -855,8 +854,7 @@ teplotnej rozťažnosti pridá automaticky.
 
 ### Krok 1 - výber úlohy
 
-`Úloha` -> `Poradie krokov úloh` (`Ctrl+P`), pridajte krok, vyberte **Modálna
-analýza**.
+`Úloha` -> `Vybrať úlohu` (`Ctrl+P`), vyberte **Modálna analýza**.
 
 Modálnu analýzu nemožno kombinovať s inými fyzikami, s jedinou výnimkou analýzy
 napätia zaradenej pred ňou, ktorá z nej urobí predpätú modálnu analýzu.

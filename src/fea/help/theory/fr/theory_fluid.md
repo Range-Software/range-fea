@@ -618,11 +618,10 @@ et le dock **Modèle**.
 
 ### 2.1 Choix du problème
 
-`Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`) ouvre la
-fenêtre d'enchaînement des tâches du problème. Ajoutez une tâche et choisissez
-**Incompressible viscous flow** - « Steady-state and transient flow of
-newtonian fluids » (écoulement stationnaire et transitoire de fluides
-newtoniens).
+`Problème` -> `Sélectionner le problème` (`Ctrl+P`) ouvre la fenêtre de
+sélection du problème. Sélectionnez **Incompressible viscous flow** - «
+Steady-state and transient flow of newtonian fluids » (écoulement stationnaire
+et transitoire de fluides newtoniens).
 
 Une tâche d'écoulement doit se trouver dans un **groupe de tâches**, qui porte
 les deux valeurs pilotant l'itération non linéaire de 1.6. Double-cliquez sur
@@ -670,11 +669,10 @@ stationnaire.
 
 Le type de problème d'écoulement n'a pas de groupe de paramètres propre ; le
 groupe *Paramètres de la dispersion de contaminants* est décrit dans le manuel
-[Dispersion de contaminants](theory_fluid_particle.md).
-Tout le reste s'affecte par entité dans les onglets des conditions, et le nombre
-d'itérations - qui compte ici plus que partout ailleurs dans Range FEA - se
-trouve dans la fenêtre d'enchaînement des tâches du problème et non dans cet
-onglet.
+[Dispersion de contaminants](theory_fluid_particle.md). Tout le reste s'affecte
+par entité dans les onglets des conditions, et le nombre d'itérations - qui
+compte ici plus que partout ailleurs dans Range FEA - se trouve dans la fenêtre
+**Sélectionner le problème** et non dans cet onglet.
 
 ### 2.3 Onglet Matériau
 
@@ -808,12 +806,11 @@ distinctes afin de pouvoir leur affecter des conditions.
 
 ### Étape 1 - choisir le problème
 
-1. `Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`).
-2. Ajoutez un **groupe de tâches** et réglez son **Nb d'itérations** sur `2000`
-   en double-cliquant sur la valeur.
-3. Laissez sa **Convergence** à la valeur par défaut `1e-5`.
-4. Ajoutez une tâche **Incompressible viscous flow** dans le groupe.
-5. Confirmez avec `OK`.
+1. `Problème` -> `Sélectionner le problème` (`Ctrl+P`).
+2. Sélectionnez **Incompressible viscous flow**. **Itérations maximales** est
+   réglé sur `2000`.
+3. Laissez **Convergence** à la valeur par défaut `1e-5`.
+4. Confirmez avec `OK`.
 
 Les deux valeurs sont tout l'enjeu de cette étape. Le calcul effectue jusqu'à
 2000 passages et s'arrête dès que le champ se stabilise en dessous de `1e-5` -

@@ -104,7 +104,7 @@ void SolverSetupChecker::checkElements(QStringList &warnings, QStringList &error
 {
     if (this->rModel.getNElements() == 0)
     {
-        errors.append("Empty model.");
+        errors.append(QObject::tr("Empty model."));
         return;
     }
 

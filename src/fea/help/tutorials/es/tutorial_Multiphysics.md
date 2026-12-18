@@ -80,7 +80,7 @@ Las condiciones de entorno se aplican a todo el modelo y no se marcan como las c
 
 El modelo debe estar guardado antes de que el solver pueda iniciarse. El modelo **Beam** se abrió desde un archivo, por lo que se guarda en él automáticamente; un modelo que nunca se ha guardado muestra primero el diálogo **Guardar modelo**. A continuación se muestra el diálogo **Iniciar solver**.
 
-El diálogo muestra tres advertencias: **Electro-statics: No implicit boundary condition assigned.**, **Heat transfer: No explicit boundary condition assigned.** y **Stress analysis: No implicit boundary condition assigned.** Son esperables con esta configuración y pueden ignorarse. Haga clic en **Aceptar** para iniciar el solver.
+El diálogo muestra tres advertencias: **Electro-statics: No hay ninguna condición de contorno implícita asignada.**, **Heat transfer: No hay ninguna condición de contorno explícita asignada.** y **Stress analysis: No hay ninguna condición de contorno implícita asignada.** Son esperables con esta configuración y pueden ignorarse. Haga clic en **Aceptar** para iniciar el solver.
 
 El solver se ejecuta en segundo plano y su salida se muestra en la pestaña **Salida del proceso**. Los problemas se resuelven uno tras otro en el orden del flujo de tareas; el cálculo ha terminado cuando la salida acaba con **SOLVER - END**.
 
@@ -103,9 +103,9 @@ Los resultados se muestran en la pestaña **Resultados** sobre la entidad selecc
 ### 9.1. Temperatura y deformación del volumen
 
 1. En el **árbol del modelo** marque **Volúmenes** (deje las superficies sin marcar) y después seleccione **Volume 1**.
-2. En la pestaña **Resultados** elija **Temperature - Scalar** en el menú desplegable, marque **Mapa de colores** y **Mostrar leyenda**. Si el rango mostrado no coincide con los resultados, haga clic en **Restablecer según datos**.
+2. En la pestaña **Resultados** elija **Temperature - Escalar** en el menú desplegable, marque **Mapa de colores** y **Mostrar leyenda**. Si el rango mostrado no coincide con los resultados, haga clic en **Restablecer según datos**.
 3. Elija **Displacement - Vector [3]** en el menú desplegable, marque **Forma deformada** y establezca **Escala de deformación y flechas** en **20** para que la deformación sea visible (los desplazamientos calculados son de solo 1,2 mm aproximadamente).
-4. Vuelva a elegir **Temperature - Scalar** para que la leyenda muestre la temperatura.
+4. Vuelva a elegir **Temperature - Escalar** para que la leyenda muestre la temperatura.
 
 La temperatura va de unos 468 K a 558 K; la viga está más caliente en el centro de sus dos tramos exteriores y se curva hacia arriba porque los extremos fijos no le permiten dilatarse libremente.
 
@@ -114,7 +114,7 @@ La temperatura va de unos 468 K a 558 K; la viga está más caliente en el centr
 ### 9.2. Temperatura en el campo vectorial
 
 1. En el **árbol del modelo** desmarque **Volúmenes**, marque **Campos vectoriales** y seleccione **Electric field**.
-2. En la pestaña **Resultados** elija **Temperature - Scalar**, marque **Mapa de colores** y **Mostrar leyenda** (si no están ya marcados). Las flechas se colorean ahora según la temperatura en su posición.
+2. En la pestaña **Resultados** elija **Temperature - Escalar**, marque **Mapa de colores** y **Mostrar leyenda** (si no están ya marcados). Las flechas se colorean ahora según la temperatura en su posición.
 3. En **Propiedades de visualización**, debajo del árbol, marque **Puntas de flecha** para mostrar la dirección del campo eléctrico. El campo eléctrico apunta desde el centro de la viga (potencial más alto) hacia ambos extremos.
 
 ![Temperatura en el campo vectorial](image-Applied_temperature_on_vector_field.png)

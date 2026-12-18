@@ -33,7 +33,7 @@ MonitoringPointGraphDialog::MonitoringPointGraphDialog(const QString &monitoring
     QVBoxLayout *mainLayout = new QVBoxLayout;
     this->setLayout (mainLayout);
 
-    QLabel *label = new QLabel("Source: <i>" + monitoringFileName + "</i>");
+    QLabel *label = new QLabel(tr("Source") + ": <i>" + monitoringFileName + "</i>");
     mainLayout->addWidget(label);
 
     this->monitoringPointsCombo = new QComboBox;

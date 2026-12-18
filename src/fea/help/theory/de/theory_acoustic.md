@@ -382,10 +382,9 @@ Alles, was mit Akustik zusammenhängt, befindet sich im Panel **Löser**
 
 ### 2.1 Auswahl des Akustikproblems
 
-`Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`) öffnet den Dialog für den
-Aufgabenablauf des Problems. Fügen Sie eine Aufgabe hinzu und wählen Sie
-**Acoustics** - „Customized wave equation for solving acoustic problems“
-(angepasste Wellengleichung zur Lösung akustischer Probleme).
+`Problem` -> `Problem auswählen` (`Ctrl+P`) öffnet den Dialog zur
+Problemauswahl. Wählen Sie **Acoustics** - „Customized wave equation for solving
+acoustic problems“ (angepasste Wellengleichung zur Lösung akustischer Probleme).
 
 Akustik schließt sich gegenseitig mit **Wave - general** und mit **Modal
 analysis** aus. Sie kann mit anderer Physik kombiniert werden; in diesem Fall
@@ -531,8 +530,8 @@ sie - das Tutorial *Würfel zeichnen* behandelt diese Schritte.
 
 ### Schritt 1 - Problem auswählen
 
-1. `Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`).
-2. Fügen Sie eine Aufgabe hinzu und wählen Sie **Acoustics**.
+1. `Problem` -> `Problem auswählen` (`Ctrl+P`).
+2. Wählen Sie **Acoustics**.
 3. Bestätigen Sie mit `OK`.
 
 Die Registerkarte `Problem` des Panels Löser zeigt nun die Gruppenfelder
@@ -635,8 +634,7 @@ jede Frequenz eine Karte des Schalldruckpegels berechnen.
 
 ### Schritt 1 - Problem auswählen
 
-`Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`), fügen Sie eine Aufgabe
-hinzu und wählen Sie **Acoustics**.
+`Problem` -> `Problem auswählen` (`Ctrl+P`), wählen Sie **Acoustics**.
 
 ### Schritt 2 - Material zuweisen
 

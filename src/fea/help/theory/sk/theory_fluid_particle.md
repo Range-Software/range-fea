@@ -293,10 +293,10 @@ Všetko podstatné sa nachádza v paneli **Riešič** (záložky `Úloha`,
 
 ### 2.1 Výber úlohy
 
-`Úloha` -> `Poradie krokov úloh` (`Ctrl+P`) otvorí dialóg poradia krokov úloh.
-Krok **Rozptyl kontaminantu** umiestnite do tej istej skupiny krokov ako krok
-**Nestlačiteľné viskózne prúdenie** - rozptyl na prúdení, klasická prechodová
-dvojica. Tento typ úlohy vyžaduje prítomnosť kroku prúdenia.
+`Úloha` -> `Vybrať úlohu` (`Ctrl+P`) otvorí dialóg výberu úlohy. Vyberte
+**Rozptyl kontaminantu**, čím sa vyberie aj **Nestlačiteľné
+viskózne prúdenie** - rozptyl na prúdení, klasická prechodová dvojica. Obe úlohy sa riešia v jednej
+skupine krokov.
 
 Hodnoty skupiny krokov - **počet iterácií** a **Konvergencia** - riadia
 nelineárnu iteráciu prúdenia a opisuje ich manuál
@@ -407,13 +407,13 @@ prvé časové kroky vývojom prúdového poľa namiesto prenášania čohokoľv
 
 ### Krok 2 - pridanie kroku rozptylu
 
-1. `Úloha` -> `Poradie krokov úloh` (`Ctrl+P`).
-2. Ponechajte skupinu krokov úlohy a krok **Nestlačiteľné viskózne prúdenie**.
-3. Do tej istej skupiny pridajte krok **Rozptyl kontaminantu**.
-4. Znížte **počet iterácií** skupiny na približne `20` - teraz sú to nelineárne
+1. `Úloha` -> `Vybrať úlohu` (`Ctrl+P`).
+2. Ponechajte vybrané **Nestlačiteľné viskózne prúdenie** a vyberte aj **Rozptyl
+   kontaminantu**.
+3. Nastavte **Maximum iterácií** na približne `20` - teraz sú to nelineárne
    iterácie *na časový krok*, nie iterácie ustáleného riešenia. Hodnotu
-   **Konvergencia** nemeňte; väčšina krokov sa ustáli pred dvadsiatym prechodom a
-   skončí skôr, a tie, ktoré nie, sú práve tie, ktoré si plných dvadsať
+   **Konvergencia** nemeňte; väčšina krokov sa ustáli pred dvadsiatym prechodom
+   a skončí skôr, a tie, ktoré nie, sú práve tie, ktoré si plných dvadsať
    zaslúžia.
 
 *Rozptyl kontaminantu* vyžaduje prítomnosť kroku prúdenia; pole rýchlosti číta a

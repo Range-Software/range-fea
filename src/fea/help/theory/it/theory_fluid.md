@@ -594,10 +594,10 @@ Tutto ciò che serve si trova nel pannello **Solutore** (schede `Problema`,
 
 ### 2.1 Selezione del problema
 
-`Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`) apre la finestra del
-flusso dei task del problema. Aggiungi un task e scegli **Incompressible viscous
-flow** - "Steady-state and transient flow of newtonian fluids" (flusso
-stazionario e transitorio di fluidi newtoniani).
+`Problema` -> `Seleziona problema` (`Ctrl+P`) apre la finestra di selezione del
+problema. Seleziona **Incompressible viscous flow** - "Steady-state and
+transient flow of newtonian fluids" (flusso stazionario e transitorio di fluidi
+newtoniani).
 
 Un task di flusso va inserito in un **gruppo di task**, che porta i due valori che
 guidano l'iterazione non lineare di 1.6. Fai doppio clic su uno dei due per
@@ -643,11 +643,11 @@ stazionaria.
 | Frequenza di output | scrive un file di risultati ogni N passi; `0` scrive solo l'ultimo passo |
 
 Il tipo di problema del flusso non ha un riquadro di impostazioni proprio; il
-riquadro *Impostazioni della dispersione di contaminanti* è descritto nel manuale
-[Dispersione di contaminanti](theory_fluid_particle.md).
-Tutto il resto si assegna per entità nelle schede delle condizioni, e il numero di
-iterazioni - che qui conta più che in qualsiasi altro punto di Range FEA - si
-trova nella finestra del flusso dei task del problema e non in questa scheda.
+riquadro *Impostazioni della dispersione di contaminanti* è descritto nel
+manuale [Dispersione di contaminanti](theory_fluid_particle.md). Tutto il resto
+si assegna per entità nelle schede delle condizioni, e il numero di iterazioni -
+che qui conta più che in qualsiasi altro punto di Range FEA - si trova nella
+finestra **Seleziona problema** e non in questa scheda.
 
 ### 2.3 Scheda Materiale
 
@@ -776,12 +776,11 @@ assegnare le condizioni.
 
 ### Passo 1 - selezionare il problema
 
-1. `Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`).
-2. Aggiungi un **gruppo di task** e imposta il suo **N. di iterazioni** a `2000`
-   con un doppio clic sul valore.
-3. Lascia la sua **Convergenza** al valore predefinito `1e-5`.
-4. Aggiungi un task **Incompressible viscous flow** all'interno del gruppo.
-5. Conferma con `OK`.
+1. `Problema` -> `Seleziona problema` (`Ctrl+P`).
+2. Seleziona **Incompressible viscous flow**. **Iterazioni massime** viene
+   impostato a `2000`.
+3. Lascia **Convergenza** al valore predefinito `1e-5`.
+4. Conferma con `OK`.
 
 I due valori sono il senso di questo passo. L'esecuzione richiede fino a 2000
 passaggi e si ferma non appena il campo si stabilizza sotto `1e-5` - vedi 1.6.

@@ -370,9 +370,8 @@ Alles Relevante befindet sich im Dock **Löser** (Registerkarten `Problem`,
 
 ### 2.1 Auswahl des Problems
 
-`Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`) öffnet den Dialog des
-Aufgabenablaufs. Fügen Sie eine Aufgabe hinzu und wählen Sie **Flow through porous
-media**.
+`Problem` -> `Problem auswählen` (`Ctrl+P`) öffnet den Dialog zur
+Problemauswahl. Wählen Sie **Flow through porous media**.
 
 Der Problemtyp lässt sich nicht mit *Incompressible viscous flow* oder *Modal
 analysis* kombinieren. Eine davor platzierte Aufgabe *Heat transfer* lässt die
@@ -488,8 +487,8 @@ mal `0.1 m`.
 
 ### Schritt 1 - Problem auswählen
 
-1. `Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`).
-2. Fügen Sie eine Aufgabe hinzu und wählen Sie **Flow through porous media**.
+1. `Problem` -> `Problem auswählen` (`Ctrl+P`).
+2. Wählen Sie **Flow through porous media**.
 3. Bestätigen Sie mit `OK`.
 
 Lassen Sie den *Zeitlöser* ausgeschaltet - das Ergebnis ist ein einziger

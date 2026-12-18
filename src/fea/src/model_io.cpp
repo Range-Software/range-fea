@@ -51,7 +51,7 @@ QString ModelIO::getModelSaveName(const ApplicationSettings *mainSettings, QWidg
     QDir dataDir(mainSettings->getDataDir());
     QString binaryExtension = RModel::getDefaultFileExtension(true);
     QString asciiExtension = RModel::getDefaultFileExtension(false);
-    QString dialogDesc = "Range model files (*." + binaryExtension + " *." + asciiExtension + ");;Any files (*)";
+    QString dialogDesc = tr("Range model files") + " (*." + binaryExtension + " *." + asciiExtension + ");;" + tr("Any files") + " (*)";
 
     QString fileName = RFileUtils::getFileNameWithOutTimeStep(rModel.getFileName());
     bool neverSaved = fileName.isEmpty();
@@ -71,7 +71,7 @@ QString ModelIO::getModelSaveName(const ApplicationSettings *mainSettings, QWidg
             fileName = dataDir.filePath(QFileInfo(fileName).fileName());
         }
         fileName = QFileDialog::getSaveFileName(parent,
-                                                "Save model as",
+                                                tr("Save model as"),
                                                 fileName,
                                                 dialogDesc);
     }
@@ -80,7 +80,7 @@ QString ModelIO::getModelSaveName(const ApplicationSettings *mainSettings, QWidg
         if (neverSaved)
         {
             fileName = QFileDialog::getSaveFileName(parent,
-                                                    "Save model",
+                                                    tr("Save model"),
                                                     fileName,
                                                     dialogDesc);
         }

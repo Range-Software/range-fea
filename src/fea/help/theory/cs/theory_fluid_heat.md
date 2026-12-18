@@ -149,8 +149,8 @@ Vše podstatné se nachází v panelu **Řešič** (záložky `Úloha`,
 
 ### 2.1 Výběr úlohy
 
-`Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`) otevře dialog pořadí kroků úlohy.
-Kombinace, které stojí za to znát:
+`Úloha` -> `Vybrat úlohu` (`Ctrl+P`) otevře dialog výběru úlohy. Kombinace,
+které stojí za to znát:
 
 - *Incompressible viscous flow* a *Heat transfer in fluids* v jedné skupině -
   ohřívané nebo chlazené proudění. Pokud je proudění vztlakem poháněno nebo

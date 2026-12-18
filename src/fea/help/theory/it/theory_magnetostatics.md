@@ -333,9 +333,9 @@ schede delle condizioni non contengono nulla per questo tipo di problema.
 
 ### 2.1 Selezione del problema
 
-`Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`) apre la finestra del
-flusso dei task del problema. Aggiungi un task e scegli **Magneto-statics** -
-"Calculate magnetic field" (calcola il campo magnetico).
+`Problema` -> `Seleziona problema` (`Ctrl+P`) apre la finestra di selezione del
+problema. Seleziona **Magneto-statics** - "Calculate magnetic field" (calcola il
+campo magnetico).
 
 **Electro-statics viene attivato per te.** Il selettore impone la dipendenza di
 1.6 in entrambe le direzioni: attivando *Magneto-statics* si attiva
@@ -442,7 +442,7 @@ modello è ancora configurato, cambia solo il flusso dei task.
 
 ### Passo 1 - selezionare i problemi
 
-1. `Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`).
+1. `Problema` -> `Seleziona problema` (`Ctrl+P`).
 2. Attiva **Magneto-statics**. Nota che **Electro-statics** si attiva da solo.
 3. Conferma con `OK`.
 

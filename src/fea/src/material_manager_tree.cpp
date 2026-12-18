@@ -542,10 +542,10 @@ void MaterialManagerTree::onModelAdded(uint modelID)
             materialNames += "<li><b>" + iter.key() + "</b></li>";
         }
 
-        QString question = "Following materials are not present in your database:<ol>"
+        QString question = tr("Following materials are not present in your database") + ":<ol>"
                          + materialNames
-                         + "</ol>Do you want to add them to the material list?";
-        addUnknown = RMessageBox::question(this,"Unknown materials",question) == RMessageBox::Yes;
+                         + "</ol>" + tr("Do you want to add them to the material list?");
+        addUnknown = RMessageBox::question(this,tr("Unknown materials"),question) == RMessageBox::Yes;
     }
 
     if (addUnknown)
@@ -614,10 +614,11 @@ void MaterialManagerTree::onModelAdded(uint modelID)
             materialNames += "<li><b>" + iter.key() + "</b></li>";
         }
 
-        QString question = "Model contains following materials which already exist in your database and have different properties:<ol>"
+        QString question = tr("Model contains following materials which already exist in your database and have different properties") + ":<ol>"
                          + materialNames
-                         + "</ol>Do you want to add them to the material list with different names?<br/>If not material from database will be applied.";
-        addDifferent = RMessageBox::question(this,"Different materials",question) == RMessageBox::Yes;
+                         + "</ol>" + tr("Do you want to add them to the material list with different names?")
+                         + "<br/>" + tr("If not material from database will be applied.");
+        addDifferent = RMessageBox::question(this,tr("Different materials"),question) == RMessageBox::Yes;
     }
 
     if (addDifferent)

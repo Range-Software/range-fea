@@ -314,11 +314,10 @@ el menú **Problema** y el panel **Modelo**.
 
 ### 2.1 Selección del problema
 
-`Problema` -> `Flujo de tareas de los problemas` (`Ctrl+P`) abre la ventana del
-flujo de tareas del problema. Coloque una tarea **Contaminant dispersion** en el
-mismo grupo de tareas que una tarea **Incompressible viscous flow**: la
-dispersión sobre el flujo, la combinación transitoria clásica. Este tipo de
-problema requiere que haya una tarea de flujo.
+`Problema` -> `Seleccionar problema` (`Ctrl+P`) abre la ventana de selección del
+problema. Seleccione **Contaminant dispersion**, lo que selecciona también
+**Incompressible viscous flow**: la dispersión sobre el flujo, la combinación
+transitoria clásica. Ambos se resuelven en un mismo grupo de tareas.
 
 Los valores del grupo de tareas, **N.º de iteraciones** y **Convergencia**,
 controlan la iteración no lineal del flujo y se describen en el manual
@@ -437,11 +436,11 @@ lugar de transportar nada.
 
 ### Paso 2 - añadir la tarea de dispersión
 
-1. `Problema` -> `Flujo de tareas de los problemas` (`Ctrl+P`).
-2. Conserve el grupo de tareas y la tarea **Incompressible viscous flow**.
-3. Añada una tarea **Contaminant dispersion** dentro del mismo grupo.
-4. Reduzca el **N.º de iteraciones** del grupo a un valor como `20`: ahora son
-   las iteraciones no lineales *por paso de tiempo*, no las iteraciones de una
+1. `Problema` -> `Seleccionar problema` (`Ctrl+P`).
+2. Mantenga seleccionado **Incompressible viscous flow** y seleccione
+   **Contaminant dispersion**.
+3. Ajuste **Iteraciones máximas** a un valor como `20`: ahora son las
+   iteraciones no lineales *por paso de tiempo*, no las iteraciones de una
    resolución estacionaria. No modifique el valor de **Convergencia**; la
    mayoría de los pasos se estabilizarán antes de la vigésima pasada y
    terminarán antes, y los que no lo hagan son precisamente los que merecen las

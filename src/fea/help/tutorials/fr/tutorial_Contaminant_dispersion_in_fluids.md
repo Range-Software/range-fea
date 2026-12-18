@@ -119,7 +119,7 @@ Dans une simulation transitoire, les problèmes sont résolus une fois par pas d
 
 1. Cliquez sur la tuile **Contaminant dispersion** (**Incompressible viscous flow** reste sélectionné et est marqué **Requis**), puis cliquez sur **Personnaliser…** pour afficher le flux de tâches.
 2. Sélectionnez **Incompressible viscous flow** et cliquez sur le bouton **>**. La tâche est ainsi placée dans un nouveau groupe d'itérations imbriqué.
-3. Double-cliquez sur la valeur du **# of iterations:** extérieur et remplacez **2000** par **1**. Remplacez ensuite le **# of iterations:** intérieur (imbriqué) **1** par **10**.
+3. Double-cliquez sur la valeur du **Nb d'itérations:** extérieur et remplacez **2000** par **1**. Remplacez ensuite le **Nb d'itérations:** intérieur (imbriqué) **1** par **10**.
 
 ![CFD – Flux de tâches](image-CFD-Problem_task_flow.png)
 
@@ -167,7 +167,7 @@ Entre deux instants donnés, la valeur est interpolée linéairement, et après 
 
 Dans la boîte de dialogue **Démarrer le solveur**, cochez **Redémarrer le solveur / continuer** et cliquez sur **OK**. Le solveur utilise alors l'écoulement permanent déjà calculé comme point de départ et poursuit avec la simulation par avance en temps.
 
-L'avertissement **Contaminant dispersion: No implicit boundary condition assigned.** est attendu et peut être ignoré.
+L'avertissement **Contaminant dispersion: Aucune condition aux limites implicite affectée.** est attendu et peut être ignoré.
 
 ![CFD – Redémarrage du solveur](image-CFD-Solver_restart.png)
 
@@ -178,7 +178,7 @@ Le solveur transitoire s'exécute en arrière-plan, les résultats peuvent donc 
 ### 13.1 Concentration du contaminant sur la coupe
 
 1. Dans l'**arbre du modèle**, développez **Coupes**, cochez **Cut 1** pour qu'elle soit visible et sélectionnez-la.
-2. Ouvrez l'onglet **Résultats** et choisissez **Particle concentration - Scalar** dans le menu déroulant en haut. Si la liste ne propose que **Velocity** et **Pressure**, aucun enregistrement du calcul transitoire n'a encore été chargé.
+2. Ouvrez l'onglet **Résultats** et choisissez **Particle concentration - Scalaire** dans le menu déroulant en haut. Si la liste ne propose que **Velocity** et **Pressure**, aucun enregistrement du calcul transitoire n'a encore été chargé.
 3. Sous **Afficher sur les entités sélectionnées**, cochez **Carte de couleurs**. La coupe est maintenant colorée selon la concentration du contaminant.
 4. Sous **Plage de couleurs**, réglez **Max** sur **1** et **Min** sur **0** (saisissez la valeur et appuyez sur _Entrée_). Cela correspond à la plage de la concentration à l'entrée : les mêmes couleurs signifient donc la même concentration à chaque pas de temps.
 5. Cochez **Afficher la légende** pour afficher l'échelle de couleurs dans la **zone 3D du modèle**.

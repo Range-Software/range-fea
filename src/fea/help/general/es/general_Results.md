@@ -8,7 +8,7 @@ Una **variable de resultado** es un conjunto de valores calculados por el **solv
 
 Por ejemplo, la variable de resultado **Temperature** contiene un vector de temperaturas para cada nodo, mientras que **Displacement** contiene un vector de vectores de desplazamiento para cada nodo.
 
-Todas las variables de resultado del modelo seleccionado aparecen en el menú desplegable de la parte superior de la pestaña **Resultados**, junto con su clase (**Scalar** o **Vector**).
+Todas las variables de resultado del modelo seleccionado aparecen en el menú desplegable de la parte superior de la pestaña **Resultados**, junto con su clase (**Escalar** o **Vector**).
 
 ![Variables de resultado](image-Results_variables.png)
 

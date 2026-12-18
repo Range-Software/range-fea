@@ -863,8 +863,8 @@ void ResultsVariableTree::onRangeGraphClicked()
     GraphData &rGraphData = graphObject->getData();
 
     rGraphData.setTitle(RVariable::getName(this->variableType));
-    rGraphData.setXLabel("Value");
-    rGraphData.setYLabel("Population");
+    rGraphData.setXLabel(tr("Value"));
+    rGraphData.setYLabel(tr("Population"));
     rGraphData.setTypeMask(GRAPH_BARS);
 
     for (uint i=0;i<distValues.getNColumns();i++)

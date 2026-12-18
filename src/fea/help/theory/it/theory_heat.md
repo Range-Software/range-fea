@@ -552,10 +552,9 @@ Tutto ciò che serve si trova nel pannello **Solutore** (schede `Problema`,
 
 ### 2.1 Selezione del problema
 
-`Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`) apre la finestra del
-flusso dei task del problema. Aggiungi un task e scegli **Heat transfer** -
-"Steady-state and transient Heat-transfer" (trasmissione del calore stazionaria
-e transitoria).
+`Problema` -> `Seleziona problema` (`Ctrl+P`) apre la finestra di selezione del
+problema. Seleziona **Heat transfer** - "Steady-state and transient
+Heat-transfer" (trasmissione del calore stazionaria e transitoria).
 
 La trasmissione del calore si combina liberamente con ogni altra fisica tranne
 *Modal analysis*. Le catene da conoscere sono:
@@ -565,9 +564,9 @@ La trasmissione del calore si combina liberamente con ogni altra fisica tranne
   itera - conduzione più irraggiamento in cavità;
 - *Electro-statics* e poi *Heat transfer* - riscaldamento resistivo.
 
-Per iterare una coppia accoppiata, aggiungi un gruppo di task e impostane il
-numero di iterazioni; il gruppo si ferma in anticipo quando ogni task al suo
-interno riporta la convergenza.
+Per iterare una coppia accoppiata, usa **Personalizza** per inserirla in un
+gruppo di task e imposta il numero di iterazioni; il gruppo si ferma in anticipo
+quando ogni task al suo interno riporta la convergenza.
 
 ### 2.2 Scheda Problema
 
@@ -706,8 +705,8 @@ assegnare le condizioni.
 
 ### Passo 1 - selezionare il problema
 
-1. `Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`).
-2. Aggiungi un task e seleziona **Heat transfer**.
+1. `Problema` -> `Seleziona problema` (`Ctrl+P`).
+2. Seleziona **Heat transfer**.
 3. Conferma con `OK`.
 
 ### Passo 2 - assegnare il materiale

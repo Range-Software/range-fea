@@ -339,9 +339,9 @@ Registerkarten der Bedingungen enthalten für diesen Problemtyp nichts.
 
 ### 2.1 Auswahl des Problems
 
-`Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`) öffnet den Dialog für den
-Aufgabenablauf des Problems. Fügen Sie eine Aufgabe hinzu und wählen Sie
-**Magneto-statics** - „Calculate magnetic field“ (Magnetfeld berechnen).
+`Problem` -> `Problem auswählen` (`Ctrl+P`) öffnet den Dialog zur
+Problemauswahl. Wählen Sie **Magneto-statics** - „Calculate magnetic field“
+(Magnetfeld berechnen).
 
 **Electro-statics wird für Sie aktiviert.** Die Auswahl erzwingt die
 Abhängigkeit aus 1.6 in beide Richtungen: Das Aktivieren von *Magneto-statics*
@@ -450,7 +450,7 @@ Aufgabenablauf.
 
 ### Schritt 1 - Probleme auswählen
 
-1. `Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`).
+1. `Problem` -> `Problem auswählen` (`Ctrl+P`).
 2. Aktivieren Sie **Magneto-statics**. Beachten Sie, wie sich
    **Electro-statics** von selbst aktiviert.
 3. Bestätigen Sie mit `OK`.

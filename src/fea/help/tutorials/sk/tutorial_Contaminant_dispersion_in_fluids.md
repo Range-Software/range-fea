@@ -119,7 +119,7 @@ V prechodovej simulácii sa úlohy riešia raz v každom časovom kroku. **Incom
 
 1. Kliknite na dlaždicu **Contaminant dispersion** (**Incompressible viscous flow** zostane vybraná a je označená ako **Vyžadovaná**) a potom kliknutím na **Prispôsobiť…** zobrazte poradie krokov úlohy.
 2. Vyberte **Incompressible viscous flow** a kliknite na tlačidlo **>**. Tým ju presuniete do novej, vnorenej skupiny iterácií.
-3. Dvakrát kliknite na hodnotu vonkajšieho **# of iterations:** a zmeňte ju z **2000** na **1**. Potom zmeňte vnútorné (vnorené) **# of iterations:** z **1** na **10**.
+3. Dvakrát kliknite na hodnotu vonkajšieho **počet iterácií:** a zmeňte ju z **2000** na **1**. Potom zmeňte vnútorné (vnorené) **počet iterácií:** z **1** na **10**.
 
 ![CFD – Poradie krokov úlohy](image-CFD-Problem_task_flow.png)
 
@@ -167,7 +167,7 @@ Medzi dvoma zadanými časmi sa hodnota lineárne interpoluje a po poslednom zad
 
 V dialógu **Spustiť riešič** zaškrtnite **Reštartovať riešič / pokračovať** a kliknite na **OK**. Riešič potom použije už vypočítané ustálené prúdenie ako východiskový bod a pokračuje simuláciou s časovým krokom.
 
-Upozornenie **Contaminant dispersion: No implicit boundary condition assigned.** je očakávané a možno ho ignorovať.
+Upozornenie **Contaminant dispersion: Nie je priradená žiadna implicitná okrajová podmienka.** je očakávané a možno ho ignorovať.
 
 ![CFD – Reštart riešiča](image-CFD-Solver_restart.png)
 
@@ -178,7 +178,7 @@ Prechodový riešič beží na pozadí, takže výsledky možno prezerať, aj ke
 ### 13.1 Koncentrácia kontaminantu na reze
 
 1. V **strome modelu** rozbaľte **Rezy**, zaškrtnite **Cut 1**, aby bol viditeľný, a vyberte ho.
-2. Otvorte záložku **Výsledky** a v rozbaľovacej ponuke hore vyberte **Particle concentration - Scalar**. Ak ponuka obsahuje len **Velocity** a **Pressure**, ešte nebol načítaný žiadny záznam prechodového výpočtu.
+2. Otvorte záložku **Výsledky** a v rozbaľovacej ponuke hore vyberte **Particle concentration - Skalár**. Ak ponuka obsahuje len **Velocity** a **Pressure**, ešte nebol načítaný žiadny záznam prechodového výpočtu.
 3. V sekcii **Zobraziť na vybraných entitách** zaškrtnite **Farebná mapa**. Rez je teraz zafarbený podľa koncentrácie kontaminantu.
 4. V sekcii **Farebný rozsah** nastavte **Max** na **1** a **Min** na **0** (zadajte hodnotu a stlačte _Enter_). To zodpovedá rozsahu koncentrácie na vtoku, takže rovnaké farby znamenajú rovnakú koncentráciu v každom časovom kroku.
 5. Zaškrtnite **Zobraziť legendu**, aby sa v **3D oblasti modelu** zobrazila farebná stupnica.

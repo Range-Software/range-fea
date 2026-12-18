@@ -408,9 +408,9 @@ Všetko podstatné sa nachádza v paneli **Riešič** (záložky `Úloha`,
 
 ### 2.1 Výber úlohy
 
-`Úloha` -> `Poradie krokov úloh` (`Ctrl+P`) otvorí dialóg poradia krokov úloh.
-Pridajte krok a vyberte **Elektrostatika** - "Výpočet elektrického poľa,
-prúdovej hustoty a vzniknutého Joulovho tepla".
+`Úloha` -> `Vybrať úlohu` (`Ctrl+P`) otvorí dialóg výberu úlohy. Vyberte
+**Elektrostatika** - "Výpočet elektrického poľa, prúdovej hustoty a vzniknutého
+Joulovho tepla".
 
 Elektrostatika sa voľne kombinuje s každou inou fyzikou okrem *Modálnej
 analýzy*. Reťazce, ktoré stojí za to poznať:
@@ -529,8 +529,8 @@ výpočty na konci ľahko sledujú.
 
 ### Krok 1 - výber úlohy
 
-1. `Úloha` -> `Poradie krokov úloh` (`Ctrl+P`).
-2. Pridajte krok a vyberte **Elektrostatika**.
+1. `Úloha` -> `Vybrať úlohu` (`Ctrl+P`).
+2. Vyberte **Elektrostatika**.
 3. Potvrďte tlačidlom `OK`.
 
 Záložka `Úloha` zostane prázdna - nie je čo nastavovať.
@@ -636,10 +636,10 @@ zreťazením kroku elektrostatiky a kroku prestupu tepla.
 
 ### Krok 1 - zostavenie poradia krokov
 
-1. `Úloha` -> `Poradie krokov úloh` (`Ctrl+P`).
-2. Pridajte krok **Elektrostatika**.
-3. **Za** neho pridajte krok **Prestup tepla**.
-4. Potvrďte tlačidlom `OK`.
+1. `Úloha` -> `Vybrať úlohu` (`Ctrl+P`).
+2. Vyberte **Elektrostatika** a **Prestup tepla**. Poradie riešenia sa nastaví
+   automaticky.
+3. Potvrďte tlačidlom `OK`.
 
 Na poradí záleží: tepelný riešič číta Joulovo teplo, ktoré zanechal riešič
 elektrostatiky, takže krok elektrostatiky musí prebehnúť ako prvý. Na ich

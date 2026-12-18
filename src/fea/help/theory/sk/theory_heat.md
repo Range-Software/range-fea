@@ -517,9 +517,8 @@ Všetko podstatné sa nachádza v paneli **Riešič** (záložky `Úloha`,
 
 ### 2.1 Výber úlohy
 
-`Úloha` -> `Poradie krokov úloh` (`Ctrl+P`) otvorí dialóg poradia krokov úloh.
-Pridajte krok a vyberte **Prestup tepla** - "Ustálený a prechodový prestup
-tepla".
+`Úloha` -> `Vybrať úlohu` (`Ctrl+P`) otvorí dialóg výberu úlohy. Vyberte
+**Prestup tepla** - "Ustálený a prechodový prestup tepla".
 
 Prestup tepla sa voľne kombinuje s každou inou fyzikou okrem *Modálnej analýzy*.
 Reťazce, ktoré stojí za to poznať:
@@ -529,9 +528,9 @@ Reťazce, ktoré stojí za to poznať:
   plus sálanie v uzavretom priestore;
 - *Elektrostatika* a potom *Prestup tepla* - odporový ohrev.
 
-Ak chcete iterovať spriahnutú dvojicu, pridajte skupinu krokov a nastavte jej
-počet iterácií; skupina sa zastaví skôr, keď každý krok v nej hlási
-konvergenciu.
+Ak chcete iterovať spriahnutú dvojicu, použite **Prispôsobiť**, zaraďte ju do
+skupiny krokov a nastavte počet iterácií; skupina sa zastaví skôr, keď každý
+krok v nej hlási konvergenciu.
 
 ### 2.2 Záložka Úloha
 
@@ -658,8 +657,8 @@ označte ako samostatné plošné entity, aby im bolo možné priradiť podmienk
 
 ### Krok 1 - výber úlohy
 
-1. `Úloha` -> `Poradie krokov úloh` (`Ctrl+P`).
-2. Pridajte krok a vyberte **Prestup tepla**.
+1. `Úloha` -> `Vybrať úlohu` (`Ctrl+P`).
+2. Vyberte **Prestup tepla**.
 3. Potvrďte tlačidlom `OK`.
 
 ### Krok 2 - priradenie materiálu

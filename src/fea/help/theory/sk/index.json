@@ -36,6 +36,10 @@
         {
             "title": "9. Prúdenie poréznym prostredím",
             "file":  "theory_potential.md"
+        },
+        {
+            "title": "10. Generátor siete Range",
+            "file":  "theory_range_mesh.md"
         }
     ]
 }

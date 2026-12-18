@@ -370,9 +370,8 @@ Tout ce qui est utile se trouve dans le dock **Solveur** (onglets `Problème`,
 
 ### 2.1 Choix du problème
 
-`Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`) ouvre la boîte de
-dialogue de l'enchaînement des tâches. Ajoutez une tâche et choisissez **Flow
-through porous media**.
+`Problème` -> `Sélectionner le problème` (`Ctrl+P`) ouvre la fenêtre de
+sélection du problème. Sélectionnez **Flow through porous media**.
 
 Le type de problème ne peut pas être combiné avec *Incompressible viscous flow* ni
 avec *Modal analysis*. Une tâche *Heat transfer* placée avant lui fait suivre aux
@@ -484,8 +483,8 @@ Prenez un filtre de `1 m` de long selon l'axe X avec une section de `0.1 m` sur
 
 ### Étape 1 - choisir le problème
 
-1. `Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`).
-2. Ajoutez une tâche et choisissez **Flow through porous media**.
+1. `Problème` -> `Sélectionner le problème` (`Ctrl+P`).
+2. Sélectionnez **Flow through porous media**.
 3. Validez avec `OK`.
 
 Laissez le *Solveur temporel* désactivé - la réponse est un unique état permanent.

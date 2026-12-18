@@ -80,7 +80,7 @@ Warunki otoczenia dotyczą całego modelu i nie zaznacza się ich jak warunków 
 
 Przed uruchomieniem solvera model musi zostać zapisany. Model **Beam** został otwarty z pliku, więc jest w nim zapisywany automatycznie; model, który nigdy nie był zapisany, najpierw wyświetla okno **Zapisz model**. Następnie wyświetlane jest okno **Uruchom solver**.
 
-Okno wyświetla trzy ostrzeżenia: **Electro-statics: No implicit boundary condition assigned.**, **Heat transfer: No explicit boundary condition assigned.** i **Stress analysis: No implicit boundary condition assigned.** Dla tej konfiguracji są one oczekiwane i można je zignorować. Kliknij **OK**, aby uruchomić solver.
+Okno wyświetla trzy ostrzeżenia: **Electro-statics: Nie przypisano żadnego niejawnego warunku brzegowego.**, **Heat transfer: Nie przypisano żadnego jawnego warunku brzegowego.** i **Stress analysis: Nie przypisano żadnego niejawnego warunku brzegowego.** Dla tej konfiguracji są one oczekiwane i można je zignorować. Kliknij **OK**, aby uruchomić solver.
 
 Solver działa w tle, a jego wyjście jest wyświetlane na zakładce **Wyjście procesu**. Problemy są rozwiązywane jeden po drugim w kolejności zadań; obliczenia są zakończone, gdy wyjście kończy się wierszem **SOLVER - END**.
 
@@ -103,9 +103,9 @@ Wyniki są wyświetlane na zakładce **Wyniki** na encji zaznaczonej w **drzewie
 ### 9.1. Temperatura i odkształcenie objętości
 
 1. W **drzewie modelu** zaznacz **Objętości** (powierzchnie pozostaw niezaznaczone), a następnie zaznacz **Volume 1**.
-2. Na zakładce **Wyniki** wybierz z menu rozwijanego **Temperature - Scalar**, zaznacz **Mapa kolorów** i **Pokaż legendę**. Jeśli wyświetlany zakres nie odpowiada wynikom, kliknij **Przywróć według danych**.
-3. Wybierz z menu rozwijanego **Displacement - Vector [3]**, zaznacz **Kształt odkształcony** i ustaw **Skalę odkształcenia i strzałek** na **20**, aby odkształcenie było widoczne (obliczone przemieszczenia wynoszą tylko około 1,2 mm).
-4. Ponownie wybierz **Temperature - Scalar**, aby legenda pokazywała temperaturę.
+2. Na zakładce **Wyniki** wybierz z menu rozwijanego **Temperature - Skalar**, zaznacz **Mapa kolorów** i **Pokaż legendę**. Jeśli wyświetlany zakres nie odpowiada wynikom, kliknij **Przywróć według danych**.
+3. Wybierz z menu rozwijanego **Displacement - Wektor [3]**, zaznacz **Kształt odkształcony** i ustaw **Skalę odkształcenia i strzałek** na **20**, aby odkształcenie było widoczne (obliczone przemieszczenia wynoszą tylko około 1,2 mm).
+4. Ponownie wybierz **Temperature - Skalar**, aby legenda pokazywała temperaturę.
 
 Temperatura wynosi od około 468 K do 558 K; belka jest najcieplejsza w środku obu zewnętrznych części i wygina się do góry, ponieważ unieruchomione końce nie pozwalają jej swobodnie się wydłużyć.
 
@@ -114,7 +114,7 @@ Temperatura wynosi od około 468 K do 558 K; belka jest najcieplejsza w środku 
 ### 9.2. Temperatura na polu wektorowym
 
 1. W **drzewie modelu** odznacz **Objętości**, zaznacz **Pola wektorowe** i zaznacz **Electric field**.
-2. Na zakładce **Wyniki** wybierz **Temperature - Scalar**, zaznacz **Mapa kolorów** i **Pokaż legendę** (jeśli nie są już zaznaczone). Strzałki są teraz pokolorowane według temperatury w miejscu, w którym się znajdują.
+2. Na zakładce **Wyniki** wybierz **Temperature - Skalar**, zaznacz **Mapa kolorów** i **Pokaż legendę** (jeśli nie są już zaznaczone). Strzałki są teraz pokolorowane według temperatury w miejscu, w którym się znajdują.
 3. We **Właściwościach wyświetlania** pod drzewem zaznacz **Groty strzałek**, aby pokazać kierunek pola elektrycznego. Pole elektryczne jest skierowane od środka belki (wyższy potencjał) do obu końców.
 
 ![Temperatura na polu wektorowym](image-Applied_temperature_on_vector_field.png)

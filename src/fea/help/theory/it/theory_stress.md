@@ -591,8 +591,8 @@ Tutto ciò che serve si trova nel pannello **Solutore** (schede `Problema`,
 
 ### 2.1 Selezione del problema
 
-`Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`) apre la finestra del
-flusso dei task del problema. Aggiungi un task e scegli:
+`Problema` -> `Seleziona problema` (`Ctrl+P`) apre la finestra di selezione del
+problema. Seleziona:
 
 - **Stress analysis** - "Stress and linear elasto-dynamics analysis including
   modal analysis" (analisi delle tensioni ed elastodinamica lineare, compresa
@@ -792,8 +792,8 @@ condizioni al contorno.
 
 ### Passo 1 - selezionare il problema
 
-1. `Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`).
-2. Aggiungi un task e seleziona **Stress analysis**.
+1. `Problema` -> `Seleziona problema` (`Ctrl+P`).
+2. Seleziona **Stress analysis**.
 3. Conferma con `OK`.
 
 ### Passo 2 - assegnare il materiale
@@ -895,8 +895,7 @@ elementi calcolate e aggiunge automaticamente il termine di dilatazione termica.
 
 ### Passo 1 - selezionare il problema
 
-`Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`), aggiungi un task e
-seleziona **Modal analysis**.
+`Problema` -> `Seleziona problema` (`Ctrl+P`), seleziona **Modal analysis**.
 
 L'analisi modale non può essere combinata con altre fisiche, con l'unica eccezione
 di un'analisi delle tensioni posta prima di essa, che la rende un'analisi modale

@@ -339,10 +339,9 @@ onglets des conditions ne contiennent rien pour ce type de problème.
 
 ### 2.1 Choix du problème
 
-`Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`) ouvre la
-fenêtre d'enchaînement des tâches du problème. Ajoutez une tâche et choisissez
-**Magneto-statics** - « Calculate magnetic field » (calculer le champ
-magnétique).
+`Problème` -> `Sélectionner le problème` (`Ctrl+P`) ouvre la fenêtre de
+sélection du problème. Sélectionnez **Magneto-statics** - « Calculate magnetic
+field » (calculer le champ magnétique).
 
 **Electro-statics est coché automatiquement.** Le sélecteur impose la
 dépendance de 1.6 dans les deux sens : cocher *Magneto-statics* coche
@@ -452,7 +451,7 @@ change.
 
 ### Étape 1 - choisir les problèmes
 
-1. `Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`).
+1. `Problème` -> `Sélectionner le problème` (`Ctrl+P`).
 2. Cochez **Magneto-statics**. **Electro-statics** se coche de lui-même.
 3. Confirmez avec `OK`.
 

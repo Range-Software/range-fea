@@ -321,11 +321,11 @@ Alles Relevante befindet sich im Panel **Löser** (Registerkarten `Problem`,
 
 ### 2.1 Auswahl des Problems
 
-`Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`) öffnet den Dialog für den
-Aufgabenablauf des Problems. Legen Sie eine Aufgabe **Contaminant dispersion**
-in dieselbe Aufgabengruppe wie eine Aufgabe **Incompressible viscous flow** -
-Ausbreitung auf der Strömung, die klassische transiente Kombination. Der
-Problemtyp erfordert, dass die Strömungsaufgabe vorhanden ist.
+`Problem` -> `Problem auswählen` (`Ctrl+P`) öffnet den Dialog zur
+Problemauswahl. Wählen Sie **Contaminant dispersion**, wodurch auch
+**Incompressible viscous flow** ausgewählt wird - Ausbreitung auf der Strömung,
+die klassische transiente Kombination. Beide werden in einer Aufgabengruppe
+gelöst.
 
 Die Werte der Aufgabengruppe - **Anzahl Iterationen** und **Konvergenz** -
 steuern die nichtlineare Iteration der Strömung und werden im Handbuch
@@ -447,17 +447,15 @@ Entwicklung des Strömungsfelds, statt etwas zu transportieren.
 
 ### Schritt 2 - Ausbreitungsaufgabe hinzufügen
 
-1. `Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`).
-2. Behalten Sie die Aufgabengruppe und die Aufgabe **Incompressible viscous
-   flow** bei.
-3. Fügen Sie innerhalb derselben Gruppe eine Aufgabe **Contaminant dispersion**
-   hinzu.
-4. Verringern Sie die **Anzahl Iterationen** der Gruppe auf etwa `20` - dies
-   sind nun die nichtlinearen Iterationen *pro Zeitschritt*, nicht die
-   Iterationen einer stationären Lösung. Lassen Sie den Wert **Konvergenz**
-   unverändert; die meisten Schritte pendeln sich vor dem zwanzigsten Durchlauf
-   ein und enden früher, und diejenigen, die das nicht tun, sind genau die, die
-   die vollen zwanzig verdienen.
+1. `Problem` -> `Problem auswählen` (`Ctrl+P`).
+2. Lassen Sie **Incompressible viscous flow** ausgewählt und wählen Sie
+   zusätzlich **Contaminant dispersion**.
+3. Setzen Sie **Maximale Iterationen** auf etwa `20` - dies sind nun die
+   nichtlinearen Iterationen *pro Zeitschritt*, nicht die Iterationen einer
+   stationären Lösung. Lassen Sie den Wert **Konvergenz** unverändert; die
+   meisten Schritte pendeln sich vor dem zwanzigsten Durchlauf ein und enden
+   früher, und diejenigen, die das nicht tun, sind genau die, die die vollen
+   zwanzig verdienen.
 
 *Contaminant dispersion* erfordert, dass die Strömungsaufgabe vorhanden ist; es
 liest das Geschwindigkeitsfeld und berechnet es nie.

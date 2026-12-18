@@ -22,7 +22,7 @@ Po wybraniu tej pozycji menu po prawej stronie okna głównego pojawi się panel
 
 ![Rysuj sześciościan](image-Draw_hexahedron.png)
 
-Wyświetlany obiekt zmienia się jednocześnie ze zmianą wartości w panelu **Rysuj obiekt**. Pozostaw zaznaczone **Scal bliskie węzły** i kliknij przycisk **OK**, aby dodać obiekt do modelu. Pojawi się okno potwierdzenia **Draw objects(s)?** z listą wybranych modeli, do których obiekt zostanie dodany.
+Wyświetlany obiekt zmienia się jednocześnie ze zmianą wartości w panelu **Rysuj obiekt**. Pozostaw zaznaczone **Scal bliskie węzły** i kliknij przycisk **OK**, aby dodać obiekt do modelu. Pojawi się okno potwierdzenia **Narysować obiekty?** z listą wybranych modeli, do których obiekt zostanie dodany.
 
 ![Dodaj przygotowane obiekty](image-Draw_hexahedron-confirm.png)
 

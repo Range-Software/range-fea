@@ -443,11 +443,10 @@ Todo lo necesario se encuentra en el panel **Solver** (pestañas `Problema`,
 
 ### 2.1 Selección del problema
 
-`Problema` -> `Flujo de tareas de los problemas` (`Ctrl+P`) abre la ventana del
-flujo de tareas del problema. Añada una tarea y elija **Electro-statics**:
-«Calculate electric field, current density and generated Joule's heat»
-(calcular el campo eléctrico, la densidad de corriente y el calor Joule
-generado).
+`Problema` -> `Seleccionar problema` (`Ctrl+P`) abre la ventana de selección del
+problema. Seleccione **Electro-statics**: «Calculate electric field, current
+density and generated Joule's heat» (calcular el campo eléctrico, la densidad de
+corriente y el calor Joule generado).
 
 La electrostática se combina libremente con todas las demás físicas excepto
 *Modal analysis*. Las cadenas que conviene conocer son:
@@ -578,8 +577,8 @@ que facilita seguir los cálculos manuales del final.
 
 ### Paso 1 - seleccionar el problema
 
-1. `Problema` -> `Flujo de tareas de los problemas` (`Ctrl+P`).
-2. Añada una tarea y seleccione **Electro-statics**.
+1. `Problema` -> `Seleccionar problema` (`Ctrl+P`).
+2. Seleccione **Electro-statics**.
 3. Confirme con `Aceptar`.
 
 La pestaña `Problema` permanece vacía: no hay nada que configurar.
@@ -692,10 +691,10 @@ tarea térmica.
 
 ### Paso 1 - construir el flujo de tareas
 
-1. `Problema` -> `Flujo de tareas de los problemas` (`Ctrl+P`).
-2. Añada una tarea **Electro-statics**.
-3. Añada una tarea **Heat transfer** **después** de ella.
-4. Confirme con `Aceptar`.
+1. `Problema` -> `Seleccionar problema` (`Ctrl+P`).
+2. Seleccione **Electro-statics** y **Heat transfer**. El orden de resolución se
+   establece automáticamente.
+3. Confirme con `Aceptar`.
 
 El orden importa: el solver térmico lee el calor Joule que dejó el solver de
 electrostática, por lo que la tarea de electrostática debe ejecutarse primero. No

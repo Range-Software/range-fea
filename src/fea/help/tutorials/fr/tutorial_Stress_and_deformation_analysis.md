@@ -111,7 +111,7 @@ Dans le menu déroulant, sélectionnez **Displacement** (si ce n'est pas déjà 
 
 ### 7.2. Contrainte de von Mises
 
-Comme pour **Displacement**, affichez **Von Mises stress** sur l'entité **Volume** sélectionnée : choisissez **Von Mises stress - Scalar** dans le menu déroulant et cochez **Carte de couleurs**. La forme déformée réglée pour **Displacement** reste visible. Cochez en outre **Afficher la légende** pour afficher la plage de valeurs dans la zone 3D.
+Comme pour **Displacement**, affichez **Von Mises stress** sur l'entité **Volume** sélectionnée : choisissez **Von Mises stress - Scalaire** dans le menu déroulant et cochez **Carte de couleurs**. La forme déformée réglée pour **Displacement** reste visible. Cochez en outre **Afficher la légende** pour afficher la plage de valeurs dans la zone 3D.
 
 **Von Mises stress** est calculée sur les éléments, chaque élément est donc dessiné d'une seule couleur. Cochez **Affichage lissé** pour moyenner les valeurs des éléments aux nœuds et obtenir une image continue ; cela ne modifie que l'affichage, pas les résultats.
 

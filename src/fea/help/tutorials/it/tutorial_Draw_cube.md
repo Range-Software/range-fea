@@ -22,7 +22,7 @@ Una volta attivata la voce di menu, sul lato destro della finestra principale vi
 
 ![Disegna esaedro](image-Draw_hexahedron.png)
 
-L'oggetto visualizzato cambia contemporaneamente ai valori modificati nel pannello **Disegna oggetto**. Lasciare selezionato **Unisci nodi vicini** e fare clic sul pulsante **OK** per aggiungere l'oggetto al modello. Viene mostrata una finestra di conferma **Draw objects(s)?** con l'elenco dei modelli selezionati a cui l'oggetto verrà aggiunto.
+L'oggetto visualizzato cambia contemporaneamente ai valori modificati nel pannello **Disegna oggetto**. Lasciare selezionato **Unisci nodi vicini** e fare clic sul pulsante **OK** per aggiungere l'oggetto al modello. Viene mostrata una finestra di conferma **Disegnare gli oggetti?** con l'elenco dei modelli selezionati a cui l'oggetto verrà aggiunto.
 
 ![Aggiungi gli oggetti preparati](image-Draw_hexahedron-confirm.png)
 

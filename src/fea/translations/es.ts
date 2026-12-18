@@ -915,6 +915,65 @@
         <translation>No se pudo abrir la carpeta</translation>
     </message>
     <message>
+        <location filename="../src/action.cpp" line="420"/>
+        <location filename="../src/action.cpp" line="443"/>
+        <location filename="../src/action.cpp" line="465"/>
+        <source>Range session files</source>
+        <translation>Archivos de sesión de Range</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="420"/>
+        <location filename="../src/action.cpp" line="443"/>
+        <location filename="../src/action.cpp" line="465"/>
+        <location filename="../src/action.cpp" line="514"/>
+        <location filename="../src/action.cpp" line="603"/>
+        <location filename="../src/action.cpp" line="624"/>
+        <location filename="../src/action.cpp" line="645"/>
+        <location filename="../src/action.cpp" line="666"/>
+        <location filename="../src/action.cpp" line="687"/>
+        <source>Any files</source>
+        <translation>Cualquier archivo</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="508"/>
+        <source>All supported files</source>
+        <translation>Todos los archivos compatibles</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="509"/>
+        <source>Range model files</source>
+        <translation>Archivos de modelo de Range</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="510"/>
+        <source>Old Range model mesh files</source>
+        <translation>Archivos antiguos de malla de modelo de Range</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="511"/>
+        <location filename="../src/action.cpp" line="624"/>
+        <source>RAW triangle files</source>
+        <translation>Archivos de triángulos RAW</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="512"/>
+        <location filename="../src/action.cpp" line="645"/>
+        <location filename="../src/action.cpp" line="666"/>
+        <source>STL triangle files</source>
+        <translation>Archivos de triángulos STL</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="513"/>
+        <location filename="../src/action.cpp" line="687"/>
+        <source>STEP files</source>
+        <translation>Archivos STEP</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="603"/>
+        <source>Range mesh files</source>
+        <translation>Archivos de malla de Range</translation>
+    </message>
+    <message>
         <location filename="../src/action.cpp" line="1259"/>
         <source>At least two nodes of one model must be selected.</source>
         <translation>Deben seleccionarse al menos dos nodos de un mismo modelo.</translation>
@@ -1292,6 +1351,16 @@
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
+    <message>
+        <location filename="../src/bc_manager_tree.cpp" line="239"/>
+        <source>Following boundary condition(s) will be deselected</source>
+        <translation>Se deseleccionarán las siguientes condiciones de contorno</translation>
+    </message>
+    <message>
+        <location filename="../src/bc_manager_tree.cpp" line="264"/>
+        <source>Remove boundary condition(s)?</source>
+        <translation>¿Eliminar las condiciones de contorno?</translation>
+    </message>
 </context>
 <context>
     <name>BCTree</name>
@@ -1626,6 +1695,11 @@
         <location filename="../src/color_combo_box.cpp" line="10"/>
         <source>Custom color ...</source>
         <translation>Color personalizado ...</translation>
+    </message>
+    <message>
+        <location filename="../src/color_combo_box.cpp" line="100"/>
+        <source>Choose entity color</source>
+        <translation>Elegir el color de la entidad</translation>
     </message>
 </context>
 <context>
@@ -2296,6 +2370,14 @@
     </message>
 </context>
 <context>
+    <name>DrawInputTree</name>
+    <message>
+        <location filename="../src/draw_input_tree.cpp" line="291"/>
+        <source>content (%1 lines)</source>
+        <translation>contenido (líneas: %1)</translation>
+    </message>
+</context>
+<context>
     <name>DrawInputWidget</name>
     <message>
         <location filename="../src/draw_input_widget.cpp" line="18"/>
@@ -2341,6 +2423,11 @@
         <location filename="../src/draw_input_widget.cpp" line="203"/>
         <source>Prepared objects will be added to following (selected) models</source>
         <translation>Los objetos preparados se añadirán a los siguientes modelos (seleccionados)</translation>
+    </message>
+    <message>
+        <location filename="../src/draw_input_widget.cpp" line="211"/>
+        <source>Draw objects(s)?</source>
+        <translation>¿Dibujar los objetos?</translation>
     </message>
 </context>
 <context>
@@ -2638,6 +2725,11 @@
         <location filename="../src/gl_display_properties_dialog.cpp" line="149"/>
         <source>Gradient</source>
         <translation>Degradado</translation>
+    </message>
+    <message>
+        <location filename="../src/gl_display_properties_dialog.cpp" line="162"/>
+        <source>Light</source>
+        <translation>Luz</translation>
     </message>
 </context>
 <context>
@@ -3013,6 +3105,16 @@
         <location filename="../src/light_properties_widget.cpp" line="36"/>
         <source>Specular</source>
         <translation>Especular</translation>
+    </message>
+    <message>
+        <location filename="../src/light_properties_widget.cpp" line="44"/>
+        <source>Position</source>
+        <translation>Posición</translation>
+    </message>
+    <message>
+        <location filename="../src/light_properties_widget.cpp" line="52"/>
+        <source>Direction</source>
+        <translation>Dirección</translation>
     </message>
 </context>
 <context>
@@ -3693,22 +3795,57 @@
         <translation>No se pudieron cargar algunos materiales. Consulte el registro de la aplicación.</translation>
     </message>
     <message>
-        <location filename="../src/material_manager_tree.cpp" line="629"/>
+        <location filename="../src/material_manager_tree.cpp" line="545"/>
+        <source>Following materials are not present in your database</source>
+        <translation>Los siguientes materiales no están en su base de datos</translation>
+    </message>
+    <message>
+        <location filename="../src/material_manager_tree.cpp" line="547"/>
+        <source>Do you want to add them to the material list?</source>
+        <translation>¿Desea añadirlos a la lista de materiales?</translation>
+    </message>
+    <message>
+        <location filename="../src/material_manager_tree.cpp" line="548"/>
+        <source>Unknown materials</source>
+        <translation>Materiales desconocidos</translation>
+    </message>
+    <message>
+        <location filename="../src/material_manager_tree.cpp" line="617"/>
+        <source>Model contains following materials which already exist in your database and have different properties</source>
+        <translation>El modelo contiene los siguientes materiales, que ya existen en su base de datos con propiedades diferentes</translation>
+    </message>
+    <message>
+        <location filename="../src/material_manager_tree.cpp" line="619"/>
+        <source>Do you want to add them to the material list with different names?</source>
+        <translation>¿Desea añadirlos a la lista de materiales con otros nombres?</translation>
+    </message>
+    <message>
+        <location filename="../src/material_manager_tree.cpp" line="620"/>
+        <source>If not material from database will be applied.</source>
+        <translation>De lo contrario, se aplicará el material de la base de datos.</translation>
+    </message>
+    <message>
+        <location filename="../src/material_manager_tree.cpp" line="621"/>
+        <source>Different materials</source>
+        <translation>Materiales diferentes</translation>
+    </message>
+    <message>
+        <location filename="../src/material_manager_tree.cpp" line="630"/>
         <source>Imported</source>
         <translation>Importado</translation>
     </message>
     <message>
-        <location filename="../src/material_manager_tree.cpp" line="845"/>
+        <location filename="../src/material_manager_tree.cpp" line="846"/>
         <source>New material</source>
         <translation>Nuevo material</translation>
     </message>
     <message>
-        <location filename="../src/material_manager_tree.cpp" line="868"/>
+        <location filename="../src/material_manager_tree.cpp" line="869"/>
         <source>Are you sure you want to delete selected material?</source>
         <translation>¿Está seguro de que desea eliminar el material seleccionado?</translation>
     </message>
     <message>
-        <location filename="../src/material_manager_tree.cpp" line="871"/>
+        <location filename="../src/material_manager_tree.cpp" line="872"/>
         <source>Remove material</source>
         <translation>Quitar material</translation>
     </message>
@@ -4398,6 +4535,26 @@
 <context>
     <name>ModelIO</name>
     <message>
+        <location filename="../src/model_io.cpp" line="54"/>
+        <source>Range model files</source>
+        <translation>Archivos de modelo de Range</translation>
+    </message>
+    <message>
+        <location filename="../src/model_io.cpp" line="54"/>
+        <source>Any files</source>
+        <translation>Cualquier archivo</translation>
+    </message>
+    <message>
+        <location filename="../src/model_io.cpp" line="74"/>
+        <source>Save model as</source>
+        <translation>Guardar modelo como</translation>
+    </message>
+    <message>
+        <location filename="../src/model_io.cpp" line="83"/>
+        <source>Save model</source>
+        <translation>Guardar modelo</translation>
+    </message>
+    <message>
         <location filename="../src/model_io.cpp" line="138"/>
         <source>Newer file format</source>
         <translation>Formato de archivo más reciente</translation>
@@ -4415,6 +4572,38 @@
 </context>
 <context>
     <name>ModelRecordsSelector</name>
+    <message>
+        <location filename="../src/model_records_selector.cpp" line="46"/>
+        <source>First</source>
+        <translation>Primero</translation>
+    </message>
+    <message>
+        <location filename="../src/model_records_selector.cpp" line="49"/>
+        <source>Backward</source>
+        <translation>Atrás</translation>
+    </message>
+    <message>
+        <location filename="../src/model_records_selector.cpp" line="52"/>
+        <location filename="../src/model_records_selector.cpp" line="291"/>
+        <location filename="../src/model_records_selector.cpp" line="320"/>
+        <source>Play</source>
+        <translation>Reproducir</translation>
+    </message>
+    <message>
+        <location filename="../src/model_records_selector.cpp" line="57"/>
+        <source>Forward</source>
+        <translation>Adelante</translation>
+    </message>
+    <message>
+        <location filename="../src/model_records_selector.cpp" line="60"/>
+        <source>Last</source>
+        <translation>Último</translation>
+    </message>
+    <message>
+        <location filename="../src/model_records_selector.cpp" line="71"/>
+        <source>Record</source>
+        <translation>Grabar</translation>
+    </message>
     <message>
         <location filename="../src/model_records_selector.cpp" line="83"/>
         <source>From</source>
@@ -4434,6 +4623,11 @@
         <location filename="../src/model_records_selector.cpp" line="91"/>
         <source>Last record to play / record</source>
         <translation>Último registro que se reproducirá / grabará</translation>
+    </message>
+    <message>
+        <location filename="../src/model_records_selector.cpp" line="284"/>
+        <source>Pause</source>
+        <translation>Pausa</translation>
     </message>
 </context>
 <context>
@@ -4666,11 +4860,69 @@
     </message>
 </context>
 <context>
+    <name>ModelTreeSimple</name>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="75"/>
+        <source>Model</source>
+        <translation>Modelo</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="149"/>
+        <source>Points</source>
+        <translation>Puntos</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="170"/>
+        <source>Lines</source>
+        <translation>Líneas</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="191"/>
+        <source>Surfaces</source>
+        <translation>Superficies</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="212"/>
+        <source>Volumes</source>
+        <translation>Volúmenes</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="233"/>
+        <source>Cuts</source>
+        <translation>Cortes</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="254"/>
+        <source>ISOs</source>
+        <translation>ISO</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="275"/>
+        <source>Stream lines</source>
+        <translation>Líneas de corriente</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="296"/>
+        <source>Scalar fields</source>
+        <translation>Campos escalares</translation>
+    </message>
+    <message>
+        <location filename="../src/model_tree_simple.cpp" line="317"/>
+        <source>Vector fields</source>
+        <translation>Campos vectoriales</translation>
+    </message>
+</context>
+<context>
     <name>MonitoringPointGraphDialog</name>
     <message>
         <location filename="../src/monitoring_point_graph_dialog.cpp" line="30"/>
         <source>Monitoring point</source>
         <translation>Punto de monitorización</translation>
+    </message>
+    <message>
+        <location filename="../src/monitoring_point_graph_dialog.cpp" line="36"/>
+        <source>Source</source>
+        <translation>Origen</translation>
     </message>
     <message>
         <location filename="../src/monitoring_point_graph_dialog.cpp" line="55"/>
@@ -4860,6 +5112,11 @@
         <location filename="../src/pick_details_tree.cpp" line="172"/>
         <source>Interpolated node</source>
         <translation>Nodo interpolado</translation>
+    </message>
+    <message>
+        <location filename="../src/pick_details_tree.cpp" line="192"/>
+        <source>Computed results</source>
+        <translation>Resultados calculados</translation>
     </message>
     <message>
         <location filename="../src/pick_details_tree.cpp" line="115"/>
@@ -5078,6 +5335,7 @@
     </message>
     <message>
         <location filename="../src/problem_task_tree.cpp" line="203"/>
+        <location filename="../src/problem_task_tree.cpp" line="506"/>
         <source># of iterations</source>
         <translation>N.º de iteraciones</translation>
     </message>
@@ -5147,6 +5405,11 @@
         <location filename="../src/solver_setup_checker.cpp" line="97"/>
         <source>should be solved after</source>
         <translation>debe resolverse después de</translation>
+    </message>
+    <message>
+        <location filename="../src/solver_setup_checker.cpp" line="107"/>
+        <source>Empty model.</source>
+        <translation>Modelo vacío.</translation>
     </message>
     <message>
         <location filename="../src/solver_setup_checker.cpp" line="113"/>
@@ -5860,6 +6123,11 @@
         <translation>Autor</translation>
     </message>
     <message>
+        <location filename="../src/report_generator.cpp" line="43"/>
+        <source>Analysis Report</source>
+        <translation>Informe de análisis</translation>
+    </message>
+    <message>
         <location filename="../src/report_generator.cpp" line="425"/>
         <source>Screenshot</source>
         <translation>Captura de pantalla</translation>
@@ -6069,6 +6337,24 @@
     </message>
 </context>
 <context>
+    <name>ResultsVariableSelector</name>
+    <message>
+        <location filename="../src/results_variable_selector.cpp" line="41"/>
+        <source>Scalar</source>
+        <translation>Escalar</translation>
+    </message>
+    <message>
+        <location filename="../src/results_variable_selector.cpp" line="45"/>
+        <source>Vector</source>
+        <translation>Vector</translation>
+    </message>
+    <message>
+        <location filename="../src/results_variable_selector.cpp" line="49"/>
+        <source>Unknown</source>
+        <translation>Desconocido</translation>
+    </message>
+</context>
+<context>
     <name>ResultsVariableTree</name>
     <message>
         <location filename="../src/results_variable_tree.cpp" line="278"/>
@@ -6226,6 +6512,16 @@ El promedio reduce los valores máximos, compárelos con el rango de elementos m
         <location filename="../src/results_variable_tree.cpp" line="640"/>
         <source>Are you sure you want to remove selected variable?</source>
         <translation>¿Está seguro de que desea quitar la variable seleccionada?</translation>
+    </message>
+    <message>
+        <location filename="../src/results_variable_tree.cpp" line="866"/>
+        <source>Value</source>
+        <translation>Valor</translation>
+    </message>
+    <message>
+        <location filename="../src/results_variable_tree.cpp" line="867"/>
+        <source>Population</source>
+        <translation>Frecuencia</translation>
     </message>
 </context>
 <context>
@@ -6429,6 +6725,11 @@ El promedio reduce los valores máximos, compárelos con el rango de elementos m
         <location filename="../src/stream_line_dialog.cpp" line="91"/>
         <source>Modify stream line</source>
         <translation>Modificar línea de corriente</translation>
+    </message>
+    <message>
+        <location filename="../src/stream_line_dialog.cpp" line="137"/>
+        <source>Stream line position</source>
+        <translation>Posición de la línea de corriente</translation>
     </message>
     <message>
         <location filename="../src/stream_line_dialog.cpp" line="147"/>
@@ -6674,6 +6975,16 @@ Si no está marcado, la cara posterior se muestra en otro color.</translation>
 <context>
     <name>ValueTable</name>
     <message>
+        <location filename="../src/value_table.cpp" line="38"/>
+        <source>Key</source>
+        <translation>Clave</translation>
+    </message>
+    <message>
+        <location filename="../src/value_table.cpp" line="39"/>
+        <source>Value</source>
+        <translation>Valor</translation>
+    </message>
+    <message>
         <location filename="../src/value_table.cpp" line="48"/>
         <source>Insert</source>
         <translation>Insertar</translation>
@@ -6702,6 +7013,11 @@ Si no está marcado, la cara posterior se muestra en otro color.</translation>
         <location filename="../src/value_table.cpp" line="258"/>
         <source>Open data file</source>
         <translation>Abrir archivo de datos</translation>
+    </message>
+    <message>
+        <location filename="../src/value_table.cpp" line="260"/>
+        <source>Any files</source>
+        <translation>Cualquier archivo</translation>
     </message>
     <message>
         <location filename="../src/value_table.cpp" line="315"/>

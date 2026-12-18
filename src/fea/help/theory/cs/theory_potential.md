@@ -347,8 +347,8 @@ nabídce **Úloha** a v doku **Model**.
 
 ### 2.1 Výběr úlohy
 
-`Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`) otevře dialog pořadí kroků úloh.
-Přidejte krok a vyberte **Flow through porous media**.
+`Úloha` -> `Vybrat úlohu` (`Ctrl+P`) otevře dialog výběru úlohy. Vyberte **Flow
+through porous media**.
 
 Typ úlohy nelze kombinovat s *Incompressible viscous flow* ani s *Modal
 analysis*. Krok *Heat transfer* zařazený před ním zajistí, že tabulky materiálu
@@ -453,8 +453,8 @@ Filtr nechť je `1 m` dlouhý podél osy X s průřezem `0.1 m` x `0.1 m`.
 
 ### Krok 1 - výběr úlohy
 
-1. `Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`).
-2. Přidejte krok a vyberte **Flow through porous media**.
+1. `Úloha` -> `Vybrat úlohu` (`Ctrl+P`).
+2. Vyberte **Flow through porous media**.
 3. Potvrďte tlačítkem `OK`.
 
 *Řešič v čase* nechte vypnutý - výsledkem je jediný ustálený stav.

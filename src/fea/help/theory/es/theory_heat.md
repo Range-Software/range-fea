@@ -556,10 +556,9 @@ Todo lo necesario se encuentra en el panel **Solver** (pestañas `Problema`,
 
 ### 2.1 Selección del problema
 
-`Problema` -> `Flujo de tareas de los problemas` (`Ctrl+P`) abre la ventana del
-flujo de tareas del problema. Añada una tarea y elija **Heat transfer**:
-«Steady-state and transient Heat-transfer» (transferencia de calor estacionaria
-y transitoria).
+`Problema` -> `Seleccionar problema` (`Ctrl+P`) abre la ventana de selección del
+problema. Seleccione **Heat transfer**: «Steady-state and transient
+Heat-transfer» (transferencia de calor estacionaria y transitoria).
 
 La transferencia de calor se combina libremente con todas las demás físicas
 excepto *Modal analysis*. Las cadenas que conviene conocer son:
@@ -569,9 +568,9 @@ excepto *Modal analysis*. Las cadenas que conviene conocer son:
   itera: conducción más radiación de recinto;
 - *Electro-statics* y luego *Heat transfer*: calentamiento resistivo.
 
-Para iterar un par acoplado, añada un grupo de tareas y fije su número de
-iteraciones; el grupo se detiene antes cuando todas sus tareas indican
-convergencia.
+Para iterar un par acoplado, use **Personalizar** para colocarlo en un grupo de
+tareas y fije el número de iteraciones; el grupo se detiene antes cuando todas
+sus tareas indican convergencia.
 
 ### 2.2 Pestaña Problema
 
@@ -709,8 +708,8 @@ asignarles condiciones.
 
 ### Paso 1 - seleccionar el problema
 
-1. `Problema` -> `Flujo de tareas de los problemas` (`Ctrl+P`).
-2. Añada una tarea y seleccione **Heat transfer**.
+1. `Problema` -> `Seleccionar problema` (`Ctrl+P`).
+2. Seleccione **Heat transfer**.
 3. Confirme con `Aceptar`.
 
 ### Paso 2 - asignar el material

@@ -22,7 +22,7 @@ Po spustení akcie sa na pravej strane hlavného okna zobrazí panel **Kresliť 
 
 ![Nakresliť kváder](image-Draw_hexahedron.png)
 
-Zobrazený objekt sa mení súčasne so zmenou hodnôt v paneli **Kresliť objekt**. Ponechajte zaškrtnuté **Zlúčiť blízke uzly** a kliknutím na tlačidlo **OK** objekt pridajte do modelu. Zobrazí sa potvrdzovací dialóg **Draw objects(s)?** so zoznamom vybraných modelov, do ktorých sa objekt pridá.
+Zobrazený objekt sa mení súčasne so zmenou hodnôt v paneli **Kresliť objekt**. Ponechajte zaškrtnuté **Zlúčiť blízke uzly** a kliknutím na tlačidlo **OK** objekt pridajte do modelu. Zobrazí sa potvrdzovací dialóg **Kresliť objekty?** so zoznamom vybraných modelov, do ktorých sa objekt pridá.
 
 ![Pridať pripravené objekty](image-Draw_hexahedron-confirm.png)
 

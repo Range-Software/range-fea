@@ -7,3 +7,4 @@ Guías paso a paso que describen cómo usar el software.
 3. [Análisis de tensiones y deformaciones](tutorial_Stress_and_deformation_analysis.md)
 4. [Dispersión de contaminantes en fluidos](tutorial_Contaminant_dispersion_in_fluids.md)
 5. [Multifísica](tutorial_Multiphysics.md)
+6. [Electrostática y magnetostática](tutorial_Electrostatics_and_magnetostatics.md)

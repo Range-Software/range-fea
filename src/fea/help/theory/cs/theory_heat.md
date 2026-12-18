@@ -519,9 +519,9 @@ Vše podstatné se nachází v panelu **Řešič** (záložky `Úloha`,
 
 ### 2.1 Výběr úlohy
 
-`Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`) otevře dialog pořadí kroků úlohy.
-Přidejte krok a vyberte **Heat transfer** - „Steady-state and transient
-Heat-transfer“ (ustálený a přechodový přenos tepla).
+`Úloha` -> `Vybrat úlohu` (`Ctrl+P`) otevře dialog výběru úlohy. Vyberte **Heat
+transfer** - „Steady-state and transient Heat-transfer“ (ustálený a přechodový
+přenos tepla).
 
 Přenos tepla se volně kombinuje se všemi ostatními fyzikami kromě
 *Modal analysis*. Řetězce, které stojí za to znát:
@@ -531,9 +531,9 @@ Přenos tepla se volně kombinuje se všemi ostatními fyzikami kromě
   vedení plus záření v uzavřeném prostoru;
 - *Electro-statics* a poté *Heat transfer* - odporový ohřev.
 
-Chcete-li svázanou dvojici iterovat, přidejte skupinu kroků a nastavte její
-počet iterací; skupina se zastaví dříve, jakmile každý krok v ní ohlásí
-konvergenci.
+Chcete-li svázanou dvojici iterovat, použijte **Přizpůsobit**, zařaďte ji do
+skupiny kroků a nastavte počet iterací; skupina se zastaví dříve, jakmile každý
+krok v ní ohlásí konvergenci.
 
 ### 2.2 Záložka Úloha
 
@@ -662,8 +662,8 @@ samostatné povrchové entity, aby jim bylo možné přiřadit podmínky.
 
 ### Krok 1 - vyberte úlohu
 
-1. `Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`).
-2. Přidejte krok a vyberte **Heat transfer**.
+1. `Úloha` -> `Vybrat úlohu` (`Ctrl+P`).
+2. Vyberte **Heat transfer**.
 3. Potvrďte tlačítkem `OK`.
 
 ### Krok 2 - přiřaďte materiál

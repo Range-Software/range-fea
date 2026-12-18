@@ -111,7 +111,7 @@ V rozbalovací nabídce vyberte **Displacement** (pokud ještě není vybráno).
 
 ### 7.2. Napětí podle von Misese
 
-Podobně jako **Displacement** zobrazte **Von Mises stress** na vybrané entitě **Objem**: v rozbalovací nabídce vyberte **Von Mises stress - Scalar** a zaškrtněte **Barevná mapa**. Deformovaný tvar nastavený pro **Displacement** zůstane zobrazen. Navíc zaškrtněte políčko **Zobrazit legendu**, aby se ve 3D oblasti zobrazil rozsah hodnot.
+Podobně jako **Displacement** zobrazte **Von Mises stress** na vybrané entitě **Objem**: v rozbalovací nabídce vyberte **Von Mises stress - Skalár** a zaškrtněte **Barevná mapa**. Deformovaný tvar nastavený pro **Displacement** zůstane zobrazen. Navíc zaškrtněte políčko **Zobrazit legendu**, aby se ve 3D oblasti zobrazil rozsah hodnot.
 
 **Von Mises stress** se počítá na prvcích, proto je každý prvek vykreslen jednou barvou. Zaškrtnutím **Vyhlazené zobrazení** se hodnoty prvků zprůměrují v uzlech a obraz bude spojitý; mění se tím pouze zobrazení, ne výsledky.
 

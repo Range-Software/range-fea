@@ -584,10 +584,9 @@ Wszystko, co istotne, znajduje się w panelu **Solver** (karty `Problem`,
 
 ### 2.1 Wybór problemu
 
-`Problem` -> `Przebieg zadań problemów` (`Ctrl+P`) otwiera okno przebiegu zadań
-problemu. Dodaj zadanie i wybierz **Incompressible viscous flow** -
-„Steady-state and transient flow of newtonian fluids” (ustalony i nieustalony
-przepływ płynów newtonowskich).
+`Problem` -> `Wybierz problem` (`Ctrl+P`) otwiera okno wyboru problemu. Wybierz
+**Incompressible viscous flow** - „Steady-state and transient flow of newtonian
+fluids” (ustalony i nieustalony przepływ płynów newtonowskich).
 
 Zadanie przepływu należy umieścić w **grupie zadań**, która ma dwie wartości
 sterujące iteracją nieliniową z punktu 1.6. Kliknij dwukrotnie którąkolwiek z
@@ -632,12 +631,12 @@ pozostaw go wyłączonym.
 | Liczba kroków czasowych | liczba kroków do obliczenia |
 | Częstotliwość zapisu | zapisuje plik wyników co N kroków; `0` zapisuje tylko ostatni krok |
 
-Typ problemu przepływu nie ma własnej grupy ustawień; grupa *Ustawienia dyspersji
-zanieczyszczeń* jest opisana w podręczniku
-[Dyspersja zanieczyszczeń](theory_fluid_particle.md).
-Wszystko inne przypisuje się do poszczególnych encji na kartach warunków, a liczba
-iteracji - która ma tu większe znaczenie niż gdziekolwiek indziej w Range FEA -
-znajduje się w oknie przebiegu zadań problemu, a nie na tej karcie.
+Typ problemu przepływu nie ma własnej grupy ustawień; grupa *Ustawienia
+dyspersji zanieczyszczeń* jest opisana w podręczniku [Dyspersja
+zanieczyszczeń](theory_fluid_particle.md). Wszystko inne przypisuje się do
+poszczególnych encji na kartach warunków, a liczba iteracji - która ma tu
+większe znaczenie niż gdziekolwiek indziej w Range FEA - znajduje się w oknie
+**Wybierz problem**, a nie na tej karcie.
 
 ### 2.3 Karta Materiał
 
@@ -762,12 +761,11 @@ przypisać im warunki.
 
 ### Krok 1 - wybierz problem
 
-1. `Problem` -> `Przebieg zadań problemów` (`Ctrl+P`).
-2. Dodaj **grupę zadań** i ustaw jej **Liczba iteracji** na `2000`, klikając
-   dwukrotnie wartość.
-3. Pozostaw jej **Zbieżność** na domyślnym `1e-5`.
-4. Dodaj zadanie **Incompressible viscous flow** wewnątrz grupy.
-5. Zatwierdź przyciskiem `OK`.
+1. `Problem` -> `Wybierz problem` (`Ctrl+P`).
+2. Wybierz **Incompressible viscous flow**. **Maksymalna liczba iteracji**
+   zostanie ustawiona na `2000`.
+3. Pozostaw **Zbieżność** na domyślnym `1e-5`.
+4. Zatwierdź przyciskiem `OK`.
 
 Te dwie wartości są sednem tego kroku. Obliczenia wykonują do 2000 przejść i
 zatrzymują się, gdy tylko pole ustabilizuje się poniżej `1e-5` - zob. 1.6. Ustaw

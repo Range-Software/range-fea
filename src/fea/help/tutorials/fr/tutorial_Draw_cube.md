@@ -22,7 +22,7 @@ Une fois l'élément de menu activé, le panneau **Dessiner un objet** s'affiche
 
 ![Dessiner un hexaèdre](image-Draw_hexahedron.png)
 
-L'objet affiché change en même temps que les valeurs du panneau **Dessiner un objet**. Laissez **Fusionner les nœuds proches** coché et cliquez sur le bouton **OK** pour ajouter l'objet au modèle. Une boîte de confirmation **Draw objects(s)?** listant les modèles sélectionnés auxquels l'objet sera ajouté s'affiche.
+L'objet affiché change en même temps que les valeurs du panneau **Dessiner un objet**. Laissez **Fusionner les nœuds proches** coché et cliquez sur le bouton **OK** pour ajouter l'objet au modèle. Une boîte de confirmation **Dessiner les objets ?** listant les modèles sélectionnés auxquels l'objet sera ajouté s'affiche.
 
 ![Ajouter les objets préparés](image-Draw_hexahedron-confirm.png)
 

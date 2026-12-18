@@ -335,9 +335,9 @@ pestañas de condiciones no contienen nada para este tipo de problema.
 
 ### 2.1 Selección del problema
 
-`Problema` -> `Flujo de tareas de los problemas` (`Ctrl+P`) abre la ventana del
-flujo de tareas del problema. Añada una tarea y elija **Magneto-statics**:
-«Calculate magnetic field» (calcular el campo magnético).
+`Problema` -> `Seleccionar problema` (`Ctrl+P`) abre la ventana de selección del
+problema. Seleccione **Magneto-statics**: «Calculate magnetic field» (calcular
+el campo magnético).
 
 **Electro-statics se marca automáticamente.** El selector impone la dependencia
 de 1.6 en ambos sentidos: marcar *Magneto-statics* marca *Electro-statics*, y
@@ -445,7 +445,7 @@ independientes. Si ese modelo sigue configurado, solo cambia el flujo de tareas.
 
 ### Paso 1 - seleccionar los problemas
 
-1. `Problema` -> `Flujo de tareas de los problemas` (`Ctrl+P`).
+1. `Problema` -> `Seleccionar problema` (`Ctrl+P`).
 2. Marque **Magneto-statics**. Observe cómo **Electro-statics** se marca solo.
 3. Confirme con `Aceptar`.
 

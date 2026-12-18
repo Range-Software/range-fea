@@ -288,7 +288,7 @@ void DrawInputTree::setItemTextValue(QTreeWidgetItem *item, const QString &text)
     }
     nLines += text.count(QLatin1Char('\n'));
 
-    item->setText(DRAW_INPUT_TREE_COLUMN_2,"content (" + QLocale().toString(nLines) + " lines)");
+    item->setText(DRAW_INPUT_TREE_COLUMN_2,tr("content (%1 lines)").arg(QLocale().toString(nLines)));
     item->setData(DRAW_INPUT_TREE_COLUMN_2,Qt::UserRole,QVariant(text));
 }
 

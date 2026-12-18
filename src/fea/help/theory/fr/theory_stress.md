@@ -615,9 +615,8 @@ et le dock **Modèle**.
 
 ### 2.1 Choix du problème
 
-`Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`) ouvre la
-fenêtre d'enchaînement des tâches du problème. Ajoutez une tâche et choisissez
-au choix :
+`Problème` -> `Sélectionner le problème` (`Ctrl+P`) ouvre la fenêtre de
+sélection du problème. Sélectionnez au choix :
 
 - **Stress analysis** - « Stress and linear elasto-dynamics analysis including
   modal analysis » (analyse des contraintes et élastodynamique linéaire, analyse
@@ -823,8 +822,8 @@ surface distinctes afin de pouvoir leur affecter des conditions aux limites.
 
 ### Étape 1 - choisir le problème
 
-1. `Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`).
-2. Ajoutez une tâche et sélectionnez **Stress analysis**.
+1. `Problème` -> `Sélectionner le problème` (`Ctrl+P`).
+2. Sélectionnez **Stress analysis**.
 3. Confirmez avec `OK`.
 
 ### Étape 2 - affecter le matériau
@@ -931,8 +930,8 @@ porte-à-faux.
 
 ### Étape 1 - choisir le problème
 
-`Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`), ajoutez une
-tâche, sélectionnez **Modal analysis**.
+`Problème` -> `Sélectionner le problème` (`Ctrl+P`), sélectionnez **Modal
+analysis**.
 
 L'analyse modale ne peut pas être combinée avec d'autres physiques, à la seule
 exception d'une analyse des contraintes placée avant elle, qui en fait une

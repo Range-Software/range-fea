@@ -111,7 +111,7 @@ Z menu rozwijanego wybierz **Displacement** (jeśli nie jest już wybrane). **Di
 
 ### 7.2. Naprężenie według Misesa
 
-Podobnie jak **Displacement** wyświetl **Von Mises stress** na zaznaczonej encji **Objętość**: wybierz **Von Mises stress - Scalar** z menu rozwijanego i zaznacz **Mapa kolorów**. Kształt odkształcony ustawiony dla **Displacement** pozostanie widoczny. Dodatkowo zaznacz pole wyboru **Pokaż legendę**, aby wyświetlić zakres wartości w obszarze 3D.
+Podobnie jak **Displacement** wyświetl **Von Mises stress** na zaznaczonej encji **Objętość**: wybierz **Von Mises stress - Skalar** z menu rozwijanego i zaznacz **Mapa kolorów**. Kształt odkształcony ustawiony dla **Displacement** pozostanie widoczny. Dodatkowo zaznacz pole wyboru **Pokaż legendę**, aby wyświetlić zakres wartości w obszarze 3D.
 
 **Von Mises stress** jest obliczane na elementach, dlatego każdy element jest rysowany jednym kolorem. Zaznacz **Wygładzone wyświetlanie**, aby uśrednić wartości elementów w węzłach i uzyskać ciągły obraz; zmienia to tylko wyświetlanie, a nie wyniki.
 

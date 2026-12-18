@@ -8,7 +8,7 @@ Une **variable de résultat** est un ensemble de valeurs calculées par le **sol
 
 Par exemple, la variable de résultat **Temperature** contient un vecteur de températures pour chaque nœud, alors que **Displacement** contient un vecteur de vecteurs de déplacement pour chaque nœud.
 
-Toutes les variables de résultat du modèle sélectionné sont listées dans le menu déroulant en haut de l'onglet **Résultats**, avec leur nature (**Scalar** ou **Vector**).
+Toutes les variables de résultat du modèle sélectionné sont listées dans le menu déroulant en haut de l'onglet **Résultats**, avec leur nature (**Scalaire** ou **Vecteur**).
 
 ![Variables de résultat](image-Results_variables.png)
 

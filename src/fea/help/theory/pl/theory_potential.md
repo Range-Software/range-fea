@@ -360,8 +360,8 @@ Wszystko, co istotne, znajduje się w panelu **Solver** (karty `Problem`,
 
 ### 2.1 Wybór problemu
 
-`Problem` -> `Przebieg zadań problemów` (`Ctrl+P`) otwiera okno przebiegu zadań.
-Dodaj zadanie i wybierz **Flow through porous media**.
+`Problem` -> `Wybierz problem` (`Ctrl+P`) otwiera okno wyboru problemu. Wybierz
+**Flow through porous media**.
 
 Typu problemu nie można łączyć z *Incompressible viscous flow* ani z *Modal
 analysis*. Zadanie *Heat transfer* umieszczone przed nim sprawia, że tabele
@@ -469,8 +469,8 @@ Niech filtr ma `1 m` długości wzdłuż osi X i przekrój `0.1 m` na `0.1 m`.
 
 ### Krok 1 - wybór problemu
 
-1. `Problem` -> `Przebieg zadań problemów` (`Ctrl+P`).
-2. Dodaj zadanie i wybierz **Flow through porous media**.
+1. `Problem` -> `Wybierz problem` (`Ctrl+P`).
+2. Wybierz **Flow through porous media**.
 3. Potwierdź przyciskiem `OK`.
 
 Pozostaw *Solver czasowy* wyłączony - wynikiem jest jeden stan ustalony.

@@ -119,7 +119,7 @@ V přechodové simulaci se úlohy řeší jednou v každém časovém kroku. **I
 
 1. Klikněte na dlaždici **Contaminant dispersion** (**Incompressible viscous flow** zůstane vybrána a je označena jako **Vyžadována**) a potom kliknutím na **Přizpůsobit…** zobrazte pořadí kroků úlohy.
 2. Vyberte **Incompressible viscous flow** a klikněte na tlačítko **>**. Tím ji přesunete do nové, vnořené skupiny iterací.
-3. Dvakrát klikněte na hodnotu vnějšího **# of iterations:** a změňte ji z **2000** na **1**. Potom změňte vnitřní (vnořené) **# of iterations:** z **1** na **10**.
+3. Dvakrát klikněte na hodnotu vnějšího **počet iterací:** a změňte ji z **2000** na **1**. Potom změňte vnitřní (vnořené) **počet iterací:** z **1** na **10**.
 
 ![CFD – Pořadí kroků úlohy](image-CFD-Problem_task_flow.png)
 
@@ -167,7 +167,7 @@ Mezi dvěma zadanými časy se hodnota lineárně interpoluje a po posledním za
 
 V dialogu **Spustit řešič** zaškrtněte **Restartovat řešič / pokračovat** a klikněte na **OK**. Řešič pak použije již vypočtené ustálené proudění jako výchozí bod a pokračuje simulací s časovým krokem.
 
-Upozornění **Contaminant dispersion: No implicit boundary condition assigned.** je očekávané a lze ho ignorovat.
+Upozornění **Contaminant dispersion: Není přiřazena žádná implicitní okrajová podmínka.** je očekávané a lze ho ignorovat.
 
 ![CFD – Restart řešiče](image-CFD-Solver_restart.png)
 
@@ -178,7 +178,7 @@ Přechodový řešič běží na pozadí, takže výsledky lze prohlížet, i kd
 ### 13.1 Koncentrace kontaminantu na řezu
 
 1. Ve **stromu modelu** rozbalte **Řezy**, zaškrtněte **Cut 1**, aby byl vidět, a vyberte jej.
-2. Otevřete záložku **Výsledky** a v rozbalovací nabídce nahoře vyberte **Particle concentration - Scalar**. Pokud nabídka obsahuje jen **Velocity** a **Pressure**, ještě nebyl načten žádný záznam přechodového výpočtu.
+2. Otevřete záložku **Výsledky** a v rozbalovací nabídce nahoře vyberte **Particle concentration - Skalár**. Pokud nabídka obsahuje jen **Velocity** a **Pressure**, ještě nebyl načten žádný záznam přechodového výpočtu.
 3. V sekci **Zobrazit na vybraných entitách** zaškrtněte **Barevná mapa**. Řez je nyní obarven podle koncentrace kontaminantu.
 4. V sekci **Barevný rozsah** nastavte **Max** na **1** a **Min** na **0** (zadejte hodnotu a stiskněte _Enter_). To odpovídá rozsahu koncentrace na vtoku, takže stejné barvy znamenají stejnou koncentraci v každém časovém kroku.
 5. Zaškrtněte **Zobrazit legendu**, aby se ve **3D oblasti modelu** zobrazila barevná stupnice.

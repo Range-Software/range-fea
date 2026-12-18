@@ -164,8 +164,8 @@ menu **Problème** et le dock **Modèle**.
 
 ### 2.1 Choix du problème
 
-`Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`) ouvre la
-fenêtre d'enchaînement des tâches du problème. Les combinaisons à connaître :
+`Problème` -> `Sélectionner le problème` (`Ctrl+P`) ouvre la fenêtre de
+sélection du problème. Les combinaisons à connaître :
 
 - *Incompressible viscous flow* et *Heat transfer in fluids* dans un même
   groupe : un écoulement chauffé ou refroidi. Donnez au groupe plusieurs

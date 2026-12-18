@@ -451,11 +451,10 @@ et le dock **Modèle**.
 
 ### 2.1 Choix du problème
 
-`Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`) ouvre la
-fenêtre d'enchaînement des tâches du problème. Ajoutez une tâche et choisissez
-**Electro-statics** - « Calculate electric field, current density and generated
-Joule's heat » (calculer le champ électrique, la densité de courant et la
-chaleur Joule produite).
+`Problème` -> `Sélectionner le problème` (`Ctrl+P`) ouvre la fenêtre de
+sélection du problème. Sélectionnez **Electro-statics** - « Calculate electric
+field, current density and generated Joule's heat » (calculer le champ
+électrique, la densité de courant et la chaleur Joule produite).
 
 L'électrostatique se combine librement avec toutes les autres physiques sauf
 *Modal analysis*. Les chaînes à connaître sont :
@@ -593,8 +592,8 @@ ce qui rend les calculs manuels de la fin faciles à suivre.
 
 ### Étape 1 - choisir le problème
 
-1. `Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`).
-2. Ajoutez une tâche et sélectionnez **Electro-statics**.
+1. `Problème` -> `Sélectionner le problème` (`Ctrl+P`).
+2. Sélectionnez **Electro-statics**.
 3. Confirmez avec `OK`.
 
 L'onglet `Problème` reste vide - il n'y a rien à configurer.
@@ -707,10 +706,10 @@ une tâche thermique.
 
 ### Étape 1 - construire l'enchaînement des tâches
 
-1. `Problème` -> `Enchaînement des tâches des problèmes` (`Ctrl+P`).
-2. Ajoutez une tâche **Electro-statics**.
-3. Ajoutez une tâche **Heat transfer** **après** celle-ci.
-4. Confirmez avec `OK`.
+1. `Problème` -> `Sélectionner le problème` (`Ctrl+P`).
+2. Sélectionnez **Electro-statics** et **Heat transfer**. L'ordre de résolution
+   est défini automatiquement.
+3. Confirmez avec `OK`.
 
 L'ordre compte : le solveur thermique lit la chaleur Joule laissée par le
 solveur d'électrostatique ; la tâche d'électrostatique doit donc s'exécuter en

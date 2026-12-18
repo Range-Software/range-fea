@@ -310,8 +310,8 @@ typ úlohy nič neobsahujú.
 
 ### 2.1 Výber úlohy
 
-`Úloha` -> `Poradie krokov úloh` (`Ctrl+P`) otvorí dialóg poradia krokov úloh.
-Pridajte krok a vyberte **Magnetostatika** - "Výpočet magnetického poľa".
+`Úloha` -> `Vybrať úlohu` (`Ctrl+P`) otvorí dialóg výberu úlohy. Vyberte
+**Magnetostatika** - "Výpočet magnetického poľa".
 
 **Elektrostatika sa zaškrtne za vás.** Výber vynucuje závislosť z 1.6 v oboch
 smeroch: zaškrtnutie *Magnetostatiky* zaškrtne *Elektrostatiku* a odškrtnutie
@@ -410,7 +410,7 @@ stále nastavený, zmení sa iba poradie krokov.
 
 ### Krok 1 - výber úloh
 
-1. `Úloha` -> `Poradie krokov úloh` (`Ctrl+P`).
+1. `Úloha` -> `Vybrať úlohu` (`Ctrl+P`).
 2. Zaškrtnite **Magnetostatika**. Sledujte, ako sa **Elektrostatika** zaškrtne
    sama.
 3. Potvrďte tlačidlom `OK`.

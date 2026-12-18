@@ -551,9 +551,9 @@ Všetko podstatné sa nachádza v paneli **Riešič** (záložky `Úloha`,
 
 ### 2.1 Výber úlohy
 
-`Úloha` -> `Poradie krokov úloh` (`Ctrl+P`) otvorí dialóg poradia krokov úloh.
-Pridajte krok a vyberte **Nestlačiteľné viskózne prúdenie** - „Ustálené a
-prechodové prúdenie newtonských tekutín".
+`Úloha` -> `Vybrať úlohu` (`Ctrl+P`) otvorí dialóg výberu úlohy. Vyberte
+**Nestlačiteľné viskózne prúdenie** - „Ustálené a prechodové prúdenie
+newtonských tekutín".
 
 Krok prúdenia patrí do **skupiny krokov úlohy**, ktorá nesie dve hodnoty
 riadiace nelineárnu iteráciu z časti 1.6. Každú z nich upravíte dvojitým
@@ -599,9 +599,10 @@ vypnutý.
 | Frekvencia výstupu | zapíše súbor výsledkov každých N krokov; `0` zapíše iba posledný krok |
 
 Typ úlohy prúdenia vlastnú skupinu nastavení nemá; skupinu *Nastavenia rozptylu
-kontaminantu* opisuje manuál [Rozptyl kontaminantu](theory_fluid_particle.md). Všetko ostatné sa priraďuje entitám na záložkách podmienok a počet
-iterácií - na ktorom tu záleží viac ako kdekoľvek inde v Range FEA - sa nastavuje
-v dialógu poradia krokov úloh, nie na tejto záložke.
+kontaminantu* opisuje manuál [Rozptyl kontaminantu](theory_fluid_particle.md).
+Všetko ostatné sa priraďuje entitám na záložkách podmienok a počet iterácií - na
+ktorom tu záleží viac ako kdekoľvek inde v Range FEA - sa nastavuje v dialógu
+**Vybrať úlohu**, nie na tejto záložke.
 
 ### 2.3 Záložka Materiál
 
@@ -717,12 +718,11 @@ plochy ako tri samostatné plošné entity, aby im bolo možné priradiť podmie
 
 ### Krok 1 - výber úlohy
 
-1. `Úloha` -> `Poradie krokov úloh` (`Ctrl+P`).
-2. Pridajte **skupinu krokov úlohy** a dvojitým kliknutím na hodnotu nastavte
-   jej **počet iterácií** na `2000`.
+1. `Úloha` -> `Vybrať úlohu` (`Ctrl+P`).
+2. Vyberte **Nestlačiteľné viskózne prúdenie**. **Maximum iterácií** sa nastaví
+   na `2000`.
 3. **Konvergenciu** ponechajte na predvolenej hodnote `1e-5`.
-4. Do skupiny pridajte krok **Nestlačiteľné viskózne prúdenie**.
-5. Potvrďte tlačidlom `OK`.
+4. Potvrďte tlačidlom `OK`.
 
 O tieto dve hodnoty v tomto kroku ide predovšetkým. Výpočet urobí najviac 2000
 prechodov a zastaví sa, len čo sa pole ustáli pod `1e-5` - pozri 1.6. Počet

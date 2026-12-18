@@ -543,9 +543,9 @@ Wszystko, co istotne, znajduje się w panelu **Solver** (karty `Problem`,
 
 ### 2.1 Wybór problemu
 
-`Problem` -> `Przebieg zadań problemów` (`Ctrl+P`) otwiera okno przebiegu zadań
-problemu. Dodaj zadanie i wybierz **Heat transfer** - „Steady-state and transient
-Heat-transfer” (ustalona i nieustalona wymiana ciepła).
+`Problem` -> `Wybierz problem` (`Ctrl+P`) otwiera okno wyboru problemu. Wybierz
+**Heat transfer** - „Steady-state and transient Heat-transfer” (ustalona i
+nieustalona wymiana ciepła).
 
 Heat transfer można swobodnie łączyć z każdą inną fizyką z wyjątkiem *Modal
 analysis*. Warto znać następujące łańcuchy:
@@ -555,8 +555,9 @@ analysis*. Warto znać następujące łańcuchy:
   przewodzenie plus promieniowanie w zamkniętej przestrzeni;
 - *Electro-statics*, a następnie *Heat transfer* - nagrzewanie rezystancyjne.
 
-Aby iterować sprzężoną parę, dodaj grupę zadań i ustaw jej liczbę iteracji;
-grupa kończy się wcześniej, gdy każde zadanie w niej zgłosi zbieżność.
+Aby iterować sprzężoną parę, użyj opcji **Dostosuj**, aby umieścić ją w grupie
+zadań, i ustaw liczbę iteracji; grupa kończy się wcześniej, gdy każde zadanie w
+niej zgłosi zbieżność.
 
 ### 2.2 Karta Problem
 
@@ -690,8 +691,8 @@ było przypisać im warunki.
 
 ### Krok 1 - wybierz problem
 
-1. `Problem` -> `Przebieg zadań problemów` (`Ctrl+P`).
-2. Dodaj zadanie i wybierz **Heat transfer**.
+1. `Problem` -> `Wybierz problem` (`Ctrl+P`).
+2. Wybierz **Heat transfer**.
 3. Zatwierdź przyciskiem `OK`.
 
 ### Krok 2 - przypisz materiał

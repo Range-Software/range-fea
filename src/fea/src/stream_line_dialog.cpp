@@ -134,7 +134,7 @@ void StreamLineDialog::createDialog()
 
     rModel.findNodeLimits(xMin,xMax,yMin,yMax,zMin,zMax);
 
-    this->positionWidget = new PositionWidget("Stream line position",startPosition);
+    this->positionWidget = new PositionWidget(tr("Stream line position"),startPosition);
     this->positionWidget->hideButtons();
     this->positionWidget->setXRange(xMin,xMax);
     this->positionWidget->setYRange(yMin,yMax);

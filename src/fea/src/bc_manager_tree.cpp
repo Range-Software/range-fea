@@ -236,7 +236,7 @@ bool BCManagerTree::resolveConflicts(RBoundaryConditionType bcType)
     }
     std::vector<RBoundaryConditionType> bcTypeConflicts = RBoundaryCondition::getConflictTypes(problemTypeMask,bcType);
 
-    QString message = "Following boundary condition(s) will be deselected:<ul>";
+    QString message = tr("Following boundary condition(s) will be deselected") + ":<ul>";
     uint nConflicts = 0;
     for (int i=0;i<this->topLevelItemCount();i++)
     {
@@ -261,7 +261,7 @@ bool BCManagerTree::resolveConflicts(RBoundaryConditionType bcType)
         return true;
     }
 
-    RMessageBox::StandardButton response = RMessageBox::question(this,"Remove boundary condition(s)?",message);
+    RMessageBox::StandardButton response = RMessageBox::question(this,tr("Remove boundary condition(s)?"),message);
     if (response != RMessageBox::Yes)
     {
         return false;

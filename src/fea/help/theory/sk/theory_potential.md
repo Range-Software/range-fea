@@ -351,8 +351,8 @@ Všetko podstatné sa nachádza v doku **Riešič** (karty `Úloha`,
 
 ### 2.1 Výber úlohy
 
-`Úloha` -> `Poradie krokov úloh` (`Ctrl+P`) otvorí dialóg poradia krokov úloh.
-Pridajte krok a vyberte **Flow through porous media**.
+`Úloha` -> `Vybrať úlohu` (`Ctrl+P`) otvorí dialóg výberu úlohy. Vyberte **Flow
+through porous media**.
 
 Typ úlohy sa nedá kombinovať s *Incompressible viscous flow* ani s *Modal
 analysis*. Krok *Heat transfer* zaradený pred ním zabezpečí, že tabuľky materiálu
@@ -458,8 +458,8 @@ Filter nech je `1 m` dlhý pozdĺž osi X s prierezom `0.1 m` x `0.1 m`.
 
 ### Krok 1 - výber úlohy
 
-1. `Úloha` -> `Poradie krokov úloh` (`Ctrl+P`).
-2. Pridajte krok a vyberte **Flow through porous media**.
+1. `Úloha` -> `Vybrať úlohu` (`Ctrl+P`).
+2. Vyberte **Flow through porous media**.
 3. Potvrďte tlačidlom `OK`.
 
 *Riešič v čase* nechajte vypnutý - výsledkom je jediný ustálený stav.

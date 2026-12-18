@@ -22,7 +22,7 @@ Nach dem Aufruf des Menüpunkts wird auf der rechten Seite des Hauptfensters das
 
 ![Quader zeichnen](image-Draw_hexahedron.png)
 
-Das angezeigte Objekt ändert sich gleichzeitig mit den Werten im Panel **Objekt zeichnen**. Lassen Sie **Nahe Knoten zusammenführen** aktiviert und klicken Sie auf **OK**, um das Objekt dem Modell hinzuzufügen. Ein Bestätigungsdialog **Draw objects(s)?** mit der Liste der ausgewählten Modelle, denen das Objekt hinzugefügt wird, erscheint.
+Das angezeigte Objekt ändert sich gleichzeitig mit den Werten im Panel **Objekt zeichnen**. Lassen Sie **Nahe Knoten zusammenführen** aktiviert und klicken Sie auf **OK**, um das Objekt dem Modell hinzuzufügen. Ein Bestätigungsdialog **Objekte zeichnen?** mit der Liste der ausgewählten Modelle, denen das Objekt hinzugefügt wird, erscheint.
 
 ![Vorbereitete Objekte hinzufügen](image-Draw_hexahedron-confirm.png)
 

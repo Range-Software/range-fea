@@ -308,9 +308,8 @@ tento typ úlohy nic neobsahují.
 
 ### 2.1 Výběr úlohy
 
-`Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`) otevře dialog pořadí kroků úlohy.
-Přidejte krok a vyberte **Magneto-statics** - „Calculate magnetic field“
-(výpočet magnetického pole).
+`Úloha` -> `Vybrat úlohu` (`Ctrl+P`) otevře dialog výběru úlohy. Vyberte
+**Magneto-statics** - „Calculate magnetic field“ (výpočet magnetického pole).
 
 **Electro-statics se zaškrtne za vás.** Výběr vynucuje závislost z 1.6 v obou
 směrech: zaškrtnutí *Magneto-statics* zaškrtne *Electro-statics* a zrušení
@@ -408,7 +407,7 @@ nastaven, mění se pouze pořadí kroků.
 
 ### Krok 1 - vyberte úlohy
 
-1. `Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`).
+1. `Úloha` -> `Vybrat úlohu` (`Ctrl+P`).
 2. Zaškrtněte **Magneto-statics**. Sledujte, jak se **Electro-statics** zaškrtne
    samo.
 3. Potvrďte tlačítkem `OK`.

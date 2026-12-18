@@ -36,6 +36,10 @@
         {
             "title": "9. Strömung durch poröse Medien",
             "file":  "theory_potential.md"
+        },
+        {
+            "title": "10. Range-Netzgenerator",
+            "file":  "theory_range_mesh.md"
         }
     ]
 }

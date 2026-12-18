@@ -38,15 +38,15 @@ void ResultsVariableSelector::populate(RVariableType selectedVariableType)
 
             if (variable.getNVectors() == 1)
             {
-                sizeType = "Scalar";
+                sizeType = tr("Scalar");
             }
             else if (variable.getNVectors() > 1)
             {
-                sizeType = "Vector [" + QLocale().toString(variable.getNVectors()) + "]";
+                sizeType = tr("Vector") + " [" + QLocale().toString(variable.getNVectors()) + "]";
             }
             else
             {
-                sizeType = "Unknown";
+                sizeType = tr("Unknown");
             }
 
             this->addItem(variable.getName() + " - " + sizeType,QVariant(variable.getType()));

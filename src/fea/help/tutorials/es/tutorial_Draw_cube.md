@@ -22,7 +22,7 @@ Al activar este elemento del menú, se muestra el panel **Dibujar objeto** en el
 
 ![Dibujar hexaedro](image-Draw_hexahedron.png)
 
-El objeto mostrado cambia a la vez que se cambian los valores en el panel **Dibujar objeto**. Deje marcada la opción **Fusionar nodos cercanos** y haga clic en el botón **Aceptar** para añadir el objeto al modelo. Aparecerá un diálogo de confirmación **Draw objects(s)?** con la lista de los modelos seleccionados a los que se añadirá el objeto.
+El objeto mostrado cambia a la vez que se cambian los valores en el panel **Dibujar objeto**. Deje marcada la opción **Fusionar nodos cercanos** y haga clic en el botón **Aceptar** para añadir el objeto al modelo. Aparecerá un diálogo de confirmación **¿Dibujar los objetos?** con la lista de los modelos seleccionados a los que se añadirá el objeto.
 
 ![Añadir los objetos preparados](image-Draw_hexahedron-confirm.png)
 

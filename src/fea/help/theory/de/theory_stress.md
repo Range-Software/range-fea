@@ -615,9 +615,8 @@ Alles Relevante befindet sich im Panel **Löser** (Registerkarten `Problem`,
 
 ### 2.1 Auswahl des Problems
 
-`Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`) öffnet den Dialog für den
-Aufgabenablauf des Problems. Fügen Sie eine Aufgabe hinzu und wählen Sie
-entweder:
+`Problem` -> `Problem auswählen` (`Ctrl+P`) öffnet den Dialog zur
+Problemauswahl. Wählen Sie entweder:
 
 - **Stress analysis** - „Stress and linear elasto-dynamics analysis including
   modal analysis“ (Spannungsanalyse und lineare Elastodynamik einschließlich
@@ -830,8 +829,8 @@ können.
 
 ### Schritt 1 - Problem auswählen
 
-1. `Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`).
-2. Fügen Sie eine Aufgabe hinzu und wählen Sie **Stress analysis**.
+1. `Problem` -> `Problem auswählen` (`Ctrl+P`).
+2. Wählen Sie **Stress analysis**.
 3. Bestätigen Sie mit `OK`.
 
 ### Schritt 2 - Material zuweisen
@@ -938,8 +937,7 @@ Elementtemperaturen und fügt den Wärmeausdehnungsterm automatisch hinzu.
 
 ### Schritt 1 - Problem auswählen
 
-`Problem` -> `Aufgabenablauf der Probleme` (`Ctrl+P`), fügen Sie eine Aufgabe
-hinzu und wählen Sie **Modal analysis**.
+`Problem` -> `Problem auswählen` (`Ctrl+P`), wählen Sie **Modal analysis**.
 
 Die Modalanalyse kann nicht mit anderer Physik kombiniert werden, mit der
 einzigen Ausnahme einer davor platzierten Spannungsanalyse, die sie zu einer

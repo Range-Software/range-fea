@@ -8,7 +8,7 @@
 
 Například výsledková proměnná **Temperature** obsahuje vektor teplot pro každý uzel, kdežto **Displacement** obsahuje vektor vektorů posuvu pro každý uzel.
 
-Všechny výsledkové proměnné vybraného modelu jsou uvedeny v rozbalovací nabídce v horní části záložky **Výsledky** spolu se svým druhem (**Scalar** nebo **Vector**).
+Všechny výsledkové proměnné vybraného modelu jsou uvedeny v rozbalovací nabídce v horní části záložky **Výsledky** spolu se svým druhem (**Skalár** nebo **Vektor**).
 
 ![Výsledkové proměnné](image-Results_variables.png)
 

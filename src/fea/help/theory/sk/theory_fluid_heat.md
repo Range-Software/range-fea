@@ -148,8 +148,8 @@ Všetko podstatné sa nachádza v paneli **Riešič** (záložky `Úloha`,
 
 ### 2.1 Výber úlohy
 
-`Úloha` -> `Poradie krokov úloh` (`Ctrl+P`) otvorí dialóg poradia krokov úloh.
-Kombinácie, ktoré sa oplatí poznať:
+`Úloha` -> `Vybrať úlohu` (`Ctrl+P`) otvorí dialóg výberu úlohy. Kombinácie,
+ktoré sa oplatí poznať:
 
 - *Nestlačiteľné viskózne prúdenie* a *Prestup tepla v tekutinách* v jednej
   skupine - ohrievané alebo chladené prúdenie. Keď prúdenie poháňa alebo

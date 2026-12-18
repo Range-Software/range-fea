@@ -111,7 +111,7 @@ En el menú desplegable seleccione **Displacement** (si no está ya seleccionado
 
 ### 7.2. Tensión de von Mises
 
-Igual que con **Displacement**, muestre **Von Mises stress** en la entidad **Volumen** seleccionada: elija **Von Mises stress - Scalar** en el menú desplegable y marque **Mapa de colores**. La forma deformada configurada para **Displacement** sigue visible. Además, marque la casilla **Mostrar leyenda** para mostrar el rango de valores en el área 3D.
+Igual que con **Displacement**, muestre **Von Mises stress** en la entidad **Volumen** seleccionada: elija **Von Mises stress - Escalar** en el menú desplegable y marque **Mapa de colores**. La forma deformada configurada para **Displacement** sigue visible. Además, marque la casilla **Mostrar leyenda** para mostrar el rango de valores en el área 3D.
 
 **Von Mises stress** se calcula en los elementos, por lo que cada elemento se dibuja de un solo color. Marque **Visualización suavizada** para promediar los valores de los elementos en los nodos y obtener una imagen continua; esto cambia solo la visualización, no los resultados.
 

@@ -412,10 +412,10 @@ Vše podstatné se nachází v panelu **Řešič** (záložky `Úloha`,
 
 ### 2.1 Výběr úlohy
 
-`Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`) otevře dialog pořadí kroků úlohy.
-Přidejte krok a vyberte **Electro-statics** - „Calculate electric field,
-current density and generated Joule's heat“ (výpočet elektrického pole,
-proudové hustoty a vzniklého Jouleova tepla).
+`Úloha` -> `Vybrat úlohu` (`Ctrl+P`) otevře dialog výběru úlohy. Vyberte
+**Electro-statics** - „Calculate electric field, current density and generated
+Joule's heat“ (výpočet elektrického pole, proudové hustoty a vzniklého Jouleova
+tepla).
 
 Elektrostatika se volně kombinuje se všemi ostatními fyzikami kromě
 *Modal analysis*. Řetězce, které stojí za to znát:
@@ -535,8 +535,8 @@ ruční výpočty na konci snadno sledují.
 
 ### Krok 1 - vyberte úlohu
 
-1. `Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`).
-2. Přidejte krok a vyberte **Electro-statics**.
+1. `Úloha` -> `Vybrat úlohu` (`Ctrl+P`).
+2. Vyberte **Electro-statics**.
 3. Potvrďte tlačítkem `OK`.
 
 Záložka `Úloha` zůstává prázdná - není co nastavovat.
@@ -642,10 +642,10 @@ tyče zřetězením kroku elektrostatiky a tepelného kroku.
 
 ### Krok 1 - sestavte pořadí kroků
 
-1. `Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`).
-2. Přidejte krok **Electro-statics**.
-3. **Za** něj přidejte krok **Heat transfer**.
-4. Potvrďte tlačítkem `OK`.
+1. `Úloha` -> `Vybrat úlohu` (`Ctrl+P`).
+2. Vyberte **Electro-statics** a **Heat transfer**. Pořadí řešení se nastaví
+   automaticky.
+3. Potvrďte tlačítkem `OK`.
 
 Na pořadí záleží: tepelný řešič čte Jouleovo teplo, které zanechal řešič
 elektrostatiky, takže krok elektrostatiky musí proběhnout jako první. K jejich

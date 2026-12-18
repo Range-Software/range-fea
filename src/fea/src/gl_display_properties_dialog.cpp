@@ -159,7 +159,7 @@ void GLDisplayPropertiesDialog::populate()
     {
         QTreeWidgetItem *itemLight = new QTreeWidgetItem(this->propertyTree);
 
-        LightPropertiesWidget *lightGroupBox = new LightPropertiesWidget("Light: " + QLocale().toString(i+1),this->pGlWidget->getGLDisplayProperties().getLight(i));
+        LightPropertiesWidget *lightGroupBox = new LightPropertiesWidget(tr("Light") + ": " + QLocale().toString(i+1),this->pGlWidget->getGLDisplayProperties().getLight(i));
         lightGroupBox->setID(i);
 
         this->propertyTree->setItemWidget(itemLight,PROPERTIES_LIST_COLUMN_1,lightGroupBox);

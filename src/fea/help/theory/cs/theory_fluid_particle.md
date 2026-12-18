@@ -297,10 +297,10 @@ Vše podstatné se nachází v panelu **Řešič** (záložky `Úloha`,
 
 ### 2.1 Výběr úlohy
 
-`Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`) otevře dialog pořadí kroků úlohy.
-Vložte krok **Contaminant dispersion** do stejné skupiny kroků jako krok
-**Incompressible viscous flow** - rozptyl na proudění, klasická přechodová
-dvojice. Tento typ úlohy vyžaduje přítomnost kroku proudění.
+`Úloha` -> `Vybrat úlohu` (`Ctrl+P`) otevře dialog výběru úlohy. Vyberte
+**Contaminant dispersion**, čímž se vybere i **Incompressible viscous flow** -
+rozptyl na proudění, klasická přechodová dvojice. Obě úlohy se řeší v jedné
+skupině kroků.
 
 Hodnoty skupiny kroků - **počet iterací** a **Konvergence** - řídí nelineární
 iteraci proudění a popisuje je příručka [Proudění tekutin](theory_fluid.md).
@@ -410,13 +410,13 @@ první časové kroky vývojem proudového pole místo přenosu čehokoli.
 
 ### Krok 2 - přidejte krok rozptylu
 
-1. `Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`).
-2. Ponechte skupinu kroků a krok **Incompressible viscous flow**.
-3. Přidejte krok **Contaminant dispersion** do stejné skupiny.
-4. Snižte **počet iterací** skupiny na hodnotu kolem `20` - nyní jde o
-   nelineární iterace *na jeden časový krok*, nikoli o iterace ustáleného
-   řešení. Hodnotu **Konvergence** neměňte; většina kroků se ustálí před
-   dvacátým průchodem a skončí dříve, a ty, které ne, za plných dvacet stojí.
+1. `Úloha` -> `Vybrat úlohu` (`Ctrl+P`).
+2. Ponechte vybrané **Incompressible viscous flow** a vyberte také **Contaminant
+   dispersion**.
+3. Nastavte **Maximum iterací** na hodnotu kolem `20` - nyní jde o nelineární
+   iterace *na jeden časový krok*, nikoli o iterace ustáleného řešení. Hodnotu
+   **Konvergence** neměňte; většina kroků se ustálí před dvacátým průchodem a
+   skončí dříve, a ty, které ne, za plných dvacet stojí.
 
 *Contaminant dispersion* vyžaduje přítomnost kroku proudění; pole rychlosti čte
 a nikdy ho nepočítá.

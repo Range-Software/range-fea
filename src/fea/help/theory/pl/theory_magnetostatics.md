@@ -322,9 +322,8 @@ zawierają niczego dla tego typu problemu.
 
 ### 2.1 Wybór problemu
 
-`Problem` -> `Przebieg zadań problemów` (`Ctrl+P`) otwiera okno przebiegu zadań
-problemu. Dodaj zadanie i wybierz **Magneto-statics** - „Calculate magnetic
-field” (oblicz pole magnetyczne).
+`Problem` -> `Wybierz problem` (`Ctrl+P`) otwiera okno wyboru problemu. Wybierz
+**Magneto-statics** - „Calculate magnetic field” (oblicz pole magnetyczne).
 
 **Electro-statics zostanie zaznaczone automatycznie.** Wybór wymusza zależność z
 punktu 1.6 w obu kierunkach: zaznaczenie *Magneto-statics* zaznacza
@@ -428,7 +427,7 @@ przebieg zadań.
 
 ### Krok 1 - wybierz problemy
 
-1. `Problem` -> `Przebieg zadań problemów` (`Ctrl+P`).
+1. `Problem` -> `Wybierz problem` (`Ctrl+P`).
 2. Zaznacz **Magneto-statics**. Zobacz, jak **Electro-statics** zaznacza się
    samo.
 3. Zatwierdź przyciskiem `OK`.

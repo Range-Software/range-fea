@@ -161,8 +161,8 @@ menu **Problema** e nel pannello **Modello**.
 
 ### 2.1 Selezione del problema
 
-`Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`) apre la finestra del
-flusso dei task del problema. Le combinazioni da conoscere:
+`Problema` -> `Seleziona problema` (`Ctrl+P`) apre la finestra di selezione del
+problema. Le combinazioni da conoscere:
 
 - *Incompressible viscous flow* e *Heat transfer in fluids* in un unico gruppo -
   un flusso riscaldato o raffreddato. Assegna al gruppo diverse iterazioni quando

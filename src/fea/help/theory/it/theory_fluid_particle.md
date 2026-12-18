@@ -312,11 +312,10 @@ menu **Problema** e nel pannello **Modello**.
 
 ### 2.1 Selezione del problema
 
-`Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`) apre la finestra del
-flusso dei task del problema. Inserisci un task **Contaminant dispersion** nello
-stesso gruppo di task di un task **Incompressible viscous flow** - dispersione
-sul flusso, la classica coppia transitoria. Il tipo di problema richiede la
-presenza del task del flusso.
+`Problema` -> `Seleziona problema` (`Ctrl+P`) apre la finestra di selezione del
+problema. Seleziona **Contaminant dispersion**, che seleziona anche
+**Incompressible viscous flow** - dispersione sul flusso, la classica coppia
+transitoria. Entrambi vengono risolti in un unico gruppo di task.
 
 I valori del gruppo di task - **N. di iterazioni** e **Convergenza** - guidano
 l'iterazione non lineare del flusso e sono descritti nel manuale
@@ -434,13 +433,13 @@ trasportare qualcosa.
 
 ### Passo 2 - aggiungere il task di dispersione
 
-1. `Problema` -> `Flusso dei task dei problemi` (`Ctrl+P`).
-2. Mantieni il gruppo di task e il task **Incompressible viscous flow**.
-3. Aggiungi un task **Contaminant dispersion** all'interno dello stesso gruppo.
-4. Riduci il **N. di iterazioni** del gruppo a circa `20` - queste sono ora le
-   iterazioni non lineari *per passo temporale*, non le iterazioni di una
-   soluzione stazionaria. Non modificare il valore di **Convergenza**; la maggior
-   parte dei passi si stabilizzerà prima del ventesimo passaggio e terminerà in
+1. `Problema` -> `Seleziona problema` (`Ctrl+P`).
+2. Mantieni selezionato **Incompressible viscous flow** e seleziona
+   **Contaminant dispersion**.
+3. Imposta **Iterazioni massime** a circa `20` - queste sono ora le iterazioni
+   non lineari *per passo temporale*, non le iterazioni di una soluzione
+   stazionaria. Non modificare il valore di **Convergenza**; la maggior parte
+   dei passi si stabilizzerà prima del ventesimo passaggio e terminerà in
    anticipo, e quelli che non lo fanno sono proprio quelli che meritano tutti e
    venti.
 

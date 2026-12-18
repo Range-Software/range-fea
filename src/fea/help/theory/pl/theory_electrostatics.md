@@ -435,10 +435,10 @@ Wszystko, co istotne, znajduje się w panelu **Solver** (karty `Problem`,
 
 ### 2.1 Wybór problemu
 
-`Problem` -> `Przebieg zadań problemów` (`Ctrl+P`) otwiera okno przebiegu zadań
-problemu. Dodaj zadanie i wybierz **Electro-statics** - „Calculate electric
-field, current density and generated Joule's heat” (oblicz pole elektryczne,
-gęstość prądu i wytworzone ciepło Joule'a).
+`Problem` -> `Wybierz problem` (`Ctrl+P`) otwiera okno wyboru problemu. Wybierz
+**Electro-statics** - „Calculate electric field, current density and generated
+Joule's heat” (oblicz pole elektryczne, gęstość prądu i wytworzone ciepło
+Joule'a).
 
 Electro-statics można swobodnie łączyć z każdą inną fizyką z wyjątkiem *Modal
 analysis*. Warto znać następujące łańcuchy:
@@ -567,8 +567,8 @@ Przyjmij pręt o długości `0.1 m` i przekroju `0.01 m` na `0.01 m`, co ułatwi
 
 ### Krok 1 - wybierz problem
 
-1. `Problem` -> `Przebieg zadań problemów` (`Ctrl+P`).
-2. Dodaj zadanie i wybierz **Electro-statics**.
+1. `Problem` -> `Wybierz problem` (`Ctrl+P`).
+2. Wybierz **Electro-statics**.
 3. Zatwierdź przyciskiem `OK`.
 
 Karta `Problem` pozostaje pusta - nie ma nic do ustawienia.
@@ -678,10 +678,10 @@ pręta przez połączenie w łańcuch zadania elektrostatycznego i zadania ciepl
 
 ### Krok 1 - zbuduj przebieg zadań
 
-1. `Problem` -> `Przebieg zadań problemów` (`Ctrl+P`).
-2. Dodaj zadanie **Electro-statics**.
-3. Dodaj zadanie **Heat transfer** **po** nim.
-4. Zatwierdź przyciskiem `OK`.
+1. `Problem` -> `Wybierz problem` (`Ctrl+P`).
+2. Wybierz **Electro-statics** i **Heat transfer**. Kolejność rozwiązywania
+   zostanie ustawiona automatycznie.
+3. Zatwierdź przyciskiem `OK`.
 
 Kolejność ma znaczenie: solver cieplny odczytuje ciepło Joule'a pozostawione
 przez solver elektrostatyczny, więc zadanie elektrostatyczne musi być wykonane

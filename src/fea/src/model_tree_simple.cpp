@@ -72,7 +72,7 @@ ModelTreeSimple::ModelTreeSimple(uint modelID, REntityGroupTypeMask modelEntitie
     this->setColumnCount(MODEL_TREE_N_COLUMNS);
 
     QTreeWidgetItem* headerItem = new QTreeWidgetItem();
-    headerItem->setText(MODEL_TREE_COLUMN_NAME,QString("Model"));
+    headerItem->setText(MODEL_TREE_COLUMN_NAME,tr("Model"));
     headerItem->setText(MODEL_TREE_COLUMN_TYPE,QString("type"));
     headerItem->setText(MODEL_TREE_COLUMN_MID,QString("modelID"));
     headerItem->setText(MODEL_TREE_COLUMN_EID,QString("entityID"));
@@ -146,7 +146,7 @@ void ModelTreeSimple::addModel(uint modelID, REntityGroupTypeMask modelEntitiesM
     if (rModel.getNPoints() > 0 && modelEntitiesMask & R_ENTITY_GROUP_POINT)
     {
         QTreeWidgetItem *itemGroup = new QTreeWidgetItem(itemModel);
-        itemGroup->setText(MODEL_TREE_COLUMN_NAME, "Points");
+        itemGroup->setText(MODEL_TREE_COLUMN_NAME, tr("Points"));
         itemGroup->setData(MODEL_TREE_COLUMN_TYPE,Qt::DisplayRole,QVariant(MODEL_TREE_GROUP_POINT));
         itemGroup->setData(MODEL_TREE_COLUMN_MID,Qt::DisplayRole,QVariant(modelID));
 
@@ -167,7 +167,7 @@ void ModelTreeSimple::addModel(uint modelID, REntityGroupTypeMask modelEntitiesM
     if (rModel.getNLines() > 0 && modelEntitiesMask & R_ENTITY_GROUP_LINE)
     {
         QTreeWidgetItem *itemGroup = new QTreeWidgetItem(itemModel);
-        itemGroup->setText(MODEL_TREE_COLUMN_NAME, "Lines");
+        itemGroup->setText(MODEL_TREE_COLUMN_NAME, tr("Lines"));
         itemGroup->setData(MODEL_TREE_COLUMN_TYPE,Qt::DisplayRole,QVariant(MODEL_TREE_GROUP_LINE));
         itemGroup->setData(MODEL_TREE_COLUMN_MID,Qt::DisplayRole,QVariant(modelID));
 
@@ -188,7 +188,7 @@ void ModelTreeSimple::addModel(uint modelID, REntityGroupTypeMask modelEntitiesM
     if (rModel.getNSurfaces() > 0 && modelEntitiesMask & R_ENTITY_GROUP_SURFACE)
     {
         QTreeWidgetItem *itemGroup = new QTreeWidgetItem(itemModel);
-        itemGroup->setText(MODEL_TREE_COLUMN_NAME, "Surfaces");
+        itemGroup->setText(MODEL_TREE_COLUMN_NAME, tr("Surfaces"));
         itemGroup->setData(MODEL_TREE_COLUMN_TYPE,Qt::DisplayRole,QVariant(MODEL_TREE_GROUP_SURFACE));
         itemGroup->setData(MODEL_TREE_COLUMN_MID,Qt::DisplayRole,QVariant(modelID));
 
@@ -209,7 +209,7 @@ void ModelTreeSimple::addModel(uint modelID, REntityGroupTypeMask modelEntitiesM
     if (rModel.getNVolumes() > 0 && modelEntitiesMask & R_ENTITY_GROUP_VOLUME)
     {
         QTreeWidgetItem *itemGroup = new QTreeWidgetItem(itemModel);
-        itemGroup->setText(MODEL_TREE_COLUMN_NAME, "Volumes");
+        itemGroup->setText(MODEL_TREE_COLUMN_NAME, tr("Volumes"));
         itemGroup->setData(MODEL_TREE_COLUMN_TYPE,Qt::DisplayRole,QVariant(MODEL_TREE_GROUP_VOLUME));
         itemGroup->setData(MODEL_TREE_COLUMN_MID,Qt::DisplayRole,QVariant(modelID));
 
@@ -230,7 +230,7 @@ void ModelTreeSimple::addModel(uint modelID, REntityGroupTypeMask modelEntitiesM
     if (rModel.getNCuts() > 0 && modelEntitiesMask & R_ENTITY_GROUP_CUT)
     {
         QTreeWidgetItem *itemGroup = new QTreeWidgetItem(itemModel);
-        itemGroup->setText(MODEL_TREE_COLUMN_NAME, "Cuts");
+        itemGroup->setText(MODEL_TREE_COLUMN_NAME, tr("Cuts"));
         itemGroup->setData(MODEL_TREE_COLUMN_TYPE,Qt::DisplayRole,QVariant(MODEL_TREE_GROUP_CUT));
         itemGroup->setData(MODEL_TREE_COLUMN_MID,Qt::DisplayRole,QVariant(modelID));
 
@@ -251,7 +251,7 @@ void ModelTreeSimple::addModel(uint modelID, REntityGroupTypeMask modelEntitiesM
     if (rModel.getNIsos() > 0 && modelEntitiesMask & R_ENTITY_GROUP_ISO)
     {
         QTreeWidgetItem *itemGroup = new QTreeWidgetItem(itemModel);
-        itemGroup->setText(MODEL_TREE_COLUMN_NAME, "Isos");
+        itemGroup->setText(MODEL_TREE_COLUMN_NAME, tr("ISOs"));
         itemGroup->setData(MODEL_TREE_COLUMN_TYPE,Qt::DisplayRole,QVariant(MODEL_TREE_GROUP_ISO));
         itemGroup->setData(MODEL_TREE_COLUMN_MID,Qt::DisplayRole,QVariant(modelID));
 
@@ -272,7 +272,7 @@ void ModelTreeSimple::addModel(uint modelID, REntityGroupTypeMask modelEntitiesM
     if (rModel.getNStreamLines() > 0 && modelEntitiesMask & R_ENTITY_GROUP_STREAM_LINE)
     {
         QTreeWidgetItem *itemGroup = new QTreeWidgetItem(itemModel);
-        itemGroup->setText(MODEL_TREE_COLUMN_NAME, "Stream lines");
+        itemGroup->setText(MODEL_TREE_COLUMN_NAME, tr("Stream lines"));
         itemGroup->setData(MODEL_TREE_COLUMN_TYPE,Qt::DisplayRole,QVariant(MODEL_TREE_GROUP_STREAM_LINE));
         itemGroup->setData(MODEL_TREE_COLUMN_MID,Qt::DisplayRole,QVariant(modelID));
 
@@ -293,7 +293,7 @@ void ModelTreeSimple::addModel(uint modelID, REntityGroupTypeMask modelEntitiesM
     if (rModel.getNScalarFields() > 0 && modelEntitiesMask & R_ENTITY_GROUP_SCALAR_FIELD)
     {
         QTreeWidgetItem *itemGroup = new QTreeWidgetItem(itemModel);
-        itemGroup->setText(MODEL_TREE_COLUMN_NAME, "Scalar fields");
+        itemGroup->setText(MODEL_TREE_COLUMN_NAME, tr("Scalar fields"));
         itemGroup->setData(MODEL_TREE_COLUMN_TYPE,Qt::DisplayRole,QVariant(MODEL_TREE_GROUP_SCALAR_FIELD));
         itemGroup->setData(MODEL_TREE_COLUMN_MID,Qt::DisplayRole,QVariant(modelID));
 
@@ -314,7 +314,7 @@ void ModelTreeSimple::addModel(uint modelID, REntityGroupTypeMask modelEntitiesM
     if (rModel.getNVectorFields() > 0 && modelEntitiesMask & R_ENTITY_GROUP_VECTOR_FIELD)
     {
         QTreeWidgetItem *itemGroup = new QTreeWidgetItem(itemModel);
-        itemGroup->setText(MODEL_TREE_COLUMN_NAME, "Vector fields");
+        itemGroup->setText(MODEL_TREE_COLUMN_NAME, tr("Vector fields"));
         itemGroup->setData(MODEL_TREE_COLUMN_TYPE,Qt::DisplayRole,QVariant(MODEL_TREE_GROUP_VECTOR_FIELD));
         itemGroup->setData(MODEL_TREE_COLUMN_MID,Qt::DisplayRole,QVariant(modelID));
 

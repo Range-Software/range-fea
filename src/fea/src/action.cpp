@@ -218,7 +218,7 @@ QString Action::getName(Type type)
         case ACTION_APPLICATION_RELEASE_NOTES:                return "application-release_notes";
         case ACTION_APPLICATION_HELP:                         return "application-help";
         case ACTION_APPLICATION_QUIT:                         return "application-quit";
-        case ACTION_CLOUD_SESSION_MANAGER:                    return "cloud-sessiion_manager";
+        case ACTION_CLOUD_SESSION_MANAGER:                    return "cloud-session_manager";
         case ACTION_CLOUD_FILE_MANAGER:                       return "cloud-file_manager";
         case ACTION_AI_SETTINGS_MANAGER:                      return "ai-settings_manager";
         case ACTION_AI_CHAT:                                  return "ai-chat";
@@ -417,7 +417,7 @@ void Action::onSessionOpen()
 {
     R_LOG_TRACE_IN;
     QString fileExtension = Session::getDefaultFileExtension();
-    QString dialogDesc = "Range model files (*." + fileExtension + ");;Any files (*)";
+    QString dialogDesc = tr("Range session files") + " (*." + fileExtension + ");;" + tr("Any files") + " (*)";
     QString fileName = QFileDialog::getOpenFileName(Application::instance()->getMainWindow(),
                                                     tr("Open session"),
                                                     Application::instance()->getApplicationSettings()->getDataDir(),
@@ -440,7 +440,7 @@ void Action::onSessionSave()
 {
     R_LOG_TRACE_IN;
     QDir dataDir(Application::instance()->getApplicationSettings()->getDataDir());
-    QString dialogDesc = "Range session files (*.ras);;Any files (*)";
+    QString dialogDesc = tr("Range session files") + " (*.ras);;" + tr("Any files") + " (*)";
 
     QString fileName = Application::instance()->getSession()->getFileName();
     if (fileName.isEmpty())
@@ -462,7 +462,7 @@ void Action::onSessionSaveAs()
 {
     R_LOG_TRACE_IN;
     QDir sessionDir(Application::instance()->getApplicationSettings()->getSessionDir());
-    QString dialogDesc = "Range session files (*.ras);;Any files (*)";
+    QString dialogDesc = tr("Range session files") + " (*.ras);;" + tr("Any files") + " (*)";
 
     QString fileName;
     if (fileName.isEmpty())
@@ -505,13 +505,13 @@ void Action::onModelOpen()
     R_LOG_TRACE_IN;
     QString binaryExtension = RModel::getDefaultFileExtension(true);
     QString asciiExtension = RModel::getDefaultFileExtension(false);
-    QString dialogDesc = "All supported files (*." + binaryExtension + " *." + asciiExtension + " *.tmsh *.bmsh *.raw *.stl *.step *.stp);;"
-                       + "Range model files (*." + binaryExtension + " *." + asciiExtension + ");;" +
-                       + "Old Range model mesh files (*.tmsh *.bmsh);;"
-                       + "RAW triangle files (*.raw);;"
-                       + "STL triangle files (*.stl);;"
-                       + "STEP files (*.step *.stp);;"
-                       + "Any files (*)";
+    QString dialogDesc = tr("All supported files") + " (*." + binaryExtension + " *." + asciiExtension + " *.tmsh *.bmsh *.raw *.stl *.step *.stp);;"
+                       + tr("Range model files") + " (*." + binaryExtension + " *." + asciiExtension + ");;"
+                       + tr("Old Range model mesh files") + " (*.tmsh *.bmsh);;"
+                       + tr("RAW triangle files") + " (*.raw);;"
+                       + tr("STL triangle files") + " (*.stl);;"
+                       + tr("STEP files") + " (*.step *.stp);;"
+                       + tr("Any files") + " (*)";
     QString fileName = QFileDialog::getOpenFileName(Application::instance()->getMainWindow(),
                                                     tr("Open model"),
                                                     Application::instance()->getApplicationSettings()->getDataDir(),
@@ -600,7 +600,7 @@ void Action::onModelExportMsh()
         fileName = QFileDialog::getSaveFileName(Application::instance()->getMainWindow(),
                                                 tr("Export model to MSH file"),
                                                 fileName,
-                                                "Range mesh files (*.tmsh *.bmsh);;Any files (*)");
+                                                tr("Range mesh files") + " (*.tmsh *.bmsh);;" + tr("Any files") + " (*)");
         if (!fileName.isEmpty())
         {
             RJobManager::getInstance().submit(new ModelIO(MODEL_IO_MSH_EXPORT, fileName, pModel));
@@ -621,7 +621,7 @@ void Action::onModelExportRaw()
         fileName = QFileDialog::getSaveFileName(Application::instance()->getMainWindow(),
                                                 tr("Export model to RAW file"),
                                                 fileName,
-                                                "RAW triangle files (*.raw);;Any files (*)");
+                                                tr("RAW triangle files") + " (*.raw);;" + tr("Any files") + " (*)");
         if (!fileName.isEmpty())
         {
             RJobManager::getInstance().submit(new ModelIO(MODEL_IO_RAW_EXPORT, fileName, pModel));
@@ -642,7 +642,7 @@ void Action::onModelExportStlAscii()
         fileName = QFileDialog::getSaveFileName(Application::instance()->getMainWindow(),
                                                 tr("Export model to STL (ASCII) file"),
                                                 fileName,
-                                                "STL triangle files (*.stl);;Any files (*)");
+                                                tr("STL triangle files") + " (*.stl);;" + tr("Any files") + " (*)");
         if (!fileName.isEmpty())
         {
             RJobManager::getInstance().submit(new ModelIO(MODEL_IO_STL_ASCII_EXPORT, fileName, pModel));
@@ -663,7 +663,7 @@ void Action::onModelExportStlBinary()
         fileName = QFileDialog::getSaveFileName(Application::instance()->getMainWindow(),
                                                 tr("Export model to STL (binary) file"),
                                                 fileName,
-                                                "STL triangle files (*.stl);;Any files (*)");
+                                                tr("STL triangle files") + " (*.stl);;" + tr("Any files") + " (*)");
         if (!fileName.isEmpty())
         {
             RJobManager::getInstance().submit(new ModelIO(MODEL_IO_STL_BINARY_EXPORT, fileName, pModel));
@@ -684,7 +684,7 @@ void Action::onModelExportStep()
         fileName = QFileDialog::getSaveFileName(Application::instance()->getMainWindow(),
                                                 tr("Export model to STEP file"),
                                                 fileName,
-                                                "STEP files (*.step *.stp);;Any files (*)");
+                                                tr("STEP files") + " (*.step *.stp);;" + tr("Any files") + " (*)");
         if (!fileName.isEmpty())
         {
             RJobManager::getInstance().submit(new ModelIO(MODEL_IO_STEP_EXPORT, fileName, pModel));

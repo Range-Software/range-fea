@@ -80,7 +80,7 @@ Les conditions d'environnement s'appliquent à tout le modèle et ne se cochent 
 
 Le modèle doit être enregistré avant que le solveur puisse démarrer. Le modèle **Beam** a été ouvert depuis un fichier, il y est donc enregistré automatiquement ; un modèle jamais enregistré affiche d'abord la boîte de dialogue **Enregistrer le modèle**. La boîte de dialogue **Démarrer le solveur** s'affiche ensuite.
 
-La boîte de dialogue liste trois avertissements : **Electro-statics: No implicit boundary condition assigned.**, **Heat transfer: No explicit boundary condition assigned.** et **Stress analysis: No implicit boundary condition assigned.** Ils sont attendus pour cette configuration et peuvent être ignorés. Cliquez sur **OK** pour démarrer le solveur.
+La boîte de dialogue liste trois avertissements : **Electro-statics: Aucune condition aux limites implicite affectée.**, **Heat transfer: Aucune condition aux limites explicite affectée.** et **Stress analysis: Aucune condition aux limites implicite affectée.** Ils sont attendus pour cette configuration et peuvent être ignorés. Cliquez sur **OK** pour démarrer le solveur.
 
 Le solveur s'exécute en arrière-plan et sa sortie est affichée dans l'onglet **Sortie du processus**. Les problèmes sont résolus l'un après l'autre dans l'ordre du flux de tâches ; le calcul est terminé lorsque la sortie se termine par **SOLVER - END**.
 
@@ -103,9 +103,9 @@ Les résultats sont affichés dans l'onglet **Résultats** sur l'entité sélect
 ### 9.1. Température et déformation du volume
 
 1. Dans l'**arbre du modèle**, cochez **Volumes** (en laissant les surfaces décochées), puis sélectionnez **Volume 1**.
-2. Dans l'onglet **Résultats**, choisissez **Temperature - Scalar** dans le menu déroulant, cochez **Carte de couleurs** et **Afficher la légende**. Si la plage affichée ne correspond pas aux résultats, cliquez sur **Réinitialiser selon les données**.
-3. Choisissez **Displacement - Vector [3]** dans le menu déroulant, cochez **Forme déformée** et réglez **Échelle de déformation et des flèches** sur **20** pour rendre la déformation visible (les déplacements calculés ne sont que d'environ 1,2 mm).
-4. Choisissez à nouveau **Temperature - Scalar** pour que la légende affiche la température.
+2. Dans l'onglet **Résultats**, choisissez **Temperature - Scalaire** dans le menu déroulant, cochez **Carte de couleurs** et **Afficher la légende**. Si la plage affichée ne correspond pas aux résultats, cliquez sur **Réinitialiser selon les données**.
+3. Choisissez **Displacement - Vecteur [3]** dans le menu déroulant, cochez **Forme déformée** et réglez **Échelle de déformation et des flèches** sur **20** pour rendre la déformation visible (les déplacements calculés ne sont que d'environ 1,2 mm).
+4. Choisissez à nouveau **Temperature - Scalaire** pour que la légende affiche la température.
 
 La température varie d'environ 468 K à 558 K ; la poutre est la plus chaude au milieu de ses deux parties extérieures et elle se cintre vers le haut, car les extrémités fixées l'empêchent de se dilater librement.
 
@@ -114,7 +114,7 @@ La température varie d'environ 468 K à 558 K ; la poutre est la plus chaude au
 ### 9.2. Température sur le champ vectoriel
 
 1. Dans l'**arbre du modèle**, décochez **Volumes**, cochez **Champs vectoriels** et sélectionnez **Electric field**.
-2. Dans l'onglet **Résultats**, choisissez **Temperature - Scalar**, cochez **Carte de couleurs** et **Afficher la légende** (s'ils ne le sont pas déjà). Les flèches sont maintenant colorées selon la température à leur position.
+2. Dans l'onglet **Résultats**, choisissez **Temperature - Scalaire**, cochez **Carte de couleurs** et **Afficher la légende** (s'ils ne le sont pas déjà). Les flèches sont maintenant colorées selon la température à leur position.
 3. Dans les **Propriétés d'affichage** sous l'arbre, cochez **Pointes des flèches** pour montrer la direction du champ électrique. Le champ électrique est orienté du milieu de la poutre (potentiel le plus élevé) vers les deux extrémités.
 
 ![Température sur le champ vectoriel](image-Applied_temperature_on_vector_field.png)

@@ -370,10 +370,9 @@ Wszystko, co dotyczy akustyki, znajduje się w panelu **Solver** (karty
 
 ### 2.1 Wybór problemu akustycznego
 
-`Problem` -> `Przebieg zadań problemów` (`Ctrl+P`) otwiera okno przebiegu zadań
-problemu. Dodaj zadanie i wybierz **Acoustics** - „Customized wave equation for
-solving acoustic problems” (dostosowane równanie falowe do rozwiązywania
-problemów akustycznych).
+`Problem` -> `Wybierz problem` (`Ctrl+P`) otwiera okno wyboru problemu. Wybierz
+**Acoustics** - „Customized wave equation for solving acoustic problems”
+(dostosowane równanie falowe do rozwiązywania problemów akustycznych).
 
 Acoustics wyklucza się wzajemnie z **Wave - general** i z **Modal analysis**.
 Można go łączyć z innymi fizykami, a wtedy kolejność wykonania określa przebieg
@@ -511,8 +510,8 @@ samouczek *Rysowanie sześcianu* omawia te czynności.
 
 ### Krok 1 - wybierz problem
 
-1. `Problem` -> `Przebieg zadań problemów` (`Ctrl+P`).
-2. Dodaj zadanie i wybierz **Acoustics**.
+1. `Problem` -> `Wybierz problem` (`Ctrl+P`).
+2. Wybierz **Acoustics**.
 3. Zatwierdź przyciskiem `OK`.
 
 Karta `Problem` panelu Solver wyświetla teraz grupy *Solver czasowy* i
@@ -608,8 +607,7 @@ oraz mapę poziomu ciśnienia akustycznego dla każdej częstotliwości.
 
 ### Krok 1 - wybierz problem
 
-`Problem` -> `Przebieg zadań problemów` (`Ctrl+P`), dodaj zadanie, wybierz
-**Acoustics**.
+`Problem` -> `Wybierz problem` (`Ctrl+P`), wybierz **Acoustics**.
 
 ### Krok 2 - przypisz materiał
 

@@ -360,9 +360,9 @@ Vše, co souvisí s akustikou, se nachází v panelu **Řešič** (záložky `Ú
 
 ### 2.1 Výběr akustické úlohy
 
-`Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`) otevře dialog pořadí kroků úlohy.
-Přidejte krok a vyberte **Acoustics** - „Customized wave equation for solving
-acoustic problems“ (upravená vlnová rovnice pro řešení akustických úloh).
+`Úloha` -> `Vybrat úlohu` (`Ctrl+P`) otevře dialog výběru úlohy. Vyberte
+**Acoustics** - „Customized wave equation for solving acoustic problems“
+(upravená vlnová rovnice pro řešení akustických úloh).
 
 Akustika se vzájemně vylučuje s **Wave - general** a s **Modal analysis**. Lze
 ji kombinovat s jinými fyzikami; v takovém případě určuje pořadí provádění
@@ -497,8 +497,8 @@ geometrii a tetraedrizujte ji - to pokrývá návod *Nakreslit krychli*.
 
 ### Krok 1 - vyberte úlohu
 
-1. `Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`).
-2. Přidejte krok a vyberte **Acoustics**.
+1. `Úloha` -> `Vybrat úlohu` (`Ctrl+P`).
+2. Vyberte **Acoustics**.
 3. Potvrďte tlačítkem `OK`.
 
 Záložka `Úloha` panelu Řešič nyní zobrazuje skupiny *Řešič v čase* a
@@ -595,8 +595,7 @@ hladiny akustického tlaku pro každou frekvenci.
 
 ### Krok 1 - vyberte úlohu
 
-`Úloha` -> `Pořadí kroků úloh` (`Ctrl+P`), přidejte krok, vyberte
-**Acoustics**.
+`Úloha` -> `Vybrat úlohu` (`Ctrl+P`), vyberte **Acoustics**.
 
 ### Krok 2 - přiřaďte materiál
 

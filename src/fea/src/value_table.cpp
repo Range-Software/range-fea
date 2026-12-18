@@ -35,8 +35,8 @@ ValueTable::ValueTable(QWidget *parent) :
     this->setHorizontalHeaderItem(ValueTableTreeTypes::COLUMN_KEY,new QTableWidgetItem);
     this->setHorizontalHeaderItem(ValueTableTreeTypes::COLUMN_VALUE,new QTableWidgetItem);
 
-    this->setKeyHeader("Key");
-    this->setValueHeader("Value");
+    this->setKeyHeader(tr("Key"));
+    this->setValueHeader(tr("Value"));
 
     this->resizeColumnsToContents();
 
@@ -257,7 +257,7 @@ void ValueTable::onImportFromFile()
     QString fileName = QFileDialog::getOpenFileName(dynamic_cast<QWidget*>(this->parent()),
                                                     tr("Open data file"),
                                                     Application::instance()->getApplicationSettings()->getHomeDir(),
-                                                    "Any files (*)");
+                                                    tr("Any files") + " (*)");
     if (fileName.isEmpty())
     {
         return;

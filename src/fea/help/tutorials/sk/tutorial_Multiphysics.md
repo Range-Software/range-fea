@@ -80,7 +80,7 @@ Podmienky prostredia platia pre celý model a nezaškrtávajú sa ako okrajové 
 
 Pred spustením riešiča musí byť model uložený. Model **Beam** bol otvorený zo súboru, takže sa doň uloží automaticky; model, ktorý ešte nikdy nebol uložený, najprv zobrazí dialóg **Uložiť model**. Potom sa zobrazí dialóg **Spustiť riešič**.
 
-Dialóg vypíše tri upozornenia: **Electro-statics: No implicit boundary condition assigned.**, **Heat transfer: No explicit boundary condition assigned.** a **Stress analysis: No implicit boundary condition assigned.** Pre toto nastavenie sú očakávané a možno ich ignorovať. Kliknutím na **OK** spustíte riešič.
+Dialóg vypíše tri upozornenia: **Electro-statics: Nie je priradená žiadna implicitná okrajová podmienka.**, **Heat transfer: Nie je priradená žiadna explicitná okrajová podmienka.** a **Stress analysis: Nie je priradená žiadna implicitná okrajová podmienka.** Pre toto nastavenie sú očakávané a možno ich ignorovať. Kliknutím na **OK** spustíte riešič.
 
 Riešič beží na pozadí a jeho výstup sa zobrazuje v záložke **Výstup procesu**. Úlohy sa riešia jedna po druhej v poradí krokov úlohy; výpočet je dokončený, keď výstup končí riadkom **SOLVER - END**.
 
@@ -103,9 +103,9 @@ Výsledky sa zobrazujú v záložke **Výsledky** na celku vybranom v **strome m
 ### 9.1. Teplota a deformácia objemu
 
 1. V **strome modelu** zaškrtnite **Objemy** (povrchy ponechajte nezaškrtnuté) a potom vyberte **Volume 1**.
-2. V záložke **Výsledky** vyberte v rozbaľovacej ponuke **Temperature - Scalar**, zaškrtnite **Farebná mapa** a **Zobraziť legendu**. Ak zobrazený rozsah nezodpovedá výsledkom, kliknite na **Obnoviť podľa dát**.
-3. V rozbaľovacej ponuke vyberte **Displacement - Vector [3]**, zaškrtnite **Deformovaný tvar** a nastavte **Mierka deformácie a šípok** na **20**, aby bola deformácia viditeľná (vypočítané posunutia sú iba asi 1,2 mm).
-4. Znova vyberte **Temperature - Scalar**, aby legenda zobrazovala teplotu.
+2. V záložke **Výsledky** vyberte v rozbaľovacej ponuke **Temperature - Skalár**, zaškrtnite **Farebná mapa** a **Zobraziť legendu**. Ak zobrazený rozsah nezodpovedá výsledkom, kliknite na **Obnoviť podľa dát**.
+3. V rozbaľovacej ponuke vyberte **Displacement - Vektor [3]**, zaškrtnite **Deformovaný tvar** a nastavte **Mierka deformácie a šípok** na **20**, aby bola deformácia viditeľná (vypočítané posunutia sú iba asi 1,2 mm).
+4. Znova vyberte **Temperature - Skalár**, aby legenda zobrazovala teplotu.
 
 Teplota sa pohybuje približne od 468 K do 558 K; nosník je najteplejší v strede oboch vonkajších častí a prehýba sa nahor, pretože upevnené konce mu nedovolia voľne sa roztiahnuť.
 
@@ -114,7 +114,7 @@ Teplota sa pohybuje približne od 468 K do 558 K; nosník je najteplejší v str
 ### 9.2. Teplota na vektorovom poli
 
 1. V **strome modelu** zrušte zaškrtnutie **Objemy**, zaškrtnite **Vektorové polia** a vyberte **Electric field**.
-2. V záložke **Výsledky** vyberte **Temperature - Scalar**, zaškrtnite **Farebná mapa** a **Zobraziť legendu** (ak ešte nie sú zaškrtnuté). Šípky sú teraz zafarbené podľa teploty v mieste, kde sa nachádzajú.
+2. V záložke **Výsledky** vyberte **Temperature - Skalár**, zaškrtnite **Farebná mapa** a **Zobraziť legendu** (ak ešte nie sú zaškrtnuté). Šípky sú teraz zafarbené podľa teploty v mieste, kde sa nachádzajú.
 3. V **Možnostiach zobrazenia** pod stromom zaškrtnite **Hroty šípiek**, aby bol vidieť smer elektrického poľa. Elektrické pole smeruje zo stredu nosníka (vyšší potenciál) k obom koncom.
 
 ![Teplota na vektorovom poli](image-Applied_temperature_on_vector_field.png)

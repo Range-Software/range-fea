@@ -111,7 +111,7 @@ Nel menu a discesa selezionare **Displacement** (se non è già selezionato). **
 
 ### 7.2. Tensione di von Mises
 
-Come per **Displacement**, visualizzare **Von Mises stress** sull'entità **Volume** selezionata: scegliere **Von Mises stress - Scalar** nel menu a discesa e selezionare **Mappa colori**. La forma deformata impostata per **Displacement** resta visibile. Selezionare inoltre la casella **Mostra legenda** per mostrare l'intervallo di valori nell'area 3D.
+Come per **Displacement**, visualizzare **Von Mises stress** sull'entità **Volume** selezionata: scegliere **Von Mises stress - Scalare** nel menu a discesa e selezionare **Mappa colori**. La forma deformata impostata per **Displacement** resta visibile. Selezionare inoltre la casella **Mostra legenda** per mostrare l'intervallo di valori nell'area 3D.
 
 **Von Mises stress** è calcolata sugli elementi, quindi ogni elemento viene disegnato con un solo colore. Selezionare **Visualizzazione levigata** per mediare i valori degli elementi nei nodi e ottenere un'immagine continua; questo cambia solo la visualizzazione, non i risultati.
 

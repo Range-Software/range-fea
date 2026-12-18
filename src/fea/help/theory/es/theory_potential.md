@@ -366,8 +366,8 @@ Todo lo relevante está en el panel **Solver** (pestañas `Problema`,
 
 ### 2.1 Selección del problema
 
-`Problema` -> `Flujo de tareas de los problemas` (`Ctrl+P`) abre el diálogo del
-flujo de tareas. Añada una tarea y elija **Flow through porous media**.
+`Problema` -> `Seleccionar problema` (`Ctrl+P`) abre la ventana de selección del
+problema. Seleccione **Flow through porous media**.
 
 El tipo de problema no se puede combinar con *Incompressible viscous flow* ni con
 *Modal analysis*. Una tarea *Heat transfer* colocada antes hace que las tablas del
@@ -478,8 +478,8 @@ Tome el filtro de `1 m` de longitud según el eje X con una sección de `0.1 m` 
 
 ### Paso 1 - seleccionar el problema
 
-1. `Problema` -> `Flujo de tareas de los problemas` (`Ctrl+P`).
-2. Añada una tarea y seleccione **Flow through porous media**.
+1. `Problema` -> `Seleccionar problema` (`Ctrl+P`).
+2. Seleccione **Flow through porous media**.
 3. Confirme con `OK`.
 
 Deje el *Solver temporal* desactivado - la respuesta es un único estado

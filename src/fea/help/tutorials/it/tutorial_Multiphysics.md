@@ -80,7 +80,7 @@ Le condizioni ambientali si applicano a tutto il modello e non si spuntano come 
 
 Il modello deve essere salvato prima che il solutore possa essere avviato. Il modello **Beam** è stato aperto da un file, quindi viene salvato automaticamente in esso; un modello mai salvato mostra prima la finestra di dialogo **Salva modello**. Viene poi mostrata la finestra di dialogo **Avvia solutore**.
 
-La finestra elenca tre avvisi: **Electro-statics: No implicit boundary condition assigned.**, **Heat transfer: No explicit boundary condition assigned.** e **Stress analysis: No implicit boundary condition assigned.** Sono previsti per questa impostazione e possono essere ignorati. Fare clic su **OK** per avviare il solutore.
+La finestra elenca tre avvisi: **Electro-statics: Nessuna condizione al contorno implicita assegnata.**, **Heat transfer: Nessuna condizione al contorno esplicita assegnata.** e **Stress analysis: Nessuna condizione al contorno implicita assegnata.** Sono previsti per questa impostazione e possono essere ignorati. Fare clic su **OK** per avviare il solutore.
 
 Il solutore viene eseguito in background e il suo output è mostrato nella scheda **Output del processo**. I problemi vengono risolti uno dopo l'altro nell'ordine del flusso delle attività; il calcolo è terminato quando l'output finisce con **SOLVER - END**.
 
@@ -103,9 +103,9 @@ I risultati vengono visualizzati nella scheda **Risultati** sull'entità selezio
 ### 9.1. Temperatura e deformazione del volume
 
 1. Nell'**albero del modello** selezionare **Volumi** (lasciando deselezionate le superfici), quindi selezionare **Volume 1**.
-2. Nella scheda **Risultati** scegliere **Temperature - Scalar** nel menu a discesa, selezionare **Mappa colori** e **Mostra legenda**. Se l'intervallo mostrato non corrisponde ai risultati, fare clic su **Ripristina dai dati**.
-3. Scegliere **Displacement - Vector [3]** nel menu a discesa, selezionare **Forma deformata** e impostare **Scala di deformazione e frecce** a **20** in modo che la deformazione sia visibile (gli spostamenti calcolati sono solo di circa 1,2 mm).
-4. Scegliere di nuovo **Temperature - Scalar** in modo che la legenda mostri la temperatura.
+2. Nella scheda **Risultati** scegliere **Temperature - Scalare** nel menu a discesa, selezionare **Mappa colori** e **Mostra legenda**. Se l'intervallo mostrato non corrisponde ai risultati, fare clic su **Ripristina dai dati**.
+3. Scegliere **Displacement - Vettore [3]** nel menu a discesa, selezionare **Forma deformata** e impostare **Scala di deformazione e frecce** a **20** in modo che la deformazione sia visibile (gli spostamenti calcolati sono solo di circa 1,2 mm).
+4. Scegliere di nuovo **Temperature - Scalare** in modo che la legenda mostri la temperatura.
 
 La temperatura va da circa 468 K a 558 K; la trave è più calda al centro dei suoi due tratti esterni e si inflette verso l'alto perché le estremità vincolate non le permettono di dilatarsi liberamente.
 
@@ -114,7 +114,7 @@ La temperatura va da circa 468 K a 558 K; la trave è più calda al centro dei s
 ### 9.2. Temperatura sul campo vettoriale
 
 1. Nell'**albero del modello** deselezionare **Volumi**, selezionare **Campi vettoriali** e selezionare **Electric field**.
-2. Nella scheda **Risultati** scegliere **Temperature - Scalar**, selezionare **Mappa colori** e **Mostra legenda** (se non sono già selezionati). Le frecce sono ora colorate in base alla temperatura nella loro posizione.
+2. Nella scheda **Risultati** scegliere **Temperature - Scalare**, selezionare **Mappa colori** e **Mostra legenda** (se non sono già selezionati). Le frecce sono ora colorate in base alla temperatura nella loro posizione.
 3. Nelle **Proprietà di visualizzazione** sotto l'albero selezionare **Punte delle frecce** per mostrare la direzione del campo elettrico. Il campo elettrico è diretto dal centro della trave (potenziale più alto) verso le due estremità.
 
 ![Temperatura sul campo vettoriale](image-Applied_temperature_on_vector_field.png)
