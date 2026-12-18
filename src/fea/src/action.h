@@ -177,6 +177,12 @@ class Action : public RAction
         //! Return action name.
         static QString getName(Type type);
 
+        //! Return action class, which determines the position in the menu (e.g. Geometry::Surface).
+        static QString getClass(Type type);
+
+        //! Return action command corresponding to the action text (e.g. MarkSurface).
+        static QString getCommand(Type type);
+
         //! Return list of group types.
         static QList<GroupType> getGroupTypes(GroupTypeMask groupTypeMask = ACTION_GROUP_ALL);
 

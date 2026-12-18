@@ -226,6 +226,244 @@ QString Action::getName(Type type)
     }
 }
 
+QString Action::getClass(Type type)
+{
+    switch (type)
+    {
+        case ACTION_SESSION_NEW:                             return "File::Session";
+        case ACTION_SESSION_OPEN:                            return "File::Session";
+        case ACTION_SESSION_SAVE:                            return "File::Session";
+        case ACTION_SESSION_SAVE_AS:                         return "File::Session";
+        case ACTION_SESSION_CLOSE:                           return "File::Session";
+        case ACTION_MODEL_NEW:                               return "File";
+        case ACTION_MODEL_OPEN:                              return "File";
+        case ACTION_MODEL_SAVE:                              return "File";
+        case ACTION_MODEL_SAVE_AS:                           return "File";
+        case ACTION_MODEL_EXPORT_MSH:                        return "File::Export";
+        case ACTION_MODEL_EXPORT_RAW:                        return "File::Export";
+        case ACTION_MODEL_EXPORT_STL_ASCII:                  return "File::Export";
+        case ACTION_MODEL_EXPORT_STL_BINARY:                 return "File::Export";
+        case ACTION_MODEL_EXPORT_STEP:                       return "File::Export";
+        case ACTION_MODEL_CLOSE:                             return "File";
+        case ACTION_MODEL_RELOAD_RESULTS:                    return "File";
+        case ACTION_MODEL_DROP_RESULTS:                      return "File";
+        case ACTION_MODEL_RENAME:                            return "File";
+        case ACTION_GEOMETRY_UNDO:                           return "Geometry";
+        case ACTION_GEOMETRY_REDO:                           return "Geometry";
+        case ACTION_GEOMETRY_DRAW_POINT:                     return "Geometry::Draw";
+        case ACTION_GEOMETRY_DRAW_LINE:                      return "Geometry::Draw";
+        case ACTION_GEOMETRY_DRAW_TRIANGLE:                  return "Geometry::Draw";
+        case ACTION_GEOMETRY_DRAW_QUADRILATERAL:             return "Geometry::Draw";
+        case ACTION_GEOMETRY_DRAW_CIRCLE:                    return "Geometry::Draw";
+        case ACTION_GEOMETRY_DRAW_ELLIPSE:                   return "Geometry::Draw";
+        case ACTION_GEOMETRY_DRAW_TETRAHEDRON:               return "Geometry::Draw";
+        case ACTION_GEOMETRY_DRAW_HEXAHEDRON:                return "Geometry::Draw";
+        case ACTION_GEOMETRY_DRAW_CYLINDER:                  return "Geometry::Draw";
+        case ACTION_GEOMETRY_DRAW_SPHERE:                    return "Geometry::Draw";
+        case ACTION_GEOMETRY_DRAW_RAW:                       return "Geometry::Draw";
+        case ACTION_GEOMETRY_CREATE_ELEMENT:                 return "Geometry";
+        case ACTION_GEOMETRY_FIND_SLIVER_ELEMENTS:           return "Geometry";
+        case ACTION_GEOMETRY_FIX_SLIVER_ELEMENTS:            return "Geometry";
+        case ACTION_GEOMETRY_FIND_INTERSECTED_ELEMENTS:      return "Geometry::Surface";
+        case ACTION_GEOMETRY_BREAK_INTERSECTED_ELEMENTS:     return "Geometry::Surface";
+        case ACTION_GEOMETRY_BOOL_UNION:                     return "Geometry::Surface::BooleanOperations";
+        case ACTION_GEOMETRY_BOOL_DIFFERENCE:                return "Geometry::Surface::BooleanOperations";
+        case ACTION_GEOMETRY_BOOL_INTERSECTION:              return "Geometry::Surface::BooleanOperations";
+        case ACTION_GEOMETRY_MERGE_NEAR_NODES:               return "Geometry";
+        case ACTION_GEOMETRY_MERGE_NODES:                    return "Geometry";
+        case ACTION_GEOMETRY_MOVE_NODE:                      return "Geometry";
+        case ACTION_GEOMETRY_REMOVE_NODE:                    return "Geometry";
+        case ACTION_GEOMETRY_REMOVE_NODE_AND_CLOSE_HOLE:     return "Geometry";
+        case ACTION_GEOMETRY_REMOVE_ELEMENT:                 return "Geometry";
+        case ACTION_GEOMETRY_LINE_GENERATE_FROM_EDGES:       return "Geometry::Line";
+        case ACTION_GEOMETRY_SURFACE_MARK:                   return "Geometry::Surface";
+        case ACTION_GEOMETRY_SURFACE_SWAP_ELEMENT_NORMAL:    return "Geometry::Surface";
+        case ACTION_GEOMETRY_SURFACE_SWAP_NORMALS:           return "Geometry::Surface";
+        case ACTION_GEOMETRY_SURFACE_SYNC_NORMALS:           return "Geometry::Surface";
+        case ACTION_GEOMETRY_SURFACE_CLOSE_HOLE:             return "Geometry::Surface";
+        case ACTION_GEOMETRY_SURFACE_COARSEN:                return "Geometry::Surface";
+        case ACTION_GEOMETRY_SURFACE_RECONSTRUCT:            return "Geometry::Surface";
+        case ACTION_GEOMETRY_SURFACE_REMESH:                 return "Geometry::Surface";
+        case ACTION_GEOMETRY_VOLUME_GENERATE_TETRAHEDRA:     return "Geometry::Volume";
+        case ACTION_GEOMETRY_VECTOR_FIELD_CREATE:            return "Geometry::VectorField";
+        case ACTION_GEOMETRY_VECTOR_FIELD_EDIT:              return "Geometry::VectorField";
+        case ACTION_GEOMETRY_SCALAR_FIELD_CREATE:            return "Geometry::ScalarField";
+        case ACTION_GEOMETRY_SCALAR_FIELD_EDIT:              return "Geometry::ScalarField";
+        case ACTION_GEOMETRY_STREAM_LINE_CREATE:             return "Geometry::StreamLine";
+        case ACTION_GEOMETRY_STREAM_LINE_EDIT:               return "Geometry::StreamLine";
+        case ACTION_GEOMETRY_CUT_CREATE:                     return "Geometry::Cut";
+        case ACTION_GEOMETRY_CUT_EDIT:                       return "Geometry::Cut";
+        case ACTION_GEOMETRY_ISO_CREATE:                     return "Geometry::Iso";
+        case ACTION_GEOMETRY_ISO_EDIT:                       return "Geometry::Iso";
+        case ACTION_GEOMETRY_ENTITY_MERGE:                   return "Geometry";
+        case ACTION_GEOMETRY_ENTITY_REMOVE:                  return "Geometry";
+        case ACTION_GEOMETRY_TRANSFORM:                      return "Geometry";
+        case ACTION_GEOMETRY_DEV_EXPORT_SLIVER_ELEMENTS:     return "Geometry::SpecialTools";
+        case ACTION_GEOMETRY_DEV_EXPORT_INTERSECTED_ELEMENTS: return "Geometry::SpecialTools";
+        case ACTION_GEOMETRY_DEV_PURGE_UNUSED_NODES:         return "Geometry::SpecialTools";
+        case ACTION_GEOMETRY_DEV_PURGE_UNUSED_ELEMENTS:      return "Geometry::SpecialTools";
+        case ACTION_GEOMETRY_DEV_REMOVE_DUPLICATE_NODES:     return "Geometry::SpecialTools";
+        case ACTION_GEOMETRY_DEV_REMOVE_DUPLICATE_ELEMENTS:  return "Geometry::SpecialTools";
+        case ACTION_GEOMETRY_DEV_POINT_INSIDE_SURFACE:       return "Geometry::SpecialTools";
+        case ACTION_GEOMETRY_DEV_TETRAHEDRALIZE_SURFACE:     return "Geometry::SpecialTools";
+        case ACTION_GEOMETRY_DEV_CONSOLIDATE:                return "Geometry::SpecialTools";
+        case ACTION_PROBLEM_TASK_FLOW:                       return "Problem";
+        case ACTION_PROBLEM_SOLVER_SETUP:                    return "Problem";
+        case ACTION_PROBLEM_DEFINE_MONITORING_POINTS:        return "Problem";
+        case ACTION_PROBLEM_RESET:                           return "Problem";
+        case ACTION_SOLVER_START:                            return "Solution";
+        case ACTION_SOLVER_STOP:                             return "Solution";
+        case ACTION_SOLVER_KILL:                             return "Solution";
+        case ACTION_REPORT_MODEL_STATISTICS:                 return "Report";
+        case ACTION_REPORT_SOLVER_LOG:                       return "Report";
+        case ACTION_REPORT_CONVERGENCE_GRAPH:                return "Report";
+        case ACTION_REPORT_MONITORING_POINT_GRAPH:           return "Report";
+        case ACTION_REPORT_CREATE_REPORT:                    return "Report";
+        case ACTION_APPLICATION_FOLDER_CERT:                 return "File::Folders";
+        case ACTION_APPLICATION_FOLDER_DATA:                 return "File::Folders";
+        case ACTION_APPLICATION_FOLDER_DOC:                  return "File::Folders";
+        case ACTION_APPLICATION_FOLDER_LOG:                  return "File::Folders";
+        case ACTION_APPLICATION_FOLDER_MATERIALS:            return "File::Folders";
+        case ACTION_APPLICATION_FOLDER_SESSION:              return "File::Folders";
+        case ACTION_APPLICATION_FOLDER_TMP:                  return "File::Folders";
+        case ACTION_APPLICATION_SETTINGS:                    return "File";
+        case ACTION_APPLICATION_RIBBON_LAYOUT:               return "File";
+        case ACTION_APPLICATION_RIBBON_COMPACT:              return "File";
+        case ACTION_APPLICATION_UPDATE:                      return "Help";
+        case ACTION_APPLICATION_ABOUT:                       return "Help";
+        case ACTION_APPLICATION_ABOUT_QT:                    return "Help";
+        case ACTION_APPLICATION_LICENSE:                     return "Help";
+        case ACTION_APPLICATION_PRIVACY_POLICY:              return "Help";
+        case ACTION_APPLICATION_RELEASE_NOTES:               return "Help";
+        case ACTION_APPLICATION_HELP:                        return "Help";
+        case ACTION_APPLICATION_QUIT:                        return "File";
+        case ACTION_CLOUD_SESSION_MANAGER:                   return "Cloud";
+        case ACTION_CLOUD_FILE_MANAGER:                      return "Cloud";
+        case ACTION_AI_SETTINGS_MANAGER:                     return "Ai";
+        case ACTION_AI_CHAT:                                 return "Ai";
+        default: return QString();
+    }
+}
+
+QString Action::getCommand(Type type)
+{
+    switch (type)
+    {
+        case ACTION_SESSION_NEW:                             return "NewSession";
+        case ACTION_SESSION_OPEN:                            return "OpenSession";
+        case ACTION_SESSION_SAVE:                            return "SaveSession";
+        case ACTION_SESSION_SAVE_AS:                         return "SaveSessionAs";
+        case ACTION_SESSION_CLOSE:                           return "CloseSession";
+        case ACTION_MODEL_NEW:                               return "NewModel";
+        case ACTION_MODEL_OPEN:                              return "OpenModel";
+        case ACTION_MODEL_SAVE:                              return "SaveModel";
+        case ACTION_MODEL_SAVE_AS:                           return "SaveModelAs";
+        case ACTION_MODEL_EXPORT_MSH:                        return "ExportMshModel";
+        case ACTION_MODEL_EXPORT_RAW:                        return "ExportRawModel";
+        case ACTION_MODEL_EXPORT_STL_ASCII:                  return "ExportStlModelAscii";
+        case ACTION_MODEL_EXPORT_STL_BINARY:                 return "ExportStlModelBinary";
+        case ACTION_MODEL_EXPORT_STEP:                       return "ExportStepModel";
+        case ACTION_MODEL_CLOSE:                             return "CloseModel";
+        case ACTION_MODEL_RELOAD_RESULTS:                    return "ReloadResults";
+        case ACTION_MODEL_DROP_RESULTS:                      return "DropResults";
+        case ACTION_MODEL_RENAME:                            return "RenameModel";
+        case ACTION_GEOMETRY_UNDO:                           return "Undo";
+        case ACTION_GEOMETRY_REDO:                           return "Redo";
+        case ACTION_GEOMETRY_DRAW_POINT:                     return "DrawPoint";
+        case ACTION_GEOMETRY_DRAW_LINE:                      return "DrawLine";
+        case ACTION_GEOMETRY_DRAW_TRIANGLE:                  return "DrawTriangle";
+        case ACTION_GEOMETRY_DRAW_QUADRILATERAL:             return "DrawQuadrilateral";
+        case ACTION_GEOMETRY_DRAW_CIRCLE:                    return "DrawCircle";
+        case ACTION_GEOMETRY_DRAW_ELLIPSE:                   return "DrawEllipse";
+        case ACTION_GEOMETRY_DRAW_TETRAHEDRON:               return "DrawTetrahedron";
+        case ACTION_GEOMETRY_DRAW_HEXAHEDRON:                return "DrawHexahedron";
+        case ACTION_GEOMETRY_DRAW_CYLINDER:                  return "DrawCylinder";
+        case ACTION_GEOMETRY_DRAW_SPHERE:                    return "DrawSphere";
+        case ACTION_GEOMETRY_DRAW_RAW:                       return "DrawRawObject";
+        case ACTION_GEOMETRY_CREATE_ELEMENT:                 return "CreateElement";
+        case ACTION_GEOMETRY_FIND_SLIVER_ELEMENTS:           return "FindSliverElements";
+        case ACTION_GEOMETRY_FIX_SLIVER_ELEMENTS:            return "FixSliverElements";
+        case ACTION_GEOMETRY_FIND_INTERSECTED_ELEMENTS:      return "FindIntersectedElements";
+        case ACTION_GEOMETRY_BREAK_INTERSECTED_ELEMENTS:     return "BreakIntersectedElements";
+        case ACTION_GEOMETRY_BOOL_UNION:                     return "Union";
+        case ACTION_GEOMETRY_BOOL_DIFFERENCE:                return "Difference";
+        case ACTION_GEOMETRY_BOOL_INTERSECTION:              return "Intersection";
+        case ACTION_GEOMETRY_MERGE_NEAR_NODES:               return "MergeNearNodes";
+        case ACTION_GEOMETRY_MERGE_NODES:                    return "MergeNodes";
+        case ACTION_GEOMETRY_MOVE_NODE:                      return "MoveNode";
+        case ACTION_GEOMETRY_REMOVE_NODE:                    return "RemoveNode";
+        case ACTION_GEOMETRY_REMOVE_NODE_AND_CLOSE_HOLE:     return "RemoveNodeAndCloseHole";
+        case ACTION_GEOMETRY_REMOVE_ELEMENT:                 return "RemoveElement";
+        case ACTION_GEOMETRY_LINE_GENERATE_FROM_EDGES:       return "GenerateLinesFromSurfaceEdges";
+        case ACTION_GEOMETRY_SURFACE_MARK:                   return "MarkSurface";
+        case ACTION_GEOMETRY_SURFACE_SWAP_ELEMENT_NORMAL:    return "SwapElementNormal";
+        case ACTION_GEOMETRY_SURFACE_SWAP_NORMALS:           return "SwapNormals";
+        case ACTION_GEOMETRY_SURFACE_SYNC_NORMALS:           return "SynchronizeNormals";
+        case ACTION_GEOMETRY_SURFACE_CLOSE_HOLE:             return "CloseHole";
+        case ACTION_GEOMETRY_SURFACE_COARSEN:                return "CoarsenSurface";
+        case ACTION_GEOMETRY_SURFACE_RECONSTRUCT:            return "ReconstructSurface";
+        case ACTION_GEOMETRY_SURFACE_REMESH:                 return "RemeshSurface";
+        case ACTION_GEOMETRY_VOLUME_GENERATE_TETRAHEDRA:     return "GenerateTetrahedralMesh";
+        case ACTION_GEOMETRY_VECTOR_FIELD_CREATE:            return "CreateVectorField";
+        case ACTION_GEOMETRY_VECTOR_FIELD_EDIT:              return "EditVectorField";
+        case ACTION_GEOMETRY_SCALAR_FIELD_CREATE:            return "CreateScalarField";
+        case ACTION_GEOMETRY_SCALAR_FIELD_EDIT:              return "EditScalarField";
+        case ACTION_GEOMETRY_STREAM_LINE_CREATE:             return "CreateStreamLine";
+        case ACTION_GEOMETRY_STREAM_LINE_EDIT:               return "EditStreamLine";
+        case ACTION_GEOMETRY_CUT_CREATE:                     return "CreateCut";
+        case ACTION_GEOMETRY_CUT_EDIT:                       return "EditCut";
+        case ACTION_GEOMETRY_ISO_CREATE:                     return "CreateIso";
+        case ACTION_GEOMETRY_ISO_EDIT:                       return "EditIso";
+        case ACTION_GEOMETRY_ENTITY_MERGE:                   return "MergeSelectedEntities";
+        case ACTION_GEOMETRY_ENTITY_REMOVE:                  return "RemoveSelectedEntities";
+        case ACTION_GEOMETRY_TRANSFORM:                      return "ScaleTranslateRotate";
+        case ACTION_GEOMETRY_DEV_EXPORT_SLIVER_ELEMENTS:     return "ExportSliverElements";
+        case ACTION_GEOMETRY_DEV_EXPORT_INTERSECTED_ELEMENTS: return "ExportIntersectedElements";
+        case ACTION_GEOMETRY_DEV_PURGE_UNUSED_NODES:         return "PurgeUnusedNodes";
+        case ACTION_GEOMETRY_DEV_PURGE_UNUSED_ELEMENTS:      return "PurgeUnusedElements";
+        case ACTION_GEOMETRY_DEV_REMOVE_DUPLICATE_NODES:     return "RemoveDuplicateNodes";
+        case ACTION_GEOMETRY_DEV_REMOVE_DUPLICATE_ELEMENTS:  return "RemoveDuplicateElements";
+        case ACTION_GEOMETRY_DEV_POINT_INSIDE_SURFACE:       return "CheckIfPointIsInsideSurface";
+        case ACTION_GEOMETRY_DEV_TETRAHEDRALIZE_SURFACE:     return "TetrahedralizeSurface";
+        case ACTION_GEOMETRY_DEV_CONSOLIDATE:                return "ConsolidateGeometry";
+        case ACTION_PROBLEM_TASK_FLOW:                       return "SelectProblem";
+        case ACTION_PROBLEM_SOLVER_SETUP:                    return "SetupProblemsMatrixSolver";
+        case ACTION_PROBLEM_DEFINE_MONITORING_POINTS:        return "DefineMonitoringPoints";
+        case ACTION_PROBLEM_RESET:                           return "ResetSetup";
+        case ACTION_SOLVER_START:                            return "StartSolver";
+        case ACTION_SOLVER_STOP:                             return "StopSolver";
+        case ACTION_SOLVER_KILL:                             return "KillSolver";
+        case ACTION_REPORT_MODEL_STATISTICS:                 return "ModelStatistics";
+        case ACTION_REPORT_SOLVER_LOG:                       return "SolverLogFile";
+        case ACTION_REPORT_CONVERGENCE_GRAPH:                return "SolverConvergence";
+        case ACTION_REPORT_MONITORING_POINT_GRAPH:           return "MonitoringPoints";
+        case ACTION_REPORT_CREATE_REPORT:                    return "CreateReport";
+        case ACTION_APPLICATION_FOLDER_CERT:                 return "Certificates";
+        case ACTION_APPLICATION_FOLDER_DATA:                 return "Data";
+        case ACTION_APPLICATION_FOLDER_DOC:                  return "Documents";
+        case ACTION_APPLICATION_FOLDER_LOG:                  return "Logs";
+        case ACTION_APPLICATION_FOLDER_MATERIALS:            return "Materials";
+        case ACTION_APPLICATION_FOLDER_SESSION:              return "Sessions";
+        case ACTION_APPLICATION_FOLDER_TMP:                  return "TemporaryFiles";
+        case ACTION_APPLICATION_SETTINGS:                    return "ApplicationSettings";
+        case ACTION_APPLICATION_RIBBON_LAYOUT:               return "RibbonLayout";
+        case ACTION_APPLICATION_RIBBON_COMPACT:              return "CompactRibbon";
+        case ACTION_APPLICATION_UPDATE:                      return "CheckForUpdates";
+        case ACTION_APPLICATION_ABOUT:                       return "About";
+        case ACTION_APPLICATION_ABOUT_QT:                    return "AboutQt";
+        case ACTION_APPLICATION_LICENSE:                     return "License";
+        case ACTION_APPLICATION_PRIVACY_POLICY:              return "PrivacyPolicy";
+        case ACTION_APPLICATION_RELEASE_NOTES:               return "ReleaseNotes";
+        case ACTION_APPLICATION_HELP:                        return "Help";
+        case ACTION_APPLICATION_QUIT:                        return "Quit";
+        case ACTION_CLOUD_SESSION_MANAGER:                   return "CloudSessionManager";
+        case ACTION_CLOUD_FILE_MANAGER:                      return "CloudFileManager";
+        case ACTION_AI_SETTINGS_MANAGER:                     return "AiSettingsManager";
+        case ACTION_AI_CHAT:                                 return "AiChat";
+        default: return QString();
+    }
+}
+
 QList<Action::GroupType> Action::getGroupTypes(GroupTypeMask groupTypeMask)
 {
     QList<Action::GroupType> groupTypes;
@@ -369,6 +607,8 @@ void Action::regDef(QList<Definition> &actionDefinition, GroupType groupType, Ty
 {
     actionDefinition[type] = RAction::definition(Action::getGroupName(groupType),
                                                  Action::getName(type),
+                                                 Action::getClass(type),
+                                                 Action::getCommand(type),
                                                  text,
                                                  description,
                                                  shortCut,
@@ -381,6 +621,8 @@ void Action::regDef(QList<Definition> &actionDefinition, GroupType groupType, Ty
 {
     actionDefinition[type] = RAction::definition(Action::getGroupName(groupType),
                                                  Action::getName(type),
+                                                 Action::getClass(type),
+                                                 Action::getCommand(type),
                                                  text,
                                                  description,
                                                  shortCut,

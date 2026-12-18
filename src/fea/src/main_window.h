@@ -140,20 +140,11 @@ class MainWindow : public QMainWindow
         //! Create all menu items.
         void createMenus();
 
-        //! Create file menu.
-        QMenu *createFileMenu(QWidget *parent);
+        //! Create menu with actions of given class and submenus with actions of nested classes.
+        QMenu *createMenu(const QString &menuClass, QWidget *parent);
 
-        //! Create AI menu.
-        QMenu *createAiMenu(QWidget *parent);
-
-        //! Create menu of special geometry tools.
-        QMenu *createSpecialToolsMenu(QWidget *parent);
-
-        //! Create cloud menu.
-        QMenu *createCloudMenu(QWidget *parent);
-
-        //! Create help menu.
-        QMenu *createHelpMenu(QWidget *parent);
+        //! Set title and icon of the menu with given class.
+        void setMenuTitleAndIcon(QMenu *menu, const QString &menuClass);
 
         //! Create all tool bars.
         void createToolBars();

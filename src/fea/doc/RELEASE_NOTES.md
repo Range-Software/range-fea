@@ -149,6 +149,16 @@
   tab text
 - New *Max lines* setting of the application output limits the number of lines kept
 
+#### Commands and action history
+
+- New **command line** in the status bar executes actions by their commands, for example
+  `File::OpenModel` or `Geometry::Surface::MarkSurface`. Commands are offered while
+  typing, letter case is ignored and the up and down keys browse previous commands. A
+  command which is unknown or not available at the moment is reported next to the line
+- Every action has a *class*, which gives its place in the menu, and a *command*, which
+  corresponds to its English name
+- Executed actions are recorded with date and time to `history.log` in the log folder
+
 #### Help and command line
 
 - New theory manual of the Range mesh generator explains its algorithms, quality

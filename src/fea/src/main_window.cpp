@@ -2,6 +2,8 @@
 #include <QMenuBar>
 #include <QMenu>
 #include <QGridLayout>
+#include <QMap>
+#include <QSet>
 #include <QStatusBar>
 #include <QSignalBlocker>
 #include <QSplitter>
@@ -12,6 +14,7 @@
 #include <rbl_error.h>
 #include <rbl_job_manager.h>
 
+#include <rgl_command_line_widget.h>
 #include <rgl_first_run_dialog.h>
 #include <rgl_progress_handler.h>
 #include <rgl_message_box.h>
@@ -414,114 +417,257 @@ void MainWindow::hideCustomDockWidget(const QString &name)
     }
 }
 
-QMenu *MainWindow::createFileMenu(QWidget *parent)
+//! Return actions in the order in which they appear in menus.
+//! Menu of an action is given by its class. A separator is placed to the innermost
+//! menu common to actions around it.
+static const QList<Action::Type> &getMenuActionTypes()
 {
-    R_LOG_TRACE_IN;
-    QMenu *menuFile = new QMenu(parent);
-    menuFile->setTitle(tr("File"));
-    QMenu *menuFileSession = new QMenu(menuFile);
-    menuFileSession->setTitle(tr("Session"));
-    menuFileSession->setIcon(RIcon::fromFile(":/icons/file/pixmaps/range-session.svg"));
-    menuFileSession->addAction(this->actionList->getAction(Action::ACTION_SESSION_NEW));
-    menuFileSession->addAction(this->actionList->getAction(Action::ACTION_SESSION_OPEN));
-    menuFileSession->addAction(this->actionList->getAction(Action::ACTION_SESSION_SAVE));
-    menuFileSession->addAction(this->actionList->getAction(Action::ACTION_SESSION_SAVE_AS));
-    menuFileSession->addAction(this->actionList->getAction(Action::ACTION_SESSION_CLOSE));
-    menuFile->addAction(menuFileSession->menuAction());
-    menuFile->addAction(this->actionList->getAction(Action::ACTION_MODEL_NEW));
-    menuFile->addAction(this->actionList->getAction(Action::ACTION_MODEL_OPEN));
-    menuFile->addAction(this->actionList->getAction(Action::ACTION_MODEL_SAVE));
-    menuFile->addAction(this->actionList->getAction(Action::ACTION_MODEL_SAVE_AS));
-    QMenu *menuFileExport = new QMenu(menuFile);
-    menuFileExport->setTitle(tr("Export"));
-    menuFileExport->setIcon(RIcon::fromFile(":/icons/file/pixmaps/range-model_save_as.svg"));
-    menuFileExport->addAction(this->actionList->getAction(Action::ACTION_MODEL_EXPORT_MSH));
-    menuFileExport->addAction(this->actionList->getAction(Action::ACTION_MODEL_EXPORT_RAW));
-    menuFileExport->addAction(this->actionList->getAction(Action::ACTION_MODEL_EXPORT_STL_ASCII));
-    menuFileExport->addAction(this->actionList->getAction(Action::ACTION_MODEL_EXPORT_STL_BINARY));
-    menuFileExport->addAction(this->actionList->getAction(Action::ACTION_MODEL_EXPORT_STEP));
-    menuFile->addAction(menuFileExport->menuAction());
-    menuFile->addAction(this->actionList->getAction(Action::ACTION_MODEL_RENAME));
-    menuFile->addAction(this->actionList->getAction(Action::ACTION_MODEL_CLOSE));
-    menuFile->addSeparator();
-    menuFile->addAction(this->actionList->getAction(Action::ACTION_MODEL_RELOAD_RESULTS));
-    menuFile->addAction(this->actionList->getAction(Action::ACTION_MODEL_DROP_RESULTS));
-    menuFile->addSeparator();
-    QMenu *menuFileFolders = new QMenu(menuFile);
-    menuFileFolders->setTitle(tr("Folders"));
-    menuFileFolders->setIcon(RIcon::fromFile(":/icons/file/pixmaps/range-open.svg"));
-    menuFileFolders->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_FOLDER_CERT));
-    menuFileFolders->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_FOLDER_DATA));
-    menuFileFolders->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_FOLDER_DOC));
-    menuFileFolders->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_FOLDER_LOG));
-    menuFileFolders->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_FOLDER_MATERIALS));
-    menuFileFolders->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_FOLDER_SESSION));
-    menuFileFolders->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_FOLDER_TMP));
-    menuFile->addAction(menuFileFolders->menuAction());
-    menuFile->addSeparator();
-    menuFile->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_RIBBON_LAYOUT));
-    menuFile->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_RIBBON_COMPACT));
-    menuFile->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_SETTINGS));
-    menuFile->addSeparator();
-    menuFile->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_QUIT));
-    R_LOG_TRACE_OUT;
-    return menuFile;
+    static const QList<Action::Type> types = {
+        Action::ACTION_SESSION_NEW,
+        Action::ACTION_SESSION_OPEN,
+        Action::ACTION_SESSION_SAVE,
+        Action::ACTION_SESSION_SAVE_AS,
+        Action::ACTION_SESSION_CLOSE,
+        Action::ACTION_MODEL_NEW,
+        Action::ACTION_MODEL_OPEN,
+        Action::ACTION_MODEL_SAVE,
+        Action::ACTION_MODEL_SAVE_AS,
+        Action::ACTION_MODEL_EXPORT_MSH,
+        Action::ACTION_MODEL_EXPORT_RAW,
+        Action::ACTION_MODEL_EXPORT_STL_ASCII,
+        Action::ACTION_MODEL_EXPORT_STL_BINARY,
+        Action::ACTION_MODEL_EXPORT_STEP,
+        Action::ACTION_MODEL_RENAME,
+        Action::ACTION_MODEL_CLOSE,
+        Action::ACTION_SEPARATOR,
+        Action::ACTION_MODEL_RELOAD_RESULTS,
+        Action::ACTION_MODEL_DROP_RESULTS,
+        Action::ACTION_SEPARATOR,
+        Action::ACTION_APPLICATION_FOLDER_CERT,
+        Action::ACTION_APPLICATION_FOLDER_DATA,
+        Action::ACTION_APPLICATION_FOLDER_DOC,
+        Action::ACTION_APPLICATION_FOLDER_LOG,
+        Action::ACTION_APPLICATION_FOLDER_MATERIALS,
+        Action::ACTION_APPLICATION_FOLDER_SESSION,
+        Action::ACTION_APPLICATION_FOLDER_TMP,
+        Action::ACTION_SEPARATOR,
+        Action::ACTION_APPLICATION_RIBBON_LAYOUT,
+        Action::ACTION_APPLICATION_RIBBON_COMPACT,
+        Action::ACTION_APPLICATION_SETTINGS,
+        Action::ACTION_SEPARATOR,
+        Action::ACTION_APPLICATION_QUIT,
+
+        Action::ACTION_GEOMETRY_UNDO,
+        Action::ACTION_GEOMETRY_REDO,
+        Action::ACTION_SEPARATOR,
+        Action::ACTION_GEOMETRY_DRAW_POINT,
+        Action::ACTION_GEOMETRY_DRAW_LINE,
+        Action::ACTION_GEOMETRY_DRAW_TRIANGLE,
+        Action::ACTION_GEOMETRY_DRAW_QUADRILATERAL,
+        Action::ACTION_GEOMETRY_DRAW_CIRCLE,
+        Action::ACTION_GEOMETRY_DRAW_ELLIPSE,
+        Action::ACTION_GEOMETRY_DRAW_TETRAHEDRON,
+        Action::ACTION_GEOMETRY_DRAW_HEXAHEDRON,
+        Action::ACTION_GEOMETRY_DRAW_CYLINDER,
+        Action::ACTION_GEOMETRY_DRAW_SPHERE,
+        Action::ACTION_GEOMETRY_DRAW_RAW,
+        Action::ACTION_SEPARATOR,
+        Action::ACTION_GEOMETRY_LINE_GENERATE_FROM_EDGES,
+        Action::ACTION_GEOMETRY_SURFACE_MARK,
+        Action::ACTION_GEOMETRY_SURFACE_SWAP_ELEMENT_NORMAL,
+        Action::ACTION_GEOMETRY_SURFACE_SWAP_NORMALS,
+        Action::ACTION_GEOMETRY_SURFACE_SYNC_NORMALS,
+        Action::ACTION_SEPARATOR,
+        Action::ACTION_GEOMETRY_SURFACE_CLOSE_HOLE,
+        Action::ACTION_GEOMETRY_SURFACE_COARSEN,
+        Action::ACTION_GEOMETRY_SURFACE_RECONSTRUCT,
+        Action::ACTION_GEOMETRY_SURFACE_REMESH,
+        Action::ACTION_GEOMETRY_FIND_INTERSECTED_ELEMENTS,
+        Action::ACTION_GEOMETRY_BREAK_INTERSECTED_ELEMENTS,
+        Action::ACTION_GEOMETRY_BOOL_UNION,
+        Action::ACTION_GEOMETRY_BOOL_DIFFERENCE,
+        Action::ACTION_GEOMETRY_BOOL_INTERSECTION,
+        Action::ACTION_GEOMETRY_VOLUME_GENERATE_TETRAHEDRA,
+        Action::ACTION_SEPARATOR,
+        Action::ACTION_GEOMETRY_CUT_CREATE,
+        Action::ACTION_GEOMETRY_CUT_EDIT,
+        Action::ACTION_GEOMETRY_ISO_CREATE,
+        Action::ACTION_GEOMETRY_ISO_EDIT,
+        Action::ACTION_GEOMETRY_STREAM_LINE_CREATE,
+        Action::ACTION_GEOMETRY_STREAM_LINE_EDIT,
+        Action::ACTION_GEOMETRY_SCALAR_FIELD_CREATE,
+        Action::ACTION_GEOMETRY_SCALAR_FIELD_EDIT,
+        Action::ACTION_GEOMETRY_VECTOR_FIELD_CREATE,
+        Action::ACTION_GEOMETRY_VECTOR_FIELD_EDIT,
+        Action::ACTION_SEPARATOR,
+        Action::ACTION_GEOMETRY_ENTITY_MERGE,
+        Action::ACTION_GEOMETRY_ENTITY_REMOVE,
+        Action::ACTION_SEPARATOR,
+        Action::ACTION_GEOMETRY_FIND_SLIVER_ELEMENTS,
+        Action::ACTION_GEOMETRY_FIX_SLIVER_ELEMENTS,
+        Action::ACTION_GEOMETRY_MERGE_NEAR_NODES,
+        Action::ACTION_GEOMETRY_MERGE_NODES,
+        Action::ACTION_GEOMETRY_MOVE_NODE,
+        Action::ACTION_GEOMETRY_REMOVE_NODE,
+        Action::ACTION_GEOMETRY_REMOVE_NODE_AND_CLOSE_HOLE,
+        Action::ACTION_SEPARATOR,
+        Action::ACTION_GEOMETRY_CREATE_ELEMENT,
+        Action::ACTION_GEOMETRY_REMOVE_ELEMENT,
+        Action::ACTION_SEPARATOR,
+        Action::ACTION_GEOMETRY_TRANSFORM,
+        Action::ACTION_SEPARATOR,
+        Action::ACTION_GEOMETRY_DEV_EXPORT_SLIVER_ELEMENTS,
+        Action::ACTION_GEOMETRY_DEV_EXPORT_INTERSECTED_ELEMENTS,
+        Action::ACTION_GEOMETRY_DEV_PURGE_UNUSED_NODES,
+        Action::ACTION_GEOMETRY_DEV_PURGE_UNUSED_ELEMENTS,
+        Action::ACTION_GEOMETRY_DEV_REMOVE_DUPLICATE_NODES,
+        Action::ACTION_GEOMETRY_DEV_REMOVE_DUPLICATE_ELEMENTS,
+        Action::ACTION_GEOMETRY_DEV_POINT_INSIDE_SURFACE,
+        Action::ACTION_GEOMETRY_DEV_TETRAHEDRALIZE_SURFACE,
+        Action::ACTION_GEOMETRY_DEV_CONSOLIDATE,
+
+        Action::ACTION_PROBLEM_TASK_FLOW,
+        Action::ACTION_PROBLEM_SOLVER_SETUP,
+        Action::ACTION_PROBLEM_DEFINE_MONITORING_POINTS,
+        Action::ACTION_SEPARATOR,
+        Action::ACTION_PROBLEM_RESET,
+
+        Action::ACTION_SOLVER_START,
+        Action::ACTION_SOLVER_STOP,
+        Action::ACTION_SOLVER_KILL,
+
+        Action::ACTION_REPORT_MODEL_STATISTICS,
+        Action::ACTION_REPORT_SOLVER_LOG,
+        Action::ACTION_REPORT_CONVERGENCE_GRAPH,
+        Action::ACTION_REPORT_MONITORING_POINT_GRAPH,
+        Action::ACTION_REPORT_CREATE_REPORT,
+
+        Action::ACTION_CLOUD_SESSION_MANAGER,
+        Action::ACTION_CLOUD_FILE_MANAGER,
+
+        Action::ACTION_AI_CHAT,
+        Action::ACTION_AI_SETTINGS_MANAGER,
+
+        Action::ACTION_APPLICATION_HELP,
+        Action::ACTION_APPLICATION_UPDATE,
+        Action::ACTION_APPLICATION_ABOUT,
+        Action::ACTION_APPLICATION_ABOUT_QT,
+        Action::ACTION_APPLICATION_LICENSE,
+        Action::ACTION_APPLICATION_PRIVACY_POLICY,
+        Action::ACTION_APPLICATION_RELEASE_NOTES
+    };
+    return types;
 }
 
-QMenu *MainWindow::createSpecialToolsMenu(QWidget *parent)
+//! Return true if given action class belongs to the menu or to any of its submenus.
+static bool isInMenu(const QString &actionClass, const QString &menuClass)
 {
-    R_LOG_TRACE_IN;
-    QMenu *menuGeometryDevelopement = new QMenu(parent);
-    menuGeometryDevelopement->setTitle(tr("Special tools"));
-    menuGeometryDevelopement->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DEV_EXPORT_SLIVER_ELEMENTS));
-    menuGeometryDevelopement->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DEV_EXPORT_INTERSECTED_ELEMENTS));
-    menuGeometryDevelopement->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DEV_PURGE_UNUSED_NODES));
-    menuGeometryDevelopement->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DEV_PURGE_UNUSED_ELEMENTS));
-    menuGeometryDevelopement->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DEV_REMOVE_DUPLICATE_NODES));
-    menuGeometryDevelopement->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DEV_REMOVE_DUPLICATE_ELEMENTS));
-    menuGeometryDevelopement->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DEV_POINT_INSIDE_SURFACE));
-    menuGeometryDevelopement->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DEV_TETRAHEDRALIZE_SURFACE));
-    menuGeometryDevelopement->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DEV_CONSOLIDATE));
-    R_LOG_TRACE_OUT;
-    return menuGeometryDevelopement;
+    return actionClass == menuClass || actionClass.startsWith(menuClass + RAction::classSeparator);
 }
 
-QMenu *MainWindow::createCloudMenu(QWidget *parent)
+void MainWindow::setMenuTitleAndIcon(QMenu *menu, const QString &menuClass)
 {
-    R_LOG_TRACE_IN;
-    QMenu *menuCloud = new QMenu(parent);
-    menuCloud->setTitle(tr("Cloud"));
-    menuCloud->addAction(this->actionList->getAction(Action::ACTION_CLOUD_SESSION_MANAGER));
-    menuCloud->addAction(this->actionList->getAction(Action::ACTION_CLOUD_FILE_MANAGER));
-    R_LOG_TRACE_OUT;
-    return menuCloud;
+    R_LOG_TRACE;
+    struct MenuInfo
+    {
+        QString title;
+        QString icon;
+    };
+    const QMap<QString,MenuInfo> menuInfo = {
+        { "File", { tr("File"), QString() } },
+        { "File::Session", { tr("Session"), ":/icons/file/pixmaps/range-session.svg" } },
+        { "File::Export", { tr("Export"), ":/icons/file/pixmaps/range-model_save_as.svg" } },
+        { "File::Folders", { tr("Folders"), ":/icons/file/pixmaps/range-open.svg" } },
+        { "Geometry", { tr("Geometry"), QString() } },
+        { "Geometry::Draw", { tr("Draw"), ":/icons/geometry/pixmaps/range-draw_geometry.svg" } },
+        { "Geometry::Line", { tr("Line"), ":/icons/geometry/pixmaps/range-entity_line.svg" } },
+        { "Geometry::Surface", { tr("Surface"), ":/icons/geometry/pixmaps/range-entity_surface.svg" } },
+        { "Geometry::Surface::BooleanOperations", { tr("Boolean operations"), ":/icons/geometry/pixmaps/range-entity_surface_bool_operation.svg" } },
+        { "Geometry::Volume", { tr("Volume"), ":/icons/geometry/pixmaps/range-entity_volume.svg" } },
+        { "Geometry::Cut", { tr("Cut"), ":/icons/geometry/pixmaps/range-entity_cut.svg" } },
+        { "Geometry::Iso", { tr("Iso"), ":/icons/geometry/pixmaps/range-entity_iso.svg" } },
+        { "Geometry::StreamLine", { tr("Stream line"), ":/icons/geometry/pixmaps/range-entity_stream_line.svg" } },
+        { "Geometry::ScalarField", { tr("Scalar field"), ":/icons/geometry/pixmaps/range-entity_scalar_field.svg" } },
+        { "Geometry::VectorField", { tr("Vector field"), ":/icons/geometry/pixmaps/range-entity_vector_field.svg" } },
+        { "Geometry::SpecialTools", { tr("Special tools"), QString() } },
+        { "Problem", { tr("Problem"), QString() } },
+        { "Solution", { tr("Solution"), QString() } },
+        { "Report", { tr("Report"), QString() } },
+        { "Cloud", { tr("Cloud"), QString() } },
+        { "Ai", { tr("AI"), QString() } },
+        { "Help", { tr("Help"), QString() } }
+    };
+
+    const auto iter = menuInfo.constFind(menuClass);
+    if (iter == menuInfo.constEnd())
+    {
+        RLogger::warning("Menu \'%s\' has no title.\n",menuClass.toUtf8().constData());
+        menu->setTitle(menuClass.section(RAction::classSeparator,-1));
+        return;
+    }
+    menu->setTitle(iter->title);
+    if (!iter->icon.isEmpty())
+    {
+        menu->setIcon(RIcon::fromFile(iter->icon));
+    }
 }
 
-QMenu *MainWindow::createAiMenu(QWidget *parent)
+QMenu *MainWindow::createMenu(const QString &menuClass, QWidget *parent)
 {
     R_LOG_TRACE_IN;
-    QMenu *menuAi = new QMenu(parent);
-    menuAi->setTitle(tr("AI"));
-    menuAi->addAction(this->actionList->getAction(Action::ACTION_AI_CHAT));
-    menuAi->addAction(this->actionList->getAction(Action::ACTION_AI_SETTINGS_MANAGER));
-    R_LOG_TRACE_OUT;
-    return menuAi;
-}
+    QMenu *menu = new QMenu(parent);
+    this->setMenuTitleAndIcon(menu,menuClass);
 
-QMenu *MainWindow::createHelpMenu(QWidget *parent)
-{
-    R_LOG_TRACE_IN;
-    QMenu *menuHelp = new QMenu(parent);
-    menuHelp->setTitle(tr("Help"));
-    menuHelp->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_HELP));
-    menuHelp->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_UPDATE));
-    menuHelp->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_ABOUT));
-    menuHelp->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_ABOUT_QT));
-    menuHelp->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_LICENSE));
-    menuHelp->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_PRIVACY_POLICY));
-    menuHelp->addAction(this->actionList->getAction(Action::ACTION_APPLICATION_RELEASE_NOTES));
+    // Actions without defined order are placed to the end of their menu.
+    QList<Action::Type> types = getMenuActionTypes();
+    for (int i=Action::ACTION_SEPARATOR+1;i<Action::ACTION_N_TYPES;i++)
+    {
+        const Action::Type type = static_cast<Action::Type>(i);
+        if (!types.contains(type))
+        {
+            types.append(type);
+        }
+    }
+
+    QSet<QString> submenuClasses;
+    QString previousClass;
+    bool separatorPending = false;
+    for (Action::Type type : std::as_const(types))
+    {
+        if (type == Action::ACTION_SEPARATOR)
+        {
+            separatorPending = true;
+            continue;
+        }
+
+        RAction *action = this->actionList->getAction(type);
+        const QString &actionClass = action->getClass();
+        if (isInMenu(actionClass,menuClass))
+        {
+            const QString submenuName = actionClass.mid(menuClass.size() + RAction::classSeparator.size()).section(RAction::classSeparator,0,0);
+            const QString submenuClass = submenuName.isEmpty() ? QString() : menuClass + RAction::classSeparator + submenuName;
+
+            // Separator between two actions of the same submenu belongs to that submenu.
+            if (separatorPending && isInMenu(previousClass,menuClass) && (submenuClass.isEmpty() || !isInMenu(previousClass,submenuClass)))
+            {
+                menu->addSeparator();
+            }
+
+            if (submenuClass.isEmpty())
+            {
+                menu->addAction(action);
+            }
+            else if (!submenuClasses.contains(submenuClass))
+            {
+                submenuClasses.insert(submenuClass);
+                menu->addMenu(this->createMenu(submenuClass,menu));
+            }
+        }
+        previousClass = actionClass;
+        separatorPending = false;
+    }
     R_LOG_TRACE_OUT;
-    return menuHelp;
+    return menu;
 }
 
 void MainWindow::createMenus()
@@ -539,145 +685,10 @@ void MainWindow::createMenus()
     menuWidgetLayout->addWidget(menuBar);
     this->classicMenuBar = menuBar;
 
-    menuBar->addAction(this->createFileMenu(menuBar)->menuAction());
-
-    QMenu *menuGeometry = new QMenu(menuBar);
-    menuGeometry->setTitle(tr("Geometry"));
-    menuGeometry->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_UNDO));
-    menuGeometry->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_REDO));
-    menuGeometry->addSeparator();
-    QMenu *menuGeometryDraw = new QMenu(menuGeometry);
-    menuGeometryDraw->setTitle(tr("Draw"));
-    menuGeometryDraw->setIcon(RIcon::fromFile(":/icons/geometry/pixmaps/range-draw_geometry.svg"));
-    menuGeometryDraw->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DRAW_POINT));
-    menuGeometryDraw->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DRAW_LINE));
-    menuGeometryDraw->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DRAW_TRIANGLE));
-    menuGeometryDraw->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DRAW_QUADRILATERAL));
-    menuGeometryDraw->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DRAW_CIRCLE));
-    menuGeometryDraw->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DRAW_ELLIPSE));
-    menuGeometryDraw->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DRAW_TETRAHEDRON));
-    menuGeometryDraw->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DRAW_HEXAHEDRON));
-    menuGeometryDraw->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DRAW_CYLINDER));
-    menuGeometryDraw->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DRAW_SPHERE));
-    menuGeometryDraw->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_DRAW_RAW));
-    menuGeometry->addAction(menuGeometryDraw->menuAction());
-    menuGeometry->addSeparator();
-//    QMenu *menuGeometryPoint = new QMenu(menuGeometry);
-//    menuGeometryPoint->setTitle(tr("Point"));
-//    menuGeometryPoint->setIcon(RIcon::fromFile(":/icons/geometry/pixmaps/range-entity_point.svg"));
-//    menuGeometry->addAction(menuGeometryPoint->menuAction());
-    QMenu *menuGeometryLine = new QMenu(menuGeometry);
-    menuGeometryLine->setTitle(tr("Line"));
-    menuGeometryLine->setIcon(RIcon::fromFile(":/icons/geometry/pixmaps/range-entity_line.svg"));
-    menuGeometryLine->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_LINE_GENERATE_FROM_EDGES));
-    menuGeometry->addAction(menuGeometryLine->menuAction());
-    QMenu *menuGeometrySurface = new QMenu(menuGeometry);
-    menuGeometrySurface->setTitle(tr("Surface"));
-    menuGeometrySurface->setIcon(RIcon::fromFile(":/icons/geometry/pixmaps/range-entity_surface.svg"));
-    menuGeometrySurface->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_SURFACE_MARK));
-    menuGeometrySurface->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_SURFACE_SWAP_ELEMENT_NORMAL));
-    menuGeometrySurface->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_SURFACE_SWAP_NORMALS));
-    menuGeometrySurface->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_SURFACE_SYNC_NORMALS));
-    menuGeometrySurface->addSeparator();
-    menuGeometrySurface->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_SURFACE_CLOSE_HOLE));
-    menuGeometrySurface->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_SURFACE_COARSEN));
-    menuGeometrySurface->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_SURFACE_RECONSTRUCT));
-    menuGeometrySurface->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_SURFACE_REMESH));
-    menuGeometrySurface->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_FIND_INTERSECTED_ELEMENTS));
-    menuGeometrySurface->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_BREAK_INTERSECTED_ELEMENTS));
-    QMenu *menuGeometryBoolOperations = new QMenu(menuGeometrySurface);
-    menuGeometryBoolOperations->setTitle(tr("Boolean operations"));
-    menuGeometryBoolOperations->setIcon(RIcon::fromFile(":/icons/geometry/pixmaps/range-entity_surface_bool_operation.svg"));
-    menuGeometryBoolOperations->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_BOOL_UNION));
-    menuGeometryBoolOperations->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_BOOL_DIFFERENCE));
-    menuGeometryBoolOperations->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_BOOL_INTERSECTION));
-    menuGeometrySurface->addAction(menuGeometryBoolOperations->menuAction());
-    menuGeometry->addAction(menuGeometrySurface->menuAction());
-    QMenu *menuGeometryVolume = new QMenu(menuGeometry);
-    menuGeometryVolume->setTitle(tr("Volume"));
-    menuGeometryVolume->setIcon(RIcon::fromFile(":/icons/geometry/pixmaps/range-entity_volume.svg"));
-    menuGeometryVolume->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_VOLUME_GENERATE_TETRAHEDRA));
-    menuGeometry->addAction(menuGeometryVolume->menuAction());
-    menuGeometry->addSeparator();
-    QMenu *menuGeometryCut = new QMenu(menuGeometry);
-    menuGeometryCut->setTitle(tr("Cut"));
-    menuGeometryCut->setIcon(RIcon::fromFile(":/icons/geometry/pixmaps/range-entity_cut.svg"));
-    menuGeometryCut->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_CUT_CREATE));
-    menuGeometryCut->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_CUT_EDIT));
-    menuGeometry->addAction(menuGeometryCut->menuAction());
-    QMenu *menuGeometryIso = new QMenu(menuGeometry);
-    menuGeometryIso->setTitle(tr("Iso"));
-    menuGeometryIso->setIcon(RIcon::fromFile(":/icons/geometry/pixmaps/range-entity_iso.svg"));
-    menuGeometryIso->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_ISO_CREATE));
-    menuGeometryIso->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_ISO_EDIT));
-    menuGeometry->addAction(menuGeometryIso->menuAction());
-    QMenu *menuGeometryStreamLine = new QMenu(menuGeometry);
-    menuGeometryStreamLine->setTitle(tr("Stream line"));
-    menuGeometryStreamLine->setIcon(RIcon::fromFile(":/icons/geometry/pixmaps/range-entity_stream_line.svg"));
-    menuGeometryStreamLine->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_STREAM_LINE_CREATE));
-    menuGeometryStreamLine->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_STREAM_LINE_EDIT));
-    menuGeometry->addAction(menuGeometryStreamLine->menuAction());
-    QMenu *menuGeometryScalarField = new QMenu(menuGeometry);
-    menuGeometryScalarField->setTitle(tr("Scalar field"));
-    menuGeometryScalarField->setIcon(RIcon::fromFile(":/icons/geometry/pixmaps/range-entity_scalar_field.svg"));
-    menuGeometryScalarField->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_SCALAR_FIELD_CREATE));
-    menuGeometryScalarField->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_SCALAR_FIELD_EDIT));
-    menuGeometry->addAction(menuGeometryScalarField->menuAction());
-    QMenu *menuGeometryVectorField = new QMenu(menuGeometry);
-    menuGeometryVectorField->setTitle(tr("Vector field"));
-    menuGeometryVectorField->setIcon(RIcon::fromFile(":/icons/geometry/pixmaps/range-entity_vector_field.svg"));
-    menuGeometryVectorField->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_VECTOR_FIELD_CREATE));
-    menuGeometryVectorField->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_VECTOR_FIELD_EDIT));
-    menuGeometry->addAction(menuGeometryVectorField->menuAction());
-    menuGeometry->addSeparator();
-    menuGeometry->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_ENTITY_MERGE));
-    menuGeometry->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_ENTITY_REMOVE));
-    menuGeometry->addSeparator();
-    menuGeometry->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_FIND_SLIVER_ELEMENTS));
-    menuGeometry->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_FIX_SLIVER_ELEMENTS));
-    menuGeometry->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_MERGE_NEAR_NODES));
-    menuGeometry->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_MERGE_NODES));
-    menuGeometry->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_MOVE_NODE));
-    menuGeometry->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_REMOVE_NODE));
-    menuGeometry->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_REMOVE_NODE_AND_CLOSE_HOLE));
-    menuGeometry->addSeparator();
-    menuGeometry->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_CREATE_ELEMENT));
-    menuGeometry->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_REMOVE_ELEMENT));
-    menuGeometry->addSeparator();
-    menuGeometry->addAction(this->actionList->getAction(Action::ACTION_GEOMETRY_TRANSFORM));
-    menuGeometry->addSeparator();
-    menuGeometry->addAction(this->createSpecialToolsMenu(menuGeometry)->menuAction());
-    menuBar->addAction(menuGeometry->menuAction());
-
-    QMenu *menuProblem = new QMenu(menuBar);
-    menuProblem->setTitle(tr("Problem"));
-    menuProblem->addAction(this->actionList->getAction(Action::ACTION_PROBLEM_TASK_FLOW));
-    menuProblem->addAction(this->actionList->getAction(Action::ACTION_PROBLEM_SOLVER_SETUP));
-    menuProblem->addAction(this->actionList->getAction(Action::ACTION_PROBLEM_DEFINE_MONITORING_POINTS));
-    menuProblem->addSeparator();
-    menuProblem->addAction(this->actionList->getAction(Action::ACTION_PROBLEM_RESET));
-    menuBar->addAction(menuProblem->menuAction());
-
-    QMenu *menuSolver = new QMenu(menuBar);
-    menuSolver->setTitle(tr("Solution"));
-    menuSolver->addAction(this->actionList->getAction(Action::ACTION_SOLVER_START));
-    menuSolver->addAction(this->actionList->getAction(Action::ACTION_SOLVER_STOP));
-    menuSolver->addAction(this->actionList->getAction(Action::ACTION_SOLVER_KILL));
-    menuSolver->addSeparator();
-    menuBar->addAction(menuSolver->menuAction());
-
-    QMenu *menuReport = new QMenu(menuBar);
-    menuReport->setTitle(tr("Report"));
-    menuReport->addAction(this->actionList->getAction(Action::ACTION_REPORT_MODEL_STATISTICS));
-    menuReport->addAction(this->actionList->getAction(Action::ACTION_REPORT_SOLVER_LOG));
-    menuReport->addAction(this->actionList->getAction(Action::ACTION_REPORT_CONVERGENCE_GRAPH));
-    menuReport->addAction(this->actionList->getAction(Action::ACTION_REPORT_MONITORING_POINT_GRAPH));
-    menuReport->addAction(this->actionList->getAction(Action::ACTION_REPORT_CREATE_REPORT));
-    menuBar->addAction(menuReport->menuAction());
-
-    menuBar->addAction(this->createCloudMenu(menuBar)->menuAction());
-    menuBar->addAction(this->createAiMenu(menuBar)->menuAction());
-    menuBar->addAction(this->createHelpMenu(menuBar)->menuAction());
+    for (const char *menuClass : {"File","Geometry","Problem","Solution","Report","Cloud","Ai","Help"})
+    {
+        menuBar->addMenu(this->createMenu(menuClass,menuBar));
+    }
     R_LOG_TRACE_OUT;
 }
 
@@ -820,17 +831,17 @@ void MainWindow::createRibbon()
     auto action = [this](Action::Type type) -> QAction* { return this->actionList->getAction(type); };
 
     // Line with tabs
-    this->ribbonBar->addLeadingMenu(tr("File"),this->createFileMenu(this->ribbonBar));
+    this->ribbonBar->addLeadingMenu(tr("File"),this->createMenu("File",this->ribbonBar));
     this->ribbonBar->addLeadingAction(action(Action::ACTION_MODEL_SAVE));
     this->ribbonBar->addLeadingAction(action(Action::ACTION_GEOMETRY_UNDO));
     this->ribbonBar->addLeadingAction(action(Action::ACTION_GEOMETRY_REDO));
 
-    this->ribbonBar->addTrailingMenu(tr("Cloud"),action(Action::ACTION_CLOUD_FILE_MANAGER)->icon(),this->createCloudMenu(this->ribbonBar));
-    this->ribbonBar->addTrailingMenu(tr("AI"),action(Action::ACTION_AI_CHAT)->icon(),this->createAiMenu(this->ribbonBar));
+    this->ribbonBar->addTrailingMenu(tr("Cloud"),action(Action::ACTION_CLOUD_FILE_MANAGER)->icon(),this->createMenu("Cloud",this->ribbonBar));
+    this->ribbonBar->addTrailingMenu(tr("AI"),action(Action::ACTION_AI_CHAT)->icon(),this->createMenu("Ai",this->ribbonBar));
     this->ribbonBar->addTrailingAction(action(Action::ACTION_APPLICATION_RIBBON_LAYOUT));
     this->ribbonBar->addTrailingAction(action(Action::ACTION_APPLICATION_RIBBON_COMPACT));
     this->ribbonBar->addTrailingAction(action(Action::ACTION_APPLICATION_SETTINGS));
-    this->ribbonBar->addTrailingMenu(tr("Help"),action(Action::ACTION_APPLICATION_HELP)->icon(),this->createHelpMenu(this->ribbonBar));
+    this->ribbonBar->addTrailingMenu(tr("Help"),action(Action::ACTION_APPLICATION_HELP)->icon(),this->createMenu("Help",this->ribbonBar));
 
     RRibbonGroup *group = nullptr;
 
@@ -895,7 +906,7 @@ void MainWindow::createRibbon()
     group = this->ribbonBar->addGroup(meshPage,tr("Elements"));
     group->addSmallAction(action(Action::ACTION_GEOMETRY_CREATE_ELEMENT),tr("Create"));
     group->addSmallAction(action(Action::ACTION_GEOMETRY_REMOVE_ELEMENT),tr("Remove"));
-    group->addSmallMenu(tr("Special tools"),QIcon(),this->createSpecialToolsMenu(this->ribbonBar));
+    group->addSmallMenu(tr("Special tools"),QIcon(),this->createMenu("Geometry::SpecialTools",this->ribbonBar));
 
     // Problem
     const int problemPage = this->ribbonBar->addPage(tr("Problem"));
@@ -1018,6 +1029,8 @@ void MainWindow::createStatusBar()
     this->mainProgressBar = new RProgressBar(this);
     this->mainProgressBar->hide();
     progressBarLayout->addWidget(this->mainProgressBar);
+
+    statusbar->addPermanentWidget(new RCommandLineWidget(this->actionList));
     R_LOG_TRACE_OUT;
 }
 
