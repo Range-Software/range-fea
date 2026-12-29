@@ -30,7 +30,7 @@ struct RhiUniformBlock
     float lightDiffuse[RHI_MAX_LIGHTS][4];    //!< light diffuse colours
     float params[4];                          //!< x=nLights, y=useTexture, z=useLighting, w=twoSided
     float params2[4];                         //!< x=clipEnabled, y=pointSize, z=highlight, w=color map bands, negative with lines between them
-    float params3[4];                         //!< x=pointQuad, y/z=viewport size (px), w reserved
+    float params3[4];                         //!< x=1 for point quads and 2 for line quads, y/z=viewport size (px), w=line width (px)
 };
 
 //! Per-GLVertexBuffer QRhi state.  Kept out of GLVertexBuffer itself so that the
@@ -45,7 +45,10 @@ struct RhiBufferData
         Points,
         //! Points expanded into screen facing quads.  Drawn as a triangle
         //! list, but state wise a point: unlit, unculled and not offset.
-        PointQuads
+        PointQuads,
+        //! Lines expanded into screen facing strips of the current line width.
+        //! Drawn as a triangle list, but state wise a line.
+        LineQuads
     };
 
     //! Converted primitive batch, ready for a single draw call.
@@ -232,7 +235,7 @@ class RhiRenderer
     private:
 
         //! Fill a uniform block from the current matrix stack and state cache.
-        int recordUniformBlock(bool useTexture, bool useLighting, float pointSize, bool pointQuad);
+        int recordUniformBlock(bool useTexture, bool useLighting, RhiBufferData::Topology topology);
 
         //! Return (creating if needed) the pipeline matching the draw item state.
         QRhiGraphicsPipeline *acquirePipeline(const DrawItem &item);

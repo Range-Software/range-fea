@@ -35,6 +35,9 @@ class ModelEntityDisplayPropertiesTree : public QTreeWidget
         //! Color has changed.
         void onColorChanged(QColor color);
 
+        //! Stream line width has changed.
+        void onLineWidthChanged(int lineWidth);
+
 };
 
 #endif /* MODEL_ENTITY_DISPLAY_PROPERTIES_TREE_H */

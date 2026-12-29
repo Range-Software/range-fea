@@ -1,3 +1,5 @@
+#include <QSpinBox>
+
 #include "application.h"
 #include "color_combo_box.h"
 #include "model_entity_display_properties_tree.h"
@@ -5,6 +7,7 @@
 #include "session_entity_id.h"
 #include "model.h"
 #include <rml_entity_group.h>
+#include <rml_stream_line.h>
 
 typedef enum _DisplayPropertyType
 {
@@ -94,6 +97,8 @@ void ModelEntityDisplayPropertiesTree::populate()
     bool canDrawArrowFrom = false;
     bool canColorByPatch = false;
     bool canColorByViewFactor = false;
+    bool canSetLineWidth = false;
+    uint lineWidth = RStreamLine::minLineWidth;
     QColor color;
     for (int i=0;i<entityIDs.size();i++)
     {
@@ -170,6 +175,9 @@ void ModelEntityDisplayPropertiesTree::populate()
                 canDrawNodes = canDrawWire = canDrawEdges = true;
                 break;
             case R_ENTITY_GROUP_STREAM_LINE:
+                canSetLineWidth = true;
+                lineWidth = rModel.getStreamLine(entityIDs[i].getEid()).getLineWidth();
+                break;
             default:
                 break;
         }
@@ -335,6 +343,20 @@ void ModelEntityDisplayPropertiesTree::populate()
         item->setText(DP_TREE_COLUMN_NAME,tr("Color elements by view-factor"));
         item->setData(DP_TREE_COLUMN_NAME,Qt::CheckStateRole,QVariant(csColorByViewFactor));
         item->setData(DP_TREE_COLUMN_NAME,Qt::UserRole,QVariant(DISPLAY_PROPERTY_COLOR_BY_VIEW_FACTOR));
+    }
+
+    if (canSetLineWidth)
+    {
+        item = new QTreeWidgetItem(this);
+        QSpinBox *lineWidthSpin = new QSpinBox(this);
+        lineWidthSpin->setRange(int(RStreamLine::minLineWidth),int(RStreamLine::maxLineWidth));
+        lineWidthSpin->setPrefix(tr("Line thickness:") + " ");
+        lineWidthSpin->setSuffix(" " + tr("px"));
+        lineWidthSpin->setToolTip(tr("Thickness of stream lines in pixels"));
+        lineWidthSpin->setValue(int(lineWidth));
+        this->connect(lineWidthSpin,&QSpinBox::valueChanged,this,&ModelEntityDisplayPropertiesTree::onLineWidthChanged);
+
+        this->setItemWidget(item,DP_TREE_COLUMN_NAME,lineWidthSpin);
     }
 
     item = new QTreeWidgetItem(this);
@@ -505,6 +527,23 @@ void ModelEntityDisplayPropertiesTree::onColorChanged(QColor color)
     {
         Model *pModel = Application::instance()->getSession()->getModelPtr(entityIDs[i].getMid());
         pModel->setColor(entityIDs[i].getType(), entityIDs[i].getEid(), color);
+
+        Application::instance()->getSession()->setDisplayPropertiesChanged(entityIDs[i].getMid(),entityIDs[i].getType(),entityIDs[i].getEid());
+    }
+}
+
+void ModelEntityDisplayPropertiesTree::onLineWidthChanged(int lineWidth)
+{
+    QList<SessionEntityID> entityIDs = Application::instance()->getSession()->getSelectedEntityIDs();
+    for (int i=0;i<entityIDs.size();i++)
+    {
+        if (entityIDs[i].getType() != R_ENTITY_GROUP_STREAM_LINE)
+        {
+            continue;
+        }
+
+        Model *pModel = Application::instance()->getSession()->getModelPtr(entityIDs[i].getMid());
+        pModel->getStreamLine(entityIDs[i].getEid()).setLineWidth(uint(lineWidth));
 
         Application::instance()->getSession()->setDisplayPropertiesChanged(entityIDs[i].getMid(),entityIDs[i].getType(),entityIDs[i].getEid());
     }

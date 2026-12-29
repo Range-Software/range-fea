@@ -72,260 +72,260 @@
 <context>
     <name>Action</name>
     <message>
-        <location filename="../src/action.cpp" line="257"/>
-        <location filename="../src/action.cpp" line="406"/>
-        <location filename="../src/action.cpp" line="487"/>
+        <location filename="../src/action.cpp" line="495"/>
+        <location filename="../src/action.cpp" line="648"/>
+        <location filename="../src/action.cpp" line="729"/>
         <source>Close session</source>
         <translation>Закрити сеанс</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="407"/>
-        <location filename="../src/action.cpp" line="488"/>
+        <location filename="../src/action.cpp" line="649"/>
+        <location filename="../src/action.cpp" line="730"/>
         <source>Are you sure you want to close the current session?</source>
         <translation>Ви впевнені, що бажаєте закрити поточний сеанс?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="254"/>
-        <location filename="../src/action.cpp" line="422"/>
+        <location filename="../src/action.cpp" line="492"/>
+        <location filename="../src/action.cpp" line="664"/>
         <source>Open session</source>
         <translation>Відкрити сеанс</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="255"/>
-        <location filename="../src/action.cpp" line="450"/>
-        <location filename="../src/action.cpp" line="473"/>
+        <location filename="../src/action.cpp" line="493"/>
+        <location filename="../src/action.cpp" line="692"/>
+        <location filename="../src/action.cpp" line="715"/>
         <source>Save session</source>
         <translation>Зберегти сеанс</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="259"/>
-        <location filename="../src/action.cpp" line="516"/>
+        <location filename="../src/action.cpp" line="497"/>
+        <location filename="../src/action.cpp" line="758"/>
         <source>Open model</source>
         <translation>Відкрити модель</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="601"/>
+        <location filename="../src/action.cpp" line="843"/>
         <source>Export model to MSH file</source>
         <translation>Експортуйте модель у файл MSH</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="622"/>
+        <location filename="../src/action.cpp" line="864"/>
         <source>Export model to RAW file</source>
         <translation>Експорт моделі у файл RAW</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="643"/>
+        <location filename="../src/action.cpp" line="885"/>
         <source>Export model to STL (ASCII) file</source>
         <translation>Експорт моделі у файл STL (ASCII).</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="664"/>
+        <location filename="../src/action.cpp" line="906"/>
         <source>Export model to STL (binary) file</source>
         <translation>Експортувати модель у STL (бінарний) файл</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="685"/>
+        <location filename="../src/action.cpp" line="927"/>
         <source>Export model to STEP file</source>
         <translation>Експортувати модель у файл STEP</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="700"/>
+        <location filename="../src/action.cpp" line="942"/>
         <source>Close model?</source>
         <translation>Закрити модель?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="701"/>
+        <location filename="../src/action.cpp" line="943"/>
         <source>Are you sure you want to close selected models?</source>
         <translation>Ви впевнені, що бажаєте закрити вибрані моделі?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="284"/>
-        <location filename="../src/action.cpp" line="869"/>
-        <location filename="../src/action.cpp" line="934"/>
+        <location filename="../src/action.cpp" line="522"/>
+        <location filename="../src/action.cpp" line="1111"/>
+        <location filename="../src/action.cpp" line="1176"/>
         <source>Create element</source>
         <translation>Створити елемент</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="253"/>
+        <location filename="../src/action.cpp" line="491"/>
         <source>New session</source>
         <translation>Новий сеанс</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="256"/>
+        <location filename="../src/action.cpp" line="494"/>
         <source>Save session as</source>
         <translation>Зберегти сеанс як</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="258"/>
+        <location filename="../src/action.cpp" line="496"/>
         <source>New model</source>
         <translation>Нова модель</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="260"/>
+        <location filename="../src/action.cpp" line="498"/>
         <source>Save model</source>
         <translation>Зберегти модель</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="260"/>
+        <location filename="../src/action.cpp" line="498"/>
         <source>Save selected model.</source>
         <translation>Зберегти вибрану модель.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="261"/>
+        <location filename="../src/action.cpp" line="499"/>
         <source>Save model as</source>
         <translation>Зберегти модель як</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="267"/>
+        <location filename="../src/action.cpp" line="505"/>
         <source>Close model</source>
         <translation>Закрити модель</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="268"/>
+        <location filename="../src/action.cpp" line="506"/>
         <source>Reload results</source>
         <translation>Перезавантажити результати</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="269"/>
+        <location filename="../src/action.cpp" line="507"/>
         <source>Drop results</source>
         <translation>Видалити результати</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="270"/>
+        <location filename="../src/action.cpp" line="508"/>
         <source>Rename model</source>
         <translation>Перейменувати модель</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="330"/>
+        <location filename="../src/action.cpp" line="568"/>
         <source>Select problem</source>
         <translation>Вибрати задачу</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="870"/>
-        <location filename="../src/action.cpp" line="1273"/>
-        <location filename="../src/action.cpp" line="1317"/>
-        <location filename="../src/action.cpp" line="1370"/>
+        <location filename="../src/action.cpp" line="1112"/>
+        <location filename="../src/action.cpp" line="1515"/>
+        <location filename="../src/action.cpp" line="1559"/>
+        <location filename="../src/action.cpp" line="1612"/>
         <source>No node selected.</source>
         <translation>Не вибрано вузол.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="911"/>
+        <location filename="../src/action.cpp" line="1153"/>
         <source>Quadrilateral</source>
         <translation>Чотирикутник</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="912"/>
+        <location filename="../src/action.cpp" line="1154"/>
         <source>Tetrahedra</source>
         <translation>Тетраедри</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="914"/>
+        <location filename="../src/action.cpp" line="1156"/>
         <source>Choose element type</source>
         <translation>Виберіть тип елемента</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="916"/>
+        <location filename="../src/action.cpp" line="1158"/>
         <source>Which element type to create?</source>
         <translation>Який тип елемента створити?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="935"/>
+        <location filename="../src/action.cpp" line="1177"/>
         <source>Too many nodes selected.</source>
         <translation>Вибрано забагато вузлів.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1068"/>
-        <location filename="../src/action.cpp" line="1115"/>
-        <location filename="../src/action.cpp" line="1162"/>
-        <location filename="../src/action.cpp" line="2063"/>
-        <location filename="../src/action.cpp" line="2108"/>
+        <location filename="../src/action.cpp" line="1310"/>
+        <location filename="../src/action.cpp" line="1357"/>
+        <location filename="../src/action.cpp" line="1404"/>
+        <location filename="../src/action.cpp" line="2305"/>
+        <location filename="../src/action.cpp" line="2350"/>
         <source>Too few surfaces selected</source>
         <translation>Вибрано занадто мало поверхонь</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1069"/>
+        <location filename="../src/action.cpp" line="1311"/>
         <source>To perform union boolean operation at least two surfaces must be selected.</source>
         <translation>Щоб виконати булеву операцію об&apos;єднання, необхідно вибрати принаймні дві поверхні.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1080"/>
-        <location filename="../src/action.cpp" line="1127"/>
-        <location filename="../src/action.cpp" line="1174"/>
+        <location filename="../src/action.cpp" line="1322"/>
+        <location filename="../src/action.cpp" line="1369"/>
+        <location filename="../src/action.cpp" line="1416"/>
         <source>Surface is not closed</source>
         <translation>Поверхня не закрита</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1081"/>
-        <location filename="../src/action.cpp" line="1128"/>
-        <location filename="../src/action.cpp" line="1175"/>
+        <location filename="../src/action.cpp" line="1323"/>
+        <location filename="../src/action.cpp" line="1370"/>
+        <location filename="../src/action.cpp" line="1417"/>
         <source>Surface</source>
         <translation>Поверхня</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1082"/>
+        <location filename="../src/action.cpp" line="1324"/>
         <source>To perform union boolean operation all selected surfaces must be closed.</source>
         <translation>Для виконання логічної операції об’єднання всі вибрані поверхні повинні бути закриті.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1116"/>
+        <location filename="../src/action.cpp" line="1358"/>
         <source>To perform difference boolean operation at least two surfaces must be selected.</source>
         <translation>Щоб виконати різницеву логічну операцію, необхідно вибрати принаймні дві поверхні.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1129"/>
+        <location filename="../src/action.cpp" line="1371"/>
         <source>To perform difference boolean operation all selected surfaces must be closed.</source>
         <translation>Щоб виконати різницеву логічну операцію, усі вибрані поверхні мають бути закриті.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1163"/>
+        <location filename="../src/action.cpp" line="1405"/>
         <source>To perform intersection boolean operation at least two surfaces must be selected.</source>
         <translation>Щоб виконати булеву операцію перетину, необхідно вибрати принаймні дві поверхні.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1176"/>
+        <location filename="../src/action.cpp" line="1418"/>
         <source>To perform intersection boolean operation all selected surfaces must be closed.</source>
         <translation>Щоб виконати булеву операцію перетину, усі вибрані поверхні мають бути закриті.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="294"/>
-        <location filename="../src/action.cpp" line="1272"/>
+        <location filename="../src/action.cpp" line="532"/>
+        <location filename="../src/action.cpp" line="1514"/>
         <source>Move node</source>
         <translation>Перемістити вузол</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1316"/>
-        <location filename="../src/action.cpp" line="1322"/>
-        <location filename="../src/action.cpp" line="1369"/>
-        <location filename="../src/action.cpp" line="1375"/>
+        <location filename="../src/action.cpp" line="1558"/>
+        <location filename="../src/action.cpp" line="1564"/>
+        <location filename="../src/action.cpp" line="1611"/>
+        <location filename="../src/action.cpp" line="1617"/>
         <source>Remove nodes</source>
         <translation>Видаліть вузли</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1323"/>
-        <location filename="../src/action.cpp" line="1376"/>
+        <location filename="../src/action.cpp" line="1565"/>
+        <location filename="../src/action.cpp" line="1618"/>
         <source>Are you sure you want to remove picked nodes?</source>
         <translation>Ви впевнені, що бажаєте видалити вибрані вузли?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1422"/>
-        <location filename="../src/action.cpp" line="1428"/>
+        <location filename="../src/action.cpp" line="1664"/>
+        <location filename="../src/action.cpp" line="1670"/>
         <source>Remove elements</source>
         <translation>Видаліть елементи</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1423"/>
-        <location filename="../src/action.cpp" line="1501"/>
+        <location filename="../src/action.cpp" line="1665"/>
+        <location filename="../src/action.cpp" line="1743"/>
         <source>No element selected.</source>
         <translation>Елемент не вибрано.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1429"/>
+        <location filename="../src/action.cpp" line="1671"/>
         <source>Are you sure you want to remove picked elements?</source>
         <translation>Ви впевнені, що бажаєте видалити вибрані елементи?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="300"/>
-        <location filename="../src/action.cpp" line="1500"/>
+        <location filename="../src/action.cpp" line="538"/>
+        <location filename="../src/action.cpp" line="1742"/>
         <source>Swap element normal</source>
         <translation>Змінити напрямок нормалі елемента</translation>
     </message>
@@ -375,767 +375,767 @@
         <translation>AI</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="253"/>
+        <location filename="../src/action.cpp" line="491"/>
         <source>Create a new session.</source>
         <translation>Створіть новий сеанс.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="254"/>
+        <location filename="../src/action.cpp" line="492"/>
         <source>Open previously saved session.</source>
         <translation>Відкрити попередньо збережений сеанс.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="255"/>
+        <location filename="../src/action.cpp" line="493"/>
         <source>Save current session.</source>
         <translation>Зберегти поточний сеанс.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="256"/>
+        <location filename="../src/action.cpp" line="494"/>
         <source>Save current session under different filename.</source>
         <translation>Зберегти поточний сеанс під іншою назвою файлу.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="257"/>
+        <location filename="../src/action.cpp" line="495"/>
         <source>Close current session.</source>
         <translation>Закрити поточний сеанс.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="258"/>
+        <location filename="../src/action.cpp" line="496"/>
         <source>Create a new empty model.</source>
         <translation>Створіть нову порожню модель.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="259"/>
+        <location filename="../src/action.cpp" line="497"/>
         <source>Open previously saved model.</source>
         <translation>Відкрити попередньо збережену модель.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="261"/>
+        <location filename="../src/action.cpp" line="499"/>
         <source>Save selected model under a different filename.</source>
         <translation>Збережіть вибрану модель під іншою назвою файлу.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="262"/>
+        <location filename="../src/action.cpp" line="500"/>
         <source>Export MSH model</source>
         <translation>Експорт моделі MSH</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="263"/>
+        <location filename="../src/action.cpp" line="501"/>
         <source>Export RAW model</source>
         <translation>Експорт моделі RAW</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="264"/>
+        <location filename="../src/action.cpp" line="502"/>
         <source>Export STL model (ASCII)</source>
         <translation>Експорт моделі STL (ASCII)</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="265"/>
+        <location filename="../src/action.cpp" line="503"/>
         <source>Export STL model (binary)</source>
         <translation>Експорт моделі STL (бінарний)</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="266"/>
+        <location filename="../src/action.cpp" line="504"/>
         <source>Export STEP model</source>
         <translation>Експорт моделі STEP</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="271"/>
+        <location filename="../src/action.cpp" line="509"/>
         <source>Undo</source>
         <translation>Скасувати</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="272"/>
+        <location filename="../src/action.cpp" line="510"/>
         <source>Redo</source>
         <translation>Повторити</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="273"/>
+        <location filename="../src/action.cpp" line="511"/>
         <source>Draw point</source>
         <translation>Побудувати точку</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="274"/>
+        <location filename="../src/action.cpp" line="512"/>
         <source>Draw line</source>
         <translation>Побудувати лінію</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="275"/>
+        <location filename="../src/action.cpp" line="513"/>
         <source>Draw triangle</source>
         <translation>Побудувати трикутник</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="276"/>
+        <location filename="../src/action.cpp" line="514"/>
         <source>Draw quadrilateral</source>
         <translation>Побудувати чотирикутник</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="277"/>
+        <location filename="../src/action.cpp" line="515"/>
         <source>Draw circle</source>
         <translation>Побудувати коло</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="278"/>
+        <location filename="../src/action.cpp" line="516"/>
         <source>Draw ellipse</source>
         <translation>Побудувати еліпс</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="279"/>
+        <location filename="../src/action.cpp" line="517"/>
         <source>Draw tetrahedron</source>
         <translation>Побудувати тетраедр</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="280"/>
+        <location filename="../src/action.cpp" line="518"/>
         <source>Draw hexahedron</source>
         <translation>Побудувати гексаедр</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="281"/>
+        <location filename="../src/action.cpp" line="519"/>
         <source>Draw cylinder</source>
         <translation>Побудувати циліндр</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="282"/>
+        <location filename="../src/action.cpp" line="520"/>
         <source>Draw sphere</source>
         <translation>Побудувати сферу</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="283"/>
+        <location filename="../src/action.cpp" line="521"/>
         <source>Draw RAW object</source>
         <translation>Побудувати об’єкт RAW</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="285"/>
+        <location filename="../src/action.cpp" line="523"/>
         <source>Find sliver elements</source>
         <translation>Знайти вироджені елементи</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="286"/>
+        <location filename="../src/action.cpp" line="524"/>
         <source>Fix sliver elements</source>
         <translation>Виправити вироджені елементи</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="287"/>
+        <location filename="../src/action.cpp" line="525"/>
         <source>Find intersected elements</source>
         <translation>Знайти елементи, що перетинаються</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="288"/>
+        <location filename="../src/action.cpp" line="526"/>
         <source>Break intersected elements</source>
         <translation>Розбийте елементи, що перетинаються</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="289"/>
+        <location filename="../src/action.cpp" line="527"/>
         <source>Union</source>
         <translation>Об’єднання</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="290"/>
+        <location filename="../src/action.cpp" line="528"/>
         <source>Difference</source>
         <translation>Різниця</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="291"/>
+        <location filename="../src/action.cpp" line="529"/>
         <source>Intersection</source>
         <translation>Перетин</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="292"/>
+        <location filename="../src/action.cpp" line="530"/>
         <source>Merge near nodes</source>
         <translation>Об’єднати близькі вузли</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="293"/>
-        <location filename="../src/action.cpp" line="1258"/>
+        <location filename="../src/action.cpp" line="531"/>
+        <location filename="../src/action.cpp" line="1500"/>
         <source>Merge nodes</source>
         <translation>Об’єднати вузли</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="295"/>
+        <location filename="../src/action.cpp" line="533"/>
         <source>Remove node</source>
         <translation>Видалити вузол</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="296"/>
+        <location filename="../src/action.cpp" line="534"/>
         <source>Remove node and close hole</source>
         <translation>Видаліть вузол і закрийте отвір</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="297"/>
+        <location filename="../src/action.cpp" line="535"/>
         <source>Remove element</source>
         <translation>Видалити елемент</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="298"/>
+        <location filename="../src/action.cpp" line="536"/>
         <source>Generate line(s) from surface edges</source>
         <translation>Створіть лінію(і) з країв поверхні</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="299"/>
+        <location filename="../src/action.cpp" line="537"/>
         <source>Mark surface</source>
         <translation>Позначити поверхню</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="301"/>
+        <location filename="../src/action.cpp" line="539"/>
         <source>Swap normals</source>
         <translation>Поміняти нормалі місцями</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="302"/>
+        <location filename="../src/action.cpp" line="540"/>
         <source>Synchronize normals</source>
         <translation>Синхронізувати нормалі</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="303"/>
+        <location filename="../src/action.cpp" line="541"/>
         <source>Close hole</source>
         <translation>Закрити отвір</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="304"/>
+        <location filename="../src/action.cpp" line="542"/>
         <source>Coarsen surface</source>
         <translation>Огрубити поверхневу сітку</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="305"/>
+        <location filename="../src/action.cpp" line="543"/>
         <source>Reconstruct surface</source>
         <translation>Реконструювати поверхню</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="306"/>
-        <location filename="../src/action.cpp" line="1897"/>
+        <location filename="../src/action.cpp" line="544"/>
+        <location filename="../src/action.cpp" line="2139"/>
         <source>Remesh surface</source>
         <translation>Перебудувати сітку поверхні</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="307"/>
-        <location filename="../src/action.cpp" line="1892"/>
+        <location filename="../src/action.cpp" line="545"/>
+        <location filename="../src/action.cpp" line="2134"/>
         <source>Generate tetrahedral mesh</source>
         <translation>Згенеруйте тетраедральну сітку</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="308"/>
+        <location filename="../src/action.cpp" line="546"/>
         <source>Create vector field</source>
         <translation>Створити векторне поле</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="309"/>
+        <location filename="../src/action.cpp" line="547"/>
         <source>Edit vector field</source>
         <translation>Редагувати векторне поле</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="310"/>
+        <location filename="../src/action.cpp" line="548"/>
         <source>Create scalar field</source>
         <translation>Створити скалярне поле</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="311"/>
+        <location filename="../src/action.cpp" line="549"/>
         <source>Edit scalar field</source>
         <translation>Редагувати скалярне поле</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="312"/>
+        <location filename="../src/action.cpp" line="550"/>
         <source>Create stream line</source>
         <translation>Створіть лінію потоку</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="313"/>
+        <location filename="../src/action.cpp" line="551"/>
         <source>Edit stream line</source>
         <translation>Редагувати лінію потоку</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="314"/>
+        <location filename="../src/action.cpp" line="552"/>
         <source>Create cut</source>
         <translation>Створити переріз</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="315"/>
+        <location filename="../src/action.cpp" line="553"/>
         <source>Edit cut</source>
         <translation>Редагувати переріз</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="316"/>
+        <location filename="../src/action.cpp" line="554"/>
         <source>Create iso</source>
         <translation>Створити iso</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="317"/>
+        <location filename="../src/action.cpp" line="555"/>
         <source>Edit iso</source>
         <translation>Редагувати iso</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="318"/>
+        <location filename="../src/action.cpp" line="556"/>
         <source>Merge selected entities</source>
         <translation>Об’єднати вибрані сутності</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="319"/>
+        <location filename="../src/action.cpp" line="557"/>
         <source>Remove selected entities</source>
         <translation>Видалити вибрані сутності</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="320"/>
+        <location filename="../src/action.cpp" line="558"/>
         <source>Scale, translate, rotate</source>
         <translation>Масштабувати, переміщувати, обертати</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="321"/>
+        <location filename="../src/action.cpp" line="559"/>
         <source>Export sliver elements</source>
         <translation>Експортувати вироджені елементи</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="322"/>
+        <location filename="../src/action.cpp" line="560"/>
         <source>Export intersected elements</source>
         <translation>Експорт перетинаються елементів</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="323"/>
+        <location filename="../src/action.cpp" line="561"/>
         <source>Purge unused nodes</source>
         <translation>Очистити невикористані вузли</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="324"/>
+        <location filename="../src/action.cpp" line="562"/>
         <source>Purge unused elements</source>
         <translation>Очистити невикористані елементи</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="325"/>
+        <location filename="../src/action.cpp" line="563"/>
         <source>Remove duplicate nodes</source>
         <translation>Видаліть повторювані вузли</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="326"/>
+        <location filename="../src/action.cpp" line="564"/>
         <source>Remove duplicate elements</source>
         <translation>Видаліть повторювані елементи</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="327"/>
+        <location filename="../src/action.cpp" line="565"/>
         <source>Check if point is inside surface</source>
         <translation>Перевірити, чи точка всередині поверхні</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="328"/>
+        <location filename="../src/action.cpp" line="566"/>
         <source>Tetrahedralize surface</source>
         <translation>Побудувати тетраедральну сітку поверхні</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="329"/>
+        <location filename="../src/action.cpp" line="567"/>
         <source>Consolidate geometry</source>
         <translation>Закріпити геометрію</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="331"/>
+        <location filename="../src/action.cpp" line="569"/>
         <source>Setup Problem(s) matrix solver</source>
         <translation>Налаштувати розв’язувач систем рівнянь</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="332"/>
+        <location filename="../src/action.cpp" line="570"/>
         <source>Define monitoring points</source>
         <translation>Визначте точки моніторингу</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="333"/>
+        <location filename="../src/action.cpp" line="571"/>
         <source>Reset setup</source>
         <translation>Скинути налаштування</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="334"/>
+        <location filename="../src/action.cpp" line="572"/>
         <source>Start solver</source>
         <translation>Запустити розв’язувач</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="337"/>
+        <location filename="../src/action.cpp" line="575"/>
         <source>Model statistics</source>
         <translation>Статистика моделі</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="338"/>
+        <location filename="../src/action.cpp" line="576"/>
         <source>Solver log file</source>
         <translation>Файл журналу розв’язувача</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="339"/>
+        <location filename="../src/action.cpp" line="577"/>
         <source>Solver convergence</source>
         <translation>Збіжність розв&apos;язувача</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="340"/>
+        <location filename="../src/action.cpp" line="578"/>
         <source>Monitoring points</source>
         <translation>Пункти моніторингу</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="341"/>
+        <location filename="../src/action.cpp" line="579"/>
         <source>Create report</source>
         <translation>Створити звіт</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="342"/>
+        <location filename="../src/action.cpp" line="580"/>
         <source>Certificates</source>
         <translation>Сертифікати</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="342"/>
+        <location filename="../src/action.cpp" line="580"/>
         <source>Open certificates folder in file browser.</source>
         <translation>Відкриває теку сертифікатів у файловому менеджері.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="343"/>
+        <location filename="../src/action.cpp" line="581"/>
         <source>Data</source>
         <translation>Дані</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="343"/>
+        <location filename="../src/action.cpp" line="581"/>
         <source>Open data folder in file browser.</source>
         <translation>Відкриває теку даних у файловому менеджері.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="344"/>
+        <location filename="../src/action.cpp" line="582"/>
         <source>Documents</source>
         <translation>Документи</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="344"/>
+        <location filename="../src/action.cpp" line="582"/>
         <source>Open documents folder in file browser.</source>
         <translation>Відкриває теку документів у файловому менеджері.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="345"/>
+        <location filename="../src/action.cpp" line="583"/>
         <source>Logs</source>
         <translation>Журнали</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="345"/>
+        <location filename="../src/action.cpp" line="583"/>
         <source>Open log folder in file browser.</source>
         <translation>Відкриває теку журналів у файловому менеджері.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="346"/>
+        <location filename="../src/action.cpp" line="584"/>
         <source>Materials</source>
         <translation>Матеріали</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="346"/>
+        <location filename="../src/action.cpp" line="584"/>
         <source>Open materials folder in file browser.</source>
         <translation>Відкриває теку матеріалів у файловому менеджері.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="347"/>
+        <location filename="../src/action.cpp" line="585"/>
         <source>Sessions</source>
         <translation>Сеанси</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="347"/>
+        <location filename="../src/action.cpp" line="585"/>
         <source>Open session folder in file browser.</source>
         <translation>Відкриває теку сеансів у файловому менеджері.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="348"/>
+        <location filename="../src/action.cpp" line="586"/>
         <source>Temporary files</source>
         <translation>Тимчасові файли</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="348"/>
+        <location filename="../src/action.cpp" line="586"/>
         <source>Open temporary files folder in file browser.</source>
         <translation>Відкриває теку тимчасових файлів у файловому менеджері.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="349"/>
+        <location filename="../src/action.cpp" line="587"/>
         <source>Application settings</source>
         <translation>Налаштування програми</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="350"/>
+        <location filename="../src/action.cpp" line="588"/>
         <source>Ribbon layout</source>
         <translation>Розкладка зі стрічкою</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="350"/>
+        <location filename="../src/action.cpp" line="588"/>
         <source>Show commands in a ribbon instead of menus and tool bars.</source>
         <translation>Показувати команди на стрічці замість меню та панелей інструментів.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="351"/>
+        <location filename="../src/action.cpp" line="589"/>
         <source>Compact ribbon</source>
         <translation>Компактна стрічка</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="351"/>
+        <location filename="../src/action.cpp" line="589"/>
         <source>Show the ribbon in less vertical space, with smaller buttons and no group titles.</source>
         <translation>Показувати стрічку меншої висоти з меншими кнопками та без назв груп.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="352"/>
+        <location filename="../src/action.cpp" line="590"/>
         <source>Check for updates</source>
         <translation>Перевірте наявність оновлень</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="358"/>
-        <location filename="../src/action.cpp" line="2433"/>
+        <location filename="../src/action.cpp" line="596"/>
+        <location filename="../src/action.cpp" line="2675"/>
         <source>Help</source>
         <translation>Довідка</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="359"/>
+        <location filename="../src/action.cpp" line="597"/>
         <source>Quit</source>
         <translation>Вийти</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="360"/>
+        <location filename="../src/action.cpp" line="598"/>
         <source>Cloud session manager</source>
         <translation>Менеджер хмарних сеансів</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="361"/>
+        <location filename="../src/action.cpp" line="599"/>
         <source>Cloud file manager</source>
         <translation>Хмарний файловий менеджер</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="362"/>
+        <location filename="../src/action.cpp" line="600"/>
         <source>AI settings manager</source>
         <translation>Менеджер налаштувань AI</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="362"/>
+        <location filename="../src/action.cpp" line="600"/>
         <source>Add, edit and remove AI agents used by the AI chat.</source>
         <translation>Додати, змінити та видалити AI-агентів, які використовує AI-чат.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="363"/>
+        <location filename="../src/action.cpp" line="601"/>
         <source>AI chat</source>
         <translation>AI-чат</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="363"/>
+        <location filename="../src/action.cpp" line="601"/>
         <source>Show or hide the AI chat.</source>
         <translation>Показати або сховати AI-чат.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="397"/>
-        <location filename="../src/action.cpp" line="398"/>
+        <location filename="../src/action.cpp" line="639"/>
+        <location filename="../src/action.cpp" line="640"/>
         <source>Failed to open folder</source>
         <translation>Не вдалося відкрити теку</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="420"/>
-        <location filename="../src/action.cpp" line="443"/>
-        <location filename="../src/action.cpp" line="465"/>
+        <location filename="../src/action.cpp" line="662"/>
+        <location filename="../src/action.cpp" line="685"/>
+        <location filename="../src/action.cpp" line="707"/>
         <source>Range session files</source>
         <translation>Файли сеансу Range</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="420"/>
-        <location filename="../src/action.cpp" line="443"/>
-        <location filename="../src/action.cpp" line="465"/>
-        <location filename="../src/action.cpp" line="514"/>
-        <location filename="../src/action.cpp" line="603"/>
-        <location filename="../src/action.cpp" line="624"/>
-        <location filename="../src/action.cpp" line="645"/>
-        <location filename="../src/action.cpp" line="666"/>
-        <location filename="../src/action.cpp" line="687"/>
+        <location filename="../src/action.cpp" line="662"/>
+        <location filename="../src/action.cpp" line="685"/>
+        <location filename="../src/action.cpp" line="707"/>
+        <location filename="../src/action.cpp" line="756"/>
+        <location filename="../src/action.cpp" line="845"/>
+        <location filename="../src/action.cpp" line="866"/>
+        <location filename="../src/action.cpp" line="887"/>
+        <location filename="../src/action.cpp" line="908"/>
+        <location filename="../src/action.cpp" line="929"/>
         <source>Any files</source>
         <translation>Будь-які файли</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="508"/>
+        <location filename="../src/action.cpp" line="750"/>
         <source>All supported files</source>
         <translation>Усі підтримувані файли</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="509"/>
+        <location filename="../src/action.cpp" line="751"/>
         <source>Range model files</source>
         <translation>Файли моделі Range</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="510"/>
+        <location filename="../src/action.cpp" line="752"/>
         <source>Old Range model mesh files</source>
         <translation>Старі файли сітки моделі Range</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="511"/>
-        <location filename="../src/action.cpp" line="624"/>
+        <location filename="../src/action.cpp" line="753"/>
+        <location filename="../src/action.cpp" line="866"/>
         <source>RAW triangle files</source>
         <translation>Файли трикутників RAW</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="512"/>
-        <location filename="../src/action.cpp" line="645"/>
-        <location filename="../src/action.cpp" line="666"/>
+        <location filename="../src/action.cpp" line="754"/>
+        <location filename="../src/action.cpp" line="887"/>
+        <location filename="../src/action.cpp" line="908"/>
         <source>STL triangle files</source>
         <translation>Файли трикутників STL</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="513"/>
-        <location filename="../src/action.cpp" line="687"/>
+        <location filename="../src/action.cpp" line="755"/>
+        <location filename="../src/action.cpp" line="929"/>
         <source>STEP files</source>
         <translation>Файли STEP</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="603"/>
+        <location filename="../src/action.cpp" line="845"/>
         <source>Range mesh files</source>
         <translation>Файли сітки Range</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1259"/>
+        <location filename="../src/action.cpp" line="1501"/>
         <source>At least two nodes of one model must be selected.</source>
         <translation>Необхідно вибрати принаймні два вузли однієї моделі.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1590"/>
+        <location filename="../src/action.cpp" line="1832"/>
         <source>Close surface hole</source>
         <translation>Закрити отвір у поверхні</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1591"/>
+        <location filename="../src/action.cpp" line="1833"/>
         <source>No edge selected.</source>
         <translation>Край не вибрано.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1893"/>
+        <location filename="../src/action.cpp" line="2135"/>
         <source>%1 of %2 elements of model %3 are slivers (smallest angle below %4).</source>
         <translation>%1 з %2 елементів моделі %3 є виродженими (найменший кут менший за %4).</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1895"/>
+        <location filename="../src/action.cpp" line="2137"/>
         <source>Volume mesh may contain many small and badly shaped elements, or its generation may take very long or fail. It is recommended to remesh the surface first.</source>
         <translation>Об’ємна сітка може містити багато малих елементів поганої форми, або її створення може тривати дуже довго чи завершитися помилкою. Рекомендується спочатку перебудувати сітку поверхні.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1898"/>
+        <location filename="../src/action.cpp" line="2140"/>
         <source>Generate mesh anyway</source>
         <translation>Усе одно створити сітку</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2064"/>
-        <location filename="../src/action.cpp" line="2109"/>
+        <location filename="../src/action.cpp" line="2306"/>
+        <location filename="../src/action.cpp" line="2351"/>
         <source>To perform point inside check at least one surface must be selected.</source>
         <translation>Щоб виконати точкову внутрішню перевірку, необхідно вибрати принаймні одну поверхню.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2073"/>
-        <location filename="../src/action.cpp" line="2118"/>
+        <location filename="../src/action.cpp" line="2315"/>
+        <location filename="../src/action.cpp" line="2360"/>
         <source>Unclosed surfaces</source>
         <translation>Незакриті поверхні</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2074"/>
-        <location filename="../src/action.cpp" line="2119"/>
+        <location filename="../src/action.cpp" line="2316"/>
+        <location filename="../src/action.cpp" line="2361"/>
         <source>Selected surfaces do not form closed surface.</source>
         <translation>Вибрані поверхні не утворюють закриту поверхню.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2196"/>
+        <location filename="../src/action.cpp" line="2438"/>
         <source>Reset problem setup</source>
         <translation>Скинути налаштування задачі</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2207"/>
+        <location filename="../src/action.cpp" line="2449"/>
         <source>Problem reset</source>
         <translation>Скидання задачі</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2428"/>
+        <location filename="../src/action.cpp" line="2670"/>
         <source>General</source>
         <translation>Загальне</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2429"/>
+        <location filename="../src/action.cpp" line="2671"/>
         <source>Tutorials</source>
         <translation>Підручники</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2430"/>
+        <location filename="../src/action.cpp" line="2672"/>
         <source>Theory</source>
         <translation>Теорія</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="335"/>
-        <location filename="../src/action.cpp" line="2242"/>
+        <location filename="../src/action.cpp" line="573"/>
+        <location filename="../src/action.cpp" line="2484"/>
         <source>Stop solver</source>
         <translation>Зупинити розв’язувач</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2243"/>
+        <location filename="../src/action.cpp" line="2485"/>
         <source>Are you sure you want to stop all running solvers?</source>
         <translation>Ви впевнені, що хочете зупинити всі запущені розв’язувачі?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="336"/>
-        <location filename="../src/action.cpp" line="2265"/>
+        <location filename="../src/action.cpp" line="574"/>
+        <location filename="../src/action.cpp" line="2507"/>
         <source>Kill solver</source>
         <translation>Примусово завершити розв’язувач</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1081"/>
-        <location filename="../src/action.cpp" line="1128"/>
-        <location filename="../src/action.cpp" line="1175"/>
+        <location filename="../src/action.cpp" line="1323"/>
+        <location filename="../src/action.cpp" line="1370"/>
+        <location filename="../src/action.cpp" line="1417"/>
         <source>is not closed.</source>
         <translation>не закрито.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2197"/>
+        <location filename="../src/action.cpp" line="2439"/>
         <source>Are you sure you want to reset the problem setup including boundary, initial and environment conditions?</source>
         <translation>Ви впевнені, що бажаєте скинути налаштування задачі, включаючи граничні, початкові умови та умови середовища?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2266"/>
+        <location filename="../src/action.cpp" line="2508"/>
         <source>Are you sure you want to kill all running solvers?</source>
         <translation>Ви справді хочете примусово завершити всі запущені розв’язувачі?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2307"/>
+        <location filename="../src/action.cpp" line="2549"/>
         <source>No solver log file</source>
         <translation>Немає файлу журналу розв’язувача</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2307"/>
+        <location filename="../src/action.cpp" line="2549"/>
         <source>There is no file containing solver log.</source>
         <translation>Немає файлу, що містить журнал розв’язувача.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2376"/>
+        <location filename="../src/action.cpp" line="2618"/>
         <source>No convergence file</source>
         <translation>Немає файлу збіжності</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2376"/>
+        <location filename="../src/action.cpp" line="2618"/>
         <source>There is no file containing convergence values.</source>
         <translation>Немає файлу, що містить значення збіжності.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2398"/>
+        <location filename="../src/action.cpp" line="2640"/>
         <source>No monitoring file</source>
         <translation>Немає файлу моніторингу</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2398"/>
+        <location filename="../src/action.cpp" line="2640"/>
         <source>There is no file containing monitoring points.</source>
         <translation>Немає файлу з точками моніторингу.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="353"/>
-        <location filename="../src/action.cpp" line="2529"/>
+        <location filename="../src/action.cpp" line="591"/>
+        <location filename="../src/action.cpp" line="2771"/>
         <source>About</source>
         <translation>Про</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="354"/>
-        <location filename="../src/action.cpp" line="2544"/>
+        <location filename="../src/action.cpp" line="592"/>
+        <location filename="../src/action.cpp" line="2786"/>
         <source>About Qt</source>
         <translation>Про Qt</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="355"/>
-        <location filename="../src/action.cpp" line="2563"/>
+        <location filename="../src/action.cpp" line="593"/>
+        <location filename="../src/action.cpp" line="2805"/>
         <source>License</source>
         <translation>Ліцензія</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="356"/>
-        <location filename="../src/action.cpp" line="2594"/>
+        <location filename="../src/action.cpp" line="594"/>
+        <location filename="../src/action.cpp" line="2836"/>
         <source>Privacy policy</source>
         <translation>Політика конфіденційності</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="357"/>
+        <location filename="../src/action.cpp" line="595"/>
         <source>Release notes</source>
         <translation>Примітки до випуску</translation>
     </message>
@@ -3143,539 +3143,539 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="77"/>
+        <location filename="../src/main_window.cpp" line="80"/>
         <source>Finite Element Analysis</source>
         <translation>Аналіз методом скінченних елементів</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="106"/>
+        <location filename="../src/main_window.cpp" line="109"/>
         <source>Models</source>
         <translation>Моделі</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="115"/>
+        <location filename="../src/main_window.cpp" line="118"/>
         <source>Model</source>
         <translation>Модель</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="118"/>
+        <location filename="../src/main_window.cpp" line="121"/>
         <source>Documents</source>
         <translation>Документи</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="121"/>
+        <location filename="../src/main_window.cpp" line="124"/>
         <source>Records</source>
         <translation>Записи</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="133"/>
+        <location filename="../src/main_window.cpp" line="136"/>
         <source>Solver</source>
         <translation>Розв’язувач</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="142"/>
-        <location filename="../src/main_window.cpp" line="653"/>
-        <location filename="../src/main_window.cpp" line="901"/>
+        <location filename="../src/main_window.cpp" line="145"/>
+        <location filename="../src/main_window.cpp" line="593"/>
+        <location filename="../src/main_window.cpp" line="912"/>
         <source>Problem</source>
         <translation>Задача</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="145"/>
+        <location filename="../src/main_window.cpp" line="148"/>
         <source>Boundary conditions</source>
         <translation>Граничні умови</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="148"/>
+        <location filename="../src/main_window.cpp" line="151"/>
         <source>Initial conditions</source>
         <translation>Початкові умови</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="151"/>
+        <location filename="../src/main_window.cpp" line="154"/>
         <source>Environment conditions</source>
         <translation>Умови навколишнього середовища</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="154"/>
-        <location filename="../src/main_window.cpp" line="920"/>
+        <location filename="../src/main_window.cpp" line="157"/>
+        <location filename="../src/main_window.cpp" line="931"/>
         <source>Material</source>
         <translation>Матеріал</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="157"/>
-        <location filename="../src/main_window.cpp" line="942"/>
+        <location filename="../src/main_window.cpp" line="160"/>
+        <location filename="../src/main_window.cpp" line="953"/>
         <source>Results</source>
         <translation>Результати</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="160"/>
+        <location filename="../src/main_window.cpp" line="163"/>
         <source>AI chat</source>
         <translation>AI-чат</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="327"/>
+        <location filename="../src/main_window.cpp" line="330"/>
         <source>Transform geometry</source>
         <translation>Перетворення геометрії</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="346"/>
+        <location filename="../src/main_window.cpp" line="349"/>
         <source>Draw object</source>
         <translation>Намалюйте об&apos;єкт</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="421"/>
-        <location filename="../src/main_window.cpp" line="823"/>
+        <location filename="../src/main_window.cpp" line="577"/>
+        <location filename="../src/main_window.cpp" line="834"/>
         <source>File</source>
         <translation>Файл</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="423"/>
+        <location filename="../src/main_window.cpp" line="578"/>
         <source>Session</source>
         <translation>Сеанс</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="436"/>
+        <location filename="../src/main_window.cpp" line="579"/>
         <source>Export</source>
         <translation>Експорт</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="451"/>
+        <location filename="../src/main_window.cpp" line="580"/>
         <source>Folders</source>
         <translation>Теки</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="504"/>
-        <location filename="../src/main_window.cpp" line="829"/>
+        <location filename="../src/main_window.cpp" line="597"/>
+        <location filename="../src/main_window.cpp" line="840"/>
         <source>AI</source>
         <translation>AI</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="545"/>
-        <location filename="../src/main_window.cpp" line="838"/>
+        <location filename="../src/main_window.cpp" line="581"/>
+        <location filename="../src/main_window.cpp" line="849"/>
         <source>Geometry</source>
         <translation>Геометрія</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="550"/>
-        <location filename="../src/main_window.cpp" line="840"/>
+        <location filename="../src/main_window.cpp" line="582"/>
+        <location filename="../src/main_window.cpp" line="851"/>
         <source>Draw</source>
         <translation>Побудова</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="570"/>
-        <location filename="../src/main_window.cpp" line="842"/>
+        <location filename="../src/main_window.cpp" line="583"/>
+        <location filename="../src/main_window.cpp" line="853"/>
         <source>Line</source>
         <translation>Лінія</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="575"/>
-        <location filename="../src/main_window.cpp" line="875"/>
+        <location filename="../src/main_window.cpp" line="584"/>
+        <location filename="../src/main_window.cpp" line="886"/>
         <source>Surface</source>
         <translation>Поверхня</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="589"/>
+        <location filename="../src/main_window.cpp" line="585"/>
         <source>Boolean operations</source>
         <translation>Логічні операції</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="597"/>
+        <location filename="../src/main_window.cpp" line="586"/>
         <source>Volume</source>
         <translation>Об’єм</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="603"/>
-        <location filename="../src/main_window.cpp" line="945"/>
+        <location filename="../src/main_window.cpp" line="587"/>
+        <location filename="../src/main_window.cpp" line="956"/>
         <source>Cut</source>
         <translation>Переріз</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="609"/>
-        <location filename="../src/main_window.cpp" line="946"/>
+        <location filename="../src/main_window.cpp" line="588"/>
+        <location filename="../src/main_window.cpp" line="957"/>
         <source>Iso</source>
         <translation>Iso</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="615"/>
-        <location filename="../src/main_window.cpp" line="947"/>
+        <location filename="../src/main_window.cpp" line="589"/>
+        <location filename="../src/main_window.cpp" line="958"/>
         <source>Stream line</source>
         <translation>Лінія потоку</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="621"/>
-        <location filename="../src/main_window.cpp" line="948"/>
+        <location filename="../src/main_window.cpp" line="590"/>
+        <location filename="../src/main_window.cpp" line="959"/>
         <source>Scalar field</source>
         <translation>Скалярне поле</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="627"/>
-        <location filename="../src/main_window.cpp" line="949"/>
+        <location filename="../src/main_window.cpp" line="591"/>
+        <location filename="../src/main_window.cpp" line="960"/>
         <source>Vector field</source>
         <translation>Векторне поле</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="690"/>
+        <location filename="../src/main_window.cpp" line="701"/>
         <source>File and edit toolbar</source>
         <translation>Панель файлів і редагування</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="698"/>
+        <location filename="../src/main_window.cpp" line="709"/>
         <source>Workflow toolbar</source>
         <translation>Панель робочого процесу</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="709"/>
+        <location filename="../src/main_window.cpp" line="720"/>
         <source>Application toolbar</source>
         <translation>Панель програми</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="724"/>
+        <location filename="../src/main_window.cpp" line="735"/>
         <source>Geometry toolbar</source>
         <translation>Панель геометрії</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="741"/>
+        <location filename="../src/main_window.cpp" line="752"/>
         <source>Mesh toolbar</source>
         <translation>Панель сітки</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="757"/>
+        <location filename="../src/main_window.cpp" line="768"/>
         <source>Results toolbar</source>
         <translation>Панель результатів</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="841"/>
+        <location filename="../src/main_window.cpp" line="852"/>
         <source>Point</source>
         <translation>Точка</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="843"/>
+        <location filename="../src/main_window.cpp" line="854"/>
         <source>Triangle</source>
         <translation>Трикутник</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="844"/>
+        <location filename="../src/main_window.cpp" line="855"/>
         <source>Quadrilateral</source>
         <translation>Чотирикутник</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="845"/>
+        <location filename="../src/main_window.cpp" line="856"/>
         <source>Circle</source>
         <translation>Коло</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="846"/>
+        <location filename="../src/main_window.cpp" line="857"/>
         <source>Ellipse</source>
         <translation>Еліпс</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="847"/>
+        <location filename="../src/main_window.cpp" line="858"/>
         <source>Tetrahedron</source>
         <translation>Тетраедр</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="848"/>
+        <location filename="../src/main_window.cpp" line="859"/>
         <source>Hexahedron</source>
         <translation>Гексаедр</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="849"/>
+        <location filename="../src/main_window.cpp" line="860"/>
         <source>Cylinder</source>
         <translation>Циліндр</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="850"/>
+        <location filename="../src/main_window.cpp" line="861"/>
         <source>Sphere</source>
         <translation>Сфера</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="851"/>
+        <location filename="../src/main_window.cpp" line="862"/>
         <source>RAW object</source>
         <translation>Об’єкт RAW</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="853"/>
+        <location filename="../src/main_window.cpp" line="864"/>
         <source>Boolean</source>
         <translation>Булеві операції</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="858"/>
+        <location filename="../src/main_window.cpp" line="869"/>
         <source>Modify</source>
         <translation>Змінити</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="859"/>
+        <location filename="../src/main_window.cpp" line="870"/>
         <source>Transform</source>
         <translation>Перетворити</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="861"/>
+        <location filename="../src/main_window.cpp" line="872"/>
         <source>Entities</source>
         <translation>Сутності</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="862"/>
+        <location filename="../src/main_window.cpp" line="873"/>
         <source>Line from edges</source>
         <translation>Лінія з ребер</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="863"/>
-        <location filename="../src/main_window.cpp" line="890"/>
+        <location filename="../src/main_window.cpp" line="874"/>
+        <location filename="../src/main_window.cpp" line="901"/>
         <source>Merge</source>
         <translation>Об’єднати</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="864"/>
-        <location filename="../src/main_window.cpp" line="892"/>
-        <location filename="../src/main_window.cpp" line="897"/>
+        <location filename="../src/main_window.cpp" line="875"/>
+        <location filename="../src/main_window.cpp" line="903"/>
+        <location filename="../src/main_window.cpp" line="908"/>
         <source>Remove</source>
         <translation>Видалити</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="867"/>
+        <location filename="../src/main_window.cpp" line="878"/>
         <source>Mesh</source>
         <translation>Сітка</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="869"/>
+        <location filename="../src/main_window.cpp" line="880"/>
         <source>Generate</source>
         <translation>Згенерувати</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="870"/>
+        <location filename="../src/main_window.cpp" line="881"/>
         <source>Tetrahedra</source>
         <translation>Тетраедри</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="871"/>
+        <location filename="../src/main_window.cpp" line="882"/>
         <source>Coarsen</source>
         <translation>Огрубити</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="872"/>
+        <location filename="../src/main_window.cpp" line="883"/>
         <source>Reconstruct</source>
         <translation>Реконструювати</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="873"/>
+        <location filename="../src/main_window.cpp" line="884"/>
         <source>Remesh</source>
         <translation>Перебудувати</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="876"/>
+        <location filename="../src/main_window.cpp" line="887"/>
         <source>Mark</source>
         <translation>Позначити</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="879"/>
+        <location filename="../src/main_window.cpp" line="890"/>
         <source>Sync normals</source>
         <translation>Синхронізувати нормалі</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="882"/>
+        <location filename="../src/main_window.cpp" line="893"/>
         <source>Check and repair</source>
         <translation>Перевірка й виправлення</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="883"/>
+        <location filename="../src/main_window.cpp" line="894"/>
         <source>Find intersected</source>
         <translation>Знайти ті, що перетинаються</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="884"/>
+        <location filename="../src/main_window.cpp" line="895"/>
         <source>Break intersected</source>
         <translation>Розбити ті, що перетинаються</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="885"/>
+        <location filename="../src/main_window.cpp" line="896"/>
         <source>Find slivers</source>
         <translation>Знайти вироджені</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="886"/>
+        <location filename="../src/main_window.cpp" line="897"/>
         <source>Fix slivers</source>
         <translation>Виправити вироджені</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="888"/>
+        <location filename="../src/main_window.cpp" line="899"/>
         <source>Nodes</source>
         <translation>Вузли</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="889"/>
+        <location filename="../src/main_window.cpp" line="900"/>
         <source>Merge near</source>
         <translation>Об’єднати близькі</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="891"/>
+        <location filename="../src/main_window.cpp" line="902"/>
         <source>Move</source>
         <translation>Перемістити</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="893"/>
+        <location filename="../src/main_window.cpp" line="904"/>
         <source>Remove and close hole</source>
         <translation>Видалити й закрити отвір</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="895"/>
+        <location filename="../src/main_window.cpp" line="906"/>
         <source>Elements</source>
         <translation>Елементи</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="896"/>
+        <location filename="../src/main_window.cpp" line="907"/>
         <source>Create</source>
         <translation>Створити</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="903"/>
+        <location filename="../src/main_window.cpp" line="914"/>
         <source>Setup</source>
         <translation>Налаштування</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="905"/>
+        <location filename="../src/main_window.cpp" line="916"/>
         <source>Matrix solver</source>
         <translation>Матричний розв’язувач</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="906"/>
+        <location filename="../src/main_window.cpp" line="917"/>
         <source>Monitoring points</source>
         <translation>Пункти моніторингу</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="916"/>
+        <location filename="../src/main_window.cpp" line="927"/>
         <source>Conditions</source>
         <translation>Умови</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="917"/>
+        <location filename="../src/main_window.cpp" line="928"/>
         <source>Boundary</source>
         <translation>Граничні</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="917"/>
+        <location filename="../src/main_window.cpp" line="928"/>
         <source>Show boundary conditions.</source>
         <translation>Показати граничні умови.</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="918"/>
+        <location filename="../src/main_window.cpp" line="929"/>
         <source>Initial</source>
         <translation>Початкові</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="918"/>
+        <location filename="../src/main_window.cpp" line="929"/>
         <source>Show initial conditions.</source>
         <translation>Показати початкові умови.</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="919"/>
+        <location filename="../src/main_window.cpp" line="930"/>
         <source>Environment</source>
         <translation>Середовища</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="919"/>
+        <location filename="../src/main_window.cpp" line="930"/>
         <source>Show environment conditions.</source>
         <translation>Показати умови навколишнього середовища.</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="920"/>
+        <location filename="../src/main_window.cpp" line="931"/>
         <source>Show materials.</source>
         <translation>Показати матеріали.</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="922"/>
+        <location filename="../src/main_window.cpp" line="933"/>
         <source>Reset</source>
         <translation>Скинути</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="926"/>
+        <location filename="../src/main_window.cpp" line="937"/>
         <source>Solve</source>
         <translation>Розв’язати</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="928"/>
+        <location filename="../src/main_window.cpp" line="939"/>
         <source>Run</source>
         <translation>Запуск</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="929"/>
+        <location filename="../src/main_window.cpp" line="940"/>
         <source>Start</source>
         <translation>Запустити</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="930"/>
+        <location filename="../src/main_window.cpp" line="941"/>
         <source>Stop</source>
         <translation>Зупинити</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="931"/>
+        <location filename="../src/main_window.cpp" line="942"/>
         <source>Kill</source>
         <translation>Примусово завершити</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="933"/>
+        <location filename="../src/main_window.cpp" line="944"/>
         <source>Monitor</source>
         <translation>Моніторинг</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="934"/>
+        <location filename="../src/main_window.cpp" line="945"/>
         <source>Convergence</source>
         <translation>Збіжність</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="935"/>
+        <location filename="../src/main_window.cpp" line="946"/>
         <source>Solver log</source>
         <translation>Журнал розв’язувача</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="937"/>
+        <location filename="../src/main_window.cpp" line="948"/>
         <source>Data</source>
         <translation>Дані</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="944"/>
+        <location filename="../src/main_window.cpp" line="955"/>
         <source>Visualize</source>
         <translation>Візуалізація</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="951"/>
+        <location filename="../src/main_window.cpp" line="962"/>
         <source>Graphs</source>
         <translation>Графіки</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="955"/>
+        <location filename="../src/main_window.cpp" line="966"/>
         <source>Statistics</source>
         <translation>Статистика</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="475"/>
-        <location filename="../src/main_window.cpp" line="898"/>
+        <location filename="../src/main_window.cpp" line="592"/>
+        <location filename="../src/main_window.cpp" line="909"/>
         <source>Special tools</source>
         <translation>Спеціальні інструменти</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="662"/>
+        <location filename="../src/main_window.cpp" line="594"/>
         <source>Solution</source>
         <translation>Рішення</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="670"/>
-        <location filename="../src/main_window.cpp" line="954"/>
+        <location filename="../src/main_window.cpp" line="595"/>
+        <location filename="../src/main_window.cpp" line="965"/>
         <source>Report</source>
         <translation>Звіт</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="493"/>
-        <location filename="../src/main_window.cpp" line="828"/>
+        <location filename="../src/main_window.cpp" line="596"/>
+        <location filename="../src/main_window.cpp" line="839"/>
         <source>Cloud</source>
         <translation>Хмара</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="515"/>
-        <location filename="../src/main_window.cpp" line="833"/>
+        <location filename="../src/main_window.cpp" line="598"/>
+        <location filename="../src/main_window.cpp" line="844"/>
         <source>Help</source>
         <translation>Довідка</translation>
     </message>
     <message>
-        <location filename="../src/main_window.cpp" line="1279"/>
+        <location filename="../src/main_window.cpp" line="1292"/>
         <source>If you quit now solver will continue executing in the background.</source>
         <translation>Якщо ви вийдете зараз, розв’язувач продовжить виконуватися у фоновому режимі.</translation>
     </message>
@@ -4434,64 +4434,79 @@
 <context>
     <name>ModelEntityDisplayPropertiesTree</name>
     <message>
-        <location filename="../src/model_entity_display_properties_tree.cpp" line="39"/>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="42"/>
         <source>Display properties</source>
         <translation>Властивості відображення</translation>
     </message>
     <message>
-        <location filename="../src/model_entity_display_properties_tree.cpp" line="255"/>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="263"/>
         <source>As wireframe</source>
         <translation>Як каркас</translation>
     </message>
     <message>
-        <location filename="../src/model_entity_display_properties_tree.cpp" line="263"/>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="271"/>
         <source>Element edges</source>
         <translation>Краї елемента</translation>
     </message>
     <message>
-        <location filename="../src/model_entity_display_properties_tree.cpp" line="271"/>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="279"/>
         <source>Element nodes</source>
         <translation>Вузли елементів</translation>
     </message>
     <message>
-        <location filename="../src/model_entity_display_properties_tree.cpp" line="279"/>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="287"/>
         <source>Element numbers</source>
         <translation>Номери елементів</translation>
     </message>
     <message>
-        <location filename="../src/model_entity_display_properties_tree.cpp" line="287"/>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="295"/>
         <source>Node numbers</source>
         <translation>Номери вузлів</translation>
     </message>
     <message>
-        <location filename="../src/model_entity_display_properties_tree.cpp" line="295"/>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="303"/>
         <source>Boundary conditions</source>
         <translation>Граничні умови</translation>
     </message>
     <message>
-        <location filename="../src/model_entity_display_properties_tree.cpp" line="303"/>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="311"/>
         <source>Arrow heads</source>
         <translation>Наконечники стріл</translation>
     </message>
     <message>
-        <location filename="../src/model_entity_display_properties_tree.cpp" line="311"/>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="319"/>
         <source>Arrows with same length</source>
         <translation>Стрілки однакової довжини</translation>
     </message>
     <message>
-        <location filename="../src/model_entity_display_properties_tree.cpp" line="319"/>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="327"/>
         <source>Arrows pointing from</source>
         <translation>Стрілки, що вказують з</translation>
     </message>
     <message>
-        <location filename="../src/model_entity_display_properties_tree.cpp" line="327"/>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="335"/>
         <source>Color elements by surface patch ID</source>
         <translation>Кольорові елементи за ідентифікатором плями поверхні</translation>
     </message>
     <message>
-        <location filename="../src/model_entity_display_properties_tree.cpp" line="335"/>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="343"/>
         <source>Color elements by view-factor</source>
         <translation>Кольорові елементи за фактором перегляду</translation>
+    </message>
+    <message>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="353"/>
+        <source>Line thickness:</source>
+        <translation>Товщина лінії:</translation>
+    </message>
+    <message>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="354"/>
+        <source>px</source>
+        <translation>пкс</translation>
+    </message>
+    <message>
+        <location filename="../src/model_entity_display_properties_tree.cpp" line="355"/>
+        <source>Thickness of stream lines in pixels</source>
+        <translation>Товщина ліній потоку в пікселях</translation>
     </message>
 </context>
 <context>

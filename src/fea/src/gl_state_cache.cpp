@@ -30,6 +30,7 @@ GLStateCache::GLStateCache()
     , highlight(false)
     , bandCount(0)
     , bandOutline(false)
+    , wideLines(false)
     , clipPlaneEnabled(false)
     , initialized(false)
     , shaderProgram(nullptr)
@@ -79,6 +80,7 @@ void GLStateCache::initialize()
     this->highlight = false;
     this->bandCount = 0;
     this->bandOutline = false;
+    this->wideLines = false;
     this->initialized = true;
 }
 
@@ -110,6 +112,7 @@ void GLStateCache::restoreDefaults()
     this->highlight = false;
     this->bandCount = 0;
     this->bandOutline = false;
+    this->wideLines = false;
 }
 
 void GLStateCache::reset()
@@ -149,6 +152,7 @@ bool GLStateCache::getTwoSided() const { return this->twoSided; }
 bool GLStateCache::getHighlight() const { return this->highlight; }
 int GLStateCache::getBandCount() const { return this->bandCount; }
 bool GLStateCache::getBandOutline() const { return this->bandOutline; }
+bool GLStateCache::getWideLines() const { return this->wideLines; }
 bool GLStateCache::getClipPlaneEnabled() const { return this->clipPlaneEnabled; }
 const double *GLStateCache::getClipPlane() const { return this->clipPlane; }
 
@@ -366,6 +370,11 @@ void GLStateCache::setColorMapBands(int bandCount, bool bandOutline)
         this->shaderProgram->setUniformInt("uBandCount", bandCount);
         this->shaderProgram->setUniformBool("uBandOutline", bandOutline);
     }
+}
+
+void GLStateCache::setWideLines(bool wideLines)
+{
+    this->wideLines = wideLines;
 }
 
 void GLStateCache::setClipPlane(bool enabled, const double plane[4])

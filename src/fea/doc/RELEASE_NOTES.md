@@ -10,8 +10,10 @@
 - The solver is started with the model file as a plain argument instead of
   `--file=<PATH>`. A solver set in the application settings must be the fea-solver
   1.5.0 that comes with this version
-- Models with second order elements need this version. The model file format stays at
-  **1.5.0**
+- The model file format is raised to **1.5.1**, as the thickness of stream lines is saved
+  with the model. Models with stream lines saved by this version cannot be opened
+  correctly by earlier ones; older models open as before
+- Models with second order elements need this version
 
 ### Highlights
 
@@ -82,6 +84,19 @@
   slivers highlighted in the model and the initial value of both dialogs
 - Sliver warnings list the number of slivers by element category, such as surface and
   volume
+
+#### Stream lines
+
+- **Stream lines** follow the field much more accurately. Lines in curved flow no longer
+  drift outward, and results stored at nodes of second order elements use all of the nodes
+- Results stored on elements, such as heat flux, electric field or current density, are
+  averaged to element corners for stream lines. Elements of different materials are not
+  averaged with each other, so a line still changes direction at a material interface
+- Stream lines end when they return to their start point, where the vector is zero, or
+  when they become too long, so a line trapped in the model no longer blocks the
+  application
+- New *Line thickness* in *Display properties* sets the thickness of selected stream lines
+  from 1 to 16 pixels
 
 #### Performance
 

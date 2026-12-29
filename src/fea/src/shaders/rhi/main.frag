@@ -18,7 +18,7 @@ layout(std140, binding = 0) uniform Ubuf {
     vec4 lightDiffuse[8];
     vec4 params;    // x = number of lights, y = use texture, z = use lighting, w = two sided
     vec4 params2;   // x = clipping enabled, y = point size, z = highlight, w = color map bands, negative with lines between them
-    vec4 params3;   // x = point quad expansion, y = viewport width, z = viewport height
+    vec4 params3;   // x = 1 for point and 2 for line quad expansion, y = viewport width, z = viewport height, w = line width
 } ubuf;
 
 // Fraction by which a highlighted (selected) entity is moved towards white.
@@ -112,7 +112,7 @@ void main()
     {
         color = mix(color, vec3(1.0), highlightAmount);
         // Projection is orthographic, the viewer looks along the eye space z axis.
-        // Expanded point quads carry the quad corner in the normal, not a surface normal.
+        // Expanded points and lines do not carry a surface normal in the normal.
         float rim = glowFlat;
         if (ubuf.params3.x < 0.5 && length(vNormal) > 1.0e-6)
         {

@@ -1,4 +1,5 @@
 #include <QFile>
+#include <QVector3D>
 
 #include <rbl_logger.h>
 
@@ -500,6 +501,85 @@ namespace
         }
     }
 
+    //! Append line segments given as pairs of vertices to dst as strips made of two
+    //! triangles each. The vertex shader moves the vertices apart by the line width,
+    //! so that the width in pixels does not depend on the projection.
+    //! The normal, which a line has no other use for, holds the line direction at
+    //! the vertex with a sign for the side of the strip. Where segments follow each
+    //! other the average direction is used for both, so that the strips meet without
+    //! a gap or an overlap. Its length is then the cosine of half of the angle
+    //! between them, by which the shader has to divide the width.
+    void expandLineQuads(const GLVertexData *src, size_t n, std::vector<GLVertexData> &dst)
+    {
+        struct Segment
+        {
+            const GLVertexData *vertex[2];
+            QVector3D direction;
+            QVector3D tangent[2];
+            float length;
+        };
+
+        std::vector<Segment> segments;
+        segments.reserve(n / 2);
+        for (size_t i = 0; i + 1 < n; i += 2)
+        {
+            Segment segment;
+            segment.vertex[0] = &src[i];
+            segment.vertex[1] = &src[i+1];
+            const QVector3D difference(src[i+1].position[0] - src[i].position[0],
+                                       src[i+1].position[1] - src[i].position[1],
+                                       src[i+1].position[2] - src[i].position[2]);
+            segment.length = difference.length();
+            if (segment.length <= 0.0f)
+            {
+                continue;
+            }
+            segment.direction = difference / segment.length;
+            segment.tangent[0] = segment.tangent[1] = segment.direction;
+            segments.push_back(segment);
+        }
+
+        auto join = [](Segment &first, Segment &second)
+        {
+            const float *end = first.vertex[1]->position;
+            const float *start = second.vertex[0]->position;
+            const QVector3D gap(start[0] - end[0], start[1] - end[1], start[2] - end[2]);
+            // Turns sharper than a right angle would give long spikes.
+            if (gap.length() > 1.0e-3f * qMin(first.length, second.length) ||
+                QVector3D::dotProduct(first.direction, second.direction) < 0.0f)
+            {
+                return;
+            }
+            first.tangent[1] = second.tangent[0] = 0.5f * (first.direction + second.direction);
+        };
+
+        for (size_t i = 0; i + 1 < segments.size(); i++)
+        {
+            join(segments[i], segments[i+1]);
+        }
+        if (segments.size() > 2)
+        {
+            // Closed line.
+            join(segments.back(), segments.front());
+        }
+
+        // End of the segment and side of the line for each corner of the strip.
+        static const int ends[6] = { 0, 0, 1, 1, 0, 1 };
+        static const float sides[6] = { 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, -1.0f };
+        for (const Segment &segment : segments)
+        {
+            for (uint c = 0; c < 6; c++)
+            {
+                GLVertexData vertex = *segment.vertex[ends[c]];
+                const QVector3D normal = sides[c] * segment.tangent[ends[c]];
+                vertex.normal[0] = normal.x();
+                vertex.normal[1] = normal.y();
+                vertex.normal[2] = normal.z();
+                dst.push_back(vertex);
+            }
+        }
+    }
+
 }
 
 void RhiRenderer::uploadVertexBuffer(const std::vector<GLVertexData> &vertices,
@@ -558,6 +638,37 @@ void RhiRenderer::uploadVertexBuffer(const std::vector<GLVertexData> &vertices,
         }
     }
 
+    if (GLStateCache::instance().getWideLines())
+    {
+        // Done after batches are merged, as each line of a chain can be its own batch
+        // and has to be joined with the next one.
+        std::vector<GLVertexData> widened;
+        widened.reserve(expanded.size() * 3);
+        std::vector<RhiBufferData::Batch> widenedBatches;
+        for (const RhiBufferData::Batch &batch : newBatches)
+        {
+            const quint32 first = quint32(widened.size());
+            const GLVertexData *batchVertices = expanded.data() + batch.first;
+            RhiBufferData::Topology topology = batch.topology;
+            if (topology == RhiBufferData::Lines)
+            {
+                expandLineQuads(batchVertices, batch.count, widened);
+                topology = RhiBufferData::LineQuads;
+            }
+            else
+            {
+                widened.insert(widened.end(), batchVertices, batchVertices + batch.count);
+            }
+            const quint32 count = quint32(widened.size()) - first;
+            if (count > 0)
+            {
+                widenedBatches.push_back({topology, first, count});
+            }
+        }
+        expanded = std::move(widened);
+        newBatches = std::move(widenedBatches);
+    }
+
     if (expanded.empty())
     {
         return;
@@ -606,8 +717,11 @@ void RhiRenderer::destroyBuffer(RhiBufferData &data)
     data.batches.clear();
 }
 
-int RhiRenderer::recordUniformBlock(bool useTexture, bool useLighting, float pointSize, bool pointQuad)
+int RhiRenderer::recordUniformBlock(bool useTexture, bool useLighting, RhiBufferData::Topology topology)
 {
+    const bool pointQuad = (topology == RhiBufferData::PointQuads);
+    const bool lineQuad = (topology == RhiBufferData::LineQuads);
+
     const GLStateCache &stateCache = GLStateCache::instance();
 
     RhiUniformBlock block;
@@ -664,20 +778,21 @@ int RhiRenderer::recordUniformBlock(bool useTexture, bool useLighting, float poi
     block.params[0] = float(nLights);
     block.params[1] = useTexture ? 1.0f : 0.0f;
     block.params[2] = useLighting ? 1.0f : 0.0f;
-    // An expanded point has no meaningful facing, so it is always two sided.
+    // An expanded point or line has no meaningful facing, so it is always two sided.
     // A back facing quad would otherwise be shaded as the back of a surface.
-    block.params[3] = (stateCache.getTwoSided() || pointQuad) ? 1.0f : 0.0f;
+    block.params[3] = (stateCache.getTwoSided() || pointQuad || lineQuad) ? 1.0f : 0.0f;
 
     block.params2[0] = stateCache.getClipPlaneEnabled() ? 1.0f : 0.0f;
-    block.params2[1] = pointSize;
+    block.params2[1] = stateCache.getPointSize();
     block.params2[2] = stateCache.getHighlight() ? 1.0f : 0.0f;
     block.params2[3] = float(stateCache.getBandCount()) * (stateCache.getBandOutline() ? -1.0f : 1.0f);
 
-    // The shader sizes an expanded point in pixels, so it needs the viewport.
+    // The shader sizes an expanded point or line in pixels, so it needs the viewport.
     const QRhiViewport vp = this->currentViewport();
-    block.params3[0] = pointQuad ? 1.0f : 0.0f;
+    block.params3[0] = pointQuad ? 1.0f : (lineQuad ? 2.0f : 0.0f);
     block.params3[1] = qMax(1.0f, vp.viewport()[2]);
     block.params3[2] = qMax(1.0f, vp.viewport()[3]);
+    block.params3[3] = qMax(1.0f, stateCache.getLineWidth());
 
     this->uniformBlocks.push_back(block);
 
@@ -696,7 +811,6 @@ void RhiRenderer::drawVertexBuffer(const RhiBufferData &data, bool usesTexture)
     for (const RhiBufferData::Batch &batch : data.batches)
     {
         const bool isFilled = (batch.topology == RhiBufferData::Triangles);
-        const bool isPointQuad = (batch.topology == RhiBufferData::PointQuads);
         // Lines and points are never lit — this mirrors the OpenGL backend.
         const bool useLighting = isFilled && stateCache.getLighting() == GL_TRUE;
         const bool useTexture = usesTexture && this->activeColorMap != nullptr;
@@ -706,7 +820,7 @@ void RhiRenderer::drawVertexBuffer(const RhiBufferData &data, bool usesTexture)
         item.buffer      = data.buffer;
         item.firstVertex = batch.first;
         item.vertexCount = batch.count;
-        item.uniformSlot = this->recordUniformBlock(useTexture, useLighting, stateCache.getPointSize(), isPointQuad);
+        item.uniformSlot = this->recordUniformBlock(useTexture, useLighting, batch.topology);
         item.texture     = useTexture ? this->activeColorMap : this->whiteTexture;
         item.depthTest   = stateCache.getDepthTest() == GL_TRUE;
         item.depthWrite  = stateCache.getDepthMask() == GL_TRUE;
@@ -747,7 +861,6 @@ void RhiRenderer::drawImmediate(const GLVertexData *vertices, size_t count, GLen
 
     const GLStateCache &stateCache = GLStateCache::instance();
     const bool isFilled = (topology == RhiBufferData::Triangles);
-    const bool isPointQuad = (topology == RhiBufferData::PointQuads);
     const bool useLighting = isFilled && stateCache.getLighting() == GL_TRUE;
     const bool useTexture = stateCache.getTexture1D() == GL_TRUE && this->activeColorMap != nullptr;
 
@@ -756,7 +869,7 @@ void RhiRenderer::drawImmediate(const GLVertexData *vertices, size_t count, GLen
     item.buffer      = nullptr;   // resolved to the streaming buffer at flush time
     item.firstVertex = base;
     item.vertexCount = expandedCount;
-    item.uniformSlot = this->recordUniformBlock(useTexture, useLighting, stateCache.getPointSize(), isPointQuad);
+    item.uniformSlot = this->recordUniformBlock(useTexture, useLighting, topology);
     item.texture     = useTexture ? this->activeColorMap : this->whiteTexture;
     item.depthTest   = stateCache.getDepthTest() == GL_TRUE;
     item.depthWrite  = stateCache.getDepthMask() == GL_TRUE;
@@ -808,17 +921,19 @@ QRhiShaderResourceBindings *RhiRenderer::acquireBindings(QRhiTexture *texture)
 
 QRhiGraphicsPipeline *RhiRenderer::acquirePipeline(const DrawItem &item)
 {
-    const int lineWidthKey = item.lineWidth > 0.0f ? qBound(1, qRound(item.lineWidth), 63) : 1;
+    // The width of expanded lines is given to the shader, it does not need its own pipeline.
+    const bool hasLineWidth = item.lineWidth > 0.0f && item.topology != RhiBufferData::LineQuads;
+    const int lineWidthKey = hasLineWidth ? qBound(1, qRound(item.lineWidth), 63) : 1;
 
     quint32 bits = 0;
-    bits |= quint32(item.topology) & 0x3u;
-    bits |= item.depthTest  ? (1u << 2) : 0u;
-    bits |= item.depthWrite ? (1u << 3) : 0u;
-    bits |= (quint32(item.depthFunc) & 0x7u) << 4;
-    bits |= item.cullFace   ? (1u << 7) : 0u;
-    bits |= (item.cullMode == QRhiGraphicsPipeline::Front) ? (1u << 8) : 0u;
-    bits |= item.depthBias  ? (1u << 9) : 0u;
-    bits |= quint32(lineWidthKey) << 10;
+    bits |= quint32(item.topology) & 0x7u;
+    bits |= item.depthTest  ? (1u << 3) : 0u;
+    bits |= item.depthWrite ? (1u << 4) : 0u;
+    bits |= (quint32(item.depthFunc) & 0x7u) << 5;
+    bits |= item.cullFace   ? (1u << 8) : 0u;
+    bits |= (item.cullMode == QRhiGraphicsPipeline::Front) ? (1u << 9) : 0u;
+    bits |= item.depthBias  ? (1u << 10) : 0u;
+    bits |= quint32(lineWidthKey) << 11;
 
     QHash<quint32,QRhiGraphicsPipeline*>::ConstIterator it = this->pipelines.constFind(bits);
     if (it != this->pipelines.constEnd())
@@ -838,7 +953,7 @@ QRhiGraphicsPipeline *RhiRenderer::acquirePipeline(const DrawItem &item)
     {
         case RhiBufferData::Lines:  pipeline->setTopology(QRhiGraphicsPipeline::Lines);     break;
         case RhiBufferData::Points: pipeline->setTopology(QRhiGraphicsPipeline::Points);    break;
-        // PointQuads falls through to Triangles - the point state it keeps
+        // PointQuads and LineQuads fall through to Triangles - the state they keep
         // (unlit, unculled, not depth biased) travels with the draw item.
         default:                    pipeline->setTopology(QRhiGraphicsPipeline::Triangles); break;
     }
@@ -1076,7 +1191,8 @@ void RhiRenderer::flush(QRhiCommandBuffer *cb, QRhiRenderTarget *renderTarget, c
     {
         switch (item.topology)
         {
-            case RhiBufferData::Lines:      nLineItems++;  break;
+            case RhiBufferData::Lines:
+            case RhiBufferData::LineQuads:  nLineItems++;  break;
             case RhiBufferData::Points:
             case RhiBufferData::PointQuads: nPointItems++; break;
             default:                        nTriangleItems++; break;

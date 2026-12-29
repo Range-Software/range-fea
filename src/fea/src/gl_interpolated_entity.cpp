@@ -100,11 +100,13 @@ void GLInterpolatedEntity::draw()
     }
 
     GLEntityList *pGlEntityList = nullptr;
+    uint entityLineWidth = 1;
 
     switch (this->getEntityID().getType())
     {
         case R_ENTITY_GROUP_STREAM_LINE:
             pGlEntityList = &this->getGLWidget()->getGLModelList().getGlStreamLineList(this->getEntityID().getEid());
+            entityLineWidth = rModel.getStreamLine(this->getEntityID().getEid()).getLineWidth();
             break;
         case R_ENTITY_GROUP_CUT:
             pGlEntityList = &this->getGLWidget()->getGLModelList().getGlCutList(this->getEntityID().getEid());
@@ -141,13 +143,19 @@ void GLInterpolatedEntity::draw()
             glIElement.paint(paintAction);
         }
 
+        // Whether lines are wide is given when they are uploaded, their width when they are drawn.
+        GLStateCache::instance().setWideLines(entityLineWidth > 1);
         pGlEntityList->endList(GL_ENTITY_LIST_ITEM_NORMAL);
+        GLStateCache::instance().setWideLines(false);
     }
 
     // Cut/iso/stream entities are two-sided (no "inside" concept — don't render back faces as silver).
+    const GLfloat previousLineWidth = GLStateCache::instance().getLineWidth();
+    GLStateCache::instance().setLineWidth(GLfloat(entityLineWidth));
     GLStateCache::instance().setTwoSided(true);
     pGlEntityList->callList(GL_ENTITY_LIST_ITEM_NORMAL);
     GLStateCache::instance().setTwoSided(false);
+    GLStateCache::instance().setLineWidth(previousLineWidth);
 
     this->texture.unload();
 }

@@ -57,6 +57,9 @@ class GLStateCache
         //! Whether lines are drawn between bands of the current color map.
         bool bandOutline;
 
+        //! Whether lines are uploaded as strips which can be wider than one pixel.
+        bool wideLines;
+
         //! Whether the clipping plane is active.
         bool clipPlaneEnabled;
         //! Clipping plane equation in eye space.
@@ -128,6 +131,9 @@ class GLStateCache
         //! Return whether lines are drawn between bands of the current color map.
         bool getBandOutline() const;
 
+        //! Return whether lines are uploaded as strips which can be wider than one pixel.
+        bool getWideLines() const;
+
         //! Return whether the clipping plane is active.
         bool getClipPlaneEnabled() const;
 
@@ -163,6 +169,9 @@ class GLStateCache
         void setHighlight(bool highlight);
         //! Set bands of the color map used for what is drawn next, 0 bands for a continuous one.
         void setColorMapBands(int bandCount, bool bandOutline);
+        //! Upload lines recorded next as strips which the QRhi backend can draw at any line
+        //! width. Other lines are one pixel wide on devices without wide lines, such as Metal.
+        void setWideLines(bool wideLines);
         void setClipPlane(bool enabled, const double plane[4] = nullptr);
 
         // Convenience methods for enable/disable
