@@ -40,12 +40,18 @@ class ModelIO : public RJob
         QString fileName;
         //! Model ID in case of saving or exporting.
         Model *pModel;
+        //! Close all models of the session once the new model is loaded.
+        bool replaceModels;
 
     public:
 
         explicit ModelIO(ModelIOType    type,
                          const QString &filename,
                          Model         *pModel = nullptr);
+
+        //! Set whether the opened or imported model replaces all models of the session.
+        //! If loading fails, models of the session are left as they are.
+        void setReplaceModels(bool replaceModels);
 
         //! Find new model name.
         static QString findNewModelName(const QString &fileName);
@@ -96,6 +102,9 @@ class ModelIO : public RJob
     protected:
 
         virtual int perform() override final;
+
+        //! Add loaded model to the session, or replace models of the session with it.
+        void addToSession(Model &rModel);
 
 };
 

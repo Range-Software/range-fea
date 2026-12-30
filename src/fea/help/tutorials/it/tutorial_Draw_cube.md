@@ -34,4 +34,4 @@ Per salvare il modello eseguire la seguente azione.
 
 **Menu:** _File -> Salva modello_
 
-Se il modello non è mai stato salvato, il programma mostra la finestra di dialogo **Salva modello** con un nome di file proposto (**Cube.rbm**) e una cartella in cui salvarlo. Fare clic su **Save** (Salva) per confermare.
+Se il modello non è mai stato salvato, il programma mostra la finestra di dialogo **Salva modello** con un nome di file proposto (**Cube.json**) e una cartella in cui salvarlo. Fare clic su **Save** (Salva) per confermare.

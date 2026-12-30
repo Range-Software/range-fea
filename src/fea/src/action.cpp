@@ -34,6 +34,7 @@
 #include "convergence_graph_dialog.h"
 #include "drop_results_dialog.h"
 #include "new_model_dialog.h"
+#include "open_model_dialog.h"
 #include "coarsen_surface_dialog.h"
 #include "reconstruct_surface_dialog.h"
 #include "remesh_surface_dialog.h"
@@ -747,7 +748,9 @@ void Action::onModelOpen()
     R_LOG_TRACE_IN;
     QString binaryExtension = RModel::getDefaultFileExtension(true);
     QString asciiExtension = RModel::getDefaultFileExtension(false);
-    QString dialogDesc = tr("All supported files") + " (*." + binaryExtension + " *." + asciiExtension + " *.tmsh *.bmsh *.raw *.stl *.step *.stp);;"
+    QString jsonExtension = RModel::getJsonFileExtension();
+    QString dialogDesc = tr("All supported files") + " (*." + jsonExtension + " *." + binaryExtension + " *." + asciiExtension + " *.tmsh *.bmsh *.raw *.stl *.step *.stp);;"
+                       + tr("JSON model files") + " (*." + jsonExtension + ");;"
                        + tr("Range model files") + " (*." + binaryExtension + " *." + asciiExtension + ");;"
                        + tr("Old Range model mesh files") + " (*.tmsh *.bmsh);;"
                        + tr("RAW triangle files") + " (*.raw);;"
@@ -789,7 +792,16 @@ void Action::onModelOpen()
             }
         }
 
-        RJobManager::getInstance().submit(new ModelIO(modelIOType, fileName));
+        OpenModelDialog::Response response = OpenModelDialog::askIfNeeded(fileName,Application::instance()->getMainWindow());
+        if (response == OpenModelDialog::Cancel)
+        {
+            R_LOG_TRACE_OUT;
+            return;
+        }
+
+        ModelIO *modelIO = new ModelIO(modelIOType, fileName);
+        modelIO->setReplaceModels(response == OpenModelDialog::Replace);
+        RJobManager::getInstance().submit(modelIO);
     }
     R_LOG_TRACE_OUT;
 }

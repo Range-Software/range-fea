@@ -83,7 +83,7 @@ Po dokončení generovania siete sa v **strome modelu** objaví nová skupina **
 
 **Menu:** _Súbor -> Uložiť model_
 
-Dialóg **Uložiť model** ponúkne názov súboru **Bar.rbm** a priečinok **data**. Potvrďte kliknutím na **Uložiť**.
+Dialóg **Uložiť model** ponúkne názov súboru **Bar.json** a priečinok **data**. Potvrďte kliknutím na **Uložiť**.
 
 ## 2. Nastaviť úlohu
 
@@ -249,7 +249,7 @@ Po vytvorení správy sa zobrazí hlásenie **Documents have been generated.** (
 
 ![Správa vytvorená](image-EM-Create_report-done.png)
 
-Vytvorené dokumenty sa nezobrazia automaticky. Zobrazíte ich v záložke **Dokumenty** na ľavej strane hlavného okna, kde sú uvedené pod názvom modelu (**Bar**): správa (**Bar.pdf**) v časti **Dokumenty** a obrázok 3D oblasti použitý v správe (**Bar-00001.png**) v časti **Obrázky**. Dokument, ktorý chcete zobraziť, otvoríte dvojklikom.
+Vytvorené dokumenty sa nezobrazia automaticky. Zobrazíte ich v záložke **Dokumenty** na ľavej strane hlavného okna, kde sú uvedené pod názvom modelu (**Bar**): správa (**Bar.pdf**) v časti **Dokumenty** a obrázok 3D oblasti použitý v správe (**Bar-00000001.png**) v časti **Obrázky**. Dokument, ktorý chcete zobraziť, otvoríte dvojklikom.
 
 ![Strom dokumentov](image-EM-Document_tree.png)
 

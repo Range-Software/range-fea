@@ -72,1070 +72,1075 @@
 <context>
     <name>Action</name>
     <message>
-        <location filename="../src/action.cpp" line="495"/>
-        <location filename="../src/action.cpp" line="648"/>
-        <location filename="../src/action.cpp" line="729"/>
+        <location filename="../src/action.cpp" line="496"/>
+        <location filename="../src/action.cpp" line="649"/>
+        <location filename="../src/action.cpp" line="730"/>
         <source>Close session</source>
         <translation>Fermer la session</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="649"/>
-        <location filename="../src/action.cpp" line="730"/>
+        <location filename="../src/action.cpp" line="650"/>
+        <location filename="../src/action.cpp" line="731"/>
         <source>Are you sure you want to close the current session?</source>
         <translation>Voulez-vous vraiment fermer la session en cours ?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="492"/>
-        <location filename="../src/action.cpp" line="664"/>
+        <location filename="../src/action.cpp" line="493"/>
+        <location filename="../src/action.cpp" line="665"/>
         <source>Open session</source>
         <translation>Ouvrir une session</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="493"/>
-        <location filename="../src/action.cpp" line="692"/>
-        <location filename="../src/action.cpp" line="715"/>
+        <location filename="../src/action.cpp" line="494"/>
+        <location filename="../src/action.cpp" line="693"/>
+        <location filename="../src/action.cpp" line="716"/>
         <source>Save session</source>
         <translation>Enregistrer la session</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="497"/>
-        <location filename="../src/action.cpp" line="758"/>
+        <location filename="../src/action.cpp" line="498"/>
+        <location filename="../src/action.cpp" line="761"/>
         <source>Open model</source>
         <translation>Ouvrir un modèle</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="843"/>
+        <location filename="../src/action.cpp" line="855"/>
         <source>Export model to MSH file</source>
         <translation>Exporter le modèle au format MSH</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="864"/>
+        <location filename="../src/action.cpp" line="876"/>
         <source>Export model to RAW file</source>
         <translation>Exporter le modèle au format RAW</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="885"/>
+        <location filename="../src/action.cpp" line="897"/>
         <source>Export model to STL (ASCII) file</source>
         <translation>Exporter le modèle au format STL (ASCII)</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="906"/>
+        <location filename="../src/action.cpp" line="918"/>
         <source>Export model to STL (binary) file</source>
         <translation>Exporter le modèle au format STL (binaire)</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="927"/>
+        <location filename="../src/action.cpp" line="939"/>
         <source>Export model to STEP file</source>
         <translation>Exporter le modèle au format STEP</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="942"/>
+        <location filename="../src/action.cpp" line="954"/>
         <source>Close model?</source>
         <translation>Fermer le modèle ?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="943"/>
+        <location filename="../src/action.cpp" line="955"/>
         <source>Are you sure you want to close selected models?</source>
         <translation>Voulez-vous vraiment fermer les modèles sélectionnés ?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="522"/>
-        <location filename="../src/action.cpp" line="1111"/>
-        <location filename="../src/action.cpp" line="1176"/>
+        <location filename="../src/action.cpp" line="523"/>
+        <location filename="../src/action.cpp" line="1123"/>
+        <location filename="../src/action.cpp" line="1188"/>
         <source>Create element</source>
         <translation>Créer un élément</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="491"/>
+        <location filename="../src/action.cpp" line="492"/>
         <source>New session</source>
         <translation>Nouvelle session</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="494"/>
+        <location filename="../src/action.cpp" line="495"/>
         <source>Save session as</source>
         <translation>Enregistrer la session sous</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="496"/>
+        <location filename="../src/action.cpp" line="497"/>
         <source>New model</source>
         <translation>Nouveau modèle</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="498"/>
+        <location filename="../src/action.cpp" line="499"/>
         <source>Save model</source>
         <translation>Enregistrer le modèle</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="498"/>
+        <location filename="../src/action.cpp" line="499"/>
         <source>Save selected model.</source>
         <translation>Enregistrer le modèle sélectionné.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="499"/>
+        <location filename="../src/action.cpp" line="500"/>
         <source>Save model as</source>
         <translation>Enregistrer le modèle sous</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="505"/>
+        <location filename="../src/action.cpp" line="506"/>
         <source>Close model</source>
         <translation>Fermer le modèle</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="506"/>
+        <location filename="../src/action.cpp" line="507"/>
         <source>Reload results</source>
         <translation>Recharger les résultats</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="507"/>
+        <location filename="../src/action.cpp" line="508"/>
         <source>Drop results</source>
         <translation>Supprimer les résultats</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="508"/>
+        <location filename="../src/action.cpp" line="509"/>
         <source>Rename model</source>
         <translation>Renommer le modèle</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="568"/>
+        <location filename="../src/action.cpp" line="569"/>
         <source>Select problem</source>
         <translation>Sélectionner le problème</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1112"/>
-        <location filename="../src/action.cpp" line="1515"/>
-        <location filename="../src/action.cpp" line="1559"/>
-        <location filename="../src/action.cpp" line="1612"/>
+        <location filename="../src/action.cpp" line="1124"/>
+        <location filename="../src/action.cpp" line="1527"/>
+        <location filename="../src/action.cpp" line="1571"/>
+        <location filename="../src/action.cpp" line="1624"/>
         <source>No node selected.</source>
         <translation>Aucun nœud sélectionné.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1153"/>
+        <location filename="../src/action.cpp" line="1165"/>
         <source>Quadrilateral</source>
         <translation>Quadrilatère</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1154"/>
+        <location filename="../src/action.cpp" line="1166"/>
         <source>Tetrahedra</source>
         <translation>Tétraèdres</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1156"/>
+        <location filename="../src/action.cpp" line="1168"/>
         <source>Choose element type</source>
         <translation>Choisir le type d&apos;élément</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1158"/>
+        <location filename="../src/action.cpp" line="1170"/>
         <source>Which element type to create?</source>
         <translation>Quel type d&apos;élément créer ?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1177"/>
+        <location filename="../src/action.cpp" line="1189"/>
         <source>Too many nodes selected.</source>
         <translation>Trop de nœuds sélectionnés.</translation>
-    </message>
-    <message>
-        <location filename="../src/action.cpp" line="1310"/>
-        <location filename="../src/action.cpp" line="1357"/>
-        <location filename="../src/action.cpp" line="1404"/>
-        <location filename="../src/action.cpp" line="2305"/>
-        <location filename="../src/action.cpp" line="2350"/>
-        <source>Too few surfaces selected</source>
-        <translation>Trop peu de surfaces sélectionnées</translation>
-    </message>
-    <message>
-        <location filename="../src/action.cpp" line="1311"/>
-        <source>To perform union boolean operation at least two surfaces must be selected.</source>
-        <translation>Pour effectuer l&apos;opération booléenne d&apos;union, au moins deux surfaces doivent être sélectionnées.</translation>
     </message>
     <message>
         <location filename="../src/action.cpp" line="1322"/>
         <location filename="../src/action.cpp" line="1369"/>
         <location filename="../src/action.cpp" line="1416"/>
+        <location filename="../src/action.cpp" line="2317"/>
+        <location filename="../src/action.cpp" line="2362"/>
+        <source>Too few surfaces selected</source>
+        <translation>Trop peu de surfaces sélectionnées</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="1323"/>
+        <source>To perform union boolean operation at least two surfaces must be selected.</source>
+        <translation>Pour effectuer l&apos;opération booléenne d&apos;union, au moins deux surfaces doivent être sélectionnées.</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="1334"/>
+        <location filename="../src/action.cpp" line="1381"/>
+        <location filename="../src/action.cpp" line="1428"/>
         <source>Surface is not closed</source>
         <translation>La surface n&apos;est pas fermée</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1323"/>
-        <location filename="../src/action.cpp" line="1370"/>
-        <location filename="../src/action.cpp" line="1417"/>
+        <location filename="../src/action.cpp" line="1335"/>
+        <location filename="../src/action.cpp" line="1382"/>
+        <location filename="../src/action.cpp" line="1429"/>
         <source>Surface</source>
         <translation>Surface</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1324"/>
+        <location filename="../src/action.cpp" line="1336"/>
         <source>To perform union boolean operation all selected surfaces must be closed.</source>
         <translation>Pour effectuer l&apos;opération booléenne d&apos;union, toutes les surfaces sélectionnées doivent être fermées.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1358"/>
+        <location filename="../src/action.cpp" line="1370"/>
         <source>To perform difference boolean operation at least two surfaces must be selected.</source>
         <translation>Pour effectuer l&apos;opération booléenne de différence, au moins deux surfaces doivent être sélectionnées.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1371"/>
+        <location filename="../src/action.cpp" line="1383"/>
         <source>To perform difference boolean operation all selected surfaces must be closed.</source>
         <translation>Pour effectuer l&apos;opération booléenne de différence, toutes les surfaces sélectionnées doivent être fermées.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1405"/>
+        <location filename="../src/action.cpp" line="1417"/>
         <source>To perform intersection boolean operation at least two surfaces must be selected.</source>
         <translation>Pour effectuer l&apos;opération booléenne d&apos;intersection, au moins deux surfaces doivent être sélectionnées.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1418"/>
+        <location filename="../src/action.cpp" line="1430"/>
         <source>To perform intersection boolean operation all selected surfaces must be closed.</source>
         <translation>Pour effectuer l&apos;opération booléenne d&apos;intersection, toutes les surfaces sélectionnées doivent être fermées.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="532"/>
-        <location filename="../src/action.cpp" line="1514"/>
+        <location filename="../src/action.cpp" line="533"/>
+        <location filename="../src/action.cpp" line="1526"/>
         <source>Move node</source>
         <translation>Déplacer le nœud</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1558"/>
-        <location filename="../src/action.cpp" line="1564"/>
-        <location filename="../src/action.cpp" line="1611"/>
-        <location filename="../src/action.cpp" line="1617"/>
+        <location filename="../src/action.cpp" line="1570"/>
+        <location filename="../src/action.cpp" line="1576"/>
+        <location filename="../src/action.cpp" line="1623"/>
+        <location filename="../src/action.cpp" line="1629"/>
         <source>Remove nodes</source>
         <translation>Supprimer les nœuds</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1565"/>
-        <location filename="../src/action.cpp" line="1618"/>
+        <location filename="../src/action.cpp" line="1577"/>
+        <location filename="../src/action.cpp" line="1630"/>
         <source>Are you sure you want to remove picked nodes?</source>
         <translation>Voulez-vous vraiment supprimer les nœuds pointés ?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1664"/>
-        <location filename="../src/action.cpp" line="1670"/>
+        <location filename="../src/action.cpp" line="1676"/>
+        <location filename="../src/action.cpp" line="1682"/>
         <source>Remove elements</source>
         <translation>Supprimer les éléments</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1665"/>
-        <location filename="../src/action.cpp" line="1743"/>
+        <location filename="../src/action.cpp" line="1677"/>
+        <location filename="../src/action.cpp" line="1755"/>
         <source>No element selected.</source>
         <translation>Aucun élément sélectionné.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1671"/>
+        <location filename="../src/action.cpp" line="1683"/>
         <source>Are you sure you want to remove picked elements?</source>
         <translation>Voulez-vous vraiment supprimer les éléments pointés ?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="538"/>
-        <location filename="../src/action.cpp" line="1742"/>
+        <location filename="../src/action.cpp" line="539"/>
+        <location filename="../src/action.cpp" line="1754"/>
         <source>Swap element normal</source>
         <translation>Inverser la normale de l&apos;élément</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="88"/>
+        <location filename="../src/action.cpp" line="89"/>
         <source>Session</source>
         <translation>Session</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="90"/>
+        <location filename="../src/action.cpp" line="91"/>
         <source>Model</source>
         <translation>Modèle</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="92"/>
+        <location filename="../src/action.cpp" line="93"/>
         <source>Material</source>
         <translation>Matériau</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="94"/>
+        <location filename="../src/action.cpp" line="95"/>
         <source>Geometry</source>
         <translation>Géométrie</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="96"/>
+        <location filename="../src/action.cpp" line="97"/>
         <source>Problem</source>
         <translation>Problème</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="98"/>
+        <location filename="../src/action.cpp" line="99"/>
         <source>Solver</source>
         <translation>Solveur</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="100"/>
+        <location filename="../src/action.cpp" line="101"/>
         <source>Report</source>
         <translation>Rapport</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="102"/>
+        <location filename="../src/action.cpp" line="103"/>
         <source>Application</source>
         <translation>Application</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="104"/>
+        <location filename="../src/action.cpp" line="105"/>
         <source>AI</source>
         <translation>IA</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="491"/>
+        <location filename="../src/action.cpp" line="492"/>
         <source>Create a new session.</source>
         <translation>Créer une nouvelle session.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="492"/>
+        <location filename="../src/action.cpp" line="493"/>
         <source>Open previously saved session.</source>
         <translation>Ouvrir une session enregistrée précédemment.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="493"/>
+        <location filename="../src/action.cpp" line="494"/>
         <source>Save current session.</source>
         <translation>Enregistrer la session en cours.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="494"/>
+        <location filename="../src/action.cpp" line="495"/>
         <source>Save current session under different filename.</source>
         <translation>Enregistrer la session en cours sous un autre nom de fichier.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="495"/>
+        <location filename="../src/action.cpp" line="496"/>
         <source>Close current session.</source>
         <translation>Fermer la session en cours.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="496"/>
+        <location filename="../src/action.cpp" line="497"/>
         <source>Create a new empty model.</source>
         <translation>Créer un nouveau modèle vide.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="497"/>
+        <location filename="../src/action.cpp" line="498"/>
         <source>Open previously saved model.</source>
         <translation>Ouvrir un modèle enregistré précédemment.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="499"/>
+        <location filename="../src/action.cpp" line="500"/>
         <source>Save selected model under a different filename.</source>
         <translation>Enregistrer le modèle sélectionné sous un autre nom de fichier.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="500"/>
+        <location filename="../src/action.cpp" line="501"/>
         <source>Export MSH model</source>
         <translation>Exporter le modèle MSH</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="501"/>
+        <location filename="../src/action.cpp" line="502"/>
         <source>Export RAW model</source>
         <translation>Exporter le modèle RAW</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="502"/>
+        <location filename="../src/action.cpp" line="503"/>
         <source>Export STL model (ASCII)</source>
         <translation>Exporter le modèle STL (ASCII)</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="503"/>
+        <location filename="../src/action.cpp" line="504"/>
         <source>Export STL model (binary)</source>
         <translation>Exporter le modèle STL (binaire)</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="504"/>
+        <location filename="../src/action.cpp" line="505"/>
         <source>Export STEP model</source>
         <translation>Exporter le modèle STEP</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="509"/>
+        <location filename="../src/action.cpp" line="510"/>
         <source>Undo</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="510"/>
+        <location filename="../src/action.cpp" line="511"/>
         <source>Redo</source>
         <translation>Rétablir</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="511"/>
+        <location filename="../src/action.cpp" line="512"/>
         <source>Draw point</source>
         <translation>Dessiner un point</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="512"/>
+        <location filename="../src/action.cpp" line="513"/>
         <source>Draw line</source>
         <translation>Dessiner une ligne</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="513"/>
+        <location filename="../src/action.cpp" line="514"/>
         <source>Draw triangle</source>
         <translation>Dessiner un triangle</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="514"/>
+        <location filename="../src/action.cpp" line="515"/>
         <source>Draw quadrilateral</source>
         <translation>Dessiner un quadrilatère</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="515"/>
+        <location filename="../src/action.cpp" line="516"/>
         <source>Draw circle</source>
         <translation>Dessiner un cercle</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="516"/>
+        <location filename="../src/action.cpp" line="517"/>
         <source>Draw ellipse</source>
         <translation>Dessiner une ellipse</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="517"/>
+        <location filename="../src/action.cpp" line="518"/>
         <source>Draw tetrahedron</source>
         <translation>Dessiner un tétraèdre</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="518"/>
+        <location filename="../src/action.cpp" line="519"/>
         <source>Draw hexahedron</source>
         <translation>Dessiner un hexaèdre</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="519"/>
+        <location filename="../src/action.cpp" line="520"/>
         <source>Draw cylinder</source>
         <translation>Dessiner un cylindre</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="520"/>
+        <location filename="../src/action.cpp" line="521"/>
         <source>Draw sphere</source>
         <translation>Dessiner une sphère</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="521"/>
+        <location filename="../src/action.cpp" line="522"/>
         <source>Draw RAW object</source>
         <translation>Dessiner un objet RAW</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="523"/>
+        <location filename="../src/action.cpp" line="524"/>
         <source>Find sliver elements</source>
         <translation>Rechercher les éléments dégénérés</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="524"/>
+        <location filename="../src/action.cpp" line="525"/>
         <source>Fix sliver elements</source>
         <translation>Corriger les éléments dégénérés</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="525"/>
+        <location filename="../src/action.cpp" line="526"/>
         <source>Find intersected elements</source>
         <translation>Rechercher les éléments sécants</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="526"/>
+        <location filename="../src/action.cpp" line="527"/>
         <source>Break intersected elements</source>
         <translation>Séparer les éléments sécants</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="527"/>
+        <location filename="../src/action.cpp" line="528"/>
         <source>Union</source>
         <translation>Union</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="528"/>
+        <location filename="../src/action.cpp" line="529"/>
         <source>Difference</source>
         <translation>Différence</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="529"/>
+        <location filename="../src/action.cpp" line="530"/>
         <source>Intersection</source>
         <translation>Intersection</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="530"/>
+        <location filename="../src/action.cpp" line="531"/>
         <source>Merge near nodes</source>
         <translation>Fusionner les nœuds proches</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="531"/>
-        <location filename="../src/action.cpp" line="1500"/>
+        <location filename="../src/action.cpp" line="532"/>
+        <location filename="../src/action.cpp" line="1512"/>
         <source>Merge nodes</source>
         <translation>Fusionner les nœuds</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="533"/>
+        <location filename="../src/action.cpp" line="534"/>
         <source>Remove node</source>
         <translation>Supprimer le nœud</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="534"/>
+        <location filename="../src/action.cpp" line="535"/>
         <source>Remove node and close hole</source>
         <translation>Supprimer le nœud et fermer le trou</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="535"/>
+        <location filename="../src/action.cpp" line="536"/>
         <source>Remove element</source>
         <translation>Supprimer l&apos;élément</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="536"/>
+        <location filename="../src/action.cpp" line="537"/>
         <source>Generate line(s) from surface edges</source>
         <translation>Générer une ou des lignes à partir des arêtes de la surface</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="537"/>
+        <location filename="../src/action.cpp" line="538"/>
         <source>Mark surface</source>
         <translation>Marquer la surface</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="539"/>
+        <location filename="../src/action.cpp" line="540"/>
         <source>Swap normals</source>
         <translation>Inverser les normales</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="540"/>
+        <location filename="../src/action.cpp" line="541"/>
         <source>Synchronize normals</source>
         <translation>Synchroniser les normales</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="541"/>
+        <location filename="../src/action.cpp" line="542"/>
         <source>Close hole</source>
         <translation>Fermer le trou</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="542"/>
+        <location filename="../src/action.cpp" line="543"/>
         <source>Coarsen surface</source>
         <translation>Simplifier la surface</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="543"/>
+        <location filename="../src/action.cpp" line="544"/>
         <source>Reconstruct surface</source>
         <translation>Reconstruire la surface</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="544"/>
-        <location filename="../src/action.cpp" line="2139"/>
+        <location filename="../src/action.cpp" line="545"/>
+        <location filename="../src/action.cpp" line="2151"/>
         <source>Remesh surface</source>
         <translation>Remailler la surface</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="545"/>
-        <location filename="../src/action.cpp" line="2134"/>
+        <location filename="../src/action.cpp" line="546"/>
+        <location filename="../src/action.cpp" line="2146"/>
         <source>Generate tetrahedral mesh</source>
         <translation>Générer un maillage tétraédrique</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="546"/>
+        <location filename="../src/action.cpp" line="547"/>
         <source>Create vector field</source>
         <translation>Créer un champ vectoriel</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="547"/>
+        <location filename="../src/action.cpp" line="548"/>
         <source>Edit vector field</source>
         <translation>Modifier le champ vectoriel</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="548"/>
+        <location filename="../src/action.cpp" line="549"/>
         <source>Create scalar field</source>
         <translation>Créer un champ scalaire</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="549"/>
+        <location filename="../src/action.cpp" line="550"/>
         <source>Edit scalar field</source>
         <translation>Modifier le champ scalaire</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="550"/>
+        <location filename="../src/action.cpp" line="551"/>
         <source>Create stream line</source>
         <translation>Créer une ligne de courant</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="551"/>
+        <location filename="../src/action.cpp" line="552"/>
         <source>Edit stream line</source>
         <translation>Modifier la ligne de courant</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="552"/>
+        <location filename="../src/action.cpp" line="553"/>
         <source>Create cut</source>
         <translation>Créer une coupe</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="553"/>
+        <location filename="../src/action.cpp" line="554"/>
         <source>Edit cut</source>
         <translation>Modifier la coupe</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="554"/>
+        <location filename="../src/action.cpp" line="555"/>
         <source>Create iso</source>
         <translation>Créer une iso</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="555"/>
+        <location filename="../src/action.cpp" line="556"/>
         <source>Edit iso</source>
         <translation>Modifier l&apos;iso</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="556"/>
+        <location filename="../src/action.cpp" line="557"/>
         <source>Merge selected entities</source>
         <translation>Fusionner les entités sélectionnées</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="557"/>
+        <location filename="../src/action.cpp" line="558"/>
         <source>Remove selected entities</source>
         <translation>Supprimer les entités sélectionnées</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="558"/>
+        <location filename="../src/action.cpp" line="559"/>
         <source>Scale, translate, rotate</source>
         <translation>Mettre à l&apos;échelle, translater, pivoter</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="559"/>
+        <location filename="../src/action.cpp" line="560"/>
         <source>Export sliver elements</source>
         <translation>Exporter les éléments dégénérés</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="560"/>
+        <location filename="../src/action.cpp" line="561"/>
         <source>Export intersected elements</source>
         <translation>Exporter les éléments sécants</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="561"/>
+        <location filename="../src/action.cpp" line="562"/>
         <source>Purge unused nodes</source>
         <translation>Purger les nœuds inutilisés</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="562"/>
+        <location filename="../src/action.cpp" line="563"/>
         <source>Purge unused elements</source>
         <translation>Purger les éléments inutilisés</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="563"/>
+        <location filename="../src/action.cpp" line="564"/>
         <source>Remove duplicate nodes</source>
         <translation>Supprimer les nœuds en double</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="564"/>
+        <location filename="../src/action.cpp" line="565"/>
         <source>Remove duplicate elements</source>
         <translation>Supprimer les éléments en double</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="565"/>
+        <location filename="../src/action.cpp" line="566"/>
         <source>Check if point is inside surface</source>
         <translation>Vérifier si le point est à l&apos;intérieur de la surface</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="566"/>
+        <location filename="../src/action.cpp" line="567"/>
         <source>Tetrahedralize surface</source>
         <translation>Tétraédriser la surface</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="567"/>
+        <location filename="../src/action.cpp" line="568"/>
         <source>Consolidate geometry</source>
         <translation>Consolider la géométrie</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="569"/>
+        <location filename="../src/action.cpp" line="570"/>
         <source>Setup Problem(s) matrix solver</source>
         <translation>Configurer le solveur matriciel des problèmes</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="570"/>
+        <location filename="../src/action.cpp" line="571"/>
         <source>Define monitoring points</source>
         <translation>Définir les points de surveillance</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="571"/>
+        <location filename="../src/action.cpp" line="572"/>
         <source>Reset setup</source>
         <translation>Réinitialiser la configuration</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="572"/>
+        <location filename="../src/action.cpp" line="573"/>
         <source>Start solver</source>
         <translation>Démarrer le solveur</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="575"/>
+        <location filename="../src/action.cpp" line="576"/>
         <source>Model statistics</source>
         <translation>Statistiques du modèle</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="576"/>
+        <location filename="../src/action.cpp" line="577"/>
         <source>Solver log file</source>
         <translation>Fichier journal du solveur</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="577"/>
+        <location filename="../src/action.cpp" line="578"/>
         <source>Solver convergence</source>
         <translation>Convergence du solveur</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="578"/>
+        <location filename="../src/action.cpp" line="579"/>
         <source>Monitoring points</source>
         <translation>Points de surveillance</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="579"/>
+        <location filename="../src/action.cpp" line="580"/>
         <source>Create report</source>
         <translation>Créer un rapport</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="580"/>
+        <location filename="../src/action.cpp" line="581"/>
         <source>Certificates</source>
         <translation>Certificats</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="580"/>
+        <location filename="../src/action.cpp" line="581"/>
         <source>Open certificates folder in file browser.</source>
         <translation>Ouvre le dossier des certificats dans le navigateur de fichiers.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="581"/>
+        <location filename="../src/action.cpp" line="582"/>
         <source>Data</source>
         <translation>Données</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="581"/>
+        <location filename="../src/action.cpp" line="582"/>
         <source>Open data folder in file browser.</source>
         <translation>Ouvre le dossier des données dans le navigateur de fichiers.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="582"/>
+        <location filename="../src/action.cpp" line="583"/>
         <source>Documents</source>
         <translation>Documents</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="582"/>
+        <location filename="../src/action.cpp" line="583"/>
         <source>Open documents folder in file browser.</source>
         <translation>Ouvre le dossier des documents dans le navigateur de fichiers.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="583"/>
+        <location filename="../src/action.cpp" line="584"/>
         <source>Logs</source>
         <translation>Journaux</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="583"/>
+        <location filename="../src/action.cpp" line="584"/>
         <source>Open log folder in file browser.</source>
         <translation>Ouvre le dossier des journaux dans le navigateur de fichiers.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="584"/>
+        <location filename="../src/action.cpp" line="585"/>
         <source>Materials</source>
         <translation>Matériaux</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="584"/>
+        <location filename="../src/action.cpp" line="585"/>
         <source>Open materials folder in file browser.</source>
         <translation>Ouvre le dossier des matériaux dans le navigateur de fichiers.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="585"/>
+        <location filename="../src/action.cpp" line="586"/>
         <source>Sessions</source>
         <translation>Sessions</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="585"/>
+        <location filename="../src/action.cpp" line="586"/>
         <source>Open session folder in file browser.</source>
         <translation>Ouvre le dossier des sessions dans le navigateur de fichiers.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="586"/>
+        <location filename="../src/action.cpp" line="587"/>
         <source>Temporary files</source>
         <translation>Fichiers temporaires</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="586"/>
+        <location filename="../src/action.cpp" line="587"/>
         <source>Open temporary files folder in file browser.</source>
         <translation>Ouvre le dossier des fichiers temporaires dans le navigateur de fichiers.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="587"/>
+        <location filename="../src/action.cpp" line="588"/>
         <source>Application settings</source>
         <translation>Paramètres de l&apos;application</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="588"/>
+        <location filename="../src/action.cpp" line="589"/>
         <source>Ribbon layout</source>
         <translation>Disposition en ruban</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="588"/>
+        <location filename="../src/action.cpp" line="589"/>
         <source>Show commands in a ribbon instead of menus and tool bars.</source>
         <translation>Afficher les commandes dans un ruban au lieu des menus et des barres d&apos;outils.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="589"/>
+        <location filename="../src/action.cpp" line="590"/>
         <source>Compact ribbon</source>
         <translation>Ruban compact</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="589"/>
+        <location filename="../src/action.cpp" line="590"/>
         <source>Show the ribbon in less vertical space, with smaller buttons and no group titles.</source>
         <translation>Afficher le ruban sur une hauteur réduite, avec des boutons plus petits et sans titres de groupe.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="590"/>
+        <location filename="../src/action.cpp" line="591"/>
         <source>Check for updates</source>
         <translation>Rechercher des mises à jour</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="596"/>
-        <location filename="../src/action.cpp" line="2675"/>
+        <location filename="../src/action.cpp" line="597"/>
+        <location filename="../src/action.cpp" line="2687"/>
         <source>Help</source>
         <translation>Aide</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="597"/>
+        <location filename="../src/action.cpp" line="598"/>
         <source>Quit</source>
         <translation>Quitter</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="598"/>
+        <location filename="../src/action.cpp" line="599"/>
         <source>Cloud session manager</source>
         <translation>Gestionnaire de sessions Cloud</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="599"/>
+        <location filename="../src/action.cpp" line="600"/>
         <source>Cloud file manager</source>
         <translation>Gestionnaire de fichiers Cloud</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="600"/>
+        <location filename="../src/action.cpp" line="601"/>
         <source>AI settings manager</source>
         <translation>Gestionnaire des paramètres IA</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="600"/>
+        <location filename="../src/action.cpp" line="601"/>
         <source>Add, edit and remove AI agents used by the AI chat.</source>
         <translation>Ajouter, modifier et supprimer les agents IA utilisés par la discussion IA.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="601"/>
+        <location filename="../src/action.cpp" line="602"/>
         <source>AI chat</source>
         <translation>Discussion IA</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="601"/>
+        <location filename="../src/action.cpp" line="602"/>
         <source>Show or hide the AI chat.</source>
         <translation>Afficher ou masquer la discussion IA.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="639"/>
         <location filename="../src/action.cpp" line="640"/>
+        <location filename="../src/action.cpp" line="641"/>
         <source>Failed to open folder</source>
         <translation>Impossible d&apos;ouvrir le dossier</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="662"/>
-        <location filename="../src/action.cpp" line="685"/>
-        <location filename="../src/action.cpp" line="707"/>
+        <location filename="../src/action.cpp" line="663"/>
+        <location filename="../src/action.cpp" line="686"/>
+        <location filename="../src/action.cpp" line="708"/>
         <source>Range session files</source>
         <translation>Fichiers de session Range</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="662"/>
-        <location filename="../src/action.cpp" line="685"/>
-        <location filename="../src/action.cpp" line="707"/>
-        <location filename="../src/action.cpp" line="756"/>
-        <location filename="../src/action.cpp" line="845"/>
-        <location filename="../src/action.cpp" line="866"/>
-        <location filename="../src/action.cpp" line="887"/>
-        <location filename="../src/action.cpp" line="908"/>
-        <location filename="../src/action.cpp" line="929"/>
+        <location filename="../src/action.cpp" line="663"/>
+        <location filename="../src/action.cpp" line="686"/>
+        <location filename="../src/action.cpp" line="708"/>
+        <location filename="../src/action.cpp" line="759"/>
+        <location filename="../src/action.cpp" line="857"/>
+        <location filename="../src/action.cpp" line="878"/>
+        <location filename="../src/action.cpp" line="899"/>
+        <location filename="../src/action.cpp" line="920"/>
+        <location filename="../src/action.cpp" line="941"/>
         <source>Any files</source>
         <translation>Tous les fichiers</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="750"/>
+        <location filename="../src/action.cpp" line="752"/>
         <source>All supported files</source>
         <translation>Tous les fichiers pris en charge</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="751"/>
+        <location filename="../src/action.cpp" line="754"/>
         <source>Range model files</source>
         <translation>Fichiers de modèle Range</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="752"/>
+        <location filename="../src/action.cpp" line="753"/>
+        <source>JSON model files</source>
+        <translation>Fichiers de modèle JSON</translation>
+    </message>
+    <message>
+        <location filename="../src/action.cpp" line="755"/>
         <source>Old Range model mesh files</source>
         <translation>Anciens fichiers de maillage de modèle Range</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="753"/>
-        <location filename="../src/action.cpp" line="866"/>
+        <location filename="../src/action.cpp" line="756"/>
+        <location filename="../src/action.cpp" line="878"/>
         <source>RAW triangle files</source>
         <translation>Fichiers de triangles RAW</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="754"/>
-        <location filename="../src/action.cpp" line="887"/>
-        <location filename="../src/action.cpp" line="908"/>
+        <location filename="../src/action.cpp" line="757"/>
+        <location filename="../src/action.cpp" line="899"/>
+        <location filename="../src/action.cpp" line="920"/>
         <source>STL triangle files</source>
         <translation>Fichiers de triangles STL</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="755"/>
-        <location filename="../src/action.cpp" line="929"/>
+        <location filename="../src/action.cpp" line="758"/>
+        <location filename="../src/action.cpp" line="941"/>
         <source>STEP files</source>
         <translation>Fichiers STEP</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="845"/>
+        <location filename="../src/action.cpp" line="857"/>
         <source>Range mesh files</source>
         <translation>Fichiers de maillage Range</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1501"/>
+        <location filename="../src/action.cpp" line="1513"/>
         <source>At least two nodes of one model must be selected.</source>
         <translation>Au moins deux nœuds d&apos;un même modèle doivent être sélectionnés.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1832"/>
+        <location filename="../src/action.cpp" line="1844"/>
         <source>Close surface hole</source>
         <translation>Fermer le trou de la surface</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1833"/>
+        <location filename="../src/action.cpp" line="1845"/>
         <source>No edge selected.</source>
         <translation>Aucune arête sélectionnée.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2135"/>
+        <location filename="../src/action.cpp" line="2147"/>
         <source>%1 of %2 elements of model %3 are slivers (smallest angle below %4).</source>
         <translation>%1 éléments sur %2 du modèle %3 sont dégénérés (plus petit angle inférieur à %4).</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2137"/>
+        <location filename="../src/action.cpp" line="2149"/>
         <source>Volume mesh may contain many small and badly shaped elements, or its generation may take very long or fail. It is recommended to remesh the surface first.</source>
         <translation>Le maillage volumique peut contenir de nombreux éléments petits et mal formés, ou sa génération peut être très longue ou échouer. Il est recommandé de remailler d&apos;abord la surface.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2140"/>
+        <location filename="../src/action.cpp" line="2152"/>
         <source>Generate mesh anyway</source>
         <translation>Générer quand même le maillage</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2306"/>
-        <location filename="../src/action.cpp" line="2351"/>
+        <location filename="../src/action.cpp" line="2318"/>
+        <location filename="../src/action.cpp" line="2363"/>
         <source>To perform point inside check at least one surface must be selected.</source>
         <translation>Pour effectuer la vérification du point intérieur, au moins une surface doit être sélectionnée.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2315"/>
-        <location filename="../src/action.cpp" line="2360"/>
+        <location filename="../src/action.cpp" line="2327"/>
+        <location filename="../src/action.cpp" line="2372"/>
         <source>Unclosed surfaces</source>
         <translation>Surfaces non fermées</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2316"/>
-        <location filename="../src/action.cpp" line="2361"/>
+        <location filename="../src/action.cpp" line="2328"/>
+        <location filename="../src/action.cpp" line="2373"/>
         <source>Selected surfaces do not form closed surface.</source>
         <translation>Les surfaces sélectionnées ne forment pas une surface fermée.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2438"/>
+        <location filename="../src/action.cpp" line="2450"/>
         <source>Reset problem setup</source>
         <translation>Réinitialiser la configuration du problème</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2449"/>
+        <location filename="../src/action.cpp" line="2461"/>
         <source>Problem reset</source>
         <translation>Réinitialisation du problème</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2670"/>
+        <location filename="../src/action.cpp" line="2682"/>
         <source>General</source>
         <translation>Général</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2671"/>
+        <location filename="../src/action.cpp" line="2683"/>
         <source>Tutorials</source>
         <translation>Tutoriels</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2672"/>
+        <location filename="../src/action.cpp" line="2684"/>
         <source>Theory</source>
         <translation>Théorie</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="573"/>
-        <location filename="../src/action.cpp" line="2484"/>
+        <location filename="../src/action.cpp" line="574"/>
+        <location filename="../src/action.cpp" line="2496"/>
         <source>Stop solver</source>
         <translation>Arrêter le solveur</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2485"/>
+        <location filename="../src/action.cpp" line="2497"/>
         <source>Are you sure you want to stop all running solvers?</source>
         <translation>Voulez-vous vraiment arrêter tous les solveurs en cours d&apos;exécution ?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="574"/>
-        <location filename="../src/action.cpp" line="2507"/>
+        <location filename="../src/action.cpp" line="575"/>
+        <location filename="../src/action.cpp" line="2519"/>
         <source>Kill solver</source>
         <translation>Interrompre le solveur</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="1323"/>
-        <location filename="../src/action.cpp" line="1370"/>
-        <location filename="../src/action.cpp" line="1417"/>
+        <location filename="../src/action.cpp" line="1335"/>
+        <location filename="../src/action.cpp" line="1382"/>
+        <location filename="../src/action.cpp" line="1429"/>
         <source>is not closed.</source>
         <translation>n&apos;est pas fermée.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2439"/>
+        <location filename="../src/action.cpp" line="2451"/>
         <source>Are you sure you want to reset the problem setup including boundary, initial and environment conditions?</source>
         <translation>Voulez-vous vraiment réinitialiser la configuration du problème, y compris les conditions aux limites, initiales et d&apos;environnement ?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2508"/>
+        <location filename="../src/action.cpp" line="2520"/>
         <source>Are you sure you want to kill all running solvers?</source>
         <translation>Voulez-vous vraiment interrompre tous les solveurs en cours d&apos;exécution ?</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2549"/>
+        <location filename="../src/action.cpp" line="2561"/>
         <source>No solver log file</source>
         <translation>Aucun fichier journal du solveur</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2549"/>
+        <location filename="../src/action.cpp" line="2561"/>
         <source>There is no file containing solver log.</source>
         <translation>Aucun fichier ne contient le journal du solveur.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2618"/>
+        <location filename="../src/action.cpp" line="2630"/>
         <source>No convergence file</source>
         <translation>Aucun fichier de convergence</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2618"/>
+        <location filename="../src/action.cpp" line="2630"/>
         <source>There is no file containing convergence values.</source>
         <translation>Aucun fichier ne contient les valeurs de convergence.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2640"/>
+        <location filename="../src/action.cpp" line="2652"/>
         <source>No monitoring file</source>
         <translation>Aucun fichier de surveillance</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="2640"/>
+        <location filename="../src/action.cpp" line="2652"/>
         <source>There is no file containing monitoring points.</source>
         <translation>Aucun fichier ne contient les points de surveillance.</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="591"/>
-        <location filename="../src/action.cpp" line="2771"/>
+        <location filename="../src/action.cpp" line="592"/>
+        <location filename="../src/action.cpp" line="2783"/>
         <source>About</source>
         <translation>À propos</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="592"/>
-        <location filename="../src/action.cpp" line="2786"/>
+        <location filename="../src/action.cpp" line="593"/>
+        <location filename="../src/action.cpp" line="2798"/>
         <source>About Qt</source>
         <translation>À propos de Qt</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="593"/>
-        <location filename="../src/action.cpp" line="2805"/>
+        <location filename="../src/action.cpp" line="594"/>
+        <location filename="../src/action.cpp" line="2817"/>
         <source>License</source>
         <translation>Licence</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="594"/>
-        <location filename="../src/action.cpp" line="2836"/>
+        <location filename="../src/action.cpp" line="595"/>
+        <location filename="../src/action.cpp" line="2848"/>
         <source>Privacy policy</source>
         <translation>Politique de confidentialité</translation>
     </message>
     <message>
-        <location filename="../src/action.cpp" line="595"/>
+        <location filename="../src/action.cpp" line="596"/>
         <source>Release notes</source>
         <translation>Notes de version</translation>
     </message>
@@ -1289,57 +1294,102 @@
 <context>
     <name>ApplicationSettingsWidget</name>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="11"/>
+        <location filename="../src/application_settings_widget.cpp" line="13"/>
         <source>Application</source>
         <translation>Application</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="22"/>
+        <location filename="../src/application_settings_widget.cpp" line="24"/>
         <source>Solver executable</source>
         <translation>Exécutable du solveur</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="24"/>
+        <location filename="../src/application_settings_widget.cpp" line="26"/>
         <source>Select Range solver executable</source>
         <translation>Sélectionner l&apos;exécutable du solveur Range</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="26"/>
+        <location filename="../src/application_settings_widget.cpp" line="28"/>
         <source>All files</source>
         <translation>Tous les fichiers</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="29"/>
+        <location filename="../src/application_settings_widget.cpp" line="31"/>
         <source>Number of threads</source>
         <translation>Nombre de threads</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="38"/>
+        <location filename="../src/application_settings_widget.cpp" line="40"/>
         <source>Number of history (undo) records</source>
         <translation>Nombre d&apos;enregistrements de l&apos;historique (annulation)</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="47"/>
+        <location filename="../src/application_settings_widget.cpp" line="49"/>
         <source>Highlight sliver elements below angle</source>
         <translation>Mettre en évidence les éléments dégénérés sous l&apos;angle</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="58"/>
+        <location filename="../src/application_settings_widget.cpp" line="60"/>
         <source>Elements with smallest angle below this value are highlighted as slivers in the model.</source>
         <translation>Les éléments dont le plus petit angle est inférieur à cette valeur sont mis en évidence comme dégénérés dans le modèle.</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="62"/>
+        <location filename="../src/application_settings_widget.cpp" line="64"/>
+        <source>Default model file format</source>
+        <translation>Format par défaut du fichier de modèle</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="75"/>
+        <source>Format in which new models are saved. Models opened from a file keep their format.</source>
+        <translation>Format dans lequel les nouveaux modèles sont enregistrés. Les modèles ouverts depuis un fichier conservent leur format.</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="79"/>
+        <source>JSON file layout</source>
+        <translation>Présentation du fichier JSON</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="83"/>
+        <source>Compact</source>
+        <translation>Compacte</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="84"/>
+        <source>Expanded</source>
+        <translation>Étendue</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="86"/>
+        <source>Compact files are smaller, expanded files have indentation and line breaks and are easier to read. Applies to all JSON model files when they are saved.</source>
+        <translation>Les fichiers compacts sont plus petits, les fichiers étendus ont une indentation et des sauts de ligne et sont plus faciles à lire. S&apos;applique à tous les fichiers de modèle JSON lors de leur enregistrement.</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="90"/>
+        <source>Range file type</source>
+        <translation>Type de fichier Range</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="94"/>
+        <source>Binary</source>
+        <translation>Binaire</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="97"/>
+        <source>Type offered when a model is saved to a Range model file. Binary files are smaller and faster.</source>
+        <translation>Type proposé lors de l&apos;enregistrement d&apos;un modèle dans un fichier de modèle Range. Les fichiers binaires sont plus petits et plus rapides.</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="103"/>
         <source>Rendering backend</source>
         <translation>Moteur de rendu</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="74"/>
+        <location filename="../src/application_settings_widget.cpp" line="115"/>
         <source>Graphics API</source>
         <translation>API graphique</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="88"/>
+        <location filename="../src/application_settings_widget.cpp" line="129"/>
         <source>The rendering backend is applied the next time the application starts.</source>
         <translation>Le moteur de rendu est appliqué au prochain démarrage de l&apos;application.</translation>
     </message>
@@ -4550,37 +4600,42 @@
 <context>
     <name>ModelIO</name>
     <message>
-        <location filename="../src/model_io.cpp" line="54"/>
+        <location filename="../src/model_io.cpp" line="78"/>
         <source>Range model files</source>
         <translation>Fichiers de modèle Range</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="54"/>
+        <location filename="../src/model_io.cpp" line="63"/>
+        <source>JSON model files</source>
+        <translation>Fichiers de modèle JSON</translation>
+    </message>
+    <message>
+        <location filename="../src/model_io.cpp" line="80"/>
         <source>Any files</source>
         <translation>Tous les fichiers</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="74"/>
+        <location filename="../src/model_io.cpp" line="104"/>
         <source>Save model as</source>
         <translation>Enregistrer le modèle sous</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="83"/>
+        <location filename="../src/model_io.cpp" line="114"/>
         <source>Save model</source>
         <translation>Enregistrer le modèle</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="138"/>
+        <location filename="../src/model_io.cpp" line="172"/>
         <source>Newer file format</source>
         <translation>Format de fichier plus récent</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="139"/>
+        <location filename="../src/model_io.cpp" line="173"/>
         <source>Model file &lt;b&gt;%1&lt;/b&gt; uses file format version &lt;b&gt;%2&lt;/b&gt;, which is newer than the supported version &lt;b&gt;%3&lt;/b&gt;.&lt;br/&gt;The model may not load correctly. Update the application to load it safely.&lt;br/&gt;&lt;br/&gt;Do you really want to load it?</source>
         <translation>Le fichier de modèle &lt;b&gt;%1&lt;/b&gt; utilise la version de format &lt;b&gt;%2&lt;/b&gt;, plus récente que la version prise en charge &lt;b&gt;%3&lt;/b&gt;.&lt;br/&gt;Le modèle risque de ne pas se charger correctement. Mettez à jour l&apos;application pour le charger en toute sécurité.&lt;br/&gt;&lt;br/&gt;Voulez-vous vraiment le charger ?</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="435"/>
+        <location filename="../src/model_io.cpp" line="499"/>
         <source>Update model from file</source>
         <translation>Mettre à jour le modèle depuis le fichier</translation>
     </message>
@@ -5063,6 +5118,44 @@
         <location filename="../src/new_model_dialog.cpp" line="42"/>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+</context>
+<context>
+    <name>OpenModelDialog</name>
+    <message>
+        <location filename="../src/open_model_dialog.cpp" line="23"/>
+        <source>Open model</source>
+        <translation>Ouvrir un modèle</translation>
+    </message>
+    <message>
+        <location filename="../src/open_model_dialog.cpp" line="36"/>
+        <source>The session already contains models. Do you want to replace them with &lt;b&gt;%1&lt;/b&gt;, or add it to them?</source>
+        <translation>La session contient déjà des modèles. Voulez-vous les remplacer par &lt;b&gt;%1&lt;/b&gt; ou l&apos;ajouter à ceux-ci ?</translation>
+    </message>
+    <message>
+        <location filename="../src/open_model_dialog.cpp" line="41"/>
+        <source>Replaced models are closed and their unsaved changes are lost.</source>
+        <translation>Les modèles remplacés sont fermés et leurs modifications non enregistrées sont perdues.</translation>
+    </message>
+    <message>
+        <location filename="../src/open_model_dialog.cpp" line="45"/>
+        <source>Models can not be replaced while the solver is running.</source>
+        <translation>Les modèles ne peuvent pas être remplacés pendant que le solveur est en cours d&apos;exécution.</translation>
+    </message>
+    <message>
+        <location filename="../src/open_model_dialog.cpp" line="57"/>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <location filename="../src/open_model_dialog.cpp" line="60"/>
+        <source>Replace</source>
+        <translation>Remplacer</translation>
+    </message>
+    <message>
+        <location filename="../src/open_model_dialog.cpp" line="66"/>
+        <source>Add</source>
+        <translation>Ajouter</translation>
     </message>
 </context>
 <context>
@@ -6658,12 +6751,12 @@ La moyenne réduit les valeurs de pic, comparez-les à la plage des éléments i
 <context>
     <name>Session</name>
     <message>
-        <location filename="../src/session.cpp" line="885"/>
+        <location filename="../src/session.cpp" line="899"/>
         <source>Undo</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../src/session.cpp" line="904"/>
+        <location filename="../src/session.cpp" line="918"/>
         <source>Redo</source>
         <translation>Rétablir</translation>
     </message>
@@ -6714,7 +6807,7 @@ La moyenne réduit les valeurs de pic, comparez-les à la plage des éléments i
 <context>
     <name>SolverTask</name>
     <message>
-        <location filename="../src/solver_task.cpp" line="91"/>
+        <location filename="../src/solver_task.cpp" line="102"/>
         <source>Execute solver task</source>
         <translation>Exécuter la tâche du solveur</translation>
     </message>

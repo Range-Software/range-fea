@@ -22,4 +22,4 @@ Pour rendre une propriété dépendante de la température, développez-la et cl
 
 ## Base de données des matériaux
 
-La liste des matériaux est une base de données partagée par tous les modèles. Chaque matériau est enregistré dans son propre fichier, indiqué dans la colonne **Fichier**. Le bouton **Nouveau** crée un nouveau matériau et le bouton **Supprimer** supprime celui qui est sélectionné. Les modifications des propriétés d'un matériau sont enregistrées dans la base de données.
+La liste des matériaux est une base de données partagée par tous les modèles. Chaque matériau est enregistré dans son propre fichier, indiqué dans la colonne **Fichier**. Le bouton **Nouveau** crée un nouveau matériau et le bouton **Supprimer** supprime celui qui est sélectionné. Les modifications des propriétés d'un matériau sont enregistrées dans la base de données. Le format de fichier est décrit dans [Spécification du fichier JSON de matériau](general_Material_JSON_specification.md).

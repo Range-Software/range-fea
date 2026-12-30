@@ -33,6 +33,12 @@ class ApplicationSettingsWidget : public RApplicationSettingsWidget
         QComboBox *rhiApiCombo;
         //! Sliver element highlight angle spin button.
         QDoubleSpinBox *sliverAngleSpin;
+        //! Default model file format combo box.
+        QComboBox *modelFormatCombo;
+        //! JSON model file layout combo box.
+        QComboBox *modelJsonCompactCombo;
+        //! Range model file type combo box.
+        QComboBox *modelRangeBinaryCombo;
 
     public:
 
@@ -43,6 +49,9 @@ class ApplicationSettingsWidget : public RApplicationSettingsWidget
 
         //! Create tab containing general settings.
         QWidget *createGeneralTab();
+
+        //! Enable only the option which belongs to the default model file format.
+        void updateModelFormatOptions();
 
         //! Select the item carrying the given value, without emitting a change.
         static void selectComboValue(QComboBox *comboBox, int value);
@@ -71,6 +80,15 @@ class ApplicationSettingsWidget : public RApplicationSettingsWidget
 
         //! Sliver element highlight angle changed.
         void onSliverAngleChanged(double sliverAngle);
+
+        //! Default model file format changed.
+        void onModelFormatChanged(int index);
+
+        //! JSON model file layout changed.
+        void onModelJsonCompactChanged(int index);
+
+        //! Range model file type changed.
+        void onModelRangeBinaryChanged(int index);
 
 };
 

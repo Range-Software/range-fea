@@ -22,4 +22,4 @@ Ak má byť vlastnosť teplotne závislá, rozbaľte ju a kliknutím na **Upravi
 
 ## Databáza materiálov
 
-Zoznam materiálov je databáza zdieľaná všetkými modelmi. Každý materiál je uložený vo vlastnom súbore, ktorý je uvedený v stĺpci **Súbor**. Tlačidlom **Nový** vytvoríte nový materiál, tlačidlom **Zmazať** zmažete vybraný. Zmeny materiálových vlastností sa ukladajú do databázy.
+Zoznam materiálov je databáza zdieľaná všetkými modelmi. Každý materiál je uložený vo vlastnom súbore, ktorý je uvedený v stĺpci **Súbor**. Tlačidlom **Nový** vytvoríte nový materiál, tlačidlom **Zmazať** zmažete vybraný. Zmeny materiálových vlastností sa ukladajú do databázy. Formát súboru popisuje [Špecifikácia JSON súboru materiálu](general_Material_JSON_specification.md).

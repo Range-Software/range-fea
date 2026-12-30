@@ -13,6 +13,9 @@
 - The model file format is raised to **1.5.1**, as the thickness of stream lines is saved
   with the model. Models with stream lines saved by this version cannot be opened
   correctly by earlier ones; older models open as before
+- Files of time steps have 8 digits in their names instead of 5, such as
+  `Beam-00000012.rbm`. Files of earlier versions are still found; earlier versions do not
+  list the new ones in model records
 - Models with second order elements need this version
 
 ### Highlights
@@ -98,6 +101,21 @@
 - New *Line thickness* in *Display properties* sets the thickness of selected stream lines
   from 1 to 16 pixels
 
+#### JSON model files
+
+- New models are saved to **JSON files** (`.json`) by default, which other software can
+  read and write. Models opened from `.rbm` and `.ram` files keep their format, and both
+  can still be selected in the save dialog. JSON files are larger
+- New options in *Application settings* on the *Application* page:
+  - *Default model file format* - JSON or Range model file
+  - *JSON file layout* - compact, or expanded with indentation and line breaks
+  - *Range file type* - binary `.rbm` or ASCII `.ram`
+- Each time step, mode or frequency has its own file, such as
+  `Beam-00000012.json`, and `Beam.json` is a whole model with
+  the last one
+- New help pages describe the JSON formats of materials and models and the
+  `.rbm` and `.ram` model formats
+
 #### Performance
 
 - Surface and volume neighbor search when opening, importing or editing models compares
@@ -153,6 +171,8 @@
 
 #### User interface
 
+- **Open model** asks whether to replace the models of the session or to add the opened
+  model to them. Models are replaced only after the new one has been loaded
 - **Start page** is shown in the model area while no model is open, with buttons to
   create a new model, open an existing one and open the help
 - **Screenshot options** are offered before a screenshot is saved. The background (saved
@@ -187,6 +207,17 @@
 
 #### Models and solution
 
+- Opening or closing a model while the solver was running could crash the application or
+  load the results into another model. If the solved model is closed, its solver keeps
+  running, but the results are not loaded
+- *Drop results* and removing records deleted also the file to which the model file
+  (`.rbm` or `.ram`) pointed, so the model could not be opened again. That record now
+  becomes the model file
+- Models saved in the ASCII format (`.ram`) could not be opened again if they had results
+  or units with a space in their name, cuts, isosurfaces, a view factor file with a space
+  in its path, or a name with a double quote. Double quotes in names are now saved as two
+  apostrophes
+- Numbers in `.ram` files were rounded to 6 significant digits. They are now saved exactly
 - Prescribed temperatures, electric and velocity potentials and particle concentrations
   could be replaced by initial or environment values on nodes shared with an entity
   without the condition, such as on the edges of a face. Boundary conditions now take

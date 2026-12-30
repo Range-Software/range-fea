@@ -553,6 +553,10 @@ class Model : public RModel
         //! Return list of existing results record files.
         QList<QString> getRecordFiles(bool onlyExistingFiles = false) const;
 
+        //! Remove given files with records from the disk.
+        //! Model file stays and can be opened, see RModel::removeRecords().
+        void removeRecordFiles(const QStringList &recordFiles);
+
         //! Return list of existing documents.
         QList<QString> getDocumentFiles() const;
 

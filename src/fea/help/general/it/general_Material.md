@@ -22,4 +22,4 @@ Per rendere una proprietà dipendente dalla temperatura, espanderla e fare clic 
 
 ## Database dei materiali
 
-L'elenco dei materiali è un database condiviso da tutti i modelli. Ogni materiale è salvato in un proprio file, indicato nella colonna **File**. Usare il pulsante **Nuovo** per creare un nuovo materiale e il pulsante **Elimina** per eliminare quello selezionato. Le modifiche alle proprietà di un materiale vengono salvate nel database.
+L'elenco dei materiali è un database condiviso da tutti i modelli. Ogni materiale è salvato in un proprio file, indicato nella colonna **File**. Usare il pulsante **Nuovo** per creare un nuovo materiale e il pulsante **Elimina** per eliminare quello selezionato. Le modifiche alle proprietà di un materiale vengono salvate nel database. Il formato del file è descritto in [Specifica del file JSON del materiale](general_Material_JSON_specification.md).

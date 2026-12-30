@@ -83,7 +83,7 @@ Al termine della generazione, nell'**albero del modello** compare un nuovo grupp
 
 **Menu:** _File -> Salva modello_
 
-La finestra di dialogo **Salva modello** propone il nome di file **Bar.rbm** e la cartella **data**. Fare clic su **Salva** per accettare.
+La finestra di dialogo **Salva modello** propone il nome di file **Bar.json** e la cartella **data**. Fare clic su **Salva** per accettare.
 
 ## 2. Impostare un problema
 
@@ -249,7 +249,7 @@ Una volta creato il report, viene mostrato il messaggio **Documents have been ge
 
 ![Report creato](image-EM-Create_report-done.png)
 
-I documenti creati non vengono visualizzati automaticamente. Per vederli aprire la scheda **Documenti** sul lato sinistro della finestra principale, dove sono elencati sotto il nome del modello (**Bar**): il report (**Bar.pdf**) in **Documenti** e l'immagine dell'area 3D usata nel report (**Bar-00001.png**) in **Immagini**. Fare doppio clic sul documento da visualizzare.
+I documenti creati non vengono visualizzati automaticamente. Per vederli aprire la scheda **Documenti** sul lato sinistro della finestra principale, dove sono elencati sotto il nome del modello (**Bar**): il report (**Bar.pdf**) in **Documenti** e l'immagine dell'area 3D usata nel report (**Bar-00000001.png**) in **Immagini**. Fare doppio clic sul documento da visualizzare.
 
 ![Albero dei documenti](image-EM-Document_tree.png)
 

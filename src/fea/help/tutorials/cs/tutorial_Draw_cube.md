@@ -34,4 +34,4 @@ Model uložíte touto akcí.
 
 **Menu:** _Soubor -> Uložit model_
 
-Pokud model ještě nebyl uložen, program zobrazí dialog **Uložit model** s navrženým názvem souboru (**Cube.rbm**) a složkou, kam se uloží. Potvrďte kliknutím na **Save** (Uložit).
+Pokud model ještě nebyl uložen, program zobrazí dialog **Uložit model** s navrženým názvem souboru (**Cube.json**) a složkou, kam se uloží. Potvrďte kliknutím na **Save** (Uložit).

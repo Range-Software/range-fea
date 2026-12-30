@@ -4,6 +4,8 @@
 
 ![Model](image-Model.png)
 
+Format JSON służący do wymiany modeli z innym oprogramowaniem opisuje [Specyfikacja pliku JSON modelu](general_Model_JSON_specification.md). Formaty `.rbm` i `.ram` opisuje [Specyfikacja plików RBM i RAM modelu](general_Model_RBM_RAM_specification.md).
+
 ## Encje
 
 **Encja** to zbiór elementów (sympleksów geometrycznych) tego samego typu. Rozróżnia się następujące typy:

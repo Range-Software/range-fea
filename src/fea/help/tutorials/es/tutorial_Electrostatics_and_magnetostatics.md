@@ -83,7 +83,7 @@ Cuando termina el mallado, aparece en el **árbol del modelo** un nuevo grupo **
 
 **Menú:** _Archivo -> Guardar modelo_
 
-El diálogo **Guardar modelo** propone el nombre de archivo **Bar.rbm** y la carpeta **data**. Haga clic en **Guardar** para aceptar.
+El diálogo **Guardar modelo** propone el nombre de archivo **Bar.json** y la carpeta **data**. Haga clic en **Guardar** para aceptar.
 
 ## 2. Configurar un problema
 
@@ -249,7 +249,7 @@ Una vez creado el informe, se muestra el mensaje **Documents have been generated
 
 ![Informe creado](image-EM-Create_report-done.png)
 
-Los documentos creados no se muestran automáticamente. Para verlos, abra la pestaña **Documentos** en el lado izquierdo de la ventana principal, donde aparecen bajo el nombre del modelo (**Bar**): el informe (**Bar.pdf**) en **Documentos** y la imagen del área 3D usada en el informe (**Bar-00001.png**) en **Imágenes**. Haga doble clic en el documento que desee ver.
+Los documentos creados no se muestran automáticamente. Para verlos, abra la pestaña **Documentos** en el lado izquierdo de la ventana principal, donde aparecen bajo el nombre del modelo (**Bar**): el informe (**Bar.pdf**) en **Documentos** y la imagen del área 3D usada en el informe (**Bar-00000001.png**) en **Imágenes**. Haga doble clic en el documento que desee ver.
 
 ![Árbol de documentos](image-EM-Document_tree.png)
 

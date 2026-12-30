@@ -8,7 +8,7 @@ Si le modèle **Cube** n'est pas encore chargé, utilisez l'action **_Ouvrir un 
 
 **Menu :** _Fichier -> Ouvrir un modèle_
 
-La boîte de dialogue **Ouvrir un modèle** s'affiche. Sélectionnez le fichier **Cube.rbm** et cliquez sur **Open** (Ouvrir).
+La boîte de dialogue **Ouvrir un modèle** s'affiche. Sélectionnez le fichier **Cube.json** et cliquez sur **Open** (Ouvrir).
 
 Une fois le modèle prêt, sa géométrie (en tout ou en partie) peut être modifiée (transformée).
 

@@ -77,30 +77,34 @@ uint Session::getNModels() const
 
 const Model & Session::getModel(uint position) const
 {
-    return this->models[int(position)];
+    return *this->models[int(position)];
 }
 
 Model & Session::getModel(uint position)
 {
-    return this->models[int(position)];
+    return *this->models[int(position)];
 }
 
 const Model * Session::getModelPtr(uint position) const
 {
-    return &this->models[int(position)];
+    return this->models[int(position)].get();
 }
 
 Model * Session::getModelPtr(uint position)
 {
-    return &this->models[int(position)];
+    return this->models[int(position)].get();
 }
 
 void Session::addModel(const Model &model)
 {
     R_LOG_TRACE_IN;
     bool locked = this->trylock();
-    this->models.push_back(model);
-    this->models.last().initializeMeshInput();
+    std::shared_ptr<Model> pModel = std::make_shared<Model>(model);
+    pModel->initializeMeshInput();
+    {
+        QMutexLocker<QMutex> locker(&this->modelsMutex);
+        this->models.push_back(pModel);
+    }
     // Golden ratio steps keep hues of any number of models far apart, also after some were removed.
     this->modelColors.push_back(QColor::fromHsvF(float(std::fmod(0.58 + 0.618034*double(this->nModelColors++),1.0)),0.7f,0.95f));
     if (locked)
@@ -120,7 +124,7 @@ void Session::setModel(uint position, const Model &model)
 {
     R_LOG_TRACE_IN;
     bool locked = this->trylock();
-    this->models[int(position)] = model;
+    *this->models[int(position)] = model;
     if (locked)
     {
         this->unlock();
@@ -133,7 +137,10 @@ void Session::removeModel(uint position)
 {
     R_LOG_TRACE_IN;
     bool locked = this->trylock();
-    this->models.removeAt(int(position));
+    {
+        QMutexLocker<QMutex> locker(&this->modelsMutex);
+        this->models.removeAt(int(position));
+    }
     this->modelColors.removeAt(int(position));
     this->pickList.removeItems(position);
     if (locked)
@@ -460,9 +467,16 @@ uint Session::findModelByName(const QString &modelName)
     return RConstants::eod;
 }
 
+std::weak_ptr<Model> Session::getModelWeakPtr(uint position)
+{
+    QMutexLocker<QMutex> locker(&this->modelsMutex);
+    return this->models[int(position)];
+}
+
 uint Session::findModelByPtr(const Model *pModel)
 {
     R_LOG_TRACE_IN;
+    QMutexLocker<QMutex> locker(&this->modelsMutex);
     for (uint i=0;i<this->getNModels();i++)
     {
         if (this->getModelPtr(i) == pModel)
@@ -789,13 +803,13 @@ void Session::write(const QString &fileName, bool writeModels)
             if (this->getModel(i).getFileName().isEmpty())
             {
                 QDir dataDir(Application::instance()->getApplicationSettings()->getDataDir());
-                QString binaryExtension = RModel::getDefaultFileExtension(true);
+                QString extension = Application::instance()->getApplicationSettings()->getModelFileExtension();
                 QString modelName = this->getModel(i).getName();
                 if (modelName.length() == 0)
                 {
                     modelName = "Model_" + QString::number(i+1);
                 }
-                QString modelFileName = dataDir.filePath(modelName + "." + binaryExtension);
+                QString modelFileName = dataDir.filePath(modelName + "." + extension);
                 this->getModel(i).setFileName(modelFileName);
             }
 

@@ -8,7 +8,7 @@ Jeśli model **Cube** nie jest jeszcze wczytany, można to zrobić akcją **_Otw
 
 **Menu:** _Plik -> Otwórz model_
 
-Pojawi się okno dialogowe **Otwórz model**. Wybierz plik **Cube.rbm** i kliknij **Open** (Otwórz).
+Pojawi się okno dialogowe **Otwórz model**. Wybierz plik **Cube.json** i kliknij **Open** (Otwórz).
 
 Gdy model jest gotowy, jego geometrię (całą lub część) można modyfikować (przekształcać).
 

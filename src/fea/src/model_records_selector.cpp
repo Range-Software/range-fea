@@ -160,8 +160,8 @@ void ModelRecordsSelector::createAnimation(uint modelID)
             continue;
         }
 
-        QString recordFileName(RFileUtils::getFileNameWithTimeStep(rModel.getFileName(),recordNumber));
-        QString imageFileName(RFileUtils::getFileNameWithTimeStep(rModel.buildScreenShotFileName(),recordNumber));
+        QString recordFileName(RFileUtils::findFileNameWithTimeStep(rModel.getFileName(),recordNumber));
+        QString imageFileName(RFileUtils::findFileNameWithTimeStep(rModel.buildScreenShotFileName(),recordNumber));
         if (RFileUtils::fileExists(recordFileName) && RFileUtils::fileExists(imageFileName))
         {
             imageFileNames.append(imageFileName);

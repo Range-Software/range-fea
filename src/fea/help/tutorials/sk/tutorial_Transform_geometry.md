@@ -8,7 +8,7 @@ Ak model **Cube** ešte nie je načítaný, možno to urobiť akciou **_Otvoriť
 
 **Menu:** _Súbor -> Otvoriť model_
 
-Zobrazí sa dialóg **Otvoriť model**. Vyberte súbor **Cube.rbm** a kliknite na **Open** (Otvoriť).
+Zobrazí sa dialóg **Otvoriť model**. Vyberte súbor **Cube.json** a kliknite na **Open** (Otvoriť).
 
 Keď je model pripravený, jeho geometriu (celú alebo časť) možno upraviť (transformovať).
 

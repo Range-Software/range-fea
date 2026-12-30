@@ -83,7 +83,7 @@ Po zakończeniu generowania siatki w **drzewie modelu** pojawia się nowa grupa 
 
 **Menu:** _Plik -> Zapisz model_
 
-Okno **Zapisz model** proponuje nazwę pliku **Bar.rbm** i folder **data**. Kliknij **Zapisz**, aby zaakceptować.
+Okno **Zapisz model** proponuje nazwę pliku **Bar.json** i folder **data**. Kliknij **Zapisz**, aby zaakceptować.
 
 ## 2. Konfiguracja problemu
 
@@ -249,7 +249,7 @@ Po utworzeniu raportu zostanie wyświetlony komunikat **Documents have been gene
 
 ![Raport utworzony](image-EM-Create_report-done.png)
 
-Utworzone dokumenty nie są wyświetlane automatycznie. Aby je zobaczyć, otwórz zakładkę **Dokumenty** po lewej stronie okna głównego, gdzie są wymienione pod nazwą modelu (**Bar**): raport (**Bar.pdf**) w grupie **Dokumenty**, a obraz obszaru 3D użyty w raporcie (**Bar-00001.png**) w grupie **Obrazy**. Kliknij dwukrotnie dokument, który chcesz wyświetlić.
+Utworzone dokumenty nie są wyświetlane automatycznie. Aby je zobaczyć, otwórz zakładkę **Dokumenty** po lewej stronie okna głównego, gdzie są wymienione pod nazwą modelu (**Bar**): raport (**Bar.pdf**) w grupie **Dokumenty**, a obraz obszaru 3D użyty w raporcie (**Bar-00000001.png**) w grupie **Obrazy**. Kliknij dwukrotnie dokument, który chcesz wyświetlić.
 
 ![Drzewo dokumentów](image-EM-Document_tree.png)
 

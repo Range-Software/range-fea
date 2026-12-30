@@ -1,5 +1,6 @@
 #include <QFileInfo>
 #include <QFileDialog>
+#include <QThread>
 
 #include <rml_file_utils.h>
 #include <rgl_message_box.h>
@@ -10,6 +11,7 @@
 #include "model_io.h"
 #include "application.h"
 #include "session.h"
+#include "solver_manager.h"
 #include "model.h"
 
 ModelIO::ModelIO(ModelIOType type, const QString &fileName, Model *pModel)
@@ -18,7 +20,13 @@ ModelIO::ModelIO(ModelIOType type, const QString &fileName, Model *pModel)
     this->type = type;
     this->fileName = fileName;
     this->pModel = pModel;
+    this->replaceModels = false;
     R_LOG_TRACE_OUT;
+}
+
+void ModelIO::setReplaceModels(bool replaceModels)
+{
+    this->replaceModels = replaceModels;
 }
 
 QString ModelIO::findNewModelName(const QString &fileName)
@@ -51,16 +59,38 @@ QString ModelIO::getModelSaveName(const ApplicationSettings *mainSettings, QWidg
     QDir dataDir(mainSettings->getDataDir());
     QString binaryExtension = RModel::getDefaultFileExtension(true);
     QString asciiExtension = RModel::getDefaultFileExtension(false);
-    QString dialogDesc = tr("Range model files") + " (*." + binaryExtension + " *." + asciiExtension + ");;" + tr("Any files") + " (*)";
-
+    QString jsonExtension = RModel::getJsonFileExtension();
+    QString jsonFilter = tr("JSON model files") + " (*." + jsonExtension + ")";
     QString fileName = RFileUtils::getFileNameWithOutTimeStep(rModel.getFileName());
     bool neverSaved = fileName.isEmpty();
     if (neverSaved)
     {
         // Without a file name the dialog would open in the directory the platform
         // remembers from its last use instead of the data directory.
-        fileName = dataDir.filePath(rModel.getName() + "." + binaryExtension);
+        fileName = dataDir.filePath(rModel.getName() + "." + mainSettings->getModelFileExtension());
     }
+
+    QString extension = RFileUtils::getExtension(fileName).toLower();
+
+    // Dialog may change the file extension to the first one of the filter, therefore an opened Range model file
+    // has its own extension first.
+    bool binaryFirst = (extension == binaryExtension) || (extension != asciiExtension && mainSettings->getModelRangeBinary());
+    QString rangeFilter = tr("Range model files") + " (*." + (binaryFirst ? binaryExtension : asciiExtension)
+                        + " *." + (binaryFirst ? asciiExtension : binaryExtension) + ")";
+    QString anyFilter = tr("Any files") + " (*)";
+    QString dialogDesc = jsonFilter + ";;" + rangeFilter + ";;" + anyFilter;
+
+    // Preselect filter of the offered file, so that the dialog does not change its extension.
+    QString selectedFilter = anyFilter;
+    if (extension == jsonExtension)
+    {
+        selectedFilter = jsonFilter;
+    }
+    else if (extension == binaryExtension || extension == asciiExtension)
+    {
+        selectedFilter = rangeFilter;
+    }
+
     if (saveAs)
     {
         if (RApplicationSettings::isSandboxed() && !ModelIO::isInAppHomeDir(fileName))
@@ -73,7 +103,8 @@ QString ModelIO::getModelSaveName(const ApplicationSettings *mainSettings, QWidg
         fileName = QFileDialog::getSaveFileName(parent,
                                                 tr("Save model as"),
                                                 fileName,
-                                                dialogDesc);
+                                                dialogDesc,
+                                                &selectedFilter);
     }
     else
     {
@@ -82,7 +113,8 @@ QString ModelIO::getModelSaveName(const ApplicationSettings *mainSettings, QWidg
             fileName = QFileDialog::getSaveFileName(parent,
                                                     tr("Save model"),
                                                     fileName,
-                                                    dialogDesc);
+                                                    dialogDesc,
+                                                    &selectedFilter);
         }
     }
 
@@ -98,6 +130,8 @@ void ModelIO::save(Model &rModel, const QString &fileName, bool writeLinkFile)
 
     try
     {
+        // Solver keeps layout of the file it reads.
+        rModel.setJsonCompact(Application::instance()->getApplicationSettings()->getModelJsonCompact());
         rModel.write(fileName,writeLinkFile);
 
         RLogger::unindent();
@@ -406,6 +440,36 @@ void ModelIO::importStep(Model &rModel, const QString &fileName)
     R_LOG_TRACE_OUT;
 }
 
+void ModelIO::addToSession(Model &rModel)
+{
+    R_LOG_TRACE_IN;
+    Session *pSession = Application::instance()->getSession();
+
+    if (this->replaceModels)
+    {
+        // Models are closed from the main thread, the same way as when the session is closed.
+        // It has to be finished before the new model is added, because its position is announced then.
+        QMetaObject::invokeMethod(pSession,[pSession]()
+        {
+            if (SolverManager::getInstance().getNRunning() + SolverManager::getInstance().getNWaiting() > 0)
+            {
+                RLogger::warning("Models were not replaced because the solver is running.\n");
+                return;
+            }
+            pSession->clear();
+        },
+        QThread::currentThread() == pSession->thread() ? Qt::DirectConnection : Qt::BlockingQueuedConnection);
+
+        if (this->type == MODEL_IO_RAW_IMPORT)
+        {
+            // Name was chosen to differ from names of models which are closed now.
+            rModel.setName(ModelIO::findNewModelName(this->fileName));
+        }
+    }
+    pSession->addModel(rModel);
+    R_LOG_TRACE_OUT;
+}
+
 int ModelIO::perform()
 {
     R_LOG_TRACE_IN;
@@ -425,7 +489,7 @@ int ModelIO::perform()
         {
             Model model;
             ModelIO::open(model,this->fileName);
-            Application::instance()->getSession()->addModel(model);
+            this->addToSession(model);
         }
         else if (this->type == MODEL_IO_UPDATE)
         {
@@ -448,7 +512,7 @@ int ModelIO::perform()
         {
             Model model;
             ModelIO::importMsh(model,this->fileName);
-            Application::instance()->getSession()->addModel(model);
+            this->addToSession(model);
         }
         else if (this->type == MODEL_IO_RAW_EXPORT)
         {
@@ -458,7 +522,7 @@ int ModelIO::perform()
         {
             Model model;
             ModelIO::importRaw(model,this->fileName);
-            Application::instance()->getSession()->addModel(model);
+            this->addToSession(model);
         }
         else if (this->type == MODEL_IO_STL_ASCII_EXPORT)
         {
@@ -472,7 +536,7 @@ int ModelIO::perform()
         {
             Model model;
             ModelIO::importStl(model,this->fileName);
-            Application::instance()->getSession()->addModel(model);
+            this->addToSession(model);
         }
         else if (this->type == MODEL_IO_STEP_EXPORT)
         {
@@ -482,7 +546,7 @@ int ModelIO::perform()
         {
             Model model;
             ModelIO::importStep(model,this->fileName);
-            Application::instance()->getSession()->addModel(model);
+            this->addToSession(model);
         }
     }
     catch (const RError &error)

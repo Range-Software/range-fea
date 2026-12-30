@@ -34,4 +34,4 @@ Aby zapisać model, wykonaj następującą akcję.
 
 **Menu:** _Plik -> Zapisz model_
 
-Jeśli model nie był wcześniej zapisany, program wyświetli okno dialogowe **Zapisz model** z proponowaną nazwą pliku (**Cube.rbm**) i folderem, w którym zostanie zapisany. Kliknij **Save** (Zapisz), aby zatwierdzić.
+Jeśli model nie był wcześniej zapisany, program wyświetli okno dialogowe **Zapisz model** z proponowaną nazwą pliku (**Cube.json**) i folderem, w którym zostanie zapisany. Kliknij **Save** (Zapisz), aby zatwierdzić.

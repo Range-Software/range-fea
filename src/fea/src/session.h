@@ -1,9 +1,12 @@
 #ifndef SESSION_H
 #define SESSION_H
 
+#include <memory>
+
 #include <QColor>
 #include <QObject>
 #include <QList>
+#include <QMutex>
 
 #include "draw_engine.h"
 #include "pick_list.h"
@@ -23,7 +26,10 @@ class Session : public QObject
         //! Session filename.
         QString fileName;
         //! List of models.
-        QList<Model> models;
+        //! Models keep their address when other models are added or removed.
+        QList<std::shared_ptr<Model>> models;
+        //! Mutex protecting changes of the list of models.
+        QMutex modelsMutex;
         //! Colors distinguishing models.
         QList<QColor> modelColors;
         //! Number of colors created so far.
@@ -135,6 +141,10 @@ class Session : public QObject
         //! Find model by pointer to instance and return its position.
         //! If no model could be found position will be set to be equal to number of models in session.
         uint findModelByPtr(const Model *pModel);
+
+        //! Return weak pointer to the model, which expires when the model is removed from the session.
+        //! To be used by jobs which outlive changes of the session, such as a running solver.
+        std::weak_ptr<Model> getModelWeakPtr(uint position);
 
         //! Emit signal that model selection with given model ID has changed.
         void setModelSelectionChanged(uint modelID);

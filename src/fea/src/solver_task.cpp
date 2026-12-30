@@ -12,14 +12,14 @@
 
 SolverTask::SolverTask(const ApplicationSettings *applicationSettings, uint modelID)
     : applicationSettings{applicationSettings}
-    , modelID{modelID}
+    , pModel{Application::instance()->getSession()->getModelWeakPtr(modelID)}
     , solverProcess{nullptr}
     , stopRequested{false}
 {
     this->taskID.generate();
     this->solverExecutable = applicationSettings->getSolverPath();
 
-    Model &rModel = Application::instance()->getSession()->getModel(this->modelID);
+    const Model &rModel = Application::instance()->getSession()->getModel(modelID);
 
     QFileInfo modelFileInfo(rModel.getFileName());
 
@@ -38,7 +38,8 @@ SolverTask::SolverTask(const ApplicationSettings *applicationSettings, uint mode
 
 uint SolverTask::getModelID() const
 {
-    return this->modelID;
+    std::shared_ptr<Model> pLockedModel = this->pModel.lock();
+    return pLockedModel ? Application::instance()->getSession()->findModelByPtr(pLockedModel.get()) : RConstants::eod;
 }
 
 const SolverTaskID &SolverTask::getTaskID() const
@@ -88,19 +89,25 @@ int SolverTask::perform()
 {
     try
     {
-        Application::instance()->getSession()->storeCurentModelVersion(this->modelID,tr("Execute solver task"));
-
         RLogger::info("Solver task (#%s) - Begin\n",this->taskID.toString().toUtf8().constData());
         RLogger::indent();
 
-        Model &rModel = Application::instance()->getSession()->getModel(this->modelID);
-        QString modelFileName(RFileUtils::getFileNameWithOutTimeStep(rModel.getFileName()));
+        // Model is held only while it is being used, so that it can be closed while the solver is running.
+        std::shared_ptr<Model> pLockedModel = this->pModel.lock();
+        if (!pLockedModel)
+        {
+            throw RError(RError::Type::Application,R_ERROR_REF,"Solver was not started because the model has been closed.");
+        }
+
+        pLockedModel->storeCurentVersion(this->applicationSettings->getNHistoryRecords(),tr("Execute solver task"));
+
+        QString modelFileName(RFileUtils::getFileNameWithOutTimeStep(pLockedModel->getFileName()));
 
         // Save model first.
         try
         {
             emit this->isBlocking(true);
-            ModelIO::save(rModel,modelFileName,false);
+            ModelIO::save(*pLockedModel,modelFileName,false);
             emit this->isBlocking(false);
         }
         catch (const RError &error)
@@ -109,6 +116,8 @@ int SolverTask::perform()
             emit this->isBlocking(false);
             throw RError(RError::Type::Application,R_ERROR_REF,"Failed to start the solver because model could not be saved.");
         }
+
+        pLockedModel.reset();
 
         // Execute solver
         QString cmdLine = this->getCommandLine();
@@ -146,10 +155,20 @@ int SolverTask::perform()
         RLogger::info("Command \'%s\' succesfully finished.\n",cmdLine.toUtf8().constData());
 
         // Update model.
+        pLockedModel = this->pModel.lock();
+        if (!pLockedModel)
+        {
+            RLogger::unindent();
+            RLogger::warning("Results of the solver task (#%s) were not loaded because the model has been closed. File: \'%s\'\n",
+                             this->taskID.toString().toUtf8().constData(),
+                             modelFileName.toUtf8().constData());
+            return 0;
+        }
+
         try
         {
             emit this->isBlocking(true);
-            ModelIO::update(rModel,modelFileName);
+            ModelIO::update(*pLockedModel,modelFileName);
             emit this->isBlocking(false);
         }
         catch (const RError &error)
@@ -162,7 +181,18 @@ int SolverTask::perform()
         RLogger::unindent();
         RLogger::info("Solver task (#%s) - End\n",this->taskID.toString().toUtf8().constData());
 
-        Application::instance()->getSession()->setModelChanged(this->modelID);
+        // Position of the model is found in the main thread, where models are closed, so that it is still valid when used.
+        Session *pSession = Application::instance()->getSession();
+        QMetaObject::invokeMethod(pSession,[pSession,pChangedModel = this->pModel]()
+        {
+            std::shared_ptr<Model> pLockedModel = pChangedModel.lock();
+            uint modelID = pLockedModel ? pSession->findModelByPtr(pLockedModel.get()) : RConstants::eod;
+            if (modelID != RConstants::eod)
+            {
+                pSession->setModelChanged(modelID);
+            }
+        },
+        Qt::QueuedConnection);
     }
     catch (const RError &error)
     {

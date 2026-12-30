@@ -36,6 +36,18 @@
         {
             "title": "9. Ergebnisse",
             "file":  "general_Results.md"
+        },
+        {
+            "title": "10. Spezifikation der Material-JSON-Datei",
+            "file":  "general_Material_JSON_specification.md"
+        },
+        {
+            "title": "11. Spezifikation der Modell-JSON-Datei",
+            "file":  "general_Model_JSON_specification.md"
+        },
+        {
+            "title": "12. Spezifikation der Modell-RBM- und RAM-Datei",
+            "file":  "general_Model_RBM_RAM_specification.md"
         }
     ]
 }

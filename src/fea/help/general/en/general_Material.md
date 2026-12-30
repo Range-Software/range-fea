@@ -22,4 +22,4 @@ To make a property temperature dependent, expand it and click **Edit temperature
 
 ## Material database
 
-The list of materials is a database which is shared by all models. Each material is stored in a file of its own, shown in the **File** column. Use the **New** button to create a new material and the **Delete** button to delete the selected one. Changes of material properties are stored in the database.
+The list of materials is a database which is shared by all models. Each material is stored in a file of its own, shown in the **File** column. Use the **New** button to create a new material and the **Delete** button to delete the selected one. Changes of material properties are stored in the database. The file format is described in [Material JSON file specification](general_Material_JSON_specification.md).

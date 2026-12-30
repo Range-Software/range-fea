@@ -10,6 +10,6 @@ Los ajustes se dividen en páginas:
 - **Privacidad** - información de uso, búsqueda de actualizaciones y permisos para enviar datos a servicios de IA.
 - **Rutas** - ubicación de la ayuda y de la herramienta OpenSSL.
 - **Atajos de teclado** - atajos de las acciones del menú.
-- **Aplicación** - ejecutable del solver, número de hilos, número de registros para deshacer, ángulo por debajo del cual se resaltan los elementos degenerados y motor de renderizado.
+- **Aplicación** - ejecutable del solver, número de hilos, número de registros para deshacer, ángulo por debajo del cual se resaltan los elementos degenerados, formato predeterminado de los archivos de modelo, disposición de los archivos JSON, tipo de los archivos Range (binario `.rbm` o ASCII `.ram`) y motor de renderizado.
 
 Los cambios de idioma, formatos y motor de renderizado se aplican al reiniciar el programa. **Predeterminado** devuelve los ajustes a sus valores originales.

@@ -4,6 +4,8 @@
 
 ![Model](image-Model.png)
 
+Formát JSON na výmenu modelov s iným softvérom popisuje [Špecifikácia JSON súboru modelu](general_Model_JSON_specification.md). Formáty `.rbm` a `.ram` popisuje [Špecifikácia RBM a RAM súboru modelu](general_Model_RBM_RAM_specification.md).
+
 ## Entity
 
 **Entita** je kolekcia prvkov (geometrických simplexov) rovnakého typu a delí sa na tieto typy:

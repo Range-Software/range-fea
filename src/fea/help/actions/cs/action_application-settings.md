@@ -10,6 +10,6 @@ Nastavení je rozděleno na stránky:
 - **Soukromí** - informace o používání, kontrola aktualizací a povolení k odesílání dat službám AI.
 - **Cesty** - umístění nápovědy a nástroje OpenSSL.
 - **Klávesové zkratky** - zkratky akcí nabídky.
-- **Aplikace** - spustitelný soubor řešiče, počet vláken, počet záznamů pro vrácení změn, úhel, pod kterým se zvýrazňují degenerované prvky, a způsob vykreslování.
+- **Aplikace** - spustitelný soubor řešiče, počet vláken, počet záznamů pro vrácení změn, úhel, pod kterým se zvýrazňují degenerované prvky, výchozí formát souborů modelu, uspořádání souborů JSON, typ souborů Range (binární `.rbm` nebo ASCII `.ram`) a způsob vykreslování.
 
 Změny jazyka, formátů a způsobu vykreslování se projeví po restartu programu. **Výchozí** vrátí nastavení na původní hodnoty.

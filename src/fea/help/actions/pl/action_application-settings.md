@@ -10,6 +10,6 @@ Ustawienia są podzielone na strony:
 - **Prywatność** - informacje o użytkowaniu, sprawdzanie aktualizacji i zgody na wysyłanie danych do usług AI.
 - **Ścieżki** - położenie pomocy i narzędzia OpenSSL.
 - **Skróty klawiszowe** - skróty akcji menu.
-- **Aplikacja** - plik wykonywalny solvera, liczba wątków, liczba zapisów cofania, kąt, poniżej którego wyróżniane są elementy zdegenerowane, oraz sposób renderowania.
+- **Aplikacja** - plik wykonywalny solvera, liczba wątków, liczba zapisów cofania, kąt, poniżej którego wyróżniane są elementy zdegenerowane, domyślny format plików modelu, układ plików JSON, typ plików Range (binarny `.rbm` lub ASCII `.ram`) oraz sposób renderowania.
 
 Zmiany języka, formatów i sposobu renderowania zaczynają obowiązywać po ponownym uruchomieniu programu. **Domyślne** przywraca pierwotne wartości ustawień.

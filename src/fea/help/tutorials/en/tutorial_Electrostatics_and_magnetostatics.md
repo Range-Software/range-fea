@@ -83,7 +83,7 @@ When meshing finishes, a new **Volumes** group with **Volume 1** appears in the 
 
 **Menu:** _File -> Save model_
 
-The **Save model** dialog offers the file name **Bar.rbm** and the **data** folder. Click **Save** to accept.
+The **Save model** dialog offers the file name **Bar.json** and the **data** folder. Click **Save** to accept.
 
 ## 2. Set up a problem
 
@@ -249,7 +249,7 @@ Once the report is generated, a message **Documents have been generated.** is sh
 
 ![Report generated](image-EM-Create_report-done.png)
 
-Generated documents are not displayed automatically. To view them open the **Documents** tab on the left side of the main window, where they are listed under the model name (**Bar**): the report (**Bar.pdf**) under **Documents** and the image of the 3D area used in the report (**Bar-00001.png**) under **Images**. Double click on the document you would like to view.
+Generated documents are not displayed automatically. To view them open the **Documents** tab on the left side of the main window, where they are listed under the model name (**Bar**): the report (**Bar.pdf**) under **Documents** and the image of the 3D area used in the report (**Bar-00000001.png**) under **Images**. Double click on the document you would like to view.
 
 ![Document tree](image-EM-Document_tree.png)
 

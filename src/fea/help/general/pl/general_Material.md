@@ -22,4 +22,4 @@ Aby właściwość zależała od temperatury, rozwiń ją i kliknij **Edytuj war
 
 ## Baza materiałów
 
-Lista materiałów jest bazą danych wspólną dla wszystkich modeli. Każdy materiał jest zapisany we własnym pliku, pokazanym w kolumnie **Plik**. Przycisk **Nowy** tworzy nowy materiał, a przycisk **Usuń** usuwa zaznaczony. Zmiany właściwości materiału są zapisywane w bazie.
+Lista materiałów jest bazą danych wspólną dla wszystkich modeli. Każdy materiał jest zapisany we własnym pliku, pokazanym w kolumnie **Plik**. Przycisk **Nowy** tworzy nowy materiał, a przycisk **Usuń** usuwa zaznaczony. Zmiany właściwości materiału są zapisywane w bazie. Format pliku opisuje [Specyfikacja pliku JSON materiału](general_Material_JSON_specification.md).

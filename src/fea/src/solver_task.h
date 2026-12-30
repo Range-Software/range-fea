@@ -4,11 +4,14 @@
 #include <QProcess>
 
 #include <atomic>
+#include <memory>
 
 #include <rbl_job.h>
 
 #include "application_settings.h"
 #include "solver_task_id.h"
+
+class Model;
 
 class SolverTask : public RJob
 {
@@ -19,8 +22,8 @@ class SolverTask : public RJob
 
         //! Application settings.
         const ApplicationSettings *applicationSettings;
-        //! Model ID
-        uint modelID;
+        //! Model, expires if it is closed. Its position in the session may change while the solver is running.
+        std::weak_ptr<Model> pModel;
         //! Solver task ID.
         SolverTaskID taskID;
         //! Solver process.
@@ -45,7 +48,7 @@ class SolverTask : public RJob
         //! Constructor.
         explicit SolverTask(const ApplicationSettings *applicationSettings, uint modelID);
 
-        //! Return model ID.
+        //! Return current model ID or RConstants::eod if the model was closed.
         uint getModelID() const;
 
         //! Return const reference to solver task ID.

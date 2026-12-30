@@ -8,6 +8,7 @@
 #include <rbl_job_settings.h>
 
 #include <rml_element.h>
+#include <rml_model.h>
 
 #include "application_settings.h"
 
@@ -23,6 +24,9 @@ const QString ApplicationSettings::problemSelectorTileViewKey = "application/pro
 const QString ApplicationSettings::resultsRangeFineAdjustKey = "application/resultsRangeFineAdjust";
 const QString ApplicationSettings::resultsScaleFineAdjustKey = "application/resultsScaleFineAdjust";
 const QString ApplicationSettings::sliverAngleKey = "application/sliverAngle";
+const QString ApplicationSettings::modelFormatKey = "application/modelFormat";
+const QString ApplicationSettings::modelJsonCompactKey = "application/modelJsonCompact";
+const QString ApplicationSettings::modelRangeBinaryKey = "application/modelRangeBinary";
 
 ApplicationSettings::ApplicationSettings(QObject *parent)
     : RApplicationSettings{parent}
@@ -208,6 +212,55 @@ void ApplicationSettings::setSliverAngle(double sliverAngle)
     emit this->sliverAngleChanged(sliverAngle);
 }
 
+ApplicationSettings::ModelFormat ApplicationSettings::getModelFormat() const
+{
+    // Stored by name, anything unrecognised falls back to the default.
+    const QString name(this->value(ApplicationSettings::modelFormatKey).toString());
+    if (name == "json")
+    {
+        return ModelFormat::Json;
+    }
+    if (name == "range")
+    {
+        return ModelFormat::Range;
+    }
+    return ApplicationSettings::getDefaultModelFormat();
+}
+
+void ApplicationSettings::setModelFormat(ModelFormat modelFormat)
+{
+    this->setValue(ApplicationSettings::modelFormatKey,modelFormat == ModelFormat::Json ? "json" : "range");
+}
+
+bool ApplicationSettings::getModelJsonCompact() const
+{
+    return this->value(ApplicationSettings::modelJsonCompactKey,ApplicationSettings::getDefaultModelJsonCompact()).toBool();
+}
+
+void ApplicationSettings::setModelJsonCompact(bool compact)
+{
+    this->setValue(ApplicationSettings::modelJsonCompactKey,compact);
+}
+
+bool ApplicationSettings::getModelRangeBinary() const
+{
+    return this->value(ApplicationSettings::modelRangeBinaryKey,ApplicationSettings::getDefaultModelRangeBinary()).toBool();
+}
+
+void ApplicationSettings::setModelRangeBinary(bool binary)
+{
+    this->setValue(ApplicationSettings::modelRangeBinaryKey,binary);
+}
+
+QString ApplicationSettings::getModelFileExtension() const
+{
+    if (this->getModelFormat() == ModelFormat::Json)
+    {
+        return RModel::getJsonFileExtension();
+    }
+    return RModel::getDefaultFileExtension(this->getModelRangeBinary());
+}
+
 uint ApplicationSettings::getMaxThreads()
 {
     return uint(omp_get_num_procs());
@@ -263,4 +316,19 @@ RenderBackend::RhiApi ApplicationSettings::getDefaultRhiApi()
 double ApplicationSettings::getDefaultSliverAngle()
 {
     return RElement::DefaultSliverAngle;
+}
+
+ApplicationSettings::ModelFormat ApplicationSettings::getDefaultModelFormat()
+{
+    return ModelFormat::Json;
+}
+
+bool ApplicationSettings::getDefaultModelJsonCompact()
+{
+    return true;
+}
+
+bool ApplicationSettings::getDefaultModelRangeBinary()
+{
+    return true;
 }

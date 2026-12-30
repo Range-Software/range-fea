@@ -34,4 +34,4 @@ Pour enregistrer le modèle, exécutez l'action suivante.
 
 **Menu :** _Fichier -> Enregistrer le modèle_
 
-Si le modèle n'a jamais été enregistré, le programme affiche la boîte de dialogue **Enregistrer le modèle** proposant un nom de fichier (**Cube.rbm**) et un dossier. Cliquez sur **Save** (Enregistrer) pour valider.
+Si le modèle n'a jamais été enregistré, le programme affiche la boîte de dialogue **Enregistrer le modèle** proposant un nom de fichier (**Cube.json**) et un dossier. Cliquez sur **Save** (Enregistrer) pour valider.

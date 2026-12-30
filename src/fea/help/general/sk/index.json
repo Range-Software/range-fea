@@ -36,6 +36,18 @@
         {
             "title": "9. Výsledky",
             "file":  "general_Results.md"
+        },
+        {
+            "title": "10. Špecifikácia JSON súboru materiálu",
+            "file":  "general_Material_JSON_specification.md"
+        },
+        {
+            "title": "11. Špecifikácia JSON súboru modelu",
+            "file":  "general_Model_JSON_specification.md"
+        },
+        {
+            "title": "12. Špecifikácia RBM a RAM súboru modelu",
+            "file":  "general_Model_RBM_RAM_specification.md"
         }
     ]
 }

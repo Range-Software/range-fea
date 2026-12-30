@@ -8,7 +8,7 @@ Se il modello **Cube** non è ancora caricato, è possibile caricarlo con l'azio
 
 **Menu:** _File -> Apri modello_
 
-Viene mostrata la finestra di dialogo **Apri modello**. Selezionare il file **Cube.rbm** e fare clic su **Open** (Apri).
+Viene mostrata la finestra di dialogo **Apri modello**. Selezionare il file **Cube.json** e fare clic su **Open** (Apri).
 
 Una volta pronto il modello, la sua geometria (intera o in parte) può essere modificata (trasformata).
 

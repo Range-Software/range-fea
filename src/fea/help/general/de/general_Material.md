@@ -22,4 +22,4 @@ Um eine Eigenschaft temperaturabhängig zu machen, klappen Sie sie auf und klick
 
 ## Materialdatenbank
 
-Die Liste der Materialien ist eine Datenbank, die von allen Modellen gemeinsam genutzt wird. Jedes Material ist in einer eigenen Datei gespeichert, die in der Spalte **Datei** angezeigt wird. Mit der Schaltfläche **Neu** erstellen Sie ein neues Material, mit **Löschen** löschen Sie das ausgewählte. Änderungen der Materialeigenschaften werden in der Datenbank gespeichert.
+Die Liste der Materialien ist eine Datenbank, die von allen Modellen gemeinsam genutzt wird. Jedes Material ist in einer eigenen Datei gespeichert, die in der Spalte **Datei** angezeigt wird. Mit der Schaltfläche **Neu** erstellen Sie ein neues Material, mit **Löschen** löschen Sie das ausgewählte. Änderungen der Materialeigenschaften werden in der Datenbank gespeichert. Das Dateiformat ist beschrieben in [Spezifikation der Material-JSON-Datei](general_Material_JSON_specification.md).

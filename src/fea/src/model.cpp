@@ -3885,13 +3885,32 @@ QList<QString> Model::getRecordFiles(bool onlyExistingFiles) const
 
     for (uint j=0;j<nRecords;j++)
     {
-        QString recordFileName(RFileUtils::getFileNameWithTimeStep(this->getFileName(),j+1));
-        if (!onlyExistingFiles || RFileUtils::fileExists(recordFileName))
+        if (onlyExistingFiles)
         {
-            recordFiles.append(recordFileName);
+            recordFiles.append(RFileUtils::findFilesWithTimeStep(this->getFileName(),j+1));
+        }
+        else
+        {
+            recordFiles.append(RFileUtils::findFileNameWithTimeStep(this->getFileName(),j+1));
         }
     }
     return recordFiles;
+}
+
+void Model::removeRecordFiles(const QStringList &recordFiles)
+{
+    const QStringList failedFiles = RModel::removeRecords(this->getFileName(),recordFiles);
+    for (const QString &failedFile : failedFiles)
+    {
+        RLogger::warning("Failed to remove file \'%s\'\n",failedFile.toUtf8().constData());
+    }
+
+    // Model could have been opened from one of the removed files.
+    const QString modelFileName = RFileUtils::getFileNameWithOutTimeStep(this->getFileName());
+    if (!RFileUtils::fileExists(this->getFileName()) && RFileUtils::fileExists(modelFileName))
+    {
+        this->setFileName(modelFileName);
+    }
 }
 
 QList<QString> Model::getDocumentFiles() const

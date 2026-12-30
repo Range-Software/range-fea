@@ -992,16 +992,14 @@ void ModelRecordsTree::removeSelectedRecords()
         return;
     }
 
+    QMap<uint,QStringList> recordFiles;
     for (QTreeWidgetItem *item : records)
     {
-        QString fileName = item->text(ModelRecordsTree::PathFileName);
-        RLogger::info("Removing record file \'%s\'\n",fileName.toUtf8().constData());
-
-        QFile file(fileName);
-        if (!file.remove())
-        {
-            RLogger::warning("Failed to remove record file \'%s\'\n",fileName.toUtf8().constData());
-        }
+        recordFiles[item->data(ModelRecordsTree::ModelID,Qt::UserRole).toUInt()].append(item->text(ModelRecordsTree::PathFileName));
+    }
+    for (auto iter = recordFiles.constBegin(); iter != recordFiles.constEnd(); ++iter)
+    {
+        Application::instance()->getSession()->getModel(iter.key()).removeRecordFiles(iter.value());
     }
 
     this->populate();

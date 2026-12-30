@@ -34,4 +34,4 @@ Um das Modell zu speichern, führen Sie folgende Aktion aus.
 
 **Menü:** _Datei -> Modell speichern_
 
-Wurde das Modell noch nicht gespeichert, zeigt das Programm den Dialog **Modell speichern** mit einem vorgeschlagenen Dateinamen (**Cube.rbm**) und Ordner an. Klicken Sie zur Bestätigung auf **Save** (Sichern).
+Wurde das Modell noch nicht gespeichert, zeigt das Programm den Dialog **Modell speichern** mit einem vorgeschlagenen Dateinamen (**Cube.json**) und Ordner an. Klicken Sie zur Bestätigung auf **Save** (Sichern).

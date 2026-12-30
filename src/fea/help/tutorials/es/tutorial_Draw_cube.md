@@ -34,4 +34,4 @@ Para guardar el modelo, ejecute la siguiente acción.
 
 **Menú:** _Archivo -> Guardar modelo_
 
-Si el modelo no se ha guardado antes, el programa muestra el diálogo **Guardar modelo** con un nombre de archivo propuesto (**Cube.rbm**) y una carpeta donde guardarlo. Haga clic en **Save** (Guardar) para aceptar.
+Si el modelo no se ha guardado antes, el programa muestra el diálogo **Guardar modelo** con un nombre de archivo propuesto (**Cube.json**) y una carpeta donde guardarlo. Haga clic en **Save** (Guardar) para aceptar.

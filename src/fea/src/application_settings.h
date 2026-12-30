@@ -14,6 +14,15 @@ class ApplicationSettings : public RApplicationSettings
 
     Q_OBJECT
 
+    public:
+
+        //! Format of the model files.
+        enum class ModelFormat
+        {
+            Json = 0, //!< JSON file (*.json).
+            Range     //!< Range model file (*.rbm or *.ram).
+        };
+
     protected:
 
         static const QString sessionFileNameKey;
@@ -28,6 +37,9 @@ class ApplicationSettings : public RApplicationSettings
         static const QString resultsRangeFineAdjustKey;
         static const QString resultsScaleFineAdjustKey;
         static const QString sliverAngleKey;
+        static const QString modelFormatKey;
+        static const QString modelJsonCompactKey;
+        static const QString modelRangeBinaryKey;
 
     public:
 
@@ -107,6 +119,27 @@ class ApplicationSettings : public RApplicationSettings
         //! Set angle [deg] below which elements are highlighted as slivers.
         void setSliverAngle(double sliverAngle);
 
+        //! Return file format in which new models are saved.
+        ModelFormat getModelFormat() const;
+
+        //! Set file format in which new models are saved.
+        void setModelFormat(ModelFormat modelFormat);
+
+        //! Return true if JSON model files are saved without indentation and line breaks.
+        bool getModelJsonCompact() const;
+
+        //! Set whether JSON model files are saved without indentation and line breaks.
+        void setModelJsonCompact(bool compact);
+
+        //! Return true if new Range model files are binary and false if they are ASCII.
+        bool getModelRangeBinary() const;
+
+        //! Set whether new Range model files are binary or ASCII.
+        void setModelRangeBinary(bool binary);
+
+        //! Return file extension with which new models are saved.
+        QString getModelFileExtension() const;
+
         //! Return maximum number of Threads.
         static uint getMaxThreads();
 
@@ -131,6 +164,15 @@ class ApplicationSettings : public RApplicationSettings
 
         //! Return default angle [deg] below which elements are highlighted as slivers.
         static double getDefaultSliverAngle();
+
+        //! Return default file format in which new models are saved.
+        static ModelFormat getDefaultModelFormat();
+
+        //! Return whether JSON model files are by default saved without indentation and line breaks.
+        static bool getDefaultModelJsonCompact();
+
+        //! Return whether new Range model files are by default binary.
+        static bool getDefaultModelRangeBinary();
 
     signals:
 

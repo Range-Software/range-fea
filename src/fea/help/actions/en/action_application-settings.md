@@ -10,6 +10,6 @@ Settings are divided into pages:
 - **Privacy** - usage information, check for updates and permissions to send data to AI services.
 - **Paths** - location of the help and of the OpenSSL tool.
 - **Keyboard shortcuts** - shortcuts of menu actions.
-- **Application** - solver executable, number of threads, number of undo records, angle below which sliver elements are highlighted, and rendering backend.
+- **Application** - solver executable, number of threads, number of undo records, angle below which sliver elements are highlighted, default model file format, layout of JSON files, type of Range files (binary `.rbm` or ASCII `.ram`) and rendering backend.
 
 Changes of the language, formats and rendering backend are applied after the program is restarted. **Default** returns the settings to their original values.

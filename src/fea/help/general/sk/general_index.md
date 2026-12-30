@@ -11,3 +11,6 @@ Nápoveda k všeobecným témam a základným pojmom.
 7. [Materiál](general_Material.md)
 8. [Riešič](general_Solver.md)
 9. [Výsledky](general_Results.md)
+10. [Špecifikácia JSON súboru materiálu](general_Material_JSON_specification.md)
+11. [Špecifikácia JSON súboru modelu](general_Model_JSON_specification.md)
+12. [Špecifikácia RBM a RAM súboru modelu](general_Model_RBM_RAM_specification.md)

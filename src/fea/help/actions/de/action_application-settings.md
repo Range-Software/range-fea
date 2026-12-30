@@ -10,6 +10,6 @@ Die Einstellungen sind in Seiten gegliedert:
 - **Datenschutz** - Nutzungsinformationen, Suche nach Aktualisierungen und Erlaubnis zum Senden von Daten an KI-Dienste.
 - **Pfade** - Speicherort der Hilfe und des OpenSSL-Werkzeugs.
 - **Tastenkürzel** - Tastenkürzel der Menüaktionen.
-- **Anwendung** - Programmdatei des Lösers, Anzahl der Threads, Anzahl der Einträge zum Rückgängigmachen, Winkel, unter dem degenerierte Elemente hervorgehoben werden, und Art der Darstellung.
+- **Anwendung** - Programmdatei des Lösers, Anzahl der Threads, Anzahl der Einträge zum Rückgängigmachen, Winkel, unter dem degenerierte Elemente hervorgehoben werden, Standardformat der Modelldateien, Layout der JSON-Dateien, Typ der Range-Dateien (binär `.rbm` oder ASCII `.ram`) und Art der Darstellung.
 
 Änderungen der Sprache, der Formate und der Darstellungsart werden nach einem Neustart des Programms wirksam. **Standard** setzt die Einstellungen auf ihre ursprünglichen Werte zurück.

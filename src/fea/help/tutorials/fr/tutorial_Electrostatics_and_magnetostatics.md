@@ -83,7 +83,7 @@ Les valeurs préremplies de la boîte de dialogue **Générer un maillage 3D** (
 
 **Menu :** _Fichier -> Enregistrer le modèle_
 
-La boîte de dialogue **Enregistrer le modèle** propose le nom de fichier **Bar.rbm** et le dossier **data**. Cliquez sur **Enregistrer** pour accepter.
+La boîte de dialogue **Enregistrer le modèle** propose le nom de fichier **Bar.json** et le dossier **data**. Cliquez sur **Enregistrer** pour accepter.
 
 ## 2. Configurer un problème
 
@@ -249,7 +249,7 @@ Une fois le rapport créé, le message **Documents have been generated.** (Les d
 
 ![Rapport créé](image-EM-Create_report-done.png)
 
-Les documents créés ne s'affichent pas automatiquement. Pour les consulter, ouvrez l'onglet **Documents** à gauche de la fenêtre principale, où ils sont listés sous le nom du modèle (**Bar**) : le rapport (**Bar.pdf**) sous **Documents** et l'image de la zone 3D utilisée dans le rapport (**Bar-00001.png**) sous **Images**. Double-cliquez sur le document à afficher.
+Les documents créés ne s'affichent pas automatiquement. Pour les consulter, ouvrez l'onglet **Documents** à gauche de la fenêtre principale, où ils sont listés sous le nom du modèle (**Bar**) : le rapport (**Bar.pdf**) sous **Documents** et l'image de la zone 3D utilisée dans le rapport (**Bar-00000001.png**) sous **Images**. Double-cliquez sur le document à afficher.
 
 ![Arbre des documents](image-EM-Document_tree.png)
 

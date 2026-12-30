@@ -4,6 +4,8 @@
 
 ![Model](image-Model.png)
 
+The JSON format used to exchange models with other software is described in [Model JSON file specification](general_Model_JSON_specification.md). The `.rbm` and `.ram` formats are described in [Model RBM and RAM file specification](general_Model_RBM_RAM_specification.md).
+
 ## Entities
 
 **Entity** is a collection of elements (geometric simplexes) of similar type and is divided into these types:

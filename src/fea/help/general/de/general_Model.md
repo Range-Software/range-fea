@@ -4,6 +4,8 @@ Ein **Modell** ist eine virtuelle geometrische Darstellung eines dreidimensional
 
 ![Modell](image-Model.png)
 
+Das JSON-Format zum Austausch von Modellen mit anderer Software ist beschrieben unter [Spezifikation der Modell-JSON-Datei](general_Model_JSON_specification.md). Die Formate `.rbm` und `.ram` sind beschrieben unter [Spezifikation der Modell-RBM- und RAM-Datei](general_Model_RBM_RAM_specification.md).
+
 ## Entitäten
 
 Eine **Entität** ist eine Sammlung von Elementen (geometrischen Simplexen) gleichen Typs. Es gibt folgende Typen:

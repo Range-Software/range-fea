@@ -98,18 +98,8 @@ int DropResultsDialog::exec()
 
             for (int i=0;i<selectedModelIDs.size();i++)
             {
-                QList<QString> recordFiles = Application::instance()->getSession()->getModel(selectedModelIDs[i]).getRecordFiles(true);
-
-                for (int j=0;j<recordFiles.size();j++)
-                {
-                    QFile file(recordFiles[j]);
-                    RLogger::info("Removing file \'%s\'\n",recordFiles[j].toUtf8().constData());
-
-                    if (!file.remove())
-                    {
-                        RLogger::warning("Failed to remove file \'%s\'\n",recordFiles[j].toUtf8().constData());
-                    }
-                }
+                Model &rModel = Application::instance()->getSession()->getModel(selectedModelIDs[i]);
+                rModel.removeRecordFiles(rModel.getRecordFiles(true));
             }
         }
     }

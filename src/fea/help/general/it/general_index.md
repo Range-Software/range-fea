@@ -11,3 +11,6 @@ Guida su argomenti generali e concetti di base.
 7. [Materiale](general_Material.md)
 8. [Solutore](general_Solver.md)
 9. [Risultati](general_Results.md)
+10. [Specifica del file JSON del materiale](general_Material_JSON_specification.md)
+11. [Specifica del file JSON del modello](general_Model_JSON_specification.md)
+12. [Specifica dei file RBM e RAM del modello](general_Model_RBM_RAM_specification.md)

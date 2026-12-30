@@ -1,5 +1,7 @@
 #include <QVBoxLayout>
 
+#include <rml_model.h>
+
 #include "application_settings_widget.h"
 #include "render_backend.h"
 
@@ -59,8 +61,47 @@ QWidget *ApplicationSettingsWidget::createGeneralTab()
     this->sliverAngleSpin->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Minimum);
     layout->addWidget(this->sliverAngleSpin,3,1,1,1);
 
+    QLabel *modelFormatLabel = new QLabel(tr("Default model file format") + ":");
+    layout->addWidget(modelFormatLabel,4,0,1,1);
+
+    const QString jsonExtension("*." + RModel::getJsonFileExtension());
+    const QString binaryExtension("*." + RModel::getDefaultFileExtension(true));
+    const QString asciiExtension("*." + RModel::getDefaultFileExtension(false));
+
+    this->modelFormatCombo = new QComboBox;
+    this->modelFormatCombo->addItem("JSON (" + jsonExtension + ")",int(ApplicationSettings::ModelFormat::Json));
+    this->modelFormatCombo->addItem("Range (" + binaryExtension + ", " + asciiExtension + ")",int(ApplicationSettings::ModelFormat::Range));
+    ApplicationSettingsWidget::selectComboValue(this->modelFormatCombo,int(this->applicationSettings->getModelFormat()));
+    this->modelFormatCombo->setToolTip(tr("Format in which new models are saved. Models opened from a file keep their format."));
+    this->modelFormatCombo->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Minimum);
+    layout->addWidget(this->modelFormatCombo,4,1,1,1);
+
+    QLabel *modelJsonCompactLabel = new QLabel(tr("JSON file layout") + ":");
+    layout->addWidget(modelJsonCompactLabel,5,0,1,1);
+
+    this->modelJsonCompactCombo = new QComboBox;
+    this->modelJsonCompactCombo->addItem(tr("Compact"),int(true));
+    this->modelJsonCompactCombo->addItem(tr("Expanded"),int(false));
+    ApplicationSettingsWidget::selectComboValue(this->modelJsonCompactCombo,int(this->applicationSettings->getModelJsonCompact()));
+    this->modelJsonCompactCombo->setToolTip(tr("Compact files are smaller, expanded files have indentation and line breaks and are easier to read. Applies to all JSON model files when they are saved."));
+    this->modelJsonCompactCombo->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Minimum);
+    layout->addWidget(this->modelJsonCompactCombo,5,1,1,1);
+
+    QLabel *modelRangeBinaryLabel = new QLabel(tr("Range file type") + ":");
+    layout->addWidget(modelRangeBinaryLabel,6,0,1,1);
+
+    this->modelRangeBinaryCombo = new QComboBox;
+    this->modelRangeBinaryCombo->addItem(tr("Binary") + " (" + binaryExtension + ")",int(true));
+    this->modelRangeBinaryCombo->addItem("ASCII (" + asciiExtension + ")",int(false));
+    ApplicationSettingsWidget::selectComboValue(this->modelRangeBinaryCombo,int(this->applicationSettings->getModelRangeBinary()));
+    this->modelRangeBinaryCombo->setToolTip(tr("Type offered when a model is saved to a Range model file. Binary files are smaller and faster."));
+    this->modelRangeBinaryCombo->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Minimum);
+    layout->addWidget(this->modelRangeBinaryCombo,6,1,1,1);
+
+    this->updateModelFormatOptions();
+
     QLabel *renderBackendLabel = new QLabel(tr("Rendering backend") + ":");
-    layout->addWidget(renderBackendLabel,4,0,1,1);
+    layout->addWidget(renderBackendLabel,7,0,1,1);
 
     this->renderBackendCombo = new QComboBox;
     foreach (RenderBackend::Type renderBackend, RenderBackend::getTypes())
@@ -69,10 +110,10 @@ QWidget *ApplicationSettingsWidget::createGeneralTab()
     }
     ApplicationSettingsWidget::selectComboValue(this->renderBackendCombo,int(this->applicationSettings->getRenderBackend()));
     this->renderBackendCombo->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Minimum);
-    layout->addWidget(this->renderBackendCombo,4,1,1,1);
+    layout->addWidget(this->renderBackendCombo,7,1,1,1);
 
     QLabel *rhiApiLabel = new QLabel(tr("Graphics API") + ":");
-    layout->addWidget(rhiApiLabel,5,0,1,1);
+    layout->addWidget(rhiApiLabel,8,0,1,1);
 
     this->rhiApiCombo = new QComboBox;
     foreach (RenderBackend::RhiApi rhiApi, RenderBackend::getAvailableRhiApis())
@@ -83,25 +124,36 @@ QWidget *ApplicationSettingsWidget::createGeneralTab()
     this->rhiApiCombo->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Minimum);
     // The graphics API only matters for the QRhi backend.
     this->rhiApiCombo->setEnabled(this->applicationSettings->getRenderBackend() == RenderBackend::Type::Rhi);
-    layout->addWidget(this->rhiApiCombo,5,1,1,1);
+    layout->addWidget(this->rhiApiCombo,8,1,1,1);
 
     QLabel *renderBackendNoteLabel = new QLabel(tr("The rendering backend is applied the next time the application starts."));
     renderBackendNoteLabel->setWordWrap(true);
     renderBackendNoteLabel->setEnabled(false);
-    layout->addWidget(renderBackendNoteLabel,6,0,1,2);
+    layout->addWidget(renderBackendNoteLabel,9,0,1,2);
 
     QWidget *spacer = new QWidget();
     spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    layout->addWidget(spacer,7,0,1,2);
+    layout->addWidget(spacer,10,0,1,2);
 
     QObject::connect(this->solverFileChooserButton,&RFileChooserButton::fileNameChanged,this,&ApplicationSettingsWidget::onSolverPathChanged);
     QObject::connect(this->nThreadsSpin,&QSpinBox::valueChanged,this,&ApplicationSettingsWidget::onNThreadsChanged);
     QObject::connect(this->nHistoryRecordsSpin,&QSpinBox::valueChanged,this,&ApplicationSettingsWidget::onNHistoryRecordsChanged);
     QObject::connect(this->sliverAngleSpin,&QDoubleSpinBox::valueChanged,this,&ApplicationSettingsWidget::onSliverAngleChanged);
+    QObject::connect(this->modelFormatCombo,&QComboBox::currentIndexChanged,this,&ApplicationSettingsWidget::onModelFormatChanged);
+    QObject::connect(this->modelJsonCompactCombo,&QComboBox::currentIndexChanged,this,&ApplicationSettingsWidget::onModelJsonCompactChanged);
+    QObject::connect(this->modelRangeBinaryCombo,&QComboBox::currentIndexChanged,this,&ApplicationSettingsWidget::onModelRangeBinaryChanged);
     QObject::connect(this->renderBackendCombo,&QComboBox::currentIndexChanged,this,&ApplicationSettingsWidget::onRenderBackendChanged);
     QObject::connect(this->rhiApiCombo,&QComboBox::currentIndexChanged,this,&ApplicationSettingsWidget::onRhiApiChanged);
 
     return widget;
+}
+
+void ApplicationSettingsWidget::updateModelFormatOptions()
+{
+    const bool isJson = (this->applicationSettings->getModelFormat() == ApplicationSettings::ModelFormat::Json);
+
+    this->modelJsonCompactCombo->setEnabled(isJson);
+    this->modelRangeBinaryCombo->setEnabled(!isJson);
 }
 
 void ApplicationSettingsWidget::selectComboValue(QComboBox *comboBox, int value)
@@ -121,6 +173,9 @@ void ApplicationSettingsWidget::setDefaultValues()
     this->nThreadsSpin->setValue(ApplicationSettings::getDefaultNThreads());
     this->nHistoryRecordsSpin->setValue(ApplicationSettings::getDefaultNHistoryRecords());
     this->sliverAngleSpin->setValue(ApplicationSettings::getDefaultSliverAngle());
+    ApplicationSettingsWidget::selectComboValue(this->modelFormatCombo,int(ApplicationSettings::getDefaultModelFormat()));
+    ApplicationSettingsWidget::selectComboValue(this->modelJsonCompactCombo,int(ApplicationSettings::getDefaultModelJsonCompact()));
+    ApplicationSettingsWidget::selectComboValue(this->modelRangeBinaryCombo,int(ApplicationSettings::getDefaultModelRangeBinary()));
     ApplicationSettingsWidget::selectComboValue(this->renderBackendCombo,int(ApplicationSettings::getDefaultRenderBackend()));
     ApplicationSettingsWidget::selectComboValue(this->rhiApiCombo,int(ApplicationSettings::getDefaultRhiApi()));
 }
@@ -167,4 +222,35 @@ void ApplicationSettingsWidget::onRhiApiChanged(int index)
 void ApplicationSettingsWidget::onSliverAngleChanged(double sliverAngle)
 {
     this->applicationSettings->setSliverAngle(sliverAngle);
+}
+
+void ApplicationSettingsWidget::onModelFormatChanged(int index)
+{
+    if (index < 0)
+    {
+        return;
+    }
+
+    this->applicationSettings->setModelFormat(ApplicationSettings::ModelFormat(this->modelFormatCombo->itemData(index).toInt()));
+    this->updateModelFormatOptions();
+}
+
+void ApplicationSettingsWidget::onModelJsonCompactChanged(int index)
+{
+    if (index < 0)
+    {
+        return;
+    }
+
+    this->applicationSettings->setModelJsonCompact(this->modelJsonCompactCombo->itemData(index).toInt() != 0);
+}
+
+void ApplicationSettingsWidget::onModelRangeBinaryChanged(int index)
+{
+    if (index < 0)
+    {
+        return;
+    }
+
+    this->applicationSettings->setModelRangeBinary(this->modelRangeBinaryCombo->itemData(index).toInt() != 0);
 }

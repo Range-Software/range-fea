@@ -83,7 +83,7 @@ Nach Abschluss der Vernetzung erscheint im **Modellbaum** eine neue Gruppe **Vol
 
 **Menü:** _Datei -> Modell speichern_
 
-Der Dialog **Modell speichern** schlägt den Dateinamen **Bar.rbm** und den Ordner **data** vor. Klicken Sie zum Übernehmen auf **Speichern**.
+Der Dialog **Modell speichern** schlägt den Dateinamen **Bar.json** und den Ordner **data** vor. Klicken Sie zum Übernehmen auf **Speichern**.
 
 ## 2. Problem einrichten
 
@@ -249,7 +249,7 @@ Nach dem Erstellen des Berichts wird die Meldung **Documents have been generated
 
 ![Bericht erstellt](image-EM-Create_report-done.png)
 
-Erstellte Dokumente werden nicht automatisch angezeigt. Öffnen Sie dazu die Registerkarte **Dokumente** auf der linken Seite des Hauptfensters, wo sie unter dem Modellnamen (**Bar**) aufgeführt sind: der Bericht (**Bar.pdf**) unter **Dokumente** und das im Bericht verwendete Bild des 3D-Bereichs (**Bar-00001.png**) unter **Bilder**. Doppelklicken Sie auf das Dokument, das Sie ansehen möchten.
+Erstellte Dokumente werden nicht automatisch angezeigt. Öffnen Sie dazu die Registerkarte **Dokumente** auf der linken Seite des Hauptfensters, wo sie unter dem Modellnamen (**Bar**) aufgeführt sind: der Bericht (**Bar.pdf**) unter **Dokumente** und das im Bericht verwendete Bild des 3D-Bereichs (**Bar-00000001.png**) unter **Bilder**. Doppelklicken Sie auf das Dokument, das Sie ansehen möchten.
 
 ![Dokumentenbaum](image-EM-Document_tree.png)
 

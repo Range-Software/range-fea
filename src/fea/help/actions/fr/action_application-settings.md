@@ -10,6 +10,6 @@ Les paramètres sont répartis en pages :
 - **Confidentialité** - informations d'utilisation, recherche de mises à jour et autorisations d'envoi de données aux services d'IA.
 - **Chemins** - emplacement de l'aide et de l'outil OpenSSL.
 - **Raccourcis clavier** - raccourcis des actions de menu.
-- **Application** - exécutable du solveur, nombre de threads, nombre d'annulations conservées, angle sous lequel les éléments dégénérés sont mis en évidence et moteur de rendu.
+- **Application** - exécutable du solveur, nombre de threads, nombre d'annulations conservées, angle sous lequel les éléments dégénérés sont mis en évidence, format par défaut des fichiers de modèle, présentation des fichiers JSON, type des fichiers Range (binaire `.rbm` ou ASCII `.ram`) et moteur de rendu.
 
 Les changements de langue, de formats et de moteur de rendu prennent effet après le redémarrage du programme. **Par défaut** rétablit les valeurs d'origine.
