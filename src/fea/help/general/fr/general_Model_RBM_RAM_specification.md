@@ -53,7 +53,7 @@ FileHeader
 | type | 1 - modèle, 5 - lien. Les fichiers d'autres types ne sont pas des modèles |
 | information | Chemin du fichier cible dans un lien, vide dans un modèle |
 
-**Fichiers de lien :** Un lien se compose uniquement de l'en-tête. Le chemin dans `information` est relatif au dossier du lien et le fichier cible est ouvert à la place du lien. Un lien peut pointer vers un autre lien, 32 au plus sont suivis.
+**Fichiers de lien :** Un lien se compose uniquement de l'en-tête. Le chemin dans `information` est relatif au dossier du lien et le fichier cible est ouvert à la place du lien. Un lien peut pointer vers un autre lien, 32 au plus sont suivis. Les liens ne sont plus écrits. Dans les versions antérieures, le fichier de modèle était un lien vers le fichier contenant les derniers résultats enregistrés, ou vers `model-00000.rbm` si le modèle n'avait pas d'enregistrements.
 
 ## 4. Modèle
 
@@ -471,7 +471,7 @@ Un lien vers le fichier `model-00000012.ram` enregistré dans le même dossier :
 
 **Précision :** Le fichier `.rbm` enregistre les nombres exactement. Dans le fichier `.ram`, l'application écrit les nombres avec autant de chiffres qu'il en faut pour relire le même nombre. Les anciennes versions n'écrivaient que 6 chiffres significatifs.
 
-**Enregistrements :** Le fichier de modèle `model.rbm` est un lien vers le fichier contenant les derniers résultats enregistrés. Chaque pas de temps, mode ou fréquence d'une solution dépendant du temps, modale ou harmonique est enregistré dans son propre fichier, p. ex. `model-00000012.rbm`. Un modèle sans solution de ce type est enregistré dans `model-00000000.rbm`. Il en va de même pour les fichiers `.ram`.
+**Enregistrements :** Le fichier de modèle `model.rbm` est un modèle complet avec les derniers résultats enregistrés. Chaque pas de temps, mode ou fréquence d'une solution dépendant du temps, modale ou harmonique est enregistré dans son propre fichier, p. ex. `model-00000012.rbm`. Un modèle sans solution de ce type est un seul fichier. Il en va de même pour les fichiers `.ram`.
 
 **Types inconnus :** Un identifiant de type inconnu n'est pas signalé comme une erreur. Il est remplacé par le type "none", p. ex. `var-none`.
 

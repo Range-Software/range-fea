@@ -53,7 +53,7 @@ FileHeader
 | type | 1 - Modell, 5 - Verknüpfung. Dateien anderer Typen sind keine Modelle |
 | information | Pfad zur Zieldatei in einer Verknüpfung, in einem Modell leer |
 
-**Verknüpfungsdateien:** Eine Verknüpfung besteht nur aus dem Kopf. Der Pfad in `information` ist relativ zum Ordner der Verknüpfung, anstelle der Verknüpfung wird die Zieldatei geöffnet. Eine Verknüpfung kann auf eine weitere Verknüpfung zeigen, höchstens 32 davon werden verfolgt.
+**Verknüpfungsdateien:** Eine Verknüpfung besteht nur aus dem Kopf. Der Pfad in `information` ist relativ zum Ordner der Verknüpfung, anstelle der Verknüpfung wird die Zieldatei geöffnet. Eine Verknüpfung kann auf eine weitere Verknüpfung zeigen, höchstens 32 davon werden verfolgt. Verknüpfungen werden nicht mehr geschrieben. In älteren Versionen war die Modelldatei eine Verknüpfung zur Datei mit den zuletzt gespeicherten Ergebnissen oder zu `model-00000.rbm`, wenn das Modell keine Datensätze hatte.
 
 ## 4. Modell
 
@@ -471,7 +471,7 @@ Eine Verknüpfung zur Datei `model-00000012.ram` im selben Ordner:
 
 **Genauigkeit:** Die Datei `.rbm` speichert Zahlen exakt. In die Datei `.ram` schreibt die Anwendung Zahlen mit so vielen Stellen, wie nötig sind, um dieselbe Zahl wieder zu lesen. Ältere Versionen schrieben nur 6 signifikante Stellen.
 
-**Datensätze:** Die Modelldatei `model.rbm` ist eine Verknüpfung zur Datei mit den zuletzt gespeicherten Ergebnissen. Jeder Zeitschritt, jede Mode oder Frequenz einer zeitabhängigen, modalen oder harmonischen Lösung wird in einer eigenen Datei gespeichert, z. B. `model-00000012.rbm`. Ein Modell ohne eine solche Lösung wird in `model-00000000.rbm` gespeichert. Dasselbe gilt für `.ram`-Dateien.
+**Datensätze:** Die Modelldatei `model.rbm` ist ein vollständiges Modell mit den zuletzt gespeicherten Ergebnissen. Jeder Zeitschritt, jede Mode oder Frequenz einer zeitabhängigen, modalen oder harmonischen Lösung wird in einer eigenen Datei gespeichert, z. B. `model-00000012.rbm`. Ein Modell ohne eine solche Lösung ist eine einzige Datei. Dasselbe gilt für `.ram`-Dateien.
 
 **Unbekannte Typen:** Ein unbekannter Typbezeichner wird nicht als Fehler gemeldet. Er wird durch den Typ "none" ersetzt, z. B. `var-none`.
 

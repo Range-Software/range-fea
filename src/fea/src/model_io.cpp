@@ -122,7 +122,7 @@ QString ModelIO::getModelSaveName(const ApplicationSettings *mainSettings, QWidg
     return fileName;
 }
 
-void ModelIO::save(Model &rModel, const QString &fileName, bool writeLinkFile)
+void ModelIO::save(Model &rModel, const QString &fileName, bool writeRecordFile)
 {
     R_LOG_TRACE_IN;
     RLogger::info("Saving model to file \'%s\'.\n", fileName.toUtf8().constData());
@@ -132,7 +132,7 @@ void ModelIO::save(Model &rModel, const QString &fileName, bool writeLinkFile)
     {
         // Solver keeps layout of the file it reads.
         rModel.setJsonCompact(Application::instance()->getApplicationSettings()->getModelJsonCompact());
-        rModel.write(fileName,writeLinkFile);
+        rModel.write(fileName,writeRecordFile);
 
         RLogger::unindent();
         RLogger::info("Model has been successfully saved to file \'%s\'.\n", fileName.toUtf8().constData());

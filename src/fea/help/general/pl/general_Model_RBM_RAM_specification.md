@@ -53,7 +53,7 @@ FileHeader
 | type | 1 - model, 5 - odnośnik. Pliki innych typów nie są modelami |
 | information | Ścieżka do pliku docelowego w odnośniku, w modelu pusta |
 
-**Pliki odnośników:** Odnośnik składa się wyłącznie z nagłówka. Ścieżka w `information` jest względna wobec folderu odnośnika, a zamiast odnośnika otwierany jest plik docelowy. Odnośnik może wskazywać inny odnośnik, uwzględnianych jest najwyżej 32.
+**Pliki odnośników:** Odnośnik składa się wyłącznie z nagłówka. Ścieżka w `information` jest względna wobec folderu odnośnika, a zamiast odnośnika otwierany jest plik docelowy. Odnośnik może wskazywać inny odnośnik, uwzględnianych jest najwyżej 32. Odnośniki nie są już zapisywane. W starszych wersjach plik modelu był odnośnikiem do pliku z ostatnio zapisanymi wynikami albo do `model-00000.rbm`, jeśli model nie miał rekordów.
 
 ## 4. Model
 
@@ -471,7 +471,7 @@ Odnośnik do pliku `model-00000012.ram` zapisanego w tym samym folderze:
 
 **Dokładność:** Plik `.rbm` przechowuje liczby dokładnie. Do pliku `.ram` aplikacja zapisuje liczby z tyloma cyframi, ile potrzeba, aby odczytać tę samą liczbę. Starsze wersje zapisywały tylko 6 cyfr znaczących.
 
-**Rekordy:** Plik modelu `model.rbm` jest odnośnikiem do pliku z ostatnio zapisanymi wynikami. Każdy krok czasowy, postać drgań lub częstotliwość rozwiązania zależnego od czasu, modalnego lub harmonicznego jest zapisywana we własnym pliku, np. `model-00000012.rbm`. Model bez takiego rozwiązania jest zapisywany w pliku `model-00000000.rbm`. To samo dotyczy plików `.ram`.
+**Rekordy:** Plik modelu `model.rbm` to cały model z ostatnio zapisanymi wynikami. Każdy krok czasowy, postać drgań lub częstotliwość rozwiązania zależnego od czasu, modalnego lub harmonicznego jest zapisywana we własnym pliku, np. `model-00000012.rbm`. Model bez takiego rozwiązania to jeden plik. To samo dotyczy plików `.ram`.
 
 **Nieznane typy:** Nieznany identyfikator typu nie jest zgłaszany jako błąd. Zostaje zastąpiony typem "none", np. `var-none`.
 

@@ -3600,9 +3600,9 @@ void Model::read(const QString &fileName)
     }
 }
 
-void Model::write(const QString &fileName, bool writeLinkFile)
+void Model::write(const QString &fileName, bool writeRecordFile)
 {
-    this->setFileName(RModel::write(fileName,writeLinkFile));
+    this->setFileName(RModel::write(fileName,writeRecordFile));
 }
 
 void Model::loadViewFactorMatrix()

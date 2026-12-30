@@ -53,7 +53,7 @@ FileHeader
 | type | 1 - model, 5 - odkaz. Soubory jiných typů nejsou modely |
 | information | Cesta k cílovému souboru v odkazu, v modelu prázdná |
 
-**Soubory s odkazem:** Odkaz tvoří pouze hlavička. Cesta v `information` je relativní ke složce odkazu a místo odkazu se otevře cílový soubor. Odkaz může ukazovat na další odkaz, sleduje se nejvýše 32 odkazů.
+**Soubory s odkazem:** Odkaz tvoří pouze hlavička. Cesta v `information` je relativní ke složce odkazu a místo odkazu se otevře cílový soubor. Odkaz může ukazovat na další odkaz, sleduje se nejvýše 32 odkazů. Odkazy se již nezapisují. Ve starších verzích byl soubor modelu odkazem na soubor s naposledy uloženými výsledky, nebo na `model-00000.rbm`, pokud model neměl záznamy.
 
 ## 4. Model
 
@@ -471,7 +471,7 @@ Odkaz na soubor `model-00000012.ram` uložený ve stejné složce:
 
 **Přesnost:** Soubor `.rbm` ukládá čísla přesně. Do souboru `.ram` aplikace zapisuje čísla s tolika číslicemi, kolik je potřeba k načtení stejného čísla. Starší verze zapisovaly pouze 6 platných číslic.
 
-**Záznamy:** Soubor modelu `model.rbm` je odkaz na soubor s naposledy uloženými výsledky. Každý časový krok, vlastní tvar nebo frekvence časově závislého, modálního nebo harmonického řešení se ukládá do vlastního souboru, např. `model-00000012.rbm`. Model bez takového řešení se ukládá do souboru `model-00000000.rbm`. Totéž platí pro soubory `.ram`.
+**Záznamy:** Soubor modelu `model.rbm` je celý model s naposledy uloženými výsledky. Každý časový krok, vlastní tvar nebo frekvence časově závislého, modálního nebo harmonického řešení se ukládá do vlastního souboru, např. `model-00000012.rbm`. Model bez takového řešení je jeden soubor. Totéž platí pro soubory `.ram`.
 
 **Neznámé typy:** Neznámý identifikátor typu se nehlásí jako chyba. Nahradí se typem "none", např. `var-none`.
 

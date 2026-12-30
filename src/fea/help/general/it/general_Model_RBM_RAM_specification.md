@@ -53,7 +53,7 @@ FileHeader
 | type | 1 - modello, 5 - collegamento. I file di altri tipi non sono modelli |
 | information | Percorso del file di destinazione in un collegamento, vuoto in un modello |
 
-**File di collegamento:** Un collegamento è costituito dalla sola intestazione. Il percorso in `information` è relativo alla cartella del collegamento e al posto del collegamento viene aperto il file di destinazione. Un collegamento può puntare a un altro collegamento, ne vengono seguiti al massimo 32.
+**File di collegamento:** Un collegamento è costituito dalla sola intestazione. Il percorso in `information` è relativo alla cartella del collegamento e al posto del collegamento viene aperto il file di destinazione. Un collegamento può puntare a un altro collegamento, ne vengono seguiti al massimo 32. I collegamenti non vengono più scritti. Nelle versioni precedenti il file del modello era un collegamento al file con gli ultimi risultati salvati, oppure a `model-00000.rbm` se il modello non aveva record.
 
 ## 4. Modello
 
@@ -471,7 +471,7 @@ Un collegamento al file `model-00000012.ram` memorizzato nella stessa cartella:
 
 **Precisione:** Il file `.rbm` memorizza i numeri in modo esatto. Nel file `.ram` l'applicazione scrive i numeri con tutte le cifre necessarie per rileggere lo stesso numero. Le versioni precedenti scrivevano solo 6 cifre significative.
 
-**Record:** Il file del modello `model.rbm` è un collegamento al file con gli ultimi risultati salvati. Ogni passo temporale, modo o frequenza di una soluzione dipendente dal tempo, modale o armonica viene salvato in un proprio file, ad es. `model-00000012.rbm`. Un modello senza una soluzione di questo tipo viene salvato in `model-00000000.rbm`. Lo stesso vale per i file `.ram`.
+**Record:** Il file del modello `model.rbm` è un modello completo con gli ultimi risultati salvati. Ogni passo temporale, modo o frequenza di una soluzione dipendente dal tempo, modale o armonica viene salvato in un proprio file, ad es. `model-00000012.rbm`. Un modello senza una soluzione di questo tipo è un unico file. Lo stesso vale per i file `.ram`.
 
 **Tipi sconosciuti:** Un identificatore di tipo sconosciuto non viene segnalato come errore. Viene sostituito dal tipo "none", ad es. `var-none`.
 

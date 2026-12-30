@@ -53,7 +53,7 @@ FileHeader
 | type | 1 - model, 5 - link. Files of other types are not models |
 | information | Path to the target file in a link, empty in a model |
 
-**Link files:** A link consists of the header only. The path in `information` is relative to the folder of the link, the target is opened instead of the link. A link may point to another link, at most 32 of them are followed.
+**Link files:** A link consists of the header only. The path in `information` is relative to the folder of the link, the target is opened instead of the link. A link may point to another link, at most 32 of them are followed. Links are no longer written. In older versions the model file was a link to the file with the last stored results, or to `model-00000.rbm` if the model had no records.
 
 ## 4. Model
 
@@ -471,7 +471,7 @@ A link to the file `model-00000012.ram` stored in the same folder:
 
 **Precision:** The `.rbm` file stores numbers exactly. The application writes numbers into the `.ram` file with as many digits as are needed to read back the same number. Older versions wrote only 6 significant digits.
 
-**Records:** The model file `model.rbm` is a link to the file with the last stored results. Each time step, mode or frequency of a time dependent, modal or harmonic solution is stored in its own file, e.g. `model-00000012.rbm`. A model without such solution is stored in `model-00000000.rbm`. The same applies to `.ram` files.
+**Records:** The model file `model.rbm` is a whole model with the last stored results. Each time step, mode or frequency of a time dependent, modal or harmonic solution is stored in its own file, e.g. `model-00000012.rbm`. A model without such solution is a single file. The same applies to `.ram` files.
 
 **Unknown Types:** An unknown type identifier is not reported as an error. It is replaced by the type "none", e.g. `var-none`.
 

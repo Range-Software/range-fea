@@ -16,6 +16,11 @@
 - Files of time steps have 8 digits in their names instead of 5, such as
   `Beam-00000012.rbm`. Files of earlier versions are still found; earlier versions do not
   list the new ones in model records
+- The model file, such as `Beam.rbm`, is always a whole model with the last results. It was
+  a small link to another file, which had to be copied with it. Models without time steps,
+  modes or frequencies are now a single file. Links of earlier versions can be opened; the
+  file `Beam-00000.rbm` they point to is not used after the model is saved again, and can
+  be deleted
 - Models with second order elements need this version
 
 ### Highlights
@@ -211,8 +216,7 @@
   load the results into another model. If the solved model is closed, its solver keeps
   running, but the results are not loaded
 - *Drop results* and removing records deleted also the file to which the model file
-  (`.rbm` or `.ram`) pointed, so the model could not be opened again. That record now
-  becomes the model file
+  (`.rbm` or `.ram`) pointed, so the model could not be opened again
 - Models saved in the ASCII format (`.ram`) could not be opened again if they had results
   or units with a space in their name, cuts, isosurfaces, a view factor file with a space
   in its path, or a name with a double quote. Double quotes in names are now saved as two

@@ -521,7 +521,7 @@ class Model : public RModel
         void read (const QString &fileName);
 
         //! Write model to the file.
-        void write (const QString &fileName, bool writeLinkFile = true);
+        void write (const QString &fileName, bool writeRecordFile = true);
 
         //! Load view-factor matrix.
         void loadViewFactorMatrix();

@@ -53,7 +53,7 @@ FileHeader
 | type | 1 - modelo, 5 - enlace. Los archivos de otros tipos no son modelos |
 | information | Ruta al archivo de destino en un enlace, vacía en un modelo |
 
-**Archivos de enlace:** Un enlace consta solo del encabezado. La ruta en `information` es relativa a la carpeta del enlace y en lugar del enlace se abre el archivo de destino. Un enlace puede apuntar a otro enlace, se siguen como máximo 32.
+**Archivos de enlace:** Un enlace consta solo del encabezado. La ruta en `information` es relativa a la carpeta del enlace y en lugar del enlace se abre el archivo de destino. Un enlace puede apuntar a otro enlace, se siguen como máximo 32. Los enlaces ya no se escriben. En versiones anteriores el archivo del modelo era un enlace al archivo con los últimos resultados guardados, o a `model-00000.rbm` si el modelo no tenía registros.
 
 ## 4. Modelo
 
@@ -471,7 +471,7 @@ Un enlace al archivo `model-00000012.ram` guardado en la misma carpeta:
 
 **Precisión:** El archivo `.rbm` guarda los números con exactitud. En el archivo `.ram` la aplicación escribe los números con tantas cifras como sean necesarias para volver a leer el mismo número. Las versiones anteriores escribían solo 6 cifras significativas.
 
-**Registros:** El archivo del modelo `model.rbm` es un enlace al archivo con los últimos resultados guardados. Cada paso de tiempo, modo o frecuencia de una solución dependiente del tiempo, modal o armónica se guarda en su propio archivo, p. ej. `model-00000012.rbm`. Un modelo sin una solución de este tipo se guarda en `model-00000000.rbm`. Lo mismo se aplica a los archivos `.ram`.
+**Registros:** El archivo del modelo `model.rbm` es un modelo completo con los últimos resultados guardados. Cada paso de tiempo, modo o frecuencia de una solución dependiente del tiempo, modal o armónica se guarda en su propio archivo, p. ej. `model-00000012.rbm`. Un modelo sin una solución de este tipo es un solo archivo. Lo mismo se aplica a los archivos `.ram`.
 
 **Tipos desconocidos:** Un identificador de tipo desconocido no se notifica como error. Se sustituye por el tipo "none", p. ej. `var-none`.
 

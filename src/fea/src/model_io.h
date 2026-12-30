@@ -63,7 +63,7 @@ class ModelIO : public RJob
         static QString getModelSaveName(const ApplicationSettings *mainSettings, QWidget *parent, const Model &rModel, bool saveAs = false);
 
         //! Save model.
-        static void save(Model &rModel, const QString &fileName, bool writeLinkFile = true);
+        static void save(Model &rModel, const QString &fileName, bool writeRecordFile = true);
 
         //! Ask user to confirm loading of the model file if its file format version is newer than supported.
         //! Return false if the user declined, true otherwise (also when the version could not be determined).
