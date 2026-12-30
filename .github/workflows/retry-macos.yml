@@ -1,0 +1,97 @@
+name: Retry macOS job
+
+# GitHub cancels a job which gets no hosted runner within 15 minutes. That happens
+# to macOS jobs when GitHub is short of arm64 Macs. Such a job is run again here,
+# up to 5 times. Jobs which failed, or were cancelled by hand, are left alone.
+#
+# This workflow works only from the default branch. One run follows all attempts,
+# because it is not documented whether an attempt started with GITHUB_TOKEN
+# triggers workflow_run again. If it does, that run waits for this one to finish.
+on:
+  workflow_run:
+    workflows: ['CI (Linux/macOS/Windows)']
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+concurrency:
+  group: retry-macos-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+
+    steps:
+      - name: Run macOS job again if it got no runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          API="repos/$GITHUB_REPOSITORY/actions"
+
+          # Read from GitHub. Failed request is tried again.
+          read_api() {
+            local answer
+            until answer="$(gh api "$1" --jq "$2")"; do
+              sleep 60
+            done
+            echo "$answer"
+          }
+
+          # Print "<status> <attempt>".
+          run_state() {
+            read_api "$API/runs/$RUN_ID" '"\(.status) \(.run_attempt)"'
+          }
+
+          # Print ID of the macOS job which was cancelled because it got no runner.
+          stuck_job() {
+            local id
+            for id in $(read_api "$API/runs/$RUN_ID/jobs?per_page=100" \
+              '.jobs[] | select(.conclusion == "cancelled" and (.steps | length) == 0 and any(.labels[]; startswith("macos"))) | .id'); do
+              if read_api "repos/$GITHUB_REPOSITORY/check-runs/$id/annotations" '.[].message' \
+                | grep "was not acquired by Runner" > /dev/null; then
+                echo "$id"
+                return
+              fi
+            done
+          }
+
+          for minutes in 5 10 20 30 30; do
+            state="$(run_state)"
+            while [[ "$state" != completed\ * ]]; do
+              sleep 60
+              state="$(run_state)"
+            done
+
+            job="$(stuck_job)"
+            if [[ -z "$job" ]]; then
+              echo "No macOS job is without a runner, nothing to do."
+              exit 0
+            fi
+
+            # Counted by GitHub, so that the limit holds also over more runs of this workflow.
+            if (( ${state#* } > 5 )); then
+              echo "::warning::macOS job got no runner in ${state#* } attempts, giving up."
+              exit 0
+            fi
+
+            echo "Attempt ${state#* }: macOS job $job got no runner, next attempt in $minutes minutes."
+            sleep "$((minutes * 60))"
+
+            # It could have been started by hand in the meantime.
+            if [[ "$(run_state)" != "$state" ]]; then
+              continue
+            fi
+
+            gh api --method POST "$API/jobs/$job/rerun"
+            until [[ "$(run_state)" != "$state" ]]; do
+              sleep 10
+            done
+          done
+          echo "Last attempt was started."
