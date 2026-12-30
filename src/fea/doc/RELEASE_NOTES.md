@@ -113,7 +113,8 @@
   can still be selected in the save dialog. JSON files are larger
 - New options in *Application settings* on the *Application* page:
   - *Default model file format* - JSON or Range model file
-  - *JSON file layout* - compact, or expanded with indentation and line breaks
+  - *JSON file layout* - compact, expanded with indentation and line breaks, or compressed
+    by gzip (`.json.gz`), which is several times smaller
   - *Range file type* - binary `.rbm` or ASCII `.ram`
 - Each time step, mode or frequency has its own file, such as
   `Beam-00000012.json`, and `Beam.json` is a whole model with

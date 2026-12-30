@@ -19,8 +19,16 @@ class ApplicationSettings : public RApplicationSettings
         //! Format of the model files.
         enum class ModelFormat
         {
-            Json = 0, //!< JSON file (*.json).
+            Json = 0, //!< JSON file (*.json or *.json.gz).
             Range     //!< Range model file (*.rbm or *.ram).
+        };
+
+        //! Layout of JSON model files.
+        enum class ModelJsonLayout
+        {
+            Compact = 0, //!< Without indentation and line breaks.
+            Expanded,    //!< With indentation and line breaks.
+            Compressed   //!< Compact and compressed by gzip (*.json.gz).
         };
 
     protected:
@@ -38,7 +46,7 @@ class ApplicationSettings : public RApplicationSettings
         static const QString resultsScaleFineAdjustKey;
         static const QString sliverAngleKey;
         static const QString modelFormatKey;
-        static const QString modelJsonCompactKey;
+        static const QString modelJsonLayoutKey;
         static const QString modelRangeBinaryKey;
 
     public:
@@ -125,11 +133,11 @@ class ApplicationSettings : public RApplicationSettings
         //! Set file format in which new models are saved.
         void setModelFormat(ModelFormat modelFormat);
 
-        //! Return true if JSON model files are saved without indentation and line breaks.
-        bool getModelJsonCompact() const;
+        //! Return layout of JSON model files.
+        ModelJsonLayout getModelJsonLayout() const;
 
-        //! Set whether JSON model files are saved without indentation and line breaks.
-        void setModelJsonCompact(bool compact);
+        //! Set layout of JSON model files.
+        void setModelJsonLayout(ModelJsonLayout modelJsonLayout);
 
         //! Return true if new Range model files are binary and false if they are ASCII.
         bool getModelRangeBinary() const;
@@ -168,8 +176,8 @@ class ApplicationSettings : public RApplicationSettings
         //! Return default file format in which new models are saved.
         static ModelFormat getDefaultModelFormat();
 
-        //! Return whether JSON model files are by default saved without indentation and line breaks.
-        static bool getDefaultModelJsonCompact();
+        //! Return default layout of JSON model files.
+        static ModelJsonLayout getDefaultModelJsonLayout();
 
         //! Return whether new Range model files are by default binary.
         static bool getDefaultModelRangeBinary();

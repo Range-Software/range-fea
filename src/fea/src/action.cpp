@@ -748,9 +748,9 @@ void Action::onModelOpen()
     R_LOG_TRACE_IN;
     QString binaryExtension = RModel::getDefaultFileExtension(true);
     QString asciiExtension = RModel::getDefaultFileExtension(false);
-    QString jsonExtension = RModel::getJsonFileExtension();
-    QString dialogDesc = tr("All supported files") + " (*." + jsonExtension + " *." + binaryExtension + " *." + asciiExtension + " *.tmsh *.bmsh *.raw *.stl *.step *.stp);;"
-                       + tr("JSON model files") + " (*." + jsonExtension + ");;"
+    QString jsonExtensions = "*." + RModel::getJsonFileExtension() + " *." + RModel::getJsonFileExtension(true);
+    QString dialogDesc = tr("All supported files") + " (" + jsonExtensions + " *." + binaryExtension + " *." + asciiExtension + " *.tmsh *.bmsh *.raw *.stl *.step *.stp);;"
+                       + tr("JSON model files") + " (" + jsonExtensions + ");;"
                        + tr("Range model files") + " (*." + binaryExtension + " *." + asciiExtension + ");;"
                        + tr("Old Range model mesh files") + " (*.tmsh *.bmsh);;"
                        + tr("RAW triangle files") + " (*.raw);;"

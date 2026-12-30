@@ -36,7 +36,7 @@ class ApplicationSettingsWidget : public RApplicationSettingsWidget
         //! Default model file format combo box.
         QComboBox *modelFormatCombo;
         //! JSON model file layout combo box.
-        QComboBox *modelJsonCompactCombo;
+        QComboBox *modelJsonLayoutCombo;
         //! Range model file type combo box.
         QComboBox *modelRangeBinaryCombo;
 
@@ -85,7 +85,7 @@ class ApplicationSettingsWidget : public RApplicationSettingsWidget
         void onModelFormatChanged(int index);
 
         //! JSON model file layout changed.
-        void onModelJsonCompactChanged(int index);
+        void onModelJsonLayoutChanged(int index);
 
         //! Range model file type changed.
         void onModelRangeBinaryChanged(int index);

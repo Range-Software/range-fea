@@ -654,6 +654,8 @@ Poniżej znajduje się przykład stalowego czworościanu z zadaną temperaturą 
 
 **Spójność:** Plik jest odrzucany, jeśli element ma nieznany typ lub niewłaściwą liczbę węzłów albo jeśli `nodeIDs` lub `elementIDs` zawierają indeks, który nie istnieje. Nieprawidłowe indeksy w `elementGroupIDs` są usuwane. Encje mogą zawierać tylko elementy swojego rodzaju.
 
+**Kompresja:** Plik z rozszerzeniem `.json.gz` to ten sam JSON skompresowany programem gzip, zwykle do około jednej czwartej rozmiaru. Można go rozpakować popularnymi narzędziami. Aplikacja zapisuje go, gdy *Układ pliku JSON* w *Ustawieniach aplikacji* ma wartość *Skompresowany* lub gdy w oknie zapisu wybrano "Skompresowane pliki modelu JSON".
+
 **Rekordy:** Każdy krok czasowy, mod lub częstotliwość rozwiązania zależnego od czasu, modalnego lub harmonicznego jest zapisywana w osobnym pliku, np. `model-00000012.json`. Plik modelu `model.json` to cały model z wynikami ostatniego zapisanego rekordu. Model bez takiego rozwiązania to jeden plik.
 
 **Nieznane typy:** Poza typami elementów nieznany identyfikator typu nie jest zgłaszany jako błąd. Jest zastępowany typem "none", np. `var-none`.

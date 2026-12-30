@@ -654,6 +654,8 @@ Nižšie je príklad oceľového štvorstena s predpísanou teplotou na jednej z
 
 **Konzistentnosť:** Súbor sa odmietne, ak má prvok neznámy typ alebo nesprávny počet uzlov, alebo ak `nodeIDs` či `elementIDs` obsahujú index, ktorý neexistuje. Neplatné indexy v `elementGroupIDs` sa odstránia. Entity môžu obsahovať iba prvky svojho druhu.
 
+**Kompresia:** Súbor s príponou `.json.gz` je ten istý JSON komprimovaný pomocou gzip, zvyčajne približne na štvrtinu veľkosti. Možno ho rozbaliť bežnými nástrojmi. Aplikácia ho zapíše, ak je *Usporiadanie súboru JSON* v *Nastaveniach aplikácie* nastavené na *Komprimované*, alebo ak je v dialógu na uloženie vybrané "Komprimované súbory modelu JSON".
+
 **Záznamy:** Každý časový krok, mód alebo frekvencia časovo závislého, modálneho alebo harmonického riešenia sa ukladá do vlastného súboru, napr. `model-00000012.json`. Súbor modelu `model.json` je celý model s výsledkami posledného uloženého záznamu. Model bez takéhoto riešenia je jeden súbor.
 
 **Neznáme typy:** Okrem typov prvkov sa neznámy identifikátor typu neohlási ako chyba. Nahradí sa typom "none", napr. `var-none`.

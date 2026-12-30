@@ -654,6 +654,8 @@ A continuación se muestra un ejemplo de un tetraedro de acero con una temperatu
 
 **Coherencia:** Un archivo se rechaza si un elemento tiene un tipo desconocido o un número incorrecto de nodos, o si `nodeIDs` o `elementIDs` contienen un índice que no existe. Los índices no válidos de `elementGroupIDs` se eliminan. Las entidades solo pueden contener elementos de su propia clase.
 
+**Compresión:** Un archivo con la extensión `.json.gz` es el mismo JSON comprimido con gzip, normalmente a una cuarta parte del tamaño aproximadamente. Se puede descomprimir con herramientas habituales. La aplicación lo escribe cuando *Disposición del archivo JSON* en la *Configuración de la aplicación* es *Comprimida*, o cuando se selecciona "Archivos de modelo JSON comprimidos" en el cuadro de diálogo de guardado.
+
 **Registros:** Cada paso de tiempo, modo o frecuencia de una solución dependiente del tiempo, modal o armónica se guarda en su propio archivo, p. ej. `model-00000012.json`. El archivo del modelo `model.json` es un modelo completo con los resultados del último registro guardado. Un modelo sin una solución de este tipo es un solo archivo.
 
 **Tipos desconocidos:** Salvo en los tipos de elementos, un identificador de tipo desconocido no se notifica como error. Se sustituye por el tipo "none", p. ej., `var-none`.

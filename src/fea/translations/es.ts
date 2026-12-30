@@ -1339,57 +1339,62 @@
         <translation>Formato predeterminado del archivo de modelo</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="75"/>
+        <location filename="../src/application_settings_widget.cpp" line="76"/>
         <source>Format in which new models are saved. Models opened from a file keep their format.</source>
         <translation>Formato en el que se guardan los modelos nuevos. Los modelos abiertos desde un archivo conservan su formato.</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="79"/>
+        <location filename="../src/application_settings_widget.cpp" line="80"/>
         <source>JSON file layout</source>
         <translation>Disposición del archivo JSON</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="83"/>
+        <location filename="../src/application_settings_widget.cpp" line="84"/>
         <source>Compact</source>
         <translation>Compacta</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="84"/>
+        <location filename="../src/application_settings_widget.cpp" line="85"/>
         <source>Expanded</source>
         <translation>Expandida</translation>
     </message>
     <message>
         <location filename="../src/application_settings_widget.cpp" line="86"/>
-        <source>Compact files are smaller, expanded files have indentation and line breaks and are easier to read. Applies to all JSON model files when they are saved.</source>
-        <translation>Los archivos compactos son más pequeños; los expandidos tienen sangría y saltos de línea y son más fáciles de leer. Se aplica a todos los archivos de modelo JSON al guardarlos.</translation>
+        <source>Compressed</source>
+        <translation>Comprimida</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="90"/>
+        <location filename="../src/application_settings_widget.cpp" line="88"/>
+        <source>Compact files are smaller, expanded files have indentation and line breaks and are easier to read. This applies to all JSON model files when they are saved. Compressed files are the smallest. They are offered for new models, models opened from a file keep its type.</source>
+        <translation>Los archivos compactos son más pequeños; los expandidos tienen sangría y saltos de línea y son más fáciles de leer. Esto se aplica a todos los archivos de modelo JSON al guardarlos. Los archivos comprimidos son los más pequeños. Se ofrecen para los modelos nuevos; los modelos abiertos desde un archivo conservan su tipo.</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="92"/>
         <source>Range file type</source>
         <translation>Tipo de archivo Range</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="94"/>
+        <location filename="../src/application_settings_widget.cpp" line="96"/>
         <source>Binary</source>
         <translation>Binario</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="97"/>
+        <location filename="../src/application_settings_widget.cpp" line="99"/>
         <source>Type offered when a model is saved to a Range model file. Binary files are smaller and faster.</source>
         <translation>Tipo ofrecido al guardar un modelo en un archivo de modelo Range. Los archivos binarios son más pequeños y rápidos.</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="103"/>
+        <location filename="../src/application_settings_widget.cpp" line="105"/>
         <source>Rendering backend</source>
         <translation>Backend de renderizado</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="115"/>
+        <location filename="../src/application_settings_widget.cpp" line="117"/>
         <source>Graphics API</source>
         <translation>API gráfica</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="129"/>
+        <location filename="../src/application_settings_widget.cpp" line="131"/>
         <source>The rendering backend is applied the next time the application starts.</source>
         <translation>El backend de renderizado se aplicará la próxima vez que se inicie la aplicación.</translation>
     </message>
@@ -4600,42 +4605,57 @@
 <context>
     <name>ModelIO</name>
     <message>
-        <location filename="../src/model_io.cpp" line="78"/>
+        <location filename="../src/model_io.cpp" line="80"/>
         <source>Range model files</source>
         <translation>Archivos de modelo de Range</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="63"/>
+        <location filename="../src/model_io.cpp" line="64"/>
         <source>JSON model files</source>
         <translation>Archivos de modelo JSON</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="80"/>
+        <location filename="../src/model_io.cpp" line="65"/>
+        <source>Compressed JSON model files</source>
+        <translation>Archivos de modelo JSON comprimidos</translation>
+    </message>
+    <message>
+        <location filename="../src/model_io.cpp" line="82"/>
         <source>Any files</source>
         <translation>Cualquier archivo</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="104"/>
+        <location filename="../src/model_io.cpp" line="111"/>
         <source>Save model as</source>
         <translation>Guardar modelo como</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="114"/>
+        <location filename="../src/model_io.cpp" line="121"/>
         <source>Save model</source>
         <translation>Guardar modelo</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="172"/>
+        <location filename="../src/model_io.cpp" line="135"/>
+        <source>Replace file</source>
+        <translation>Reemplazar archivo</translation>
+    </message>
+    <message>
+        <location filename="../src/model_io.cpp" line="136"/>
+        <source>File &lt;b&gt;%1&lt;/b&gt; already exists. Do you want to replace it?</source>
+        <translation>El archivo &lt;b&gt;%1&lt;/b&gt; ya existe. ¿Desea reemplazarlo?</translation>
+    </message>
+    <message>
+        <location filename="../src/model_io.cpp" line="228"/>
         <source>Newer file format</source>
         <translation>Formato de archivo más reciente</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="173"/>
+        <location filename="../src/model_io.cpp" line="229"/>
         <source>Model file &lt;b&gt;%1&lt;/b&gt; uses file format version &lt;b&gt;%2&lt;/b&gt;, which is newer than the supported version &lt;b&gt;%3&lt;/b&gt;.&lt;br/&gt;The model may not load correctly. Update the application to load it safely.&lt;br/&gt;&lt;br/&gt;Do you really want to load it?</source>
         <translation>El archivo de modelo &lt;b&gt;%1&lt;/b&gt; usa la versión de formato &lt;b&gt;%2&lt;/b&gt;, más reciente que la versión admitida &lt;b&gt;%3&lt;/b&gt;.&lt;br/&gt;Es posible que el modelo no se cargue correctamente. Actualice la aplicación para cargarlo de forma segura.&lt;br/&gt;&lt;br/&gt;¿Seguro que desea cargarlo?</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="499"/>
+        <location filename="../src/model_io.cpp" line="555"/>
         <source>Update model from file</source>
         <translation>Actualizar el modelo desde el archivo</translation>
     </message>

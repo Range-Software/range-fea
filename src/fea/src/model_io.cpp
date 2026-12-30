@@ -60,7 +60,9 @@ QString ModelIO::getModelSaveName(const ApplicationSettings *mainSettings, QWidg
     QString binaryExtension = RModel::getDefaultFileExtension(true);
     QString asciiExtension = RModel::getDefaultFileExtension(false);
     QString jsonExtension = RModel::getJsonFileExtension();
+    QString compressedExtension = RModel::getJsonFileExtension(true);
     QString jsonFilter = tr("JSON model files") + " (*." + jsonExtension + ")";
+    QString compressedFilter = tr("Compressed JSON model files") + " (*." + compressedExtension + ")";
     QString fileName = RFileUtils::getFileNameWithOutTimeStep(rModel.getFileName());
     bool neverSaved = fileName.isEmpty();
     if (neverSaved)
@@ -78,7 +80,7 @@ QString ModelIO::getModelSaveName(const ApplicationSettings *mainSettings, QWidg
     QString rangeFilter = tr("Range model files") + " (*." + (binaryFirst ? binaryExtension : asciiExtension)
                         + " *." + (binaryFirst ? asciiExtension : binaryExtension) + ")";
     QString anyFilter = tr("Any files") + " (*)";
-    QString dialogDesc = jsonFilter + ";;" + rangeFilter + ";;" + anyFilter;
+    QString dialogDesc = jsonFilter + ";;" + compressedFilter + ";;" + rangeFilter + ";;" + anyFilter;
 
     // Preselect filter of the offered file, so that the dialog does not change its extension.
     QString selectedFilter = anyFilter;
@@ -86,11 +88,16 @@ QString ModelIO::getModelSaveName(const ApplicationSettings *mainSettings, QWidg
     {
         selectedFilter = jsonFilter;
     }
+    else if (extension == compressedExtension)
+    {
+        selectedFilter = compressedFilter;
+    }
     else if (extension == binaryExtension || extension == asciiExtension)
     {
         selectedFilter = rangeFilter;
     }
 
+    const bool dialogUsed = saveAs || neverSaved;
     if (saveAs)
     {
         if (RApplicationSettings::isSandboxed() && !ModelIO::isInAppHomeDir(fileName))
@@ -118,7 +125,56 @@ QString ModelIO::getModelSaveName(const ApplicationSettings *mainSettings, QWidg
         }
     }
 
+    if (dialogUsed && !fileName.isEmpty())
+    {
+        const QString correctFileName = ModelIO::correctExtension(fileName,extension == compressedExtension,selectedFilter == compressedFilter);
+        // Dialog asked only about the file name it returned.
+        if (correctFileName != fileName && RFileUtils::fileExists(correctFileName))
+        {
+            int response = RMessageBox::question(parent,
+                                                 tr("Replace file"),
+                                                 tr("File <b>%1</b> already exists. Do you want to replace it?")
+                                                 .arg(correctFileName.toHtmlEscaped()));
+            if (response != RMessageBox::Yes)
+            {
+                R_LOG_TRACE_OUT;
+                return QString();
+            }
+        }
+        fileName = correctFileName;
+    }
+
     R_LOG_TRACE_OUT;
+    return fileName;
+}
+
+QString ModelIO::correctExtension(const QString &fileName, bool offeredCompressed, bool selectedCompressed)
+{
+    const QString jsonExtension = "." + RModel::getJsonFileExtension(false);
+    const QString compressedExtension = "." + RModel::getJsonFileExtension(true);
+
+    if (selectedCompressed)
+    {
+        // Beam.gz
+        const QString lastExtension(".gz");
+        if (fileName.endsWith(lastExtension) && !fileName.endsWith(compressedExtension))
+        {
+            return fileName.chopped(lastExtension.size()) + compressedExtension;
+        }
+    }
+    else if (offeredCompressed)
+    {
+        // Beam.json.json or Beam.json.rbm
+        for (const QString &extension : {jsonExtension,
+                                         "." + RModel::getDefaultFileExtension(true),
+                                         "." + RModel::getDefaultFileExtension(false)})
+        {
+            if (fileName.endsWith(jsonExtension + extension))
+            {
+                return fileName.chopped(jsonExtension.size() + extension.size()) + extension;
+            }
+        }
+    }
     return fileName;
 }
 
@@ -130,8 +186,8 @@ void ModelIO::save(Model &rModel, const QString &fileName, bool writeRecordFile)
 
     try
     {
-        // Solver keeps layout of the file it reads.
-        rModel.setJsonCompact(Application::instance()->getApplicationSettings()->getModelJsonCompact());
+        // Solver keeps layout of the file it reads. Whether the file is compressed is given by its extension.
+        rModel.setJsonCompact(Application::instance()->getApplicationSettings()->getModelJsonLayout() != ApplicationSettings::ModelJsonLayout::Expanded);
         rModel.write(fileName,writeRecordFile);
 
         RLogger::unindent();

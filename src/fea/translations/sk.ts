@@ -1339,57 +1339,62 @@
         <translation>Predvolený formát súboru modelu</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="75"/>
+        <location filename="../src/application_settings_widget.cpp" line="76"/>
         <source>Format in which new models are saved. Models opened from a file keep their format.</source>
         <translation>Formát, v ktorom sa ukladajú nové modely. Modely otvorené zo súboru si svoj formát zachovajú.</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="79"/>
+        <location filename="../src/application_settings_widget.cpp" line="80"/>
         <source>JSON file layout</source>
         <translation>Usporiadanie súboru JSON</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="83"/>
+        <location filename="../src/application_settings_widget.cpp" line="84"/>
         <source>Compact</source>
         <translation>Kompaktné</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="84"/>
+        <location filename="../src/application_settings_widget.cpp" line="85"/>
         <source>Expanded</source>
         <translation>Rozpísané</translation>
     </message>
     <message>
         <location filename="../src/application_settings_widget.cpp" line="86"/>
-        <source>Compact files are smaller, expanded files have indentation and line breaks and are easier to read. Applies to all JSON model files when they are saved.</source>
-        <translation>Kompaktné súbory sú menšie, rozpísané súbory majú odsadenie a zalomenie riadkov a ľahšie sa čítajú. Platí pre všetky súbory modelu JSON pri ich uložení.</translation>
+        <source>Compressed</source>
+        <translation>Komprimované</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="90"/>
+        <location filename="../src/application_settings_widget.cpp" line="88"/>
+        <source>Compact files are smaller, expanded files have indentation and line breaks and are easier to read. This applies to all JSON model files when they are saved. Compressed files are the smallest. They are offered for new models, models opened from a file keep its type.</source>
+        <translation>Kompaktné súbory sú menšie, rozpísané súbory majú odsadenie a zalomenie riadkov a ľahšie sa čítajú. To platí pre všetky súbory modelu JSON pri ich uložení. Komprimované súbory sú najmenšie. Ponúkajú sa pre nové modely, modely otvorené zo súboru si zachovajú jeho typ.</translation>
+    </message>
+    <message>
+        <location filename="../src/application_settings_widget.cpp" line="92"/>
         <source>Range file type</source>
         <translation>Typ súboru Range</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="94"/>
+        <location filename="../src/application_settings_widget.cpp" line="96"/>
         <source>Binary</source>
         <translation>Binárny</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="97"/>
+        <location filename="../src/application_settings_widget.cpp" line="99"/>
         <source>Type offered when a model is saved to a Range model file. Binary files are smaller and faster.</source>
         <translation>Typ ponúkaný pri ukladaní modelu do súboru modelu Range. Binárne súbory sú menšie a rýchlejšie.</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="103"/>
+        <location filename="../src/application_settings_widget.cpp" line="105"/>
         <source>Rendering backend</source>
         <translation>Vykresľovacie jadro</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="115"/>
+        <location filename="../src/application_settings_widget.cpp" line="117"/>
         <source>Graphics API</source>
         <translation>Grafické API</translation>
     </message>
     <message>
-        <location filename="../src/application_settings_widget.cpp" line="129"/>
+        <location filename="../src/application_settings_widget.cpp" line="131"/>
         <source>The rendering backend is applied the next time the application starts.</source>
         <translation>Vykresľovacie jadro sa použije pri nasledujúcom spustení aplikácie.</translation>
     </message>
@@ -4600,42 +4605,57 @@
 <context>
     <name>ModelIO</name>
     <message>
-        <location filename="../src/model_io.cpp" line="78"/>
+        <location filename="../src/model_io.cpp" line="80"/>
         <source>Range model files</source>
         <translation>Súbory modelu Range</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="63"/>
+        <location filename="../src/model_io.cpp" line="64"/>
         <source>JSON model files</source>
         <translation>Súbory modelu JSON</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="80"/>
+        <location filename="../src/model_io.cpp" line="65"/>
+        <source>Compressed JSON model files</source>
+        <translation>Komprimované súbory modelu JSON</translation>
+    </message>
+    <message>
+        <location filename="../src/model_io.cpp" line="82"/>
         <source>Any files</source>
         <translation>Všetky súbory</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="104"/>
+        <location filename="../src/model_io.cpp" line="111"/>
         <source>Save model as</source>
         <translation>Uložiť model ako</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="114"/>
+        <location filename="../src/model_io.cpp" line="121"/>
         <source>Save model</source>
         <translation>Uložiť model</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="172"/>
+        <location filename="../src/model_io.cpp" line="135"/>
+        <source>Replace file</source>
+        <translation>Nahradiť súbor</translation>
+    </message>
+    <message>
+        <location filename="../src/model_io.cpp" line="136"/>
+        <source>File &lt;b&gt;%1&lt;/b&gt; already exists. Do you want to replace it?</source>
+        <translation>Súbor &lt;b&gt;%1&lt;/b&gt; už existuje. Chcete ho nahradiť?</translation>
+    </message>
+    <message>
+        <location filename="../src/model_io.cpp" line="228"/>
         <source>Newer file format</source>
         <translation>Novší formát súboru</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="173"/>
+        <location filename="../src/model_io.cpp" line="229"/>
         <source>Model file &lt;b&gt;%1&lt;/b&gt; uses file format version &lt;b&gt;%2&lt;/b&gt;, which is newer than the supported version &lt;b&gt;%3&lt;/b&gt;.&lt;br/&gt;The model may not load correctly. Update the application to load it safely.&lt;br/&gt;&lt;br/&gt;Do you really want to load it?</source>
         <translation>Súbor modelu &lt;b&gt;%1&lt;/b&gt; používa formát verzie &lt;b&gt;%2&lt;/b&gt;, ktorý je novší ako podporovaná verzia &lt;b&gt;%3&lt;/b&gt;.&lt;br/&gt;Model sa nemusí načítať správne. Na bezpečné načítanie aktualizujte aplikáciu.&lt;br/&gt;&lt;br/&gt;Naozaj ho chcete načítať?</translation>
     </message>
     <message>
-        <location filename="../src/model_io.cpp" line="499"/>
+        <location filename="../src/model_io.cpp" line="555"/>
         <source>Update model from file</source>
         <translation>Aktualizovať model zo súboru</translation>
     </message>

@@ -654,6 +654,8 @@ Di seguito è riportato un esempio di tetraedro in acciaio con una temperatura p
 
 **Coerenza:** Un file viene rifiutato se un elemento ha un tipo sconosciuto o un numero errato di nodi, oppure se `nodeIDs` o `elementIDs` contengono un indice inesistente. Gli indici non validi in `elementGroupIDs` vengono rimossi. Le entità possono contenere solo elementi del proprio genere.
 
+**Compressione:** Un file con estensione `.json.gz` è lo stesso JSON compresso con gzip, di solito a circa un quarto della dimensione. Può essere decompresso con gli strumenti comuni. L'applicazione lo scrive quando *Disposizione del file JSON* nelle *Impostazioni dell'applicazione* è impostata su *Compressa*, oppure quando nella finestra di salvataggio è selezionato "File di modello JSON compressi".
+
 **Record:** Ogni passo temporale, modo o frequenza di una soluzione dipendente dal tempo, modale o armonica viene salvato in un proprio file, ad es. `model-00000012.json`. Il file del modello `model.json` è un modello completo con i risultati dell'ultimo record salvato. Un modello senza una soluzione di questo tipo è un unico file.
 
 **Tipi sconosciuti:** A parte i tipi di elementi, un identificatore di tipo sconosciuto non viene segnalato come errore. Viene sostituito dal tipo "none", ad es. `var-none`.

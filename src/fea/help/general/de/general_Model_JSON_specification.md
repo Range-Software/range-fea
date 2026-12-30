@@ -654,6 +654,8 @@ Das folgende Beispiel zeigt ein Stahltetraeder mit vorgeschriebener Temperatur a
 
 **Konsistenz:** Eine Datei wird abgelehnt, wenn ein Element einen unbekannten Typ oder eine falsche Anzahl von Knoten hat oder wenn `nodeIDs` oder `elementIDs` einen nicht vorhandenen Index enthalten. Ungültige Indizes in `elementGroupIDs` werden entfernt. Entitäten dürfen nur Elemente ihrer eigenen Art enthalten.
 
+**Komprimierung:** Eine Datei mit der Endung `.json.gz` ist dasselbe JSON, mit gzip komprimiert, meist auf etwa ein Viertel der Größe. Sie kann mit gängigen Programmen entpackt werden. Die Anwendung schreibt sie, wenn *Layout der JSON-Datei* in den *Anwendungseinstellungen* auf *Komprimiert* gesetzt ist oder wenn im Speicherdialog "Komprimierte JSON-Modelldateien" ausgewählt ist.
+
 **Datensätze:** Jeder Zeitschritt, jede Mode oder Frequenz einer zeitabhängigen, modalen oder harmonischen Lösung wird in einer eigenen Datei gespeichert, z. B. `model-00000012.json`. Die Modelldatei `model.json` ist ein vollständiges Modell mit den Ergebnissen des zuletzt gespeicherten Datensatzes. Ein Modell ohne eine solche Lösung ist eine einzige Datei.
 
 **Unbekannte Typen:** Abgesehen von Elementtypen wird eine unbekannte Typkennung nicht als Fehler gemeldet. Sie wird durch den Typ "none" ersetzt, z. B. `var-none`.

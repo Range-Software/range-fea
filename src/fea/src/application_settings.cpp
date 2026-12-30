@@ -25,7 +25,7 @@ const QString ApplicationSettings::resultsRangeFineAdjustKey = "application/resu
 const QString ApplicationSettings::resultsScaleFineAdjustKey = "application/resultsScaleFineAdjust";
 const QString ApplicationSettings::sliverAngleKey = "application/sliverAngle";
 const QString ApplicationSettings::modelFormatKey = "application/modelFormat";
-const QString ApplicationSettings::modelJsonCompactKey = "application/modelJsonCompact";
+const QString ApplicationSettings::modelJsonLayoutKey = "application/modelJsonLayout";
 const QString ApplicationSettings::modelRangeBinaryKey = "application/modelRangeBinary";
 
 ApplicationSettings::ApplicationSettings(QObject *parent)
@@ -232,14 +232,37 @@ void ApplicationSettings::setModelFormat(ModelFormat modelFormat)
     this->setValue(ApplicationSettings::modelFormatKey,modelFormat == ModelFormat::Json ? "json" : "range");
 }
 
-bool ApplicationSettings::getModelJsonCompact() const
+ApplicationSettings::ModelJsonLayout ApplicationSettings::getModelJsonLayout() const
 {
-    return this->value(ApplicationSettings::modelJsonCompactKey,ApplicationSettings::getDefaultModelJsonCompact()).toBool();
+    // Stored by name, anything unrecognised falls back to the default.
+    const QString name(this->value(ApplicationSettings::modelJsonLayoutKey).toString());
+    if (name == "compact")
+    {
+        return ModelJsonLayout::Compact;
+    }
+    if (name == "expanded")
+    {
+        return ModelJsonLayout::Expanded;
+    }
+    if (name == "compressed")
+    {
+        return ModelJsonLayout::Compressed;
+    }
+    return ApplicationSettings::getDefaultModelJsonLayout();
 }
 
-void ApplicationSettings::setModelJsonCompact(bool compact)
+void ApplicationSettings::setModelJsonLayout(ModelJsonLayout modelJsonLayout)
 {
-    this->setValue(ApplicationSettings::modelJsonCompactKey,compact);
+    QString name("compact");
+    if (modelJsonLayout == ModelJsonLayout::Expanded)
+    {
+        name = "expanded";
+    }
+    else if (modelJsonLayout == ModelJsonLayout::Compressed)
+    {
+        name = "compressed";
+    }
+    this->setValue(ApplicationSettings::modelJsonLayoutKey,name);
 }
 
 bool ApplicationSettings::getModelRangeBinary() const
@@ -256,7 +279,7 @@ QString ApplicationSettings::getModelFileExtension() const
 {
     if (this->getModelFormat() == ModelFormat::Json)
     {
-        return RModel::getJsonFileExtension();
+        return RModel::getJsonFileExtension(this->getModelJsonLayout() == ModelJsonLayout::Compressed);
     }
     return RModel::getDefaultFileExtension(this->getModelRangeBinary());
 }
@@ -323,9 +346,9 @@ ApplicationSettings::ModelFormat ApplicationSettings::getDefaultModelFormat()
     return ModelFormat::Json;
 }
 
-bool ApplicationSettings::getDefaultModelJsonCompact()
+ApplicationSettings::ModelJsonLayout ApplicationSettings::getDefaultModelJsonLayout()
 {
-    return true;
+    return ModelJsonLayout::Compact;
 }
 
 bool ApplicationSettings::getDefaultModelRangeBinary()

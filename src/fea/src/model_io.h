@@ -62,6 +62,11 @@ class ModelIO : public RJob
         //! Retrieve (opens dialog if necessary) model save filename.
         static QString getModelSaveName(const ApplicationSettings *mainSettings, QWidget *parent, const Model &rModel, bool saveAs = false);
 
+        //! Correct extension of the file name returned by a save dialog which changes only the last part of a double extension.
+        //! offeredCompressed and selectedCompressed tell whether *.json.gz was the extension of the offered file name
+        //! and of the filter selected in the dialog.
+        static QString correctExtension(const QString &fileName, bool offeredCompressed, bool selectedCompressed);
+
         //! Save model.
         static void save(Model &rModel, const QString &fileName, bool writeRecordFile = true);
 

@@ -654,6 +654,8 @@ Below is an example of a steel tetrahedron with a prescribed temperature on one 
 
 **Consistency:** A file is refused if an element has an unknown type or a wrong number of nodes, or if `nodeIDs` or `elementIDs` contain an index which does not exist. Invalid indices in `elementGroupIDs` are removed. Entities may contain only elements of their own kind.
 
+**Compression:** A file with the extension `.json.gz` is the same JSON compressed by gzip, usually to about a quarter of the size. It can be uncompressed by common tools. The application writes it when *JSON file layout* in *Application settings* is set to *Compressed*, or when "Compressed JSON model files" is selected in the save dialog.
+
 **Records:** Each time step, mode or frequency of a time dependent, modal or harmonic solution is stored in its own file, e.g. `model-00000012.json`. The model file `model.json` is a whole model with the results of the last stored one. A model without such solution is a single file.
 
 **Unknown Types:** Apart from element types, an unknown type identifier is not reported as an error. It is replaced by the type "none", e.g. `var-none`.
