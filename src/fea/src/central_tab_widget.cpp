@@ -37,8 +37,17 @@ static const QColor errorBackground(170,0,0);
 //! Append text at the end of the browser. Colors are given only to highlight
 //! text, otherwise the text follows the palette, also after the color scheme
 //! changes.
-static void appendText(QTextEdit *browser, const QString &text, const QColor &foreground = QColor(), const QColor &background = QColor())
+//! View follows the end of the text. If user has scrolled back, the lines in the view stay in place, also when
+//! the oldest lines are removed, unless scrolling to the end is forced.
+static void appendText(QTextEdit *browser, const QString &text, bool forceScrollToEnd, const QColor &foreground = QColor(), const QColor &background = QColor())
 {
+    QScrollBar *sb = browser->verticalScrollBar();
+    const bool scrollToEnd = forceScrollToEnd || (sb->maximum() - sb->value()) <= 10;
+
+    // Cursor stays at its text when lines above are removed.
+    const QTextCursor topCursor = browser->cursorForPosition(QPoint(0,0));
+    const int topPosition = browser->cursorRect(topCursor).top();
+
     QTextCharFormat charFormat;
     if (foreground.isValid())
     {
@@ -51,7 +60,15 @@ static void appendText(QTextEdit *browser, const QString &text, const QColor &fo
     QTextCursor cursor(browser->document());
     cursor.movePosition(QTextCursor::End);
     cursor.insertText(text,charFormat);
-    browser->moveCursor(QTextCursor::End);
+
+    if (scrollToEnd)
+    {
+        sb->setValue(sb->maximum());
+    }
+    else
+    {
+        sb->setValue(sb->value() + browser->cursorRect(topCursor).top() - topPosition);
+    }
 }
 
 CentralTabWidget::CentralTabWidget(ActionList *actionList, QWidget *parent)
@@ -329,17 +346,7 @@ void CentralTabWidget::setTabTitle(CentralTabWidget::Type tabType, RMessage::Typ
 
 void CentralTabWidget::onInfoPrinted(const RMessage &message)
 {
-    QScrollBar *sb = this->applicationOutputBrowser->verticalScrollBar();
-    int scrollBarValue = sb->value();
-    bool scrollBarAtMax = ((sb->maximum() - scrollBarValue) <= 10);
-
-    appendText(this->applicationOutputBrowser,RMessage::messageToLogString(message));
-    if (scrollBarAtMax)
-    {
-        scrollBarValue = sb->maximum();
-    }
-    sb->setValue(scrollBarValue);
-
+    appendText(this->applicationOutputBrowser,RMessage::messageToLogString(message),false);
     this->setTabTitle(CentralTabWidget::ApplicationOutput,RMessage::Type::Info);
 }
 
@@ -350,42 +357,26 @@ void CentralTabWidget::onNoticePrinted(const RMessage &message)
 
 void CentralTabWidget::onWarningPrinted(const RMessage &message)
 {
-    appendText(this->applicationOutputBrowser,RMessage::messageToLogString(message),warningForeground,warningBackground);
-    QScrollBar *sb = this->applicationOutputBrowser->verticalScrollBar();
-    sb->setValue(sb->maximum());
+    appendText(this->applicationOutputBrowser,RMessage::messageToLogString(message),true,warningForeground,warningBackground);
     this->setTabTitle(CentralTabWidget::ApplicationOutput,RMessage::Type::Warning);
 }
 
 void CentralTabWidget::onErrorPrinted(const RMessage &message)
 {
-    appendText(this->applicationOutputBrowser,RMessage::messageToLogString(message),errorForeground,errorBackground);
-    QScrollBar *sb = this->applicationOutputBrowser->verticalScrollBar();
-    sb->setValue(sb->maximum());
+    appendText(this->applicationOutputBrowser,RMessage::messageToLogString(message),true,errorForeground,errorBackground);
 //    this->setCurrentIndex(this->applicationOutputTabPosition);
     this->setTabTitle(CentralTabWidget::ApplicationOutput,RMessage::Type::Error);
 }
 
 void CentralTabWidget::onProcessReadyStandardOutput(const QString &message)
 {
-    QScrollBar *sb = this->processOutputBrowser->verticalScrollBar();
-    int scrollBarValue = sb->value();
-    bool scrollBarAtMax = ((sb->maximum() - scrollBarValue) <= 10);
-
-    appendText(this->processOutputBrowser,message);
-    if (scrollBarAtMax)
-    {
-        scrollBarValue = sb->maximum();
-    }
-    sb->setValue(scrollBarValue);
-
+    appendText(this->processOutputBrowser,message,false);
     this->setTabTitle(CentralTabWidget::ProcessOutput,RMessage::Type::Info);
 }
 
 void CentralTabWidget::onProcessReadyStandardError(const QString &message)
 {
-    appendText(this->processOutputBrowser,message,errorForeground,errorBackground);
-    QScrollBar *sb = this->processOutputBrowser->verticalScrollBar();
-    sb->setValue(sb->maximum());
+    appendText(this->processOutputBrowser,message,true,errorForeground,errorBackground);
     this->setCurrentIndex(this->processOutputTabPosition);
     this->setTabTitle(CentralTabWidget::ProcessOutput,RMessage::Type::Error);
 }

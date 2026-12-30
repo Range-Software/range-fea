@@ -249,6 +249,9 @@
   log file
 - Warnings in the application output were hard to read in the dark color scheme. They are
   now shown as black text on an amber background
+- Older lines of the *Application output* and *Process output* could not be read while new
+  ones were added, because the text kept moving once *Max lines* was reached. New lines
+  also cleared the selected text
 - Selected entities shown as wireframe changed their brightness when the model was
   rotated
 - Screenshots, including those in reports and animations, were missing the value ranges,
