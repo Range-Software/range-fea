@@ -49,7 +49,7 @@ s_eff = s * ( 1 - C / C_sat )     for s > 0 and a maximum saturation set
 s_eff = s                         otherwise
 ```
 
-con stabilizzazione SUPG e l'avanzamento nel tempo a theta del solutore del
+con stabilizzazione upwind e l'avanzamento nel tempo a theta del solutore del
 flusso, leggendo la velocità dal risultato del flusso. (`for s > 0 and a maximum
 saturation set` significa «per s > 0 e con saturazione massima impostata»,
 `otherwise` «altrimenti».)
@@ -110,9 +110,9 @@ del flusso `L`, dimensione dell'elemento `h` e passo temporale `dt`:
   `h ~ 0.1 m` sono circa `3e-4 m^2/s`;
 - **quando `D` domina** - sopra circa `U * L` (circa `15 m^2/s` per lo stesso
   canale) la diffusione appiattisce tutto e il flusso conta appena;
-- **avanzamento nel tempo** - se `D * dt / h^2` supera circa `1`, passa a
-  *Backward difference (stable)*; lo schema alle differenze centrali non smorza i
-  modi diffusivi più rapidi e oscilla.
+- **avanzamento nel tempo** - se `D * dt / h^2` supera circa `1`, il passo temporale è
+  troppo lungo per seguire la diffusione in dettaglio e il solutore diventa da solo più
+  implicito, vedi la sezione 1.4.
 
 #### Saturazione massima
 
@@ -124,8 +124,7 @@ man mano che la concentrazione vi si avvicina e si arresta alla saturazione,
 il tasso in un fluido pulito, circa `k_m * C_sat * A / V`. I pozzi (`s < 0`) non
 sono limitati. Il limite agisce solo sulla sorgente: una concentrazione
 prescritta da una condizione al contorno o iniziale non è limitata, e il log del
-solutore avvisa quando supera `C_sat`. Nemmeno la concentrazione viene troncata,
-quindi una leggera sovraelongazione vicino a un fronte ripido resta possibile.
+solutore avvisa quando supera `C_sat`.
 
 Un limite di saturazione esiste solo dove ce n'è uno termodinamico: una tensione
 di vapore o una solubilità. Per un vapore in aria la concentrazione di
@@ -162,43 +161,39 @@ temperatura rilevante più fredda, quella a cui inizierebbe la condensazione.
 
 ### 1.4 Stabilizzazione
 
-Il parametro SUPG del solutore di dispersione è limitato dal passo temporale e
-include la diffusione,
+L'avvezione viene assemblata in **forma avvettiva**, `v . grad(C)`, con la velocità
+nodale continua. Una velocità proveniente dal solutore del flusso non è mai esattamente
+a divergenza nulla - su una mesh grossolana un `div(v)` da qualche unità a decine di
+`1/s` è comune. In questa forma una concentrazione uniforme resta uniforme con qualsiasi
+velocità, quindi il contaminante non viene né creato né rimosso solo perché il flusso
+non è esattamente a divergenza nulla.
+
+L'avvezione di Galerkin da sola oscilla. Il solutore la stabilizza con un **upwinding
+discreto**: tra ogni coppia di nodi `m`, `n` dell'elemento aggiunge la minima diffusione
+artificiale che elimina l'oscillazione,
 
 ```
-tau = [ ( 2 / dt )^2 + ( 2 * |v| / h )^2 + 9 * ( 4 * D / h^2 )^2 ]^(-1/2)
+d_mn = max( 0, c_mn + min( k_mn, 0 ), c_nm + min( k_nm, 0 ) )
 ```
 
-con il termine `dt` omesso in un'analisi stazionaria. Si riduce a
-`h / ( 2 * |v| )` dove il flusso è veloce, non supera mai `dt / 2` e tende a
-`h^2 / ( 12 * D )` - il limite del parametro monodimensionale esatto nei nodi -
-dove domina la diffusione. Il limite sul passo temporale conta nelle zone lente e
-di ricircolo: lì il numero di Courant dell'elemento `|v| * dt / h` è minuscolo e
-un `tau` illimitato trasformerebbe la stabilizzazione in rumore che crea
-concentrazione davanti al fronte. Questo parametro è proprio del solutore di
-dispersione; il solutore del flusso usa quello descritto nel manuale
-[Flusso di fluidi](theory_fluid.md).
+dove `c` è la matrice di avvezione e `k` la matrice di diffusione dell'elemento. La
+diffusione fisica viene conteggiata, quindi se ne aggiunge meno dove il coefficiente di
+diffusione è grande. La matrice di massa è concentrata (diagonale). La concentrazione
+resta allora tra i suoi valori iniziali e prescritti, a parte ciò che aggiungono le
+sorgenti; vicino ai fronti ripidi non ci sono sovra- e sottoelongazioni.
 
-Il termine di avvezione di Galerkin viene assemblato in **forma avvettiva con un
-pozzo di divergenza**, `v . grad(C) + 0.5 * max(div(v), 0) * C`, con la velocità
-nodale continua. Una velocità proveniente dal solutore del flusso non è mai
-esattamente a divergenza nulla - su una mesh grossolana un `div(v)` di decine di
-`1/s` vicino a pareti e spigoli è comune. Dove il flusso si espande
-(`div(v) > 0`) l'avvezione semplice creerebbe concentrazione da sola, un motivo
-a scacchiera che cresce da un passo all'altro quando il passo temporale è
-piccolo; il pozzo lo annulla. Dove il flusso converge non si aggiunge alcun
-termine: una correzione simmetrica `0.5 * div(v) * C` agirebbe lì come sorgente
-e accumulerebbe il contaminante vicino alle pareti. Per una velocità
-esattamente a divergenza nulla il pozzo è zero.
+Il prezzo è l'accuratezza: l'upwinding è **accurato al primo ordine**, quindi un fronte
+netto si allarga su più elementi, di più su una mesh grossolana. Infittisci la mesh lungo
+il percorso della nube quando la forma del fronte è importante.
 
-Con un coefficiente di diffusione trascurabile il trasporto è quasi avvezione
-pura, che Galerkin con SUPG non mantiene monotona: aspettati sovra- e
-sottoelongazioni, massime alle pareti con aderenza dove la velocità è nulla. Un
-coefficiente di diffusione efficace (sezione 1.3) ne elimina la maggior parte.
+L'avanzamento nel tempo segue l'*Approssimazione* scelta. Negli elementi in cui il passo
+temporale è troppo lungo perché essa mantenga la concentrazione entro i limiti - un
+grande numero di Courant `|v| * dt / h` o un grande `D * dt / h^2` - il solutore si
+avvicina da solo alla differenza all'indietro.
 
-A differenza del solutore del flusso, il solutore di dispersione applica la
-ponderazione theta in modo coerente, quindi *Central difference (accurate)* è
-qui un vero schema di Crank-Nicolson.
+Quando il flusso e la dispersione vengono iterati in un unico gruppo di task, ogni
+iterazione parte dalla concentrazione alla fine del passo temporale precedente, quindi il
+numero di iterazioni non cambia la distanza percorsa dal contaminante.
 
 ### 1.5 Condizioni al contorno
 
@@ -257,10 +252,8 @@ attraverso una parete ed esce da un'uscita solo con il flusso.
 Dove il flusso **entra** attraverso un tale contorno - tipicamente un riflusso su
 una parte di un'uscita con *Pressure (implicit)* - viene trattato come fluido
 pulito: il solutore aggiunge su quella parte della superficie il termine debole
-di afflusso `max(-v . n, 0) * C`, distribuito sulla faccia in modo da smorzare
-anche i nodi del bordo dove l'uscita incontra una parete con aderenza.
-Senza di esso il contorno alimenterebbe la soluzione e la concentrazione
-all'uscita crescerebbe senza limiti. Se il fluido che rientra non è pulito,
+di afflusso `max(-v . n, 0) * C`, distribuito sulla faccia in modo da raggiungere
+anche i nodi del bordo dove l'uscita incontra una parete con aderenza. Se il fluido che rientra non è pulito,
 estendi il dominio in modo che l'uscita veda solo deflusso.
 
 Le condizioni del flusso - pareti, ingressi e uscite - appartengono al task del
@@ -537,15 +530,14 @@ sprecati.
 |---|---|
 | La concentrazione non lascia mai l'ingresso | il campo di flusso è nullo - il task del flusso manca dal gruppo, oppure l'esecuzione non è stata riavviata da un flusso convergente |
 | La nube si appiattisce quasi subito | il numero di Courant è molto superiore a 1, oppure la mesh è troppo grossolana lungo il percorso |
-| La concentrazione diventa negativa o ha sovraelongazioni | il passo temporale è troppo grande per la mesh, quindi l'avvezione stabilizzata oscilla. Lievi sottoelongazioni vicino a un fronte ripido sono normali; la soluzione non viene troncata a zero, perché il troncamento aggiungerebbe contaminante |
+| La concentrazione diventa negativa | un particle rate o un particle flux negativo rimuove più di quanto sia presente; la soluzione non viene troncata a zero, perché il troncamento aggiungerebbe contaminante |
 | È stato scritto un solo record | la frequenza di output è `0`, che scrive solo l'ultimo passo |
 | Il residuo di ogni passo resta alto | troppe poche iterazioni per passo temporale - il flusso all'interno di ogni passo non è convergente |
 | La nube non si allarga mai lateralmente | il coefficiente di diffusione è nullo, quindi l'allargamento laterale deriva solo dal campo di flusso - inserisci un coefficiente di diffusione efficace, vedi la sezione 1.3 |
 | La nube si diffonde subito su tutto il dominio | il coefficiente di diffusione è decisamente troppo grande - confrontalo con `U * L` |
 | Il log avvisa che la concentrazione prescritta supera la saturazione massima | una condizione al contorno o iniziale è sopra la saturazione massima; il limite agisce solo sul particle rate, quindi controlla entrambi i valori |
 | Una soluzione stazionaria con diffusione sembra sbagliata | il solutore matriciale si è fermato al limite di iterazioni - aumenta le iterazioni esterne di GMRES, vedi la sezione 2.6 |
-| La concentrazione supera il valore di ingresso o diventa negativa vicino alle pareti, ma non continua a crescere | avvezione quasi pura - il coefficiente di diffusione è prossimo a zero. Inserisci un coefficiente di diffusione efficace; su una mesh grossolana verifica anche che il campo di flusso sia convergente |
-| La concentrazione supera il valore di ingresso e cresce in un motivo rumoroso | il flusso non è convergente - `Residual ratio` resta vicino a `1` a ogni passo. La sua velocità è lontana dall'avere divergenza nulla e nessun trasporto su di essa è affidabile; fai prima convergere il flusso (mesh, numero di Reynolds, iterazioni per passo) |
+| La nube segue un percorso rumoroso o poco plausibile | il flusso non è convergente - `Residual ratio` resta vicino a `1` a ogni passo. La sua velocità è lontana dall'avere divergenza nulla e nessun trasporto su di essa è affidabile; fai prima convergere il flusso (mesh, numero di Reynolds, iterazioni per passo) |
 
 ---
 
@@ -579,6 +571,5 @@ nessun trasporto su di esso è affidabile.
   limitate, e il campo non viene troncato.
 - **L'accoppiamento con il flusso è unidirezionale.** Il flusso guida il
   trasporto; il trasporto non modifica mai il flusso.
-- **Non monotono per avvezione quasi pura.** Galerkin con SUPG produce sovra- e
-  sottoelongazioni quando il coefficiente di diffusione è prossimo a zero,
-  massime alle pareti con aderenza - vedi la sezione 1.4.
+- **Avvezione accurata al primo ordine.** L'upwinding mantiene la concentrazione entro i
+  limiti, ma allarga i fronti netti su più elementi - vedi la sezione 1.4.

@@ -57,6 +57,8 @@ struct RhiBufferData
         Topology topology;
         quint32  first;
         quint32  count;
+        //! Points have their own sizes, already included in vertices.
+        bool     sizedPoints = false;
     };
 
     QRhiBuffer         *buffer = nullptr;
@@ -235,7 +237,7 @@ class RhiRenderer
     private:
 
         //! Fill a uniform block from the current matrix stack and state cache.
-        int recordUniformBlock(bool useTexture, bool useLighting, RhiBufferData::Topology topology);
+        int recordUniformBlock(bool useTexture, bool useLighting, RhiBufferData::Topology topology, float pointSize);
 
         //! Return (creating if needed) the pipeline matching the draw item state.
         QRhiGraphicsPipeline *acquirePipeline(const DrawItem &item);

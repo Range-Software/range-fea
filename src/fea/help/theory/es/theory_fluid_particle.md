@@ -50,7 +50,7 @@ s_eff = s                         otherwise
 ```
 
 (`for s > 0 and a maximum saturation set` = para `s > 0` y una saturación
-máxima definida; `otherwise` = en otro caso), con estabilización SUPG y el
+máxima definida; `otherwise` = en otro caso), con estabilización a contracorriente (upwind) y el
 esquema temporal theta del solver de flujo, leyendo la velocidad del resultado
 del flujo.
 
@@ -110,9 +110,9 @@ longitud del flujo `L`, el tamaño de elemento `h` y el paso de tiempo `dt`:
   `h ~ 0.1 m`, eso son unos `3e-4 m^2/s`;
 - **cuándo domina `D`**: por encima de unos `U * L` (unos `15 m^2/s` para el
   mismo canal), la difusión lo difumina todo y el flujo apenas importa;
-- **paso de tiempo**: si `D * dt / h^2` supera aproximadamente `1`, cambie a
-  *Backward difference (stable)*; el esquema de diferencias centradas no
-  amortigua los modos difusivos más rápidos y oscila.
+- **paso de tiempo**: si `D * dt / h^2` supera aproximadamente `1`, el paso de tiempo es
+  demasiado largo para seguir la difusión en detalle y el solver se vuelve más implícito
+  por sí solo (véase la sección 1.4).
 
 #### Saturación máxima
 
@@ -124,9 +124,7 @@ medida que la concentración se acerca a ella y se anula en la saturación,
 entonces la tasa en un fluido limpio, aproximadamente `k_m * C_sat * A / V`. Los
 sumideros (`s < 0`) no se limitan. El límite solo actúa sobre la fuente: una
 concentración impuesta por una condición de contorno o inicial no se limita, y el
-registro del solver avisa cuando supera `C_sat`. La concentración tampoco se
-recorta, por lo que sigue siendo posible un ligero rebasamiento junto a un frente
-abrupto.
+registro del solver avisa cuando supera `C_sat`.
 
 Solo existe un límite de saturación donde hay uno termodinámico: una presión de
 vapor o una solubilidad. Para un vapor en el aire, la concentración de saturación
@@ -162,43 +160,40 @@ temperatura relevante más fría, donde empezaría la condensación.
 
 ### 1.4 Estabilización
 
-El parámetro SUPG del solver de dispersión está limitado por el paso de tiempo e
-incluye la difusión,
+La advección se ensambla en **forma advectiva**, `v . grad(C)`, con la velocidad nodal
+continua. Una velocidad procedente del solver de flujo nunca tiene divergencia
+exactamente nula: en una malla gruesa es habitual un `div(v)` de unidades a decenas de
+`1/s`. En esta forma, una concentración uniforme permanece uniforme con cualquier
+velocidad, por lo que el contaminante no se crea ni se elimina solo porque la divergencia
+del flujo no sea exactamente nula.
+
+La advección de Galerkin por sí sola oscila. El solver la estabiliza con un **esquema
+discreto a contracorriente** (discrete upwinding): entre cada par de nodos `m`, `n` del
+elemento añade la menor difusión artificial que elimina la oscilación,
 
 ```
-tau = [ ( 2 / dt )^2 + ( 2 * |v| / h )^2 + 9 * ( 4 * D / h^2 )^2 ]^(-1/2)
+d_mn = max( 0, c_mn + min( k_mn, 0 ), c_nm + min( k_nm, 0 ) )
 ```
 
-suprimiéndose el término en `dt` en un análisis estacionario. Se reduce a
-`h / ( 2 * |v| )` donde el flujo es rápido, nunca supera `dt / 2` y tiende a
-`h^2 / ( 12 * D )` (el límite del parámetro unidimensional exacto en los nodos)
-donde domina la difusión. El límite del paso de tiempo importa en las zonas
-lentas y de recirculación: allí el número de Courant del elemento
-`|v| * dt / h` es diminuto, y un `tau` sin límite convertiría la estabilización
-en un ruido que crea concentración por delante del frente. Este parámetro es
-propio del solver de dispersión; el solver de flujo utiliza el descrito en el
-manual [Flujo de fluidos](theory_fluid.md).
+donde `c` es la matriz de advección y `k` la matriz de difusión del elemento. La difusión
+física se tiene en cuenta, por lo que se añade menos donde el coeficiente de difusión es
+grande. La matriz de masa está concentrada (es diagonal). La concentración se mantiene
+entonces entre sus valores iniciales e impuestos, salvo lo que añadan las fuentes; no hay
+rebasamientos por exceso ni por defecto junto a los frentes abruptos.
 
-El término de advección de Galerkin se ensambla en **forma advectiva con un
-sumidero de divergencia**, `v . grad(C) + 0.5 * max(div(v), 0) * C`, con la
-velocidad nodal continua. Una velocidad procedente del solver de flujo nunca
-tiene divergencia exactamente nula: en una malla gruesa es habitual un `div(v)`
-de decenas de `1/s` junto a paredes y esquinas. Donde el flujo se expande
-(`div(v) > 0`), la advección simple crearía concentración por sí misma, un patrón
-de tablero de ajedrez que crece de un paso a otro en cuanto el paso de tiempo es
-pequeño; el sumidero lo anula. Donde el flujo converge no se añade ningún
-término: una corrección simétrica `0.5 * div(v) * C` actuaría allí como fuente y
-acumularía el contaminante junto a las paredes. Para una velocidad con
-divergencia exactamente nula, el sumidero es cero.
+El precio es la precisión: el esquema a contracorriente tiene **precisión de primer
+orden**, por lo que un frente abrupto se difumina a lo largo de varios elementos, más en
+una malla gruesa. Refine la malla a lo largo del recorrido de la pluma cuando importe la
+forma del frente.
 
-Con un coeficiente de difusión despreciable, el transporte es casi una advección
-pura, que Galerkin con SUPG no mantiene monótona: cabe esperar rebasamientos por
-exceso y por defecto, mayores en las paredes con adherencia, donde la velocidad
-es nula. Un coeficiente de difusión efectivo (sección 1.3) elimina la mayoría.
+El avance en el tiempo sigue la *Aproximación* elegida. En los elementos donde el paso de
+tiempo es demasiado largo para que esta mantenga la concentración dentro de sus límites
+(un número de Courant `|v| * dt / h` grande o un `D * dt / h^2` grande), el solver se
+acerca por sí solo a la diferencia regresiva.
 
-A diferencia del solver de flujo, el solver de dispersión aplica la ponderación
-theta de forma coherente, por lo que *Central difference (accurate)* es aquí un
-auténtico esquema de Crank-Nicolson.
+Cuando el flujo y la dispersión se iteran en un mismo grupo de tareas, cada iteración parte
+de la concentración al final del paso de tiempo anterior, por lo que el número de
+iteraciones no cambia la distancia que recorre el contaminante.
 
 ### 1.5 Condiciones de contorno
 
@@ -260,10 +255,8 @@ través de una pared y solo sale por una salida con el flujo.
 Donde el flujo **entra** por un contorno de este tipo (típicamente un reflujo en
 una parte de una salida *Pressure (implicit)*), se trata como fluido limpio: el
 solver añade el término débil de entrada `max(-v . n, 0) * C` en esa parte de la
-superficie, repartido sobre la cara de modo que amortigüe también los nodos del
-borde donde la salida se une a una pared con adherencia.
-Sin él, el contorno alimentaría la solución y la concentración en la salida
-crecería sin límite. Si el fluido que vuelve a entrar no está limpio, prolongue
+superficie, repartido sobre la cara de modo que alcance también los nodos del
+borde donde la salida se une a una pared con adherencia. Si el fluido que vuelve a entrar no está limpio, prolongue
 el dominio para que la salida solo vea flujo saliente.
 
 Las condiciones del flujo (paredes, entradas y salidas) pertenecen a la tarea de
@@ -541,15 +534,14 @@ primeros pasos se desperdician.
 |---|---|
 | La concentración nunca sale de la entrada | el campo de flujo es nulo: falta la tarea de flujo en el grupo, o el cálculo no se reinició desde un flujo convergido |
 | La pluma se difumina casi inmediatamente | el número de Courant es muy superior a 1, o la malla es demasiado gruesa a lo largo del recorrido |
-| La concentración se vuelve negativa o rebasa | el paso de tiempo es demasiado grande para la malla, y la advección estabilizada oscila. Pequeños rebasamientos por defecto junto a un frente abrupto son normales; la solución no se recorta en cero porque el recorte añadiría contaminante |
+| La concentración se vuelve negativa | una tasa de partículas o un flujo de partículas negativos retira más de lo que hay; la solución no se recorta en cero porque el recorte añadiría contaminante |
 | Solo se escribió un registro | la frecuencia de salida es `0`, que solo escribe el último paso |
 | El residuo de cada paso sigue alto | demasiado pocas iteraciones por paso de tiempo: el flujo no converge dentro de cada paso |
 | La pluma nunca se ensancha lateralmente | el coeficiente de difusión es nulo, por lo que el ensanchamiento lateral solo procede del campo de flujo; introduzca un coeficiente de difusión efectivo (véase la sección 1.3) |
 | La pluma se extiende por todo el dominio de golpe | el coeficiente de difusión es demasiado grande: compárelo con `U * L` |
 | El registro avisa de que la concentración impuesta supera la saturación máxima | una condición de contorno o inicial está por encima de la saturación máxima; el límite solo actúa sobre la tasa de partículas, así que compruebe ambos valores |
 | Una resolución estacionaria con difusión parece errónea | el solver matricial se detuvo en su límite de iteraciones: aumente las iteraciones externas de GMRES (véase la sección 2.6) |
-| La concentración rebasa el valor de entrada o se vuelve negativa junto a las paredes, pero no sigue creciendo | advección casi pura: el coeficiente de difusión es casi nulo. Introduzca un coeficiente de difusión efectivo; en una malla gruesa, compruebe también que el campo de flujo ha convergido |
-| La concentración supera el valor de entrada y crece formando un patrón ruidoso | el flujo no ha convergido: `Residual ratio` se mantiene cerca de `1` en cada paso. Su velocidad está lejos de tener divergencia nula y no se puede confiar en ningún transporte sobre ella; haga converger primero el flujo (malla, número de Reynolds, iteraciones por paso) |
+| La pluma sigue un recorrido ruidoso o poco verosímil | el flujo no ha convergido: `Residual ratio` se mantiene cerca de `1` en cada paso. Su velocidad está lejos de tener divergencia nula y no se puede confiar en ningún transporte sobre ella; haga converger primero el flujo (malla, número de Reynolds, iteraciones por paso) |
 
 ---
 
@@ -583,6 +575,6 @@ motivo, y no se puede confiar en ningún transporte sobre él.
   no se limitan y el campo no se recorta.
 - **El acoplamiento con el flujo es unidireccional.** El flujo impulsa el
   transporte; el transporte nunca modifica el flujo.
-- **No monótono para una advección casi pura.** Galerkin con SUPG produce
-  rebasamientos por exceso y por defecto cuando el coeficiente de difusión es
-  casi nulo, mayores en las paredes con adherencia (véase la sección 1.4).
+- **Advección con precisión de primer orden.** El esquema a contracorriente mantiene la
+  concentración dentro de sus límites, pero difumina los frentes abruptos a lo largo de
+  varios elementos (véase la sección 1.4).

@@ -50,7 +50,7 @@ s_eff = s                         otherwise
 ```
 
 (`for s > 0 and a maximum saturation set` = pour `s > 0` et une saturation
-maximale définie ; `otherwise` = sinon), avec la stabilisation SUPG et le
+maximale définie ; `otherwise` = sinon), avec une stabilisation décentrée amont et le
 schéma temporel theta du solveur d'écoulement, la vitesse étant lue dans le
 résultat de l'écoulement.
 
@@ -112,9 +112,9 @@ longueur d'écoulement `L`, la taille d'élément `h` et le pas de temps `dt` :
 - **quand `D` domine** - au-dessus d'environ `U * L` (environ `15 m^2/s` pour le
   même canal), la diffusion étale tout et l'écoulement ne joue presque plus
   aucun rôle ;
-- **pas de temps** - si `D * dt / h^2` dépasse environ `1`, passez à *Backward
-  difference (stable)* ; le schéma aux différences centrées n'amortit pas les
-  modes diffusifs les plus rapides et oscille.
+- **pas de temps** - si `D * dt / h^2` dépasse environ `1`, le pas de temps est trop
+  long pour suivre la diffusion en détail et le solveur devient de lui-même plus
+  implicite, voir la section 1.4.
 
 #### Saturation maximale
 
@@ -127,8 +127,7 @@ dissolution, et `s` est alors le taux dans un fluide propre, environ
 `k_m * C_sat * A / V`. Les puits (`s < 0`) ne sont pas limités. La limite
 n'agit que sur la source : une concentration imposée par une condition aux
 limites ou initiale n'est pas limitée, et le journal du solveur avertit
-lorsqu'elle dépasse `C_sat`. La concentration n'est pas non plus écrêtée ; un
-léger dépassement près d'un front raide reste donc possible.
+lorsqu'elle dépasse `C_sat`.
 
 Une limite de saturation n'existe que là où il y a une limite thermodynamique :
 une pression de vapeur ou une solubilité. Pour une vapeur dans l'air, la
@@ -166,44 +165,41 @@ température pertinente la plus froide, là où la condensation commencerait.
 
 ### 1.4 Stabilisation
 
-Le paramètre SUPG du solveur de dispersion est limité par le pas de temps et
-inclut la diffusion,
+L'advection est assemblée sous **forme advective**, `v . grad(C)`, avec la vitesse
+nodale continue. Une vitesse issue du solveur d'écoulement n'est jamais exactement à
+divergence nulle - sur un maillage grossier, un `div(v)` de quelques unités à
+plusieurs dizaines de `1/s` est courant. Sous cette forme, une concentration uniforme
+reste uniforme quelle que soit la vitesse ; le contaminant n'est donc ni créé ni
+supprimé du seul fait que l'écoulement n'est pas exactement à divergence nulle.
+
+L'advection de Galerkin seule oscille. Le solveur la stabilise par un **décentrement
+amont discret** (discrete upwinding) : entre chaque paire de nœuds `m`, `n` de
+l'élément, il ajoute la plus petite diffusion artificielle qui supprime l'oscillation,
 
 ```
-tau = [ ( 2 / dt )^2 + ( 2 * |v| / h )^2 + 9 * ( 4 * D / h^2 )^2 ]^(-1/2)
+d_mn = max( 0, c_mn + min( k_mn, 0 ), c_nm + min( k_nm, 0 ) )
 ```
 
-le terme en `dt` étant supprimé dans une analyse stationnaire. Il se réduit à
-`h / ( 2 * |v| )` là où l'écoulement est rapide, ne dépasse jamais `dt / 2`, et
-tend vers `h^2 / ( 12 * D )` - la limite du paramètre unidimensionnel exact aux
-nœuds - là où la diffusion domine. La limite due au pas de temps compte dans les
-zones lentes et de recirculation : le nombre de Courant de l'élément
-`|v| * dt / h` y est minuscule, et un `tau` non limité transformerait la
-stabilisation en un bruit qui crée de la concentration en avant du front. Ce
-paramètre est propre au solveur de dispersion ; le solveur d'écoulement utilise
-celui décrit dans le manuel [Écoulement des fluides](theory_fluid.md).
+où `c` est la matrice d'advection et `k` la matrice de diffusion de l'élément. La
+diffusion physique est prise en compte ; il en est donc ajouté moins lorsque le
+coefficient de diffusion est grand. La matrice de masse est condensée (diagonale). La
+concentration reste alors entre ses valeurs initiales et imposées, hormis ce que les
+sources ajoutent ; il n'y a pas de dépassements par excès ou par défaut près des
+fronts raides.
 
-Le terme d'advection de Galerkin est assemblé sous **forme advective avec un
-puits de divergence**, `v . grad(C) + 0.5 * max(div(v), 0) * C`, avec la vitesse
-nodale continue. Une vitesse issue du solveur d'écoulement n'est jamais
-exactement à divergence nulle - sur un maillage grossier, un `div(v)` de
-plusieurs dizaines de `1/s` est courant près des parois et des coins. Là où
-l'écoulement se dilate (`div(v) > 0`), l'advection simple créerait de la
-concentration d'elle-même, un motif en damier qui croît d'un pas à l'autre dès
-que le pas de temps est petit ; le puits l'annule. Là où l'écoulement converge,
-aucun terme n'est ajouté : une correction symétrique `0.5 * div(v) * C` y
-agirait comme une source et accumulerait le contaminant près des parois. Pour
-une vitesse exactement à divergence nulle, le puits est nul.
+Le prix à payer est la précision : le décentrement amont est **précis au premier
+ordre**, un front raide s'étale donc sur plusieurs éléments, davantage sur un maillage
+grossier. Raffinez le maillage le long du trajet du panache lorsque la forme du front
+est importante.
 
-Avec un coefficient de diffusion négligeable, le transport est une advection
-presque pure, que Galerkin avec SUPG ne maintient pas monotone : attendez-vous à
-des dépassements par excès et par défaut, les plus forts aux parois adhérentes
-où la vitesse est nulle. Un coefficient de diffusion effectif (section 1.3) en
-supprime la plupart.
+Le schéma temporel suit l'*Approximation* choisie. Dans les éléments où le pas de
+temps est trop long pour qu'elle maintienne la concentration dans ses bornes - un grand
+nombre de Courant `|v| * dt / h` ou un grand `D * dt / h^2` - le solveur se rapproche
+de lui-même du schéma aux différences arrière.
 
-Contrairement au solveur d'écoulement, le solveur de dispersion applique la
-pondération theta de manière cohérente ; *Central difference (accurate)* est
-donc ici un véritable schéma de Crank-Nicolson.
+Lorsque l'écoulement et la dispersion sont itérés dans un même groupe de tâches, chaque
+itération part de la concentration à la fin du pas de temps précédent ; le nombre
+d'itérations ne change donc pas la distance parcourue par le contaminant.
 
 ### 1.5 Conditions aux limites
 
@@ -267,10 +263,8 @@ Là où l'écoulement **entre** par une telle frontière - typiquement un
 refoulement sur une partie d'une sortie *Pressure (implicit)* - il est traité
 comme un fluide propre : le solveur ajoute le terme d'entrée faible
 `max(-v . n, 0) * C` sur cette partie de la surface, réparti sur la face de
-manière à amortir aussi les nœuds de bord où la sortie rejoint une paroi
-adhérente.
-Sans cela, la frontière alimenterait la solution et la concentration à la
-sortie croîtrait sans limite. Si le fluide qui rentre n'est pas propre,
+manière à atteindre aussi les nœuds de bord où la sortie rejoint une paroi
+adhérente. Si le fluide qui rentre n'est pas propre,
 prolongez le domaine pour que la sortie ne voie que de l'écoulement sortant.
 
 Les conditions de l'écoulement - parois, entrées et sorties - appartiennent à la
@@ -551,15 +545,14 @@ sont gaspillés.
 |---|---|
 | La concentration ne quitte jamais l'entrée | le champ d'écoulement est nul - la tâche d'écoulement manque dans le groupe, ou le calcul n'a pas été redémarré à partir d'un écoulement convergé |
 | Le panache s'étale presque immédiatement | le nombre de Courant est très supérieur à 1, ou le maillage est trop grossier le long du trajet |
-| La concentration devient négative ou dépasse | le pas de temps est trop grand pour le maillage, l'advection stabilisée oscille. De légers dépassements par défaut près d'un front raide sont normaux ; la solution n'est pas écrêtée à zéro, car l'écrêtage ajouterait du contaminant |
+| La concentration devient négative | un taux de particules ou un flux de particules négatif retire plus qu'il n'y a ; la solution n'est pas écrêtée à zéro, car l'écrêtage ajouterait du contaminant |
 | Un seul enregistrement a été écrit | la fréquence de sortie vaut `0`, ce qui n'écrit que le dernier pas |
 | Le résidu de chaque pas reste élevé | trop peu d'itérations par pas de temps - l'écoulement n'est pas convergé à l'intérieur de chaque pas |
 | Le panache ne s'étale jamais latéralement | le coefficient de diffusion est nul, l'étalement latéral ne vient donc que du champ d'écoulement - saisissez un coefficient de diffusion effectif, voir la section 1.3 |
 | Le panache s'étale d'un coup sur tout le domaine | le coefficient de diffusion est beaucoup trop grand - comparez-le avec `U * L` |
 | Le journal avertit que la concentration imposée dépasse la saturation maximale | une condition aux limites ou initiale est au-dessus de la saturation maximale ; la limite n'agit que sur le taux de particules, vérifiez donc les deux valeurs |
 | Une résolution stationnaire avec diffusion semble fausse | le solveur matriciel s'est arrêté sur sa limite d'itérations - augmentez les itérations externes de GMRES, voir la section 2.6 |
-| La concentration dépasse la valeur d'entrée ou devient négative près des parois, mais ne continue pas de croître | advection presque pure - le coefficient de diffusion est proche de zéro. Saisissez un coefficient de diffusion effectif ; sur un maillage grossier, vérifiez aussi que le champ d'écoulement est convergé |
-| La concentration dépasse la valeur d'entrée et croît en un motif bruité | l'écoulement n'est pas convergé - `Residual ratio` reste proche de `1` à chaque pas. Sa vitesse est loin d'être à divergence nulle et aucun transport sur celle-ci n'est fiable ; faites d'abord converger l'écoulement (maillage, nombre de Reynolds, itérations par pas) |
+| Le panache suit un trajet bruité ou peu plausible | l'écoulement n'est pas convergé - `Residual ratio` reste proche de `1` à chaque pas. Sa vitesse est loin d'être à divergence nulle et aucun transport sur celle-ci n'est fiable ; faites d'abord converger l'écoulement (maillage, nombre de Reynolds, itérations par pas) |
 
 ---
 
@@ -596,7 +589,6 @@ celui-ci n'est fiable.
   des conditions ne sont pas limitées, et le champ n'est pas écrêté.
 - **Le couplage avec l'écoulement est à sens unique.** L'écoulement entraîne le
   transport ; le transport ne modifie jamais l'écoulement.
-- **Non monotone pour une advection presque pure.** Galerkin avec SUPG produit
-  des dépassements par excès et par défaut lorsque le coefficient de diffusion
-  est proche de zéro, les plus forts aux parois adhérentes - voir la
-  section 1.4.
+- **Advection précise au premier ordre.** Le décentrement amont maintient la
+  concentration dans ses bornes, mais étale les fronts raides sur plusieurs
+  éléments - voir la section 1.4.

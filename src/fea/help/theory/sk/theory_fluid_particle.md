@@ -47,7 +47,7 @@ s_eff = s                         otherwise
 ```
 
 (obmedzenie `s * ( 1 - C / C_sat )` platí pre `s > 0` pri nastavenom maximálnom
-nasýtení, inak `s_eff = s`), so stabilizáciou SUPG a theta schémou v čase
+nasýtení, inak `s_eff = s`), s protiprúdovou stabilizáciou a theta schémou v čase
 riešiča prúdenia a s rýchlosťou prevzatou z výsledku prúdenia.
 
 | Symbol | Význam | Jednotky | Zdroj |
@@ -101,9 +101,9 @@ dĺžkou prúdenia `L`, veľkosťou prvku `h` a časovým krokom `dt`:
   kanál s `U ~ 1 m/s`, `L ~ 15 m` a `h ~ 0.1 m` je to približne `3e-4 m^2/s`;
 - **kedy `D` prevláda** - približne nad `U * L` (pre ten istý kanál asi
   `15 m^2/s`) difúzia všetko rozmaže a na prúdení takmer nezáleží;
-- **časové krokovanie** - ak `D * dt / h^2` prekročí približne `1`, prepnite na
-  *Spätnú diferenciu*; centrálna diferencia netlmí najrýchlejšie difúzne módy a
-  osciluje.
+- **časové krokovanie** - ak `D * dt / h^2` prekročí približne `1`, časový krok je
+  príliš dlhý na podrobné sledovanie difúzie a riešič sa sám stane implicitnejším,
+  pozri časť 1.4.
 
 #### Maximálne nasýtenie
 
@@ -115,8 +115,7 @@ odparovanie alebo rozpúšťanie a `s` je potom rýchlosť do čistej tekutiny,
 približne `k_m * C_sat * A / V`. Záporné zdroje (`s < 0`) sa neobmedzujú.
 Obmedzenie pôsobí iba na zdroj: koncentrácia predpísaná okrajovou alebo
 počiatočnou podmienkou sa neobmedzuje a log riešiča upozorní, ak `C_sat`
-prekračuje. Koncentrácia sa ani neorezáva, takže mierne prestrelenie pri strmom
-čele je stále možné.
+prekračuje.
 
 Hranica nasýtenia existuje iba tam, kde existuje termodynamická hranica: tlak
 nasýtených pár alebo rozpustnosť. Pre paru vo vzduchu vyplýva koncentrácia
@@ -152,40 +151,39 @@ by začala kondenzácia.
 
 ### 1.4 Stabilizácia
 
-Parameter SUPG riešiča rozptylu je obmedzený časovým krokom a zahŕňa difúziu,
-
-```
-tau = [ ( 2 / dt )^2 + ( 2 * |v| / h )^2 + 9 * ( 4 * D / h^2 )^2 ]^(-1/2)
-```
-
-pričom v ustálenej analýze člen s `dt` odpadá. Tam, kde je prúdenie rýchle, sa
-redukuje na `h / ( 2 * |v| )`, nikdy neprekročí `dt / 2` a tam, kde prevláda
-difúzia, sa blíži k `h^2 / ( 12 * D )` - limite uzlovo presného
-jednorozmerného parametra. Obmedzenie časovým krokom je dôležité v pomalých a
-recirkulačných oblastiach: tam je Courantovo číslo prvku `|v| * dt / h` veľmi
-malé a neobmedzené `tau` by zo stabilizácie urobilo šum, ktorý vytvára
-koncentráciu pred čelom oblaku. Tento parameter je vlastným parametrom riešiča
-rozptylu; riešič prúdenia používa parameter opísaný v manuáli
-[Prúdenie tekutín](theory_fluid.md).
-
-Galerkinov advekčný člen sa zostavuje v **advektívnom tvare s divergenčným
-záchytom**, `v . grad(C) + 0.5 * max(div(v), 0) * C`, so spojitou uzlovou
+Advekcia sa zostavuje v **advektívnom tvare**, `v . grad(C)`, so spojitou uzlovou
 rýchlosťou. Rýchlosť z riešiča prúdenia nikdy nie je presne nedivergentná - na
-hrubej sieti je pri stenách a v rohoch bežná `div(v)` v desiatkach `1/s`. Tam,
-kde sa prúdenie rozpína (`div(v) > 0`), by samotná advekcia vytvárala
-koncentráciu - šachovnicový vzor, ktorý pri malom časovom kroku narastá z kroku
-na krok; záchyt ho ruší. Tam, kde sa prúdenie zbieha, sa nepridáva nič:
-symetrická oprava `0.5 * div(v) * C` by tam pôsobila ako zdroj a hromadila by
-kontaminant pri stenách. Pre presne nedivergentnú rýchlosť je záchyt nulový.
+hrubej sieti je bežná `div(v)` v jednotkách až desiatkach `1/s`. V tomto tvare
+zostáva rovnomerná koncentrácia rovnomernou pri ľubovoľnej rýchlosti, takže
+kontaminant tam nevzniká ani nezaniká len preto, že prúdenie nie je presne
+nedivergentné.
 
-Pri zanedbateľnom koeficiente difúzie je transport takmer čistou advekciou,
-ktorú Galerkinova metóda so SUPG neudrží monotónnu: počítajte s prekmitmi a
-podkmitmi, najväčšími pri stenách bez sklzu, kde je rýchlosť nulová. Efektívny
-koeficient difúzie (časť 1.3) väčšinu z nich odstráni.
+Samotná Galerkinova advekcia osciluje. Riešič ju stabilizuje **diskrétnou
+protiprúdovou schémou** (discrete upwinding): medzi každú dvojicu uzlov prvku
+`m`, `n` pridá najmenšiu umelú difúziu, ktorá osciláciu odstráni,
 
-Na rozdiel od riešiča prúdenia riešič rozptylu aplikuje theta váhovanie
-konzistentne, takže *Centrálna diferencia* je tu skutočnou Crankovou-Nicolsonovou
-schémou.
+```
+d_mn = max( 0, c_mn + min( k_mn, 0 ), c_nm + min( k_nm, 0 ) )
+```
+
+kde `c` je matica advekcie a `k` matica difúzie prvku. Fyzikálna difúzia sa do nej
+započítava, takže pri veľkom koeficiente difúzie sa jej pridáva menej. Matica
+hmotnosti je sústredená (diagonálna). Koncentrácia potom zostáva medzi svojimi
+počiatočnými a predpísanými hodnotami, okrem toho, čo pridajú zdroje; pri strmých
+čelách nevznikajú prekmity ani podkmity.
+
+Cenou je presnosť: protiprúdová schéma má **presnosť prvého rádu**, takže ostré
+čelo sa rozmaže cez niekoľko prvkov, na hrubej sieti viac. Ak záleží na tvare
+čela, zjemnite sieť pozdĺž dráhy oblaku.
+
+Časová schéma sa riadi zvolenou *Aproximáciou*. V prvkoch, kde je časový krok pre
+ňu príliš dlhý na to, aby koncentráciu udržala v medziach - veľké Courantovo číslo
+`|v| * dt / h` alebo veľké `D * dt / h^2` - sa riešič sám priblíži k spätnej
+diferencii.
+
+Ak sa prúdenie a rozptyl iterujú v jednej skupine krokov, každá iterácia vychádza z
+koncentrácie na konci predchádzajúceho časového kroku, takže počet iterácií nemení
+to, ako ďaleko sa kontaminant dostane.
 
 ### 1.5 Okrajové podmienky
 
@@ -240,9 +238,8 @@ odchádza iba s prúdením.
 Tam, kde prúdenie takou hranicou **vstupuje** - typicky spätné prúdenie cez časť
 výstupu s *Tlakom (implicitným)* - sa považuje za čistú tekutinu: riešič na tejto
 časti plochy pridá slabý vstupný člen `max(-v . n, 0) * C`, rozložený po
-ploche tak, aby tlmil aj uzly na hrane, kde sa výstup stretáva so stenou bez
-sklzu. Bez neho by hranica
-dodávala riešeniu energiu a koncentrácia na výstupe by neobmedzene rástla. Ak
+ploche tak, aby zasiahol aj uzly na hrane, kde sa výstup stretáva so stenou bez
+sklzu. Ak
 vracajúca sa tekutina nie je čistá, predĺžte oblasť tak, aby výstupom prúdenie
 iba odchádzalo.
 
@@ -506,15 +503,14 @@ Práve reštart robí z konvergovaného ustáleného poľa východiskový bod kr
 |---|---|
 | Koncentrácia nikdy neopustí vstup | prúdové pole je nulové - v skupine chýba krok prúdenia alebo výpočet nebol reštartovaný z konvergovaného prúdenia |
 | Oblak sa takmer okamžite rozmaže | Courantovo číslo je ďaleko nad 1 alebo je sieť pozdĺž dráhy príliš hrubá |
-| Koncentrácia je záporná alebo prestrelí | časový krok je pre sieť príliš veľký, takže stabilizovaná advekcia „zvoní". Mierne podstrelenie pri strmom čele je normálne; riešenie sa neorezáva na nulu, pretože orezanie by pridávalo kontaminant |
+| Koncentrácia je záporná | záporná rýchlosť tvorby častíc alebo záporný tok častíc odoberá viac, než je k dispozícii; riešenie sa neorezáva na nulu, pretože orezanie by pridávalo kontaminant |
 | Zapísal sa iba jeden záznam | frekvencia výstupu je `0`, čo zapíše iba posledný krok |
 | Reziduum každého kroku zostáva vysoké | príliš málo iterácií na časový krok - prúdenie v rámci kroku nie je konvergované |
 | Oblak sa nikdy nerozšíri do strán | koeficient difúzie je nulový, takže bočné rozširovanie pochádza iba z prúdového poľa - zadajte efektívny koeficient difúzie, pozri časť 1.3 |
 | Oblak sa naraz rozšíri po celej oblasti | koeficient difúzie je príliš veľký - porovnajte ho s `U * L` |
 | Log upozorňuje, že predpísaná koncentrácia prekračuje maximálne nasýtenie | okrajová alebo počiatočná podmienka je nad maximálnym nasýtením; obmedzenie pôsobí iba na rýchlosť tvorby častíc, preto skontrolujte obe hodnoty |
 | Ustálené riešenie s difúziou vyzerá nesprávne | maticový riešič sa zastavil na limite iterácií - zvýšte počet vonkajších iterácií GMRES, pozri časť 2.6 |
-| Koncentrácia pri stenách prekračuje hodnotu na vstupe alebo je záporná, ale ďalej nenarastá | takmer čistá advekcia - koeficient difúzie je blízky nule. Zadajte efektívny koeficient difúzie; na hrubej sieti overte aj konvergenciu prúdenia |
-| Koncentrácia prekročí hodnotu na vstupe a narastá do zašumeného vzoru | prúdenie nie je konvergované - `Residual ratio` zostáva v každom kroku blízko `1`. Jeho rýchlosť má ďaleko od nulovej divergencie a žiadnemu transportu na nej nemožno dôverovať; najprv nechajte skonvergovať prúdenie (sieť, Reynoldsovo číslo, iterácie na krok) |
+| Oblak sleduje zašumenú alebo nepravdepodobnú dráhu | prúdenie nie je konvergované - `Residual ratio` zostáva v každom kroku blízko `1`. Jeho rýchlosť má ďaleko od nulovej divergencie a žiadnemu transportu na nej nemožno dôverovať; najprv nechajte skonvergovať prúdenie (sieť, Reynoldsovo číslo, iterácie na krok) |
 
 ---
 
@@ -548,6 +544,5 @@ Nekonvergovaný model prúdenia z rovnakého dôvodu neprejde žiadnou kontrolou
   pole sa neorezáva.
 - **Väzba na prúdenie je jednosmerná.** Prúdenie poháňa transport; transport
   nikdy nemení prúdenie.
-- **Pri takmer čistej advekcii nie je riešenie monotónne.** Galerkinova metóda so
-  SUPG pri koeficiente difúzie blízkom nule vytvára prekmity a podkmity, najväčšie
-  pri stenách bez sklzu - pozri časť 1.4.
+- **Advekcia s presnosťou prvého rádu.** Protiprúdová schéma drží koncentráciu v
+  medziach, ale ostré čelá rozmaže cez niekoľko prvkov - pozri časť 1.4.

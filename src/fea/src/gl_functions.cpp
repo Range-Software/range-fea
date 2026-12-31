@@ -227,6 +227,14 @@ void GLFunctions::texCoord1f(GLfloat t)
     }
 }
 
+void GLFunctions::recordPointSize(GLfloat size)
+{
+    if (vboRecordingMode && currentVBO)
+    {
+        currentVBO->setPointSize(size);
+    }
+}
+
 void GLFunctions::beginVBORecording(GLVertexBuffer *buffer)
 {
     if (buffer)

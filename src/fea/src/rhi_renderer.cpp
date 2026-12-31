@@ -354,7 +354,8 @@ namespace
     //! Append the vertices of one glBegin/glEnd batch to dst, expanding the
     //! primitive into the triangle / line / point list QRhi understands.
     //! Returns the topology the expanded vertices have to be drawn with.
-    bool expandBatch(const GLVertexData *src, size_t n, GLenum primitiveType,
+    //! Points of nonzero size are expanded to that size in pixels.
+    bool expandBatch(const GLVertexData *src, size_t n, GLenum primitiveType, float pointSize,
                      std::vector<GLVertexData> &dst, RhiBufferData::Topology &topology)
     {
         switch (primitiveType)
@@ -474,8 +475,12 @@ namespace
                 // pixel wide.  Each point therefore becomes two triangles which
                 // the vertex shader sizes in pixels and turns towards the
                 // viewer.  The corner of the quad a vertex stands for is held
-                // in its normal, which a point has no other use for.
+                // in its normal, which a point has no other use for.  A point
+                // with its own size has the corner multiplied by it and is drawn
+                // with the common size of one pixel.  OpenGL draws points smaller
+                // than a pixel as one pixel, so the size is limited likewise.
                 topology = RhiBufferData::PointQuads;
+                const float cornerScale = (pointSize > 0.0f) ? qMax(1.0f, pointSize) : 1.0f;
                 static const float corners[6][2] = {
                     {-1.0f,-1.0f}, { 1.0f,-1.0f}, { 1.0f, 1.0f},
                     {-1.0f,-1.0f}, { 1.0f, 1.0f}, {-1.0f, 1.0f}
@@ -485,8 +490,8 @@ namespace
                     for (uint c = 0; c < 6; c++)
                     {
                         GLVertexData vertex = src[i];
-                        vertex.normal[0] = corners[c][0];
-                        vertex.normal[1] = corners[c][1];
+                        vertex.normal[0] = cornerScale * corners[c][0];
+                        vertex.normal[1] = cornerScale * corners[c][1];
                         vertex.normal[2] = 0.0f;
                         dst.push_back(vertex);
                     }
@@ -613,7 +618,7 @@ void RhiRenderer::uploadVertexBuffer(const std::vector<GLVertexData> &vertices,
         const quint32 first = quint32(expanded.size());
         RhiBufferData::Topology topology = RhiBufferData::Triangles;
 
-        if (!expandBatch(&vertices[size_t(batch.start)], size_t(batch.count), batch.primitiveType, expanded, topology))
+        if (!expandBatch(&vertices[size_t(batch.start)], size_t(batch.count), batch.primitiveType, batch.pointSize, expanded, topology))
         {
             continue;
         }
@@ -624,17 +629,20 @@ void RhiRenderer::uploadVertexBuffer(const std::vector<GLVertexData> &vertices,
             continue;
         }
 
+        const bool sizedPoints = (batch.primitiveType == GL_POINTS && batch.pointSize > 0.0f);
+
         // Merge with the preceding batch whenever the topology and the state
         // driving the pipeline are identical — fewer draw calls per frame.
         if (!newBatches.empty() &&
             newBatches.back().topology == topology &&
+            newBatches.back().sizedPoints == sizedPoints &&
             newBatches.back().first + newBatches.back().count == first)
         {
             newBatches.back().count += count;
         }
         else
         {
-            newBatches.push_back({topology, first, count});
+            newBatches.push_back({topology, first, count, sizedPoints});
         }
     }
 
@@ -662,7 +670,7 @@ void RhiRenderer::uploadVertexBuffer(const std::vector<GLVertexData> &vertices,
             const quint32 count = quint32(widened.size()) - first;
             if (count > 0)
             {
-                widenedBatches.push_back({topology, first, count});
+                widenedBatches.push_back({topology, first, count, batch.sizedPoints});
             }
         }
         expanded = std::move(widened);
@@ -717,7 +725,7 @@ void RhiRenderer::destroyBuffer(RhiBufferData &data)
     data.batches.clear();
 }
 
-int RhiRenderer::recordUniformBlock(bool useTexture, bool useLighting, RhiBufferData::Topology topology)
+int RhiRenderer::recordUniformBlock(bool useTexture, bool useLighting, RhiBufferData::Topology topology, float pointSize)
 {
     const bool pointQuad = (topology == RhiBufferData::PointQuads);
     const bool lineQuad = (topology == RhiBufferData::LineQuads);
@@ -783,7 +791,7 @@ int RhiRenderer::recordUniformBlock(bool useTexture, bool useLighting, RhiBuffer
     block.params[3] = (stateCache.getTwoSided() || pointQuad || lineQuad) ? 1.0f : 0.0f;
 
     block.params2[0] = stateCache.getClipPlaneEnabled() ? 1.0f : 0.0f;
-    block.params2[1] = stateCache.getPointSize();
+    block.params2[1] = pointSize;
     block.params2[2] = stateCache.getHighlight() ? 1.0f : 0.0f;
     block.params2[3] = float(stateCache.getBandCount()) * (stateCache.getBandOutline() ? -1.0f : 1.0f);
 
@@ -820,7 +828,8 @@ void RhiRenderer::drawVertexBuffer(const RhiBufferData &data, bool usesTexture)
         item.buffer      = data.buffer;
         item.firstVertex = batch.first;
         item.vertexCount = batch.count;
-        item.uniformSlot = this->recordUniformBlock(useTexture, useLighting, batch.topology);
+        item.uniformSlot = this->recordUniformBlock(useTexture, useLighting, batch.topology,
+                                                    batch.sizedPoints ? 1.0f : stateCache.getPointSize());
         item.texture     = useTexture ? this->activeColorMap : this->whiteTexture;
         item.depthTest   = stateCache.getDepthTest() == GL_TRUE;
         item.depthWrite  = stateCache.getDepthMask() == GL_TRUE;
@@ -848,7 +857,7 @@ void RhiRenderer::drawImmediate(const GLVertexData *vertices, size_t count, GLen
     const quint32 base = quint32(this->immediateVertices.size());
     RhiBufferData::Topology topology = RhiBufferData::Triangles;
 
-    if (!expandBatch(vertices, count, glPrimitive, this->immediateVertices, topology))
+    if (!expandBatch(vertices, count, glPrimitive, 0.0f, this->immediateVertices, topology))
     {
         return;
     }
@@ -869,7 +878,7 @@ void RhiRenderer::drawImmediate(const GLVertexData *vertices, size_t count, GLen
     item.buffer      = nullptr;   // resolved to the streaming buffer at flush time
     item.firstVertex = base;
     item.vertexCount = expandedCount;
-    item.uniformSlot = this->recordUniformBlock(useTexture, useLighting, topology);
+    item.uniformSlot = this->recordUniformBlock(useTexture, useLighting, topology, stateCache.getPointSize());
     item.texture     = useTexture ? this->activeColorMap : this->whiteTexture;
     item.depthTest   = stateCache.getDepthTest() == GL_TRUE;
     item.depthWrite  = stateCache.getDepthMask() == GL_TRUE;

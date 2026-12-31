@@ -48,6 +48,7 @@ class GLVertexBuffer
             GLenum  primitiveType;
             GLint   start;   //!< First vertex index in the uploaded VBO.
             GLsizei count;   //!< Number of vertices in this batch.
+            GLfloat pointSize; //!< Size of points in pixels, zero for the size set when the buffer is drawn.
         };
 
     protected:
@@ -74,6 +75,8 @@ class GLVertexBuffer
         GLubyte currentColor[4];
         //! Current texture coordinate.
         GLfloat currentTexCoord;
+        //! Current point size, zero for the size set when the buffer is drawn.
+        GLfloat currentPointSize;
         //! Whether any geometry recorded into this VBO used the 1D texture (colour map).
         //! Set during recording; used by callList() to drive uUseTexture uniform.
         bool usesTexture;
@@ -127,6 +130,10 @@ class GLVertexBuffer
 
         //! Set current texture coordinate (applies to subsequent vertices).
         void setTexCoord(GLfloat t);
+
+        //! Set current point size (applies to subsequent batches of points).
+        //! With zero, points are drawn with the size set when the buffer is drawn.
+        void setPointSize(GLfloat size);
 
         //! Add a vertex with current normal, color, and texcoord.
         void addVertex(GLfloat x, GLfloat y, GLfloat z);

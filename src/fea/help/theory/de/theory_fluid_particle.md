@@ -49,7 +49,7 @@ s_eff = s * ( 1 - C / C_sat )     for s > 0 and a maximum saturation set
 s_eff = s                         otherwise
 ```
 
-mit SUPG-Stabilisierung und dem Theta-Zeitschrittverfahren des
+mit Upwind-Stabilisierung und dem Theta-Zeitschrittverfahren des
 Strömungslösers, wobei die Geschwindigkeit aus dem Strömungsergebnis gelesen
 wird. (`for s > 0 and a maximum saturation set` bedeutet „für s > 0 und
 gesetzte maximale Sättigung“, `otherwise` „sonst“.)
@@ -112,9 +112,9 @@ Ob ein Wert eine Rolle spielt, hängt vom Netz ab. Mit mittlerer Geschwindigkeit
 - **wann `D` dominiert** - oberhalb von etwa `U * L` (etwa `15 m^2/s` für
   denselben Kanal) verschmiert die Diffusion alles, und die Strömung spielt kaum
   noch eine Rolle;
-- **Zeitschrittverfahren** - übersteigt `D * dt / h^2` etwa `1`, wechseln Sie zu
-  *Backward difference (stable)*; das Verfahren mit zentraler Differenz dämpft
-  die schnellsten diffusiven Moden nicht und oszilliert.
+- **Zeitschrittverfahren** - übersteigt `D * dt / h^2` etwa `1`, ist der Zeitschritt
+  zu lang, um die Diffusion im Detail zu verfolgen, und der Löser wird von selbst
+  impliziter, siehe Abschnitt 1.4.
 
 #### Maximale Sättigung
 
@@ -126,9 +126,7 @@ auf, `s * ( 1 - C / C_sat )`; dies modelliert Verdunstung oder Auflösung, und
 `s` ist dann die Rate in ein sauberes Fluid, etwa `k_m * C_sat * A / V`. Senken
 (`s < 0`) werden nicht begrenzt. Die Grenze wirkt nur auf die Quelle: Eine durch
 eine Rand- oder Anfangsbedingung vorgeschriebene Konzentration wird nicht
-begrenzt, und das Löserprotokoll warnt, wenn sie `C_sat` übersteigt. Die
-Konzentration wird auch nicht abgeschnitten, sodass ein leichtes Überschwingen
-neben einer steilen Front weiterhin möglich ist.
+begrenzt, und das Löserprotokoll warnt, wenn sie `C_sat` übersteigt.
 
 Eine Sättigungsgrenze existiert nur dort, wo es eine thermodynamische gibt:
 einen Dampfdruck oder eine Löslichkeit. Für einen Dampf in Luft ergibt sich die
@@ -166,45 +164,41 @@ würde.
 
 ### 1.4 Stabilisierung
 
-Der SUPG-Parameter des Ausbreitungslösers wird durch den Zeitschritt begrenzt
-und schließt die Diffusion ein,
+Die Advektion wird in **advektiver Form** assembliert, `v . grad(C)`, mit der
+stetigen Knotengeschwindigkeit. Eine Geschwindigkeit aus dem Strömungslöser ist nie
+exakt divergenzfrei - auf einem groben Netz ist `div(v)` von einigen bis zu Dutzenden
+`1/s` üblich. In dieser Form bleibt eine gleichmäßige Konzentration bei jeder
+Geschwindigkeit gleichmäßig, sodass der Schadstoff dort nicht allein deshalb entsteht
+oder verschwindet, weil die Strömung nicht exakt divergenzfrei ist.
+
+Reine Galerkin-Advektion oszilliert. Der Löser stabilisiert sie durch **diskretes
+Upwinding**: Zwischen jedem Paar von Elementknoten `m`, `n` fügt er die kleinste
+künstliche Diffusion hinzu, die die Oszillation beseitigt,
 
 ```
-tau = [ ( 2 / dt )^2 + ( 2 * |v| / h )^2 + 9 * ( 4 * D / h^2 )^2 ]^(-1/2)
+d_mn = max( 0, c_mn + min( k_mn, 0 ), c_nm + min( k_nm, 0 ) )
 ```
 
-wobei der Term mit `dt` in einer stationären Analyse entfällt. Er reduziert sich
-auf `h / ( 2 * |v| )`, wo die Strömung schnell ist, übersteigt nie `dt / 2` und
-nähert sich `h^2 / ( 12 * D )` - dem Grenzwert des knotenexakten
-eindimensionalen Parameters -, wo die Diffusion dominiert. Die
-Zeitschrittgrenze ist in langsamen und rezirkulierenden Bereichen wichtig: Dort
-ist die Element-Courant-Zahl `|v| * dt / h` winzig, und ein unbegrenztes `tau`
-würde die Stabilisierung in Rauschen verwandeln, das Konzentration vor der
-Front erzeugt. Dieser Parameter gehört zum Ausbreitungslöser selbst; der
-Strömungslöser verwendet den im Handbuch [Fluidströmung](theory_fluid.md)
-beschriebenen.
+wobei `c` die Advektions- und `k` die Diffusionsmatrix des Elements ist. Die
+physikalische Diffusion wird angerechnet, bei großem Diffusionskoeffizienten wird
+also weniger hinzugefügt. Die Massenmatrix ist konzentriert (diagonal). Die
+Konzentration bleibt dann zwischen ihren Anfangs- und vorgeschriebenen Werten,
+abgesehen von dem, was Quellen hinzufügen; neben steilen Fronten gibt es keine Über-
+und Unterschwinger.
 
-Der Galerkin-Advektionsterm wird in **advektiver Form mit einer
-Divergenzsenke** assembliert, `v . grad(C) + 0.5 * max(div(v), 0) * C`, mit der
-stetigen Knotengeschwindigkeit. Eine Geschwindigkeit aus dem Strömungslöser ist
-nie exakt divergenzfrei - auf einem groben Netz ist `div(v)` von Dutzenden
-`1/s` neben Wänden und Ecken üblich. Wo sich die Strömung ausdehnt
-(`div(v) > 0`), würde reine Advektion von selbst Konzentration erzeugen, ein
-Schachbrettmuster, das von Schritt zu Schritt wächst, sobald der Zeitschritt
-klein ist; die Senke hebt es auf. Wo die Strömung konvergiert, wird kein Term
-hinzugefügt: Eine symmetrische Korrektur `0.5 * div(v) * C` würde dort als
-Quelle wirken und den Schadstoff neben Wänden anhäufen. Für eine exakt
-divergenzfreie Geschwindigkeit ist die Senke null.
+Der Preis ist die Genauigkeit: Upwinding ist **nur von erster Ordnung genau**, daher
+verschmiert eine scharfe Front über mehrere Elemente, auf einem groben Netz stärker.
+Verfeinern Sie das Netz entlang des Weges der Fahne, wenn die Form der Front wichtig
+ist.
 
-Bei vernachlässigbarem Diffusionskoeffizienten ist der Transport fast reine
-Advektion, die Galerkin mit SUPG nicht monoton hält: Rechnen Sie mit Über- und
-Unterschwingern, am größten an Haftbedingungswänden, wo die Geschwindigkeit null
-ist. Ein effektiver Diffusionskoeffizient (Abschnitt 1.3) beseitigt die meisten
-davon.
+Das Zeitschrittverfahren folgt der gewählten *Approximation*. In Elementen, in denen
+der Zeitschritt dafür zu lang ist, um die Konzentration in ihren Grenzen zu halten -
+eine große Courant-Zahl `|v| * dt / h` oder ein großes `D * dt / h^2` -, nähert sich
+der Löser von selbst der Rückwärtsdifferenz.
 
-Anders als der Strömungslöser wendet der Ausbreitungslöser die
-Theta-Gewichtung konsistent an, daher ist *Central difference (accurate)* hier
-ein echtes Crank-Nicolson-Verfahren.
+Werden Strömung und Ausbreitung in einer Aufgabengruppe iteriert, beginnt jede
+Iteration mit der Konzentration am Ende des vorherigen Zeitschritts. Die Anzahl der
+Iterationen ändert daher nicht, wie weit der Schadstoff transportiert wird.
 
 ### 1.5 Randbedingungen
 
@@ -266,10 +260,8 @@ Wo die Strömung durch einen solchen Rand **eintritt** - typischerweise
 Rückströmung an einem Teil eines Auslasses mit *Pressure (implicit)* -, wird
 sie als sauberes Fluid behandelt: Der Löser fügt auf diesem Teil der Fläche den
 schwachen Zuflussterm `max(-v . n, 0) * C` hinzu, über die Seite verteilt,
-sodass er auch die Kantenknoten dämpft, an denen der Auslass auf eine Wand mit
-Haftbedingung trifft.
-Ohne ihn würde der Rand die Lösung speisen, und die Konzentration am Auslass
-würde unbegrenzt wachsen. Ist das wieder eintretende Fluid nicht sauber,
+sodass er auch die Kantenknoten erreicht, an denen der Auslass auf eine Wand mit
+Haftbedingung trifft. Ist das wieder eintretende Fluid nicht sauber,
 verlängern Sie das Gebiet, sodass der Auslass nur Ausströmung sieht.
 
 Die Strömungsbedingungen - Wände, Einlässe und Auslässe - gehören zur
@@ -555,15 +547,14 @@ Schritte sind verschwendet.
 |---|---|
 | Die Konzentration verlässt den Einlass nie | das Strömungsfeld ist null - die Strömungsaufgabe fehlt in der Gruppe, oder der Lauf wurde nicht von einer konvergierten Strömung neu gestartet |
 | Die Fahne verschmiert fast sofort | die Courant-Zahl liegt weit über 1, oder das Netz ist entlang des Weges zu grob |
-| Die Konzentration wird negativ oder schwingt über | der Zeitschritt ist für das Netz zu groß, sodass die stabilisierte Advektion oszilliert. Leichte Unterschwinger neben einer steilen Front sind normal; die Lösung wird nicht bei null abgeschnitten, weil Abschneiden Schadstoff hinzufügen würde |
+| Die Konzentration wird negativ | eine negative Partikelrate oder ein negativer Partikelstrom entzieht mehr, als vorhanden ist; die Lösung wird nicht bei null abgeschnitten, weil Abschneiden Schadstoff hinzufügen würde |
 | Es wurde nur ein Datensatz geschrieben | die Ausgabefrequenz ist `0`, wodurch nur der letzte Schritt geschrieben wird |
 | Das Residuum jedes Schritts bleibt hoch | zu wenige Iterationen pro Zeitschritt - die Strömung innerhalb jedes Schritts ist nicht konvergiert |
 | Die Fahne breitet sich nie seitlich aus | der Diffusionskoeffizient ist null, daher kommt die seitliche Ausbreitung nur aus dem Strömungsfeld - geben Sie einen effektiven Diffusionskoeffizienten ein, siehe Abschnitt 1.3 |
 | Die Fahne breitet sich sofort über das ganze Gebiet aus | der Diffusionskoeffizient ist viel zu groß - vergleichen Sie ihn mit `U * L` |
 | Das Protokoll warnt, dass die vorgeschriebene Konzentration die maximale Sättigung übersteigt | eine Rand- oder Anfangsbedingung liegt über der maximalen Sättigung; die Grenze wirkt nur auf die Partikelrate, prüfen Sie daher beide Werte |
 | Eine stationäre Lösung mit Diffusion sieht falsch aus | der Matrixlöser hat an seiner Iterationsgrenze angehalten - erhöhen Sie die äußeren Iterationen von GMRES, siehe Abschnitt 2.6 |
-| Die Konzentration schwingt über den Einlasswert oder wird neben Wänden negativ, wächst aber nicht weiter | nahezu reine Advektion - der Diffusionskoeffizient ist nahe null. Geben Sie einen effektiven Diffusionskoeffizienten ein; prüfen Sie bei einem groben Netz auch, ob das Strömungsfeld konvergiert ist |
-| Die Konzentration übersteigt den Einlasswert und wächst zu einem verrauschten Muster | die Strömung ist nicht konvergiert - `Residual ratio` bleibt in jedem Schritt nahe `1`. Ihre Geschwindigkeit ist weit von Divergenzfreiheit entfernt, und keinem Transport darauf kann vertraut werden; lassen Sie zuerst die Strömung konvergieren (Netz, Reynolds-Zahl, Iterationen pro Schritt) |
+| Die Fahne folgt einem verrauschten oder unplausiblen Weg | die Strömung ist nicht konvergiert - `Residual ratio` bleibt in jedem Schritt nahe `1`. Ihre Geschwindigkeit ist weit von Divergenzfreiheit entfernt, und keinem Transport darauf kann vertraut werden; lassen Sie zuerst die Strömung konvergieren (Netz, Reynolds-Zahl, Iterationen pro Schritt) |
 
 ---
 
@@ -599,6 +590,6 @@ Grund keine Prüfung, und keinem Transport darauf kann vertraut werden.
   nicht abgeschnitten.
 - **Die Kopplung an die Strömung ist einseitig.** Die Strömung treibt den
   Transport an; der Transport verändert die Strömung nie.
-- **Nicht monoton bei nahezu reiner Advektion.** Galerkin mit SUPG erzeugt Über-
-  und Unterschwinger, wenn der Diffusionskoeffizient nahe null ist, am größten
-  an Wänden mit Haftbedingung - siehe Abschnitt 1.4.
+- **Advektion nur von erster Ordnung genau.** Upwinding hält die Konzentration in
+  ihren Grenzen, verschmiert aber scharfe Fronten über mehrere Elemente - siehe
+  Abschnitt 1.4.

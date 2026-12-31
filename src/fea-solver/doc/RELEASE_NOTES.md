@@ -27,6 +27,13 @@
 - Prescribed temperatures, electric and velocity potentials and particle concentrations
   could be replaced by initial or environment values on nodes shared with an entity
   without the condition
+- Transient contaminant dispersion, heat transfer, heat transfer in fluids and acoustics advanced
+  by a whole time step in every iteration of a task group instead of once per time step, so heat,
+  contaminant and sound spread too fast when the group had more iterations
+- Initial velocity potential ignored in transient acoustics
+- Contaminant stopped advancing down the stream, as it was removed wherever the computed
+  velocity was not exactly divergence free. Concentration now also stays between its initial
+  and prescribed values. Sharp fronts are smeared over several elements, less on a finer mesh
 
 ### Submodules
 

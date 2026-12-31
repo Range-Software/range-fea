@@ -227,10 +227,19 @@
   could be replaced by initial or environment values on nodes shared with an entity
   without the condition, such as on the edges of a face. Boundary conditions now take
   precedence
+- Transient contaminant dispersion, heat transfer, heat transfer in fluids and acoustics advanced
+  by a whole time step in every iteration of a task group instead of once per time step, so heat,
+  contaminant and sound spread too fast when the group had more iterations
+- Initial velocity potential ignored in transient acoustics
+- Contaminant stopped advancing down the stream, as it was removed wherever the computed
+  velocity was not exactly divergence free. Concentration now also stays between its initial
+  and prescribed values. Sharp fronts are smeared over several elements, less on a finer mesh
 - *Fix sliver elements* could leave line elements in place of removed surface elements
 - Isosurfaces through volume elements had missing, extra and misplaced corners, which left
   holes and spikes in them. Isosurfaces and isolines at a value found exactly at nodes, such
   as a prescribed temperature, no longer depend on the order of element nodes
+- All points of a scalar field were drawn in the same size. Size of each point follows the
+  value again
 
 #### Cloud and files
 

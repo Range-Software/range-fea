@@ -48,7 +48,7 @@ s_eff = s                         otherwise
 ```
 
 (`for s > 0 and a maximum saturation set` = dla `s > 0` i ustawionego
-maksymalnego nasycenia; `otherwise` = w przeciwnym razie), ze stabilizacją SUPG
+maksymalnego nasycenia; `otherwise` = w przeciwnym razie), ze stabilizacją pod prąd (upwind)
 i schematem czasowym theta solvera przepływu, z prędkością odczytywaną z wyniku
 przepływu.
 
@@ -108,9 +108,9 @@ To, czy dana wartość ma znaczenie, zależy od siatki. Przy prędkości średni
   to około `3e-4 m^2/s`;
 - **kiedy `D` dominuje** - powyżej około `U * L` (około `15 m^2/s` dla tego
   samego kanału) dyfuzja rozmywa wszystko, a przepływ prawie nie ma znaczenia;
-- **krok czasowy** - jeśli `D * dt / h^2` przekracza około `1`, przełącz na
-  *Backward difference (stable)*; schemat różnic centralnych nie tłumi
-  najszybszych postaci dyfuzyjnych i oscyluje.
+- **krok czasowy** - jeśli `D * dt / h^2` przekracza około `1`, krok czasowy jest zbyt
+  długi, aby szczegółowo śledzić dyfuzję, i solver sam staje się bardziej niejawny, zob.
+  punkt 1.4.
 
 #### Maksymalne nasycenie
 
@@ -121,9 +121,7 @@ wartości i zatrzymuje się przy nasyceniu, `s * ( 1 - C / C_sat )`; modeluje to
 parowanie lub rozpuszczanie, a `s` jest wtedy szybkością w czystym płynie, około
 `k_m * C_sat * A / V`. Upusty (`s < 0`) nie są ograniczane. Ograniczenie działa
 tylko na źródło: stężenie narzucone warunkiem brzegowym lub początkowym nie jest
-ograniczane, a dziennik solvera ostrzega, gdy przekracza ono `C_sat`. Stężenie
-nie jest też obcinane, więc niewielkie przeregulowanie przy stromym czole jest
-nadal możliwe.
+ograniczane, a dziennik solvera ostrzega, gdy przekracza ono `C_sat`.
 
 Ograniczenie nasycenia istnieje tylko tam, gdzie istnieje ograniczenie
 termodynamiczne: ciśnienie pary lub rozpuszczalność. Dla pary w powietrzu
@@ -160,43 +158,38 @@ istotnej temperatury, przy której zaczęłaby się kondensacja.
 
 ### 1.4 Stabilizacja
 
-Parametr SUPG solvera dyspersji jest ograniczony przez krok czasowy i uwzględnia
-dyfuzję,
+Adwekcja jest składana w **postaci adwekcyjnej**, `v . grad(C)`, z ciągłą prędkością
+węzłową. Prędkość z solvera przepływu nigdy nie jest dokładnie bezdywergencyjna - na
+grubej siatce `div(v)` rzędu jednostek do dziesiątek `1/s` jest częste. W tej postaci
+równomierne stężenie pozostaje równomierne przy dowolnej prędkości, więc
+zanieczyszczenie nie powstaje tam ani nie znika tylko dlatego, że przepływ nie jest
+dokładnie bezdywergencyjny.
+
+Sama adwekcja Galerkina oscyluje. Solver stabilizuje ją **dyskretnym schematem pod
+prąd** (discrete upwinding): między każdą parę węzłów elementu `m`, `n` dodaje
+najmniejszą sztuczną dyfuzję, która usuwa oscylację,
 
 ```
-tau = [ ( 2 / dt )^2 + ( 2 * |v| / h )^2 + 9 * ( 4 * D / h^2 )^2 ]^(-1/2)
+d_mn = max( 0, c_mn + min( k_mn, 0 ), c_nm + min( k_nm, 0 ) )
 ```
 
-przy czym w analizie ustalonej człon z `dt` jest pomijany. Redukuje się on do
-`h / ( 2 * |v| )` tam, gdzie przepływ jest szybki, nigdy nie przekracza `dt / 2`
-i dąży do `h^2 / ( 12 * D )` - granicy parametru jednowymiarowego dokładnego w
-węzłach - tam, gdzie dominuje dyfuzja. Ograniczenie krokiem czasowym ma
-znaczenie w obszarach powolnych i z recyrkulacją: liczba Couranta elementu
-`|v| * dt / h` jest tam bardzo mała, a nieograniczone `tau` zamieniłoby
-stabilizację w szum, który wytwarza stężenie przed czołem. Ten parametr należy
-do solvera dyspersji; solver przepływu używa parametru opisanego w podręczniku
-[Przepływ płynów](theory_fluid.md).
+gdzie `c` jest macierzą adwekcji, a `k` macierzą dyfuzji elementu. Dyfuzja fizyczna jest
+do niej wliczana, więc przy dużym współczynniku dyfuzji dodaje się jej mniej. Macierz mas
+jest skupiona (diagonalna). Stężenie pozostaje wtedy między swoimi wartościami
+początkowymi i narzuconymi, poza tym, co dodają źródła; przy stromych czołach nie ma
+przeregulowań w górę ani w dół.
 
-Człon adwekcji Galerkina jest składany w **postaci adwekcyjnej z upustem
-dywergencji**, `v . grad(C) + 0.5 * max(div(v), 0) * C`, z ciągłą prędkością
-węzłową. Prędkość z solvera przepływu nigdy nie jest dokładnie bezdywergencyjna -
-na grubej siatce `div(v)` rzędu dziesiątek `1/s` przy ścianach i narożnikach jest
-częste. Tam, gdzie przepływ się rozszerza (`div(v) > 0`), zwykła adwekcja sama
-wytwarzałaby stężenie, wzór szachownicy narastający z kroku na krok, gdy krok
-czasowy jest mały; upust go znosi. Tam, gdzie przepływ się zbiega, żaden człon
-nie jest dodawany: symetryczna poprawka `0.5 * div(v) * C` działałaby tam jak
-źródło i gromadziła zanieczyszczenie przy ścianach. Dla prędkości dokładnie
-bezdywergencyjnej upust wynosi zero.
+Ceną jest dokładność: schemat pod prąd ma **dokładność pierwszego rzędu**, więc ostre
+czoło rozmywa się na kilka elementów, na grubej siatce bardziej. Zagęść siatkę wzdłuż
+drogi smugi, jeśli kształt czoła jest ważny.
 
-Przy pomijalnym współczynniku dyfuzji transport jest prawie czystą adwekcją,
-której Galerkin z SUPG nie utrzymuje jako monotonicznej: należy spodziewać się
-przeregulowań w górę i w dół, największych przy ścianach z warunkiem przylegania,
-gdzie prędkość jest zerowa. Efektywny współczynnik dyfuzji (punkt 1.3) usuwa
-większość z nich.
+Schemat czasowy odpowiada wybranemu *Przybliżeniu*. W elementach, w których krok czasowy
+jest dla niego zbyt długi, aby utrzymać stężenie w granicach - duża liczba Couranta
+`|v| * dt / h` lub duże `D * dt / h^2` - solver sam zbliża się do różnicy wstecznej.
 
-W przeciwieństwie do solvera przepływu solver dyspersji stosuje wagę theta
-konsekwentnie, więc *Central difference (accurate)* jest tu prawdziwym
-schematem Cranka-Nicolson.
+Gdy przepływ i dyspersja są iterowane w jednej grupie zadań, każda iteracja zaczyna się od
+stężenia na końcu poprzedniego kroku czasowego, więc liczba iteracji nie zmienia tego, jak
+daleko przemieszcza się zanieczyszczenie.
 
 ### 1.5 Warunki brzegowe
 
@@ -256,10 +249,8 @@ i opuszcza wylot tylko razem z przepływem.
 Tam, gdzie przepływ **wpływa** przez taki brzeg - zwykle przepływ wsteczny na
 części wylotu z *Pressure (implicit)* - jest traktowany jako czysty płyn: solver
 dodaje słaby człon napływu `max(-v . n, 0) * C` na tej części powierzchni,
-rozłożony na ścianę tak, aby tłumił również węzły krawędziowe, w których wylot
-styka się ze ścianą z warunkiem przylegania.
-Bez tego brzeg zasilałby rozwiązanie, a stężenie na wylocie rosłoby bez
-ograniczeń. Jeśli płyn wpływający z powrotem nie jest czysty, wydłuż obszar tak,
+rozłożony na ścianę tak, aby obejmował również węzły krawędziowe, w których wylot
+styka się ze ścianą z warunkiem przylegania. Jeśli płyn wpływający z powrotem nie jest czysty, wydłuż obszar tak,
 aby na wylocie występował tylko odpływ.
 
 Warunki przepływu - ściany, wloty i wyloty - należą do zadania przepływu i są
@@ -530,15 +521,14 @@ spoczynku, a pierwsze kroki są zmarnowane.
 |---|---|
 | Stężenie nigdy nie opuszcza wlotu | pole przepływu jest zerowe - w grupie brakuje zadania przepływu albo obliczenia nie zostały ponownie uruchomione od zbieżnego przepływu |
 | Smuga niemal natychmiast się rozmywa | liczba Couranta jest znacznie większa od 1 albo siatka jest zbyt gruba wzdłuż drogi |
-| Stężenie staje się ujemne lub przeregulowuje | krok czasowy jest zbyt duży dla siatki, więc stabilizowana adwekcja oscyluje. Niewielkie przeregulowania w dół przy stromym czole są normalne; rozwiązanie nie jest obcinane na zerze, ponieważ obcinanie dodawałoby zanieczyszczenie |
+| Stężenie staje się ujemne | ujemna szybkość emisji cząstek lub ujemny strumień cząstek usuwa więcej, niż jest dostępne; rozwiązanie nie jest obcinane na zerze, ponieważ obcinanie dodawałoby zanieczyszczenie |
 | Zapisano tylko jeden rekord | częstotliwość zapisu wynosi `0`, co powoduje zapis tylko ostatniego kroku |
 | Residuum każdego kroku pozostaje wysokie | zbyt mało iteracji na krok czasowy - przepływ w każdym kroku nie jest zbieżny |
 | Smuga nigdy nie rozszerza się na boki | współczynnik dyfuzji wynosi zero, więc boczne rozprzestrzenianie pochodzi tylko z pola przepływu - wprowadź efektywny współczynnik dyfuzji, zob. punkt 1.3 |
 | Smuga od razu rozprzestrzenia się na cały obszar | współczynnik dyfuzji jest zdecydowanie za duży - porównaj go z `U * L` |
 | Dziennik ostrzega, że narzucone stężenie przekracza maksymalne nasycenie | warunek brzegowy lub początkowy przekracza maksymalne nasycenie; ograniczenie działa tylko na szybkość emisji cząstek, więc sprawdź obie wartości |
 | Rozwiązanie ustalone z dyfuzją wygląda na błędne | solver macierzowy zatrzymał się na limicie iteracji - zwiększ liczbę iteracji zewnętrznych GMRES, zob. punkt 2.6 |
-| Stężenie przekracza wartość na wlocie lub staje się ujemne przy ścianach, ale nie rośnie dalej | prawie czysta adwekcja - współczynnik dyfuzji jest bliski zera. Wprowadź efektywny współczynnik dyfuzji; na grubej siatce sprawdź też, czy pole przepływu jest zbieżne |
-| Stężenie przekracza wartość na wlocie i narasta w postaci zaszumionego wzoru | przepływ nie jest zbieżny - `Residual ratio` pozostaje bliskie `1` w każdym kroku. Jego prędkość jest daleka od bezdywergencyjnej i żaden transport na niej nie jest wiarygodny; najpierw doprowadź przepływ do zbieżności (siatka, liczba Reynoldsa, iteracje na krok) |
+| Smuga podąża zaszumioną lub nieprawdopodobną drogą | przepływ nie jest zbieżny - `Residual ratio` pozostaje bliskie `1` w każdym kroku. Jego prędkość jest daleka od bezdywergencyjnej i żaden transport na niej nie jest wiarygodny; najpierw doprowadź przepływ do zbieżności (siatka, liczba Reynoldsa, iteracje na krok) |
 
 ---
 
@@ -573,6 +563,5 @@ wiarygodny.
   pole nie jest obcinane.
 - **Sprzężenie z przepływem jest jednokierunkowe.** Przepływ napędza transport;
   transport nigdy nie zmienia przepływu.
-- **Brak monotoniczności przy prawie czystej adwekcji.** Galerkin z SUPG daje
-  przeregulowania w górę i w dół, gdy współczynnik dyfuzji jest bliski zera,
-  największe przy ścianach z warunkiem przylegania - zob. punkt 1.4.
+- **Adwekcja o dokładności pierwszego rzędu.** Schemat pod prąd utrzymuje stężenie w
+  granicach, ale rozmywa ostre czoła na kilka elementów - zob. punkt 1.4.

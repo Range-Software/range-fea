@@ -38,6 +38,10 @@ namespace GLFunctions
     //! Set texture coordinate - records to VBO if in recording mode.
     void texCoord1f(GLfloat t);
 
+    //! Set size of points recorded to VBO, zero for the size set when the VBO is drawn.
+    //! Does nothing if not in recording mode, GLStateCache holds the size then.
+    void recordPointSize(GLfloat size);
+
     //! Enable VBO recording mode.
     //! All subsequent begin/end blocks will record to the provided buffer.
     void beginVBORecording(GLVertexBuffer *buffer);

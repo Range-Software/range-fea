@@ -46,7 +46,7 @@ s_eff = s * ( 1 - C / C_sat )     for s > 0 and a maximum saturation set
 s_eff = s                         otherwise
 ```
 
-with SUPG stabilisation and the theta time march of the flow solver, reading the
+with upwind stabilisation and the theta time march of the flow solver, reading the
 velocity from the flow result.
 
 | Symbol | Meaning | Units | Source |
@@ -102,9 +102,9 @@ Whether a value matters depends on the mesh. With mean velocity `U`, flow length
   `3e-4 m^2/s`;
 - **when `D` dominates** - above about `U * L` (about `15 m^2/s` for the same
   channel) diffusion smears out everything and the flow barely matters;
-- **time stepping** - if `D * dt / h^2` exceeds about `1`, switch to *Backward
-  difference (stable)*; the central difference march does not damp the fastest
-  diffusive modes and oscillates.
+- **time stepping** - if `D * dt / h^2` exceeds about `1`, the time step is too
+  long to follow the diffusion in detail and the solver becomes more implicit on
+  its own, see section 1.4.
 
 #### Maximum saturation
 
@@ -115,8 +115,7 @@ it and stops at saturation, `s * ( 1 - C / C_sat )`; this models evaporation or
 dissolution, and `s` is then the rate into a clean fluid, about
 `k_m * C_sat * A / V`. Sinks (`s < 0`) are not limited. The limit acts only on
 the source: a concentration prescribed by a boundary or initial condition is not
-limited, and the solver log warns when it exceeds `C_sat`. Concentration is not
-clipped either, so a slight overshoot next to a steep front is still possible.
+limited, and the solver log warns when it exceeds `C_sat`.
 
 A saturation limit exists only where there is a thermodynamic one: a vapour
 pressure or a solubility. For a vapour in air the saturation concentration
@@ -152,42 +151,39 @@ temperature, where condensation would start.
 
 ### 1.4 Stabilisation
 
-The SUPG parameter of the dispersion solver is limited by the time step and
-includes the diffusion,
+Advection is assembled in **advective form**, `v . grad(C)`, with the continuous
+nodal velocity. A velocity from the flow solver is never exactly divergence free -
+on a coarse mesh `div(v)` of units to tens of `1/s` is common. In this form a
+uniform concentration stays uniform on any velocity, so the contaminant is
+neither created nor removed there just because the flow is not exactly
+divergence free.
+
+Plain Galerkin advection oscillates. The solver stabilises it with **discrete
+upwinding**: between each pair of element nodes `m`, `n` it adds the smallest
+artificial diffusion which removes the oscillation,
 
 ```
-tau = [ ( 2 / dt )^2 + ( 2 * |v| / h )^2 + 9 * ( 4 * D / h^2 )^2 ]^(-1/2)
+d_mn = max( 0, c_mn + min( k_mn, 0 ), c_nm + min( k_nm, 0 ) )
 ```
 
-with the `dt` term dropped in a steady-state analysis. It reduces to
-`h / ( 2 * |v| )` where the flow is fast, never exceeds `dt / 2`, and approaches
-`h^2 / ( 12 * D )` - the limit of the nodally exact one-dimensional parameter -
-where diffusion dominates. The time-step limit matters in slow and recirculating
-regions: there the element Courant number `|v| * dt / h` is tiny and an
-unlimited `tau` would turn the stabilisation into noise that creates
-concentration ahead of the front. This parameter is the dispersion solver's own;
-the flow solver uses the one described in the [Fluid flow](theory_fluid.md)
-manual.
+where `c` is the advection and `k` the diffusion matrix of the element. Physical
+diffusion counts towards it, so less is added where the diffusion coefficient is
+large. The mass matrix is lumped. The concentration then stays between its
+initial and prescribed values, apart from what sources add; there are no over-
+and undershoots next to steep fronts.
 
-The Galerkin advection term is assembled in **advective form with a divergence
-sink**, `v . grad(C) + 0.5 * max(div(v), 0) * C`, with the continuous nodal
-velocity. A velocity from the flow solver is never exactly divergence free - on
-a coarse mesh `div(v)` of tens of `1/s` is common next to walls and corners.
-Where the flow expands (`div(v) > 0`) plain advection would create
-concentration on its own, a checkerboard pattern that grows from step to step
-once the time step is small; the sink cancels it. Where the flow converges no
-term is added: a symmetric correction `0.5 * div(v) * C` would act there as a
-source and pile the contaminant up next to walls. For an exactly divergence
-free velocity the sink is zero.
+The price is accuracy: upwinding is **first order accurate**, so a sharp front is
+smeared over several elements, more on a coarse mesh. Refine the mesh along the
+path of the plume when the shape of the front matters.
 
-With a negligible diffusion coefficient the transport is almost pure advection,
-which Galerkin with SUPG does not keep monotone: expect over- and undershoots,
-largest at no-slip walls where the velocity is zero. An effective diffusion
-coefficient (section 1.3) removes most of them.
+The time march follows the selected *Approximation*. In elements where the time
+step is too long for it to keep the concentration within bounds - a large Courant
+number `|v| * dt / h` or large `D * dt / h^2` - the solver moves towards the
+backward difference on its own.
 
-Unlike the flow solver, the dispersion solver applies the theta weighting
-consistently, so *Central difference (accurate)* is a genuine Crank-Nicolson
-march here.
+When the flow and the dispersion are iterated in one task group, every iteration
+starts from the concentration at the end of the previous time step, so the number
+of iterations does not change how far the contaminant travels.
 
 ### 1.5 Boundary conditions
 
@@ -242,10 +238,8 @@ through a wall, and leaves through an outlet only with the flow.
 Where the flow **enters** through such a boundary - typically backflow at part
 of a *Pressure (implicit)* outlet - it is treated as clean fluid: the solver
 adds the weak inflow term `max(-v . n, 0) * C` on that part of the surface,
-spread over the face so that it also damps the edge nodes where the outlet meets
-a no-slip wall.
-Without it the boundary would feed the solution and the concentration at the
-outlet would grow without bound. If the re-entering fluid is not clean, extend
+spread over the face so that it also reaches the edge nodes where the outlet meets
+a no-slip wall. If the re-entering fluid is not clean, extend
 the domain so that the outlet sees only outflow.
 
 The flow conditions - walls, inlets and outlets - belong to the flow task and
@@ -508,15 +502,14 @@ the march. Without it the run starts from rest and the first steps are wasted.
 |---|---|
 | The concentration never leaves the inlet | the flow field is zero - the flow task is missing from the group, or the run was not restarted from a converged flow |
 | The plume smears out almost immediately | the Courant number is far above 1, or the mesh is too coarse along the path |
-| The concentration goes negative or overshoots | the time step is too large for the mesh, so the stabilised advection is ringing. Slight undershoots next to a steep front are normal; the solution is not clipped at zero, because clipping would add contaminant |
+| The concentration goes negative | a negative particle rate or particle flux removes more than there is; the solution is not clipped at zero, because clipping would add contaminant |
 | Only one record was written | the output frequency is `0`, which writes the last step only |
 | Each step's residual stays high | too few iterations per time step - the flow within each step is not converged |
 | The plume never spreads sideways | the diffusion coefficient is zero, so lateral spreading comes only from the flow field - enter an effective diffusion coefficient, see section 1.3 |
 | The plume spreads over the whole domain at once | the diffusion coefficient is far too large - compare it with `U * L` |
 | The log warns that prescribed concentration exceeds maximum saturation | a boundary or initial condition is above the maximum saturation; the limit acts only on the particle rate, so check both values |
 | A steady-state solve with diffusion looks wrong | the matrix solver stopped on its iteration limit - raise the GMRES outer iterations, see section 2.6 |
-| The concentration overshoots the inlet value or goes negative next to walls, but does not keep growing | almost pure advection - the diffusion coefficient is close to zero. Enter an effective diffusion coefficient; on a coarse mesh also check that the flow field is converged |
-| The concentration exceeds the inlet value and grows into a noisy pattern | the flow is not converged - `Residual ratio` stays near `1` every step. Its velocity is far from divergence free and no transport on it can be trusted; converge the flow first (mesh, Reynolds number, iterations per step) |
+| The plume follows a noisy or implausible path | the flow is not converged - `Residual ratio` stays near `1` every step. Its velocity is far from divergence free and no transport on it can be trusted; converge the flow first (mesh, Reynolds number, iterations per step) |
 
 ---
 
@@ -549,6 +542,5 @@ on it can be trusted.
   conditions are not limited, and the field is not clipped.
 - **The coupling to the flow is one-way.** The flow drives the transport; the
   transport never changes the flow.
-- **Not monotone for near-pure advection.** Galerkin with SUPG produces over- and
-  undershoots when the diffusion coefficient is close to zero, largest at no-slip
-  walls - see section 1.4.
+- **First order accurate advection.** Upwinding keeps the concentration within
+  bounds but smears sharp fronts over several elements - see section 1.4.

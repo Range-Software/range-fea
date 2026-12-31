@@ -31,6 +31,7 @@ void GLVertexBuffer::_init(const GLVertexBuffer *pBuffer)
     this->currentColor[2] = 255;
     this->currentColor[3] = 255;
     this->currentTexCoord = 0.0f;
+    this->currentPointSize = 0.0f;
     this->usesTexture = false;
     this->rhiData = RenderBackend::isRhi() ? new RhiBufferData() : nullptr;
 
@@ -87,6 +88,7 @@ void GLVertexBuffer::reset()
     this->valid = false;
     this->recording = false;
     this->currentBatchStart = 0;
+    this->currentPointSize = 0.0f;
     this->usesTexture = false;
 }
 
@@ -114,6 +116,7 @@ void GLVertexBuffer::endRecording()
         batch.primitiveType = this->currentBatchPrimitive;
         batch.start = this->currentBatchStart;
         batch.count = count;
+        batch.pointSize = (this->currentBatchPrimitive == GL_POINTS) ? this->currentPointSize : 0.0f;
         this->batches.push_back(batch);
     }
 }
@@ -189,6 +192,11 @@ void GLVertexBuffer::setTexCoord(GLfloat t)
     this->currentTexCoord = t;
 }
 
+void GLVertexBuffer::setPointSize(GLfloat size)
+{
+    this->currentPointSize = size;
+}
+
 void GLVertexBuffer::addVertex(GLfloat x, GLfloat y, GLfloat z)
 {
     if (!this->recording)
@@ -257,8 +265,15 @@ void GLVertexBuffer::render() const
     GL_SAFE_CALL(glEnable(GL_POLYGON_OFFSET_FILL));
     GL_SAFE_CALL(glPolygonOffset(1.0f, 1.0f));
 
+    // Point size is not a vertex attribute, it has to be set for each batch.
+    const GLfloat defaultPointSize = GLStateCache::instance().getPointSize();
+
     for (const Batch &batch : this->batches)
     {
+        if (batch.primitiveType == GL_POINTS)
+        {
+            GLStateCache::instance().setPointSize(batch.pointSize > 0.0f ? batch.pointSize : defaultPointSize);
+        }
         bool isLinePrimitive = (batch.primitiveType == GL_LINES      ||
                                 batch.primitiveType == GL_LINE_LOOP  ||
                                 batch.primitiveType == GL_LINE_STRIP ||
@@ -275,6 +290,7 @@ void GLVertexBuffer::render() const
         GLStateCache::instance().setLighting(isLinePrimitive ? GL_FALSE : GL_TRUE);
         glDrawArrays(batch.primitiveType, batch.start, batch.count);
     }
+    GLStateCache::instance().setPointSize(defaultPointSize);
     // Restore default lighting state for subsequent VBO renders.
     GLStateCache::instance().setLighting(GL_TRUE);
 

@@ -55,7 +55,10 @@ void GLPoint::finalize()
 
 void GLPoint::draw()
 {
+    // Each point has its own size, which has to be stored with it when recorded.
+    GLFunctions::recordPointSize(this->pointSize);
     GLFunctions::begin(GL_POINTS);
     GLFunctions::vertex3d(this->position[0],this->position[1],this->position[2]);
     GLFunctions::end();
+    GLFunctions::recordPointSize(0.0f);
 }
