@@ -228,6 +228,9 @@
   without the condition, such as on the edges of a face. Boundary conditions now take
   precedence
 - *Fix sliver elements* could leave line elements in place of removed surface elements
+- Isosurfaces through volume elements had missing, extra and misplaced corners, which left
+  holes and spikes in them. Isosurfaces and isolines at a value found exactly at nodes, such
+  as a prescribed temperature, no longer depend on the order of element nodes
 
 #### Cloud and files
 
