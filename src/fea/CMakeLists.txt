@@ -615,6 +615,12 @@ qt_add_resources(fea icons-colorscale
         pixmaps/range-scale-22-WhiteRed_R.png
         pixmaps/range-scale-23-Value_limits.png
         pixmaps/range-scale-24-Value_limits_R.png
+        pixmaps/range-scale-25-Vortex.png
+        pixmaps/range-scale-26-Vortex_S.png
+        pixmaps/range-scale-27-Vortex_SO.png
+        pixmaps/range-scale-28-Vortex_R.png
+        pixmaps/range-scale-29-Vortex_RS.png
+        pixmaps/range-scale-30-Vortex_RSO.png
 )
 
 fea_add_icon_resources(icons-media "/icons/media"

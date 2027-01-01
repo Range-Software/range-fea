@@ -211,6 +211,8 @@
   tab text. A warning of the solver no longer switches to the *Process output* tab, an error
   still does
 - New *Max lines* setting of the application output limits the number of lines kept
+- New *Vortex* and *Vortex_R* color ranges of results go from light teal through blue to orange, and
+  the other way round. Both have also stepped (*_S*, *_RS*) and outlined (*_SO*, *_RSO*) versions
 
 #### Commands and action history
 
