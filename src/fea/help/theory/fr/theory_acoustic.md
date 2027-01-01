@@ -298,10 +298,10 @@ redémarrage configuré n'est jamais qu'augmenté, jamais réduit, et la
 modification est signalée dans le journal du solveur :
 
 ```
-Increasing GMRES restart from 10 to 403 for the frequency domain system.
+Increasing GMRES restart from 200 to 403 for the frequency domain system.
 ```
 
-(« Augmentation du redémarrage de GMRES de 10 à 403 pour le système dans le
+(« Augmentation du redémarrage de GMRES de 200 à 403 pour le système dans le
 domaine fréquentiel. ») Une analyse harmonique parcourt une liste de fréquences
 
 ```
@@ -491,11 +491,11 @@ qui définit le champ de pression initial.
 solveurs itératifs. Une analyse acoustique transitoire utilise l'entrée **CG**,
 une analyse harmonique l'entrée **GMRES**.
 
-Le redémarrage par défaut de GMRES, `10`, est bien trop petit pour le système
-par blocs dans le domaine fréquentiel. Le solveur l'augmente automatiquement,
-mais le nombre d'itérations *externes* et la valeur de convergence sont repris
-tels que configurés ; augmentez-les donc ici si un calcul harmonique ne converge
-pas.
+Le redémarrage par défaut de GMRES, `200`, peut être trop petit pour le système
+par blocs dans le domaine fréquentiel. Le solveur l'augmente automatiquement si
+nécessaire, mais le nombre d'itérations *externes* et la valeur de convergence
+sont repris tels que configurés ; augmentez-les donc ici si un calcul harmonique
+ne converge pas.
 
 ### 2.7 Points de surveillance
 
@@ -710,7 +710,7 @@ fréquence :
 ```
 Frequency:         1 of 20        | f =  5.000000e+01 [Hz]
 {
-    Increasing GMRES restart from 10 to ... for the frequency domain system.
+    Increasing GMRES restart from 200 to ... for the frequency domain system.
     ...
     Acoustic pressure [Pa]
     Sound pressure level [dB]

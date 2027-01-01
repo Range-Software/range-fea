@@ -10,8 +10,8 @@
 - The solver is started with the model file as a plain argument instead of
   `--file=<PATH>`. A solver set in the application settings must be the fea-solver
   1.5.0 that comes with this version
-- The model file format is raised to **1.5.1**, as the thickness of stream lines is saved
-  with the model. Models with stream lines saved by this version cannot be opened
+- The model file format is raised to **1.5.2**, as the thickness of stream lines and the
+  turbulence model are saved with the model. Models saved by this version cannot be opened
   correctly by earlier ones; older models open as before
 - Files of time steps have 8 digits in their names instead of 5, such as
   `Beam-00000012.rbm`. Files of earlier versions are still found; earlier versions do not
@@ -33,6 +33,7 @@
   into ones suitable for a volume mesh
 - **Much faster work with large models** - neighbor search, intersection checks and
   transformations
+- **Turbulence model** for incompressible viscous flow
 - **Start page, reorganized application settings** and **screenshot options**
 - **AI chat** - ask an AI agent about Range FEA, with answers based on the help of the
   selected topic
@@ -105,6 +106,26 @@
   application
 - New *Line thickness* in *Display properties* sets the thickness of selected stream lines
   from 1 to 16 pixels
+
+#### Turbulent flow
+
+- **Turbulence model** can be selected in the new *Fluid flow setup* of the problem tab for
+  incompressible viscous flow. *Zero-equation* finds turbulent viscosity from local velocity
+  and distance to the nearest wall, with a wall treatment for meshes which do not resolve
+  the layer at the wall. *k-epsilon* solves two more equations for turbulence carried by the
+  flow; it is slower but more accurate, mainly in recirculating flow. Flow stays laminar by
+  default
+- **Turbulence intensity at inflow** can be set for *k-epsilon*
+- **Turbulent viscosity**, **Turbulent kinetic energy**, **Turbulent dissipation rate** and
+  **Dimensionless wall distance y+** are new results
+- Both models overestimate the pressure drop of channels and pipes, *Zero-equation* more
+- **Heat and contaminants** are carried also by eddies when a turbulence model is selected. Heat
+  transfer at walls follows the law of the wall, so the mesh does not have to resolve the
+  thermal layer. Enter only molecular diffusion as *Diffusion coefficient* of contaminants then
+- A warning is shown when inflow and outflow of a computed flow, laminar or turbulent, differ
+  by more than 5 %
+- A warning is shown when flow was computed as laminar, but its Reynolds number suggests that it
+  is turbulent. Results are not changed
 
 #### JSON model files
 
@@ -187,7 +208,8 @@
 - The *Application output* and *Process output* tabs are filled with the color of the
   message instead of showing red text with exclamation marks: black on amber after a
   warning and white on dark red after an error. Other new information only colors the
-  tab text
+  tab text. A warning of the solver no longer switches to the *Process output* tab, an error
+  still does
 - New *Max lines* setting of the application output limits the number of lines kept
 
 #### Commands and action history
@@ -213,6 +235,25 @@
 
 #### Models and solution
 
+- **Natural convection** gives correct heat, results of earlier versions should be computed again:
+  - the heat transfer coefficient depended on the size of the model and was correct only when its largest
+    dimension was 1 m. Smaller models were cooled too little, larger ones too much
+  - the coefficient follows the temperature of faces of solids. It was found only from their initial
+    temperature
+  - a task group with heat transfer repeats it until the temperature stops changing. In a steady-state
+    analysis use such a group, as a single solve finds the coefficient from the initial temperature.
+    The log warns when this changes the coefficient by more than 1 %
+- *Heat flux* on cooled faces of solids was shown for their initial temperature, with any kind of
+  convection
+- **Radiative heat transfer** gives correct heat, results of earlier versions should be computed again:
+  - radiation follows the temperature of surfaces during the analysis. It was found only from the
+    temperature at its start
+  - heat no longer depends on the number of elements in a patch. *Heat - radiation part* is shown per
+    area, in `W/m^2`
+  - surfaces next to each other, such as walls at corners, see each other completely. View factors saved
+    by earlier versions are computed again
+  - surfaces with emissivity below 1 are solved reliably, now by the GMRES matrix solver
+  - steady-state analysis finds the temperature of surfaces which are cooled only by radiation
 - Opening or closing a model while the solver was running could crash the application or
   load the results into another model. If the solved model is closed, its solver keeps
   running, but the results are not loaded
@@ -230,6 +271,29 @@
 - Transient contaminant dispersion, heat transfer, heat transfer in fluids and acoustics advanced
   by a whole time step in every iteration of a task group instead of once per time step, so heat,
   contaminant and sound spread too fast when the group had more iterations
+- Transient incompressible viscous flow could grow without limits in nearly still fluid when the
+  flow was turbulent, and iterations of a time step converged slowly or not at all
+- The matrix solver measured its error against a number which could be many times larger than the
+  loads of the model, so it could end with an error of several percent and report it as converged.
+  The error is now relative to the right-hand side of the equations. The same *Convergence value*
+  gives more accurate results and can need more iterations. The log warns when the iterations end
+  with an error above the *Convergence value*. The conjugate gradient solver is also
+  faster for materials with small values, such as poor conductors
+- *GMRES* has 200 inner iterations by default instead of 10, which were not enough for most flow
+  problems. They are reduced if they would take more than a quarter of the computer memory, and
+  memory is taken only for iterations which are needed. **Models saved by earlier versions keep
+  their number**; raise it in *Setup Problem(s) matrix solver*
+- Incompressible viscous flow was smoothed too much by an error in the stabilization, which slowed
+  down recirculating flow and lost a part of the flow rate at outflows. Results differ from
+  earlier versions, most in recirculating flow on coarse meshes
+- *Heat* conditions and radiation on a surface of a fluid gave it only a small part of their power,
+  which depended on the mesh. The fluid now receives all of it, so **heated walls and the fluid along
+  them are hotter** than in earlier versions
+- Heat transfer in fluids could reach temperatures of millions of `K` in air and other fluids with
+  low conductivity, as its stabilization was almost switched off. Transient temperatures no
+  longer grow without limits where the computed velocity is not exactly divergence free or
+  where the flow returns through an outlet. Uniform temperature stays uniform. Results differ
+  from earlier versions
 - Initial velocity potential ignored in transient acoustics
 - Contaminant stopped advancing down the stream, as it was removed wherever the computed
   velocity was not exactly divergence free. Concentration now also stays between its initial

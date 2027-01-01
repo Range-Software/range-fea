@@ -50,6 +50,21 @@ und demselben Theta-Zeitschrittverfahren. Die Geschwindigkeit `v` wird **aus dem
 Strömungsergebnis übernommen** und hier nicht gelöst - deshalb erfordert der
 Problemtyp eine Aufgabe *Incompressible viscous flow*.
 
+Die Stabilisierung verhindert Oszillationen entlang der Strömung, doch neben
+einer steilen Änderung, etwa einer heißen Front, kann die Temperatur auf einem
+groben Netz noch überschwingen. In einer transienten Analyse werden Knoten, die
+heißer oder kälter als alle ihre Nachbarn sind, zu diesen zurückgezogen, sodass
+Überschwinger nicht mit der Zeit wachsen.
+
+Das Netz muss die thermische Schicht an einer beheizten oder gekühlten Wand
+auflösen. Mit zwei Elementen über die Schicht war der Wärmeübergang um etwa 5 %
+zu hoch, mit einem einzigen um 20 bis 40 %.
+
+Ist für die Strömung ein Turbulenzmodell ausgewählt, wird `k` um die
+Durchmischung durch Wirbel erhöht, und der Wärmeübergang an Wänden folgt dem
+Wandgesetz, sodass das Netz die thermische Schicht nicht auflösen muss. Siehe
+Abschnitt 1.12 des Handbuchs [Fluidströmung](theory_fluid.md).
+
 | Symbol | Bedeutung | Einheiten | Quelle |
 |---|---|---|---|
 | `T` | Temperatur | `K` | wird gelöst |
@@ -232,12 +247,12 @@ Wärmestrom als Elementvektor.
 
 ## 3. Einschränkungen
 
-- **Auftrieb ohne Ausdehnung des Fluids.** Die Temperatur verändert die
-  Strömung über `rho(T)` und `mu(T)` (siehe 1.6), aber die Wärmeausdehnung des
-  Fluids geht nie in die Massenbilanz `div(v) = 0` ein. Das ist für die kleinen
+- **Auftrieb ohne Ausdehnung des Fluids.** Die Temperatur verändert die Strömung
+  über `rho(T)` und `mu(T)` (siehe 1.6), aber die Wärmeausdehnung des Fluids
+  geht nie in die Massenbilanz `div(v) = 0` ein. Das ist für die kleinen
   Dichteunterschiede der natürlichen Konvektion genau, nicht jedoch für ein um
-  Hunderte Kelvin erhitztes Gas. Die Auftriebsströmung ist laminar, wie jede
-  Strömung in Range FEA.
+  Hunderte Kelvin erhitztes Gas. Die Auftriebsströmung ist laminar, sofern kein
+  Turbulenzmodell gewählt ist, und Auftrieb erzeugt oder dämpft keine Turbulenz.
 - **Die Kopplung ist gestaffelt, nicht monolithisch.** Strömung und Temperatur
   werden nacheinander gelöst und tauschen zwischen den Durchläufen Daten aus.
   Eine stationäre Auftriebsströmung benötigt eine Gruppe mit mehreren
@@ -254,6 +269,7 @@ Wärmestrom als Elementvektor.
   Wärmelöser. Konjugierte Wärmeübertragung wird als Aufgabe *Heat transfer* auf
   dem Festkörper eingerichtet, dessen Wände mit *Forced convection* den
   berechneten Zustand des Fluids lesen.
-- **Kein Turbulenzmodell.** Die Strömung ist laminar, siehe Handbuch
-  [Fluidströmung](theory_fluid.md), daher wird turbulente Wärmeübertragung
-  nicht abgebildet.
+- **Angenäherte turbulente Wärmeübertragung.** Wirbel transportieren Wärme nur,
+  wenn ein Turbulenzmodell ausgewählt ist (siehe 1.2); sonst wird die
+  Wärmeübertragung einer turbulenten Strömung unterschätzt. Das Wandgesetz gilt
+  für glatte Wände und anliegende Strömung.

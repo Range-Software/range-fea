@@ -276,7 +276,7 @@ a fixed 256 MB budget for the two Krylov bases. The configured restart is only
 ever increased, never reduced, and the change is reported in the solver log:
 
 ```
-Increasing GMRES restart from 10 to 403 for the frequency domain system.
+Increasing GMRES restart from 200 to 403 for the frequency domain system.
 ```
 
 A harmonic analysis sweeps a list of frequencies
@@ -453,10 +453,10 @@ initial pressure field.
 A transient acoustic analysis uses the **CG** entry, a harmonic analysis uses the
 **GMRES** entry.
 
-The default GMRES restart of `10` is far too small for the frequency-domain block
-system. The solver raises it automatically, but the number of *outer* iterations
-and the convergence value are taken as configured, so raise them here if a
-harmonic run does not converge.
+The default GMRES restart of `200` can be too small for the frequency-domain
+block system. The solver raises it automatically where needed, but the number of
+*outer* iterations and the convergence value are taken as configured, so raise
+them here if a harmonic run does not converge.
 
 ### 2.7 Monitoring points
 
@@ -653,7 +653,7 @@ number of outer iterations and loosen or tighten the convergence value as needed
 ```
 Frequency:         1 of 20        | f =  5.000000e+01 [Hz]
 {
-    Increasing GMRES restart from 10 to ... for the frequency domain system.
+    Increasing GMRES restart from 200 to ... for the frequency domain system.
     ...
     Acoustic pressure [Pa]
     Sound pressure level [dB]

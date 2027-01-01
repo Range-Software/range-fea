@@ -109,7 +109,7 @@ est le nombre qui décide à lui seul si un modèle d'écoulement va bien se
 comporter. En dessous d'environ `Re = 1`, le terme convectif est négligeable et
 le problème est presque linéaire ; jusqu'à quelques milliers, l'écoulement est
 laminaire et le solveur est dans son élément ; bien au-delà, l'écoulement réel
-est turbulent, et ce solveur ne modélise pas la turbulence - voir la section 5.
+est turbulent et demande le modèle de turbulence de la section 1.12.
 
 ### 1.3 Discrétisation par éléments finis et stabilisation
 
@@ -145,6 +145,16 @@ Le paramètre LSIC vaut `|v| * h / 2`. Ces paramètres appartiennent au solveur
 d'écoulement ; le solveur de dispersion utilise son propre paramètre SUPG,
 limité par le pas de temps, voir le manuel
 [Dispersion de contaminants](theory_fluid_particle.md).
+
+Dans une analyse transitoire, le paramètre SUPG est en outre limité par le pas
+de temps `dt` :
+
+```
+tau_SUPG = 1 / sqrt( 1 / tau^2 + 4 / dt^2 )
+```
+
+Sans cette limite, la solution croîtrait indéfiniment dans un fluide presque
+immobile, qui met de nombreux pas de temps à traverser un élément.
 
 Le paramètre SUPG utilise la vitesse et la longueur **locales** de l'élément ; il
 s'adapte donc élément par élément. Le paramètre PSPG utilise à la place une
@@ -377,6 +387,8 @@ convergence et dans le journal :
 | `Convergence-R` | variation du résidu depuis l'itération précédente |
 | `Convergence-V` | taille relative de l'incrément de vitesse, `\|\|dv\|\| / \|\|v\|\|` |
 | `Convergence-P` | taille relative de l'incrément de pression, `\|\|dp\|\| / \|\|p\|\|` |
+| `Convergence-K` | taille relative de l'incrément de l'énergie cinétique turbulente, *k-epsilon* seulement, voir 1.12 |
+| `Convergence-E` | taille relative de l'incrément de son taux de dissipation, *k-epsilon* seulement |
 
 `Convergence-V` et `Convergence-P` sont celles que l'on compare à la valeur de
 convergence. Toutes deux sont sans dimension et toutes deux diminuent à mesure
@@ -607,6 +619,181 @@ fluides* est la méthode de référence : faire converger l'écoulement en
 stationnaire, puis redémarrer avec le solveur temporel et la tâche de dispersion
 activés - voir le manuel [Dispersion de contaminants](theory_fluid_particle.md).
 
+### 1.12 Modèle de turbulence
+
+Au-dessus d'un certain nombre de Reynolds, environ `2300` dans un tuyau,
+l'écoulement se divise en tourbillons bien plus petits que les éléments. Un
+modèle de turbulence ne les résout pas. Il calcule l'écoulement moyen et ajoute
+le mélange par les tourbillons sous forme de **viscosité turbulente** `mu_t`, de
+sorte que les équations de la section 1.2 sont résolues avec
+
+```
+mu_eff = mu + mu_t
+```
+
+Les modèles diffèrent par la façon de déterminer `mu_t` :
+
+| Modèle | Équations supplémentaires | Adapté à |
+|---|---|---|
+| *None (laminar)* | aucune | écoulement lent, faibles nombres de Reynolds |
+| *Zero-equation* | aucune | écoulement d'air dans les pièces, estimations rapides |
+| *k-epsilon* | `k` et `epsilon` | jets et recirculation, turbulence transportée depuis un autre endroit |
+
+Le *Modèle de turbulence* du groupe *Paramètres de l'écoulement des fluides* de
+l'onglet du problème est *None (laminar)* par défaut. *Zero-equation* ajoute
+dans chaque élément la viscosité turbulente `mu_t` à la viscosité du matériau.
+C'est le modèle de Chen et Xu (1998), qui ne demande aucune équation
+supplémentaire :
+
+```
+mu_t = 0.03874 * rho * |v| * L
+```
+
+où `|v|` est la vitesse locale et `L` la distance à la paroi (*Wall*) la plus
+proche. Une paroi sans frottement ne compte pas. Un modèle sans paroi est résolu
+comme laminaire et le journal affiche un avertissement.
+
+**Traitement de paroi.** Les éléments au contact d'une paroi sont en général
+bien plus épais que la sous-couche visqueuse. La viscosité y prend donc la
+valeur avec laquelle la contrainte de cisaillement à la paroi suit la loi de
+paroi (Spalding, paroi lisse) :
+
+```
+mu + mu_t = mu * y+ / u+
+```
+
+Ici `tau_w` est la contrainte de cisaillement à la paroi, `y` la distance des
+premiers nœuds à la paroi et `|v|` leur vitesse. Les deux valeurs
+adimensionnelles découlent de la loi de paroi :
+
+```
+y+ = rho * u_tau * y / mu      u+ = |v| / u_tau      u_tau = sqrt(tau_w / rho)
+
+y+ = u+ + exp(-0.41*5.0) * ( exp(s) - 1 - s - s^2/2 - s^3/6 ),   s = 0.41 * u+
+```
+
+Le maillage n'a pas à résoudre la sous-couche. S'il la résout, `y+ = u+` et rien
+n'est ajouté.
+
+Deux résultats sont enregistrés : *Turbulent viscosity* en `kg/(m*s)` sur les
+éléments, qui près des parois contient la part ajoutée par le traitement de
+paroi, et *Dimensionless wall distance y+* sur les nœuds de paroi, qui
+correspond aux premiers nœuds hors de la paroi.
+
+**Utilisation.** Le modèle est fait pour l'écoulement de l'air dans les pièces
+et pour des estimations rapides. Dans l'écoulement établi d'un canal plan, il a
+donné une perte de charge de 25 à 60 % supérieure à la corrélation de Dean. Ne
+l'utilisez pas pour les pertes par frottement.
+
+**k-epsilon.** Le modèle standard *k-epsilon* (Launder et Spalding, 1974) résout
+deux équations de plus, pour l'énergie cinétique turbulente `k` et son taux de
+dissipation `epsilon`. La turbulence est alors transportée par l'écoulement :
+
+```
+mu_t = 0.09 * rho * k^2 / epsilon
+```
+
+Les deux équations sont
+
+```
+rho * ( dk/dt + v . grad(k) ) = div( (mu + mu_t) * grad(k) ) + P - rho * epsilon
+
+rho * ( depsilon/dt + v . grad(epsilon) ) = div( (mu + mu_t/1.3) * grad(epsilon) )
+                                          + ( 1.44 * P - 1.92 * rho * epsilon ) * epsilon / k
+
+P = 2 * mu_t * S:S,   S = ( grad(v) + grad(v)^T ) / 2
+```
+
+où `P` est la production de turbulence par les gradients de vitesse. Elle est
+limitée à `10 * rho * epsilon`, et les tourbillons ne sont jamais plus grands
+que l'espace entre les parois. La flottabilité n'intervient pas dans les
+équations.
+
+Sur les surfaces d'entrée `k = 1.5 * (I * |v|)^2`, où `I` est l'*Intensité de
+turbulence à l'entrée* saisie sous le modèle de turbulence, 5 % par défaut. La
+taille des tourbillons découle de la taille de l'ouverture. Les parois sont
+traitées comme décrit plus haut.
+
+Le taux de dissipation aux surfaces d'entrée est
+
+```
+epsilon = 0.09^(3/4) * k^(3/2) / l,   l = 0.07 * D
+```
+
+où `D` est le diamètre hydraulique de l'ouverture, pris égal au double de la
+plus grande distance de ses nœuds à une paroi. Dans les éléments touchant une
+paroi, la production et la dissipation proviennent de la loi de paroi, et les
+premiers nœuds hors de la paroi reçoivent
+
+```
+epsilon = max( 0.09^(3/4) * k^(3/2) / (0.41 * y),  2 * mu * k / (rho * y^2) )
+```
+
+La première valeur correspond à la couche logarithmique, la seconde à la
+sous-couche visqueuse. Rien n'est prescrit aux sorties. `k` et `epsilon` sont
+résolus une fois à chaque itération de l'écoulement, et `mu_t` les suit
+progressivement. Ils partent d'une intensité de turbulence d'au moins 5 %. Leur
+convection est décentrée vers l'amont, ce qui les garde positifs mais les lisse
+sur les maillages grossiers.
+
+Deux résultats de plus sont enregistrés sur les nœuds : *Turbulent kinetic
+energy* en `m^2/s^2` et *Turbulent dissipation rate* en `m^2/s^3`. Le journal et
+le fichier de convergence contiennent aussi `Convergence-K` et `Convergence-E`,
+et le solveur n'a convergé que lorsque ceux-ci sont également sous la valeur de
+convergence.
+
+Par rapport à des mesures dans une pièce ventilée, l'erreur de vitesse était de
+7 à 9 % de la vitesse d'entrée, contre 14 % avec *Zero-equation*, mais
+l'écoulement de retour restait de 25 à 40 % plus fort que mesuré. La perte de
+charge d'un canal plan dépassait la corrélation de Dean de 5 à 36 %, l'écart
+étant le plus faible sur le maillage le plus fin. Une itération dure environ un
+tiers de plus.
+
+**Chaleur et contaminants.** Les tourbillons transportent aussi la chaleur et
+les contaminants. Les deux modèles de turbulence ajoutent à la conductivité
+thermique `k` et au coefficient de diffusion `D`
+
+```
+k_t = mu_t * c / 0.85      D_t = mu_t / (0.7 * rho)
+```
+
+où `0.85` et `0.7` sont les nombres de Prandtl et de Schmidt turbulents. Dans
+les éléments touchant une paroi, le flux découle de la loi de paroi pour la
+température (Kader, 1981), déterminée par `y+` et par le nombre de Prandtl ou de
+Schmidt du fluide. Pendant la résolution, les nœuds d'une paroi à température ou
+concentration imposée portent la valeur du fluide voisin ; les résultats
+affichent la valeur de la paroi elle-même. Il en va de même pour les parois
+couplées à un solide ou chauffées par une condition *Heat* ou par rayonnement,
+et pour les contaminants libérés par un flux de particules ou un transfert de
+masse.
+
+Dans un canal plan, le transfert de chaleur avec *k-epsilon* concordait à 5 %
+près avec la corrélation de Gnielinski ; avec *Zero-equation*, il était
+supérieur de 13 à 37 %. Le transfert de contaminants depuis les parois était
+supérieur d'environ 45 %, car leur advection est calculée avec un schéma
+décentré amont.
+
+**Solveur matriciel.** `GMRES` a besoin d'environ 200 itérations internes, ce
+qui est la valeur par défaut. Les modèles enregistrés par des versions
+antérieures conservent 10, et la mémoire peut limiter ce nombre pour les grands
+modèles. S'il est trop faible, le calcul s'arrête avec un débit qui change le
+long du canal ; augmentez-le dans ces modèles (voir 2.6).
+
+**Bilan de débit.** À la fin de chaque calcul, laminaire ou turbulent, le journal
+indique le débit entrant et le débit sortant du modèle et affiche un
+avertissement lorsqu'ils diffèrent de plus de 5 %. N'utilisez pas de tels
+résultats, même si le solveur a convergé.
+
+**Nombre de Reynolds.** Après un calcul laminaire, le journal affiche un
+avertissement lorsque `rho * |v| * y / mu` dépasse `2300` quelque part dans le
+modèle, où `y` est la distance à la paroi (*Wall*) la plus proche. Dans un
+écoulement laminaire développé dans un tuyau, c'est le nombre de Reynolds
+habituel. L'écoulement est alors probablement turbulent et il convient
+d'envisager un modèle de turbulence. Ce n'est qu'une estimation : dans un canal
+large, la turbulence commence à une valeur plus faible, et le long d'une paroi
+dans un courant libre à une valeur bien plus élevée. Sans parois, rien n'est
+signalé.
+
 ---
 
 ## 2. Interface graphique
@@ -667,12 +854,13 @@ stationnaire.
 | Nombre de pas de temps | nombre de pas à calculer |
 | Fréquence de sortie | écrit un fichier de résultats tous les N pas ; `0` n'écrit que le dernier pas |
 
-Le type de problème d'écoulement n'a pas de groupe de paramètres propre ; le
-groupe *Paramètres de la dispersion de contaminants* est décrit dans le manuel
-[Dispersion de contaminants](theory_fluid_particle.md). Tout le reste s'affecte
-par entité dans les onglets des conditions, et le nombre d'itérations - qui
-compte ici plus que partout ailleurs dans Range FEA - se trouve dans la fenêtre
-**Sélectionner le problème** et non dans cet onglet.
+Le groupe *Paramètres de l'écoulement des fluides* choisit le modèle de
+turbulence, voir 1.12. Le groupe *Paramètres de la dispersion de contaminants*
+est décrit dans le manuel [Dispersion de
+contaminants](theory_fluid_particle.md). Tout le reste s'affecte par entité dans
+les onglets des conditions, et le nombre d'itérations - qui compte ici plus que
+partout ailleurs dans Range FEA - se trouve dans la fenêtre **Sélectionner le
+problème** et non dans cet onglet.
 
 ### 2.3 Onglet Matériau
 
@@ -1004,14 +1192,15 @@ même raison.
 
 ### Limitations de modélisation
 
-- **Pas de modèle de turbulence.** Le solveur intègre les équations de
-  Navier-Stokes laminaires. Les termes SUPG, PSPG et LSIC sont une
-  stabilisation numérique, et non une fermeture de turbulence - ils ne
-  représentent ni le mélange ni la dissipation supplémentaire d'un écoulement
-  turbulent. Au-delà d'environ `Re = 2300` dans un tube, l'écoulement réel est
-  turbulent et ce solveur ne le modélise pas : le calcul peut tout de même
-  converger, mais la réponse décrit un écoulement laminaire qui n'existe pas. Il
-  n'y a ni modèle `k`-`e`, ni loi de paroi, ni formulation des grandes échelles.
+- **Des modèles de turbulence simples seulement.** Par défaut l'écoulement est
+  laminaire, et au-delà d'environ `Re = 2300` dans un tube une telle réponse
+  décrit un écoulement qui n'existe pas. Le modèle à zéro équation de la section
+  1.12 n'utilise que des valeurs locales : il ignore la turbulence transportée
+  par l'écoulement, le décollement est approché et le frottement dans les canaux
+  est surestimé. Le modèle *k-epsilon* transporte la turbulence avec
+  l'écoulement, mais il est fait pour un écoulement pleinement turbulent, et la
+  flottabilité n'y produit ni n'amortit la turbulence. Il n'y a ni modèle
+  `k`-`omega`, ni formulation des grandes échelles.
 - **Incompressible et newtonien uniquement.** Le bilan de masse est
   `div(v) = 0` et la contrainte visqueuse est linéaire en fonction du taux de
   déformation. La masse volumique et la viscosité peuvent dépendre de la
@@ -1023,9 +1212,9 @@ même raison.
   mais la dilatation thermique n'entre jamais dans le bilan de masse. C'est
   exact pour les faibles différences de masse volumique de la convection
   naturelle, mais pas pour un gaz chauffé de plusieurs centaines de kelvins.
-  L'écoulement par flottabilité est laminaire comme tout autre écoulement ici -
-  un panache ou une cavité au-delà d'un nombre de Rayleigh d'environ `1e8` à
-  `1e9` est turbulent en réalité.
+  L'écoulement par flottabilité est laminaire par défaut comme tout autre
+  écoulement ici - un panache ou une cavité au-delà d'un nombre de Rayleigh
+  d'environ `1e8` à `1e9` est turbulent en réalité.
 - **La température n'atteint l'écoulement que par une tâche de transfert de
   chaleur.** Sans elle, les propriétés du matériau sont évaluées à `293.15 K` ;
   la condition d'environnement *Temperature* seule ne les modifie pas.

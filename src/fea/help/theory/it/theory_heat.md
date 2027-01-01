@@ -306,13 +306,15 @@ Vale la pena tenere a mente tre conseguenze:
   geometria.
 - Un diametro idraulico nullo darebbe `h = 0`, cioè una parete isolata, quindi il
   solutore si arresta anziché accettarlo.
-- La convezione naturale dipende dalla **temperatura della parete**, presa dalla
-  temperatura dell'elemento della soluzione **precedente**. Alla prima esecuzione
-  di un'analisi stazionaria quella è la temperatura iniziale, quindi il
-  coefficiente viene valutato alla differenza di temperatura sbagliata. Inserisci
-  il task in un gruppo di task con diverse iterazioni per farlo convergere,
-  oppure usa *Simple convection* con un coefficiente calcolato da te. Una
-  differenza di temperatura nulla dà `Nu = 1`.
+- La convezione naturale dipende dalla **temperatura della parete**, presa
+  dalla temperatura dell'elemento della soluzione **precedente**. Alla prima
+  esecuzione di un'analisi stazionaria quella è la temperatura iniziale, quindi
+  il coefficiente viene valutato alla differenza di temperatura sbagliata.
+  Inserisci il task in un gruppo di task con diverse iterazioni per farlo
+  convergere, oppure usa *Simple convection* con un coefficiente calcolato da
+  te. Una differenza di temperatura nulla dà `Nu = 1`. Il log avvisa quando
+  un'analisi stazionaria l'ha risolta una sola volta e la temperatura calcolata
+  cambia il coefficiente di oltre l'1 %.
 
 ### 1.6 Condizioni ambientali, iniziali e di accoppiamento
 
@@ -357,15 +359,26 @@ superficiale. Aggiungi entrambi i task a un unico gruppo di task e lascia
 iterare il gruppo: il solutore di irraggiamento riporta la convergenza e termina
 il gruppo quando il calore delle sue patch smette di variare.
 
+Il calore assorbito meno quello emesso viene salvato per unità di area come
+*Heat - radiation part* in `W/m^2`. Il solutore termico tiene conto anche del
+fatto che una superficie più calda emette di più, quindi il solo irraggiamento
+può raffreddare una superficie fino all'equilibrio. In un'analisi stazionaria
+il gruppo deve iterare per raggiungere tale equilibrio; in un'analisi
+transitoria di solito basta un passaggio per passo temporale. I fattori di
+vista vengono salvati in un file e ricalcolati quando il file proviene da una
+versione precedente.
+
 Il **calore Joule** arriva allo stesso modo da un task *Electro-statics* posto
 prima del task termico, quindi il riscaldamento resistivo non richiede
 ulteriore configurazione.
 
-A meno che non sia accoppiato a un fluido, il solutore termico si dichiara sempre
-convergente, quindi un gruppo di task che contiene solo un task termico si ferma
-sempre dopo un'iterazione. Iterare conviene quando qualcosa da cui dipende la
-soluzione termica è a sua volta in ritardo - calore radiativo, un coefficiente di
-convezione naturale o una conducibilità fortemente dipendente dalla temperatura.
+Un gruppo di task che contiene solo un task termico lo ripete quando una
+superficie porta la condizione *Natural convection* o è accoppiata a un fluido.
+Termina quando la variazione relativa di temperatura scende sotto il valore di
+convergenza del gruppo; il log la riporta. In tutti gli altri casi il solutore
+termico si dichiara convergente dopo una soluzione. Il gruppo prosegue allora
+solo finché serve agli altri task, come l'irraggiamento, e una conducibilità
+fortemente dipendente dalla temperatura non provoca da sola la ripetizione.
 
 #### Scambio termico coniugato
 

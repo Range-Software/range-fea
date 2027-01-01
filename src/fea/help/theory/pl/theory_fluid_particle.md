@@ -76,10 +76,12 @@ dyfuzji numerycznej stabilizacji, więc solver odpowiada na pytanie „dokąd
 przepływ je zaniesie i jak długo to potrwa”, a nie „jak szeroka jest smuga”.
 Dodatnie `D` sprawia, że szerokość smugi staje się wynikiem fizycznym.
 
-Nie ma modelu turbulencji (punkt 5), więc `D` jest dyfuzyjnością
-**efektywną**: mieszanie w rzeczywistym przepływie zależy głównie od
-turbulencji, którą można oszacować jako `D ~ nu_t / Sc_t` z turbulentną liczbą
-Schmidta `Sc_t ~ 0.7`.
+Gdy dla przepływu wybrano model turbulencji (punkt 1.12 podręcznika [Przepływ
+płynów](theory_fluid.md)), solver dodaje do `D` mieszanie przez wiry. Należy
+wtedy wprowadzić tylko dyfuzję **molekularną**, inaczej wiry zostaną policzone
+dwukrotnie. Bez modelu turbulencji `D` musi być dyfuzyjnością **efektywną**:
+mieszanie w rzeczywistym przepływie zależy głównie od turbulencji, którą można
+oszacować jako `D ~ nu_t / Sc_t` z turbulentną liczbą Schmidta `Sc_t ~ 0.7`.
 
 | Dyfuzja molekularna (właściwość fizyczna) | `D [m^2/s]` |
 |---|---|
@@ -88,8 +90,8 @@ Schmidta `Sc_t ~ 0.7`.
 | cząstki aerozolu w powietrzu, ruchy Browna (10 nm `5e-8`, 0.1 um `7e-10`, 1 um `3e-11`) | `1e-11` - `1e-8` |
 
 W skalach inżynierskich dyfuzja molekularna jest prawie zawsze pomijalna w
-porównaniu z transportem przez przepływ. Zwykle wprowadza się wartość
-efektywną:
+porównaniu z transportem przez przepływ. Bez modelu turbulencji zwykle wprowadza
+się wartość efektywną:
 
 | Dyfuzja efektywna (turbulentna) | `D_eff [m^2/s]` |
 |---|---|
@@ -372,13 +374,12 @@ jest symetryczna.
 
 **Ustalona dyspersja zanieczyszczeń z dyfuzją** wymaga tu uwagi. Jest to
 pojedyncze rozwiązanie liniowe, więc nie ma iteracji grupy zadań, na których
-można by polegać, a układ zdominowany przez dyfuzję zbiega się powoli przy
-domyślnym limicie GMRES wynoszącym 10 iteracji wewnętrznych razy 10
-zewnętrznych. Solver macierzowy nie ostrzega o osiągnięciu limitu: odczytaj jego
-tabelę iteracji w dzienniku solvera, a jeśli dochodzi do ostatniej iteracji
-zewnętrznej, a residuum jest nadal wyraźnie powyżej wartości zbieżności solvera,
-zwiększ liczbę iteracji zewnętrznych. Niezbieżne rozwiązanie daje błędną
-odpowiedź bez żadnego innego sygnału.
+można by polegać, a układ zdominowany przez dyfuzję zbiega się powoli. Na dużej
+siatce lub przy 10 iteracjach wewnętrznych modeli zapisanych we wcześniejszych
+wersjach GMRES może osiągnąć swój limit. Dziennik solvera ostrzega wtedy, że
+solver macierzowy zakończył pracę z błędem powyżej swojej wartości zbieżności.
+Zwiększaj liczbę iteracji, aż ostrzeżenie zniknie, ponieważ wynik takiego
+rozwiązania może być błędny.
 
 ### 2.7 Punkty monitorowania
 
@@ -550,13 +551,12 @@ wiarygodny.
 
 ## 5. Ograniczenia
 
-- **Brak modelu turbulencji.** Przepływ jest laminarny (zob. podręcznik
-  [Przepływ płynów](theory_fluid.md)), więc mieszanie w przepływie
-  turbulentnym trzeba wprowadzić jako efektywny współczynnik dyfuzji.
 - **Stała, izotropowa dyfuzja.** Współczynnik dyfuzji jest jedną wartością dla
-  całego modelu; nie może zmieniać się w przestrzeni ani w czasie, podążać za
-  kierunkiem przepływu ani pochodzić z modelu turbulencji. Trzeba go oszacować
-  jako dyfuzyjność efektywną - zob. punkt 1.3.
+  całego modelu; nie może zmieniać się w przestrzeni ani w czasie, ani podążać
+  za kierunkiem przepływu. Mieszanie przez wiry jest dodawane tylko po wybraniu
+  modelu turbulencji i jest jednakowe we wszystkich kierunkach. W przeciwnym
+  razie współczynnik trzeba oszacować jako dyfuzyjność efektywną - zob. punkt
+  1.3.
 - **Stałe maksymalne nasycenie.** Nasycenie nie podąża za temperaturą z wyniku
   *Heat transfer in fluids* i ogranicza tylko dodatnią szybkość emisji lub
   dodatni strumień cząstek. Stężenia narzucone warunkami nie są ograniczane, a

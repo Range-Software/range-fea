@@ -41,9 +41,10 @@ ParticleSetupWidget::ParticleSetupWidget(const RParticleSetup &particleSetup, QW
 
     ValueLineEdit *lineDiffusionCoefficient = new ValueLineEdit(R_PARTICLE_DIFFUSION_COEFFICIENT_MIN_VALUE,R_PARTICLE_DIFFUSION_COEFFICIENT_MAX_VALUE);
     lineDiffusionCoefficient->setValue(this->particleSetup.getDiffusionCoefficient());
-    lineDiffusionCoefficient->setToolTip(tr("Effective diffusion coefficient of the contaminant in the fluid. "
-                                            "Molecular diffusion (about 1e-5 m^2/s in gases, 1e-9 m^2/s in liquids) is negligible in most flows; "
-                                            "mixing is dominated by turbulence, which can be estimated as turbulent viscosity divided by 0.7. "
+    lineDiffusionCoefficient->setToolTip(tr("Diffusion coefficient of the contaminant in the fluid. "
+                                            "Molecular diffusion is about 1e-5 m^2/s in gases and 1e-9 m^2/s in liquids. "
+                                            "Mixing by turbulence is added when a turbulence model is selected for the flow. "
+                                            "Otherwise enter an effective value, which can be estimated as turbulent kinematic viscosity divided by 0.7. "
                                             "When diffusion dominates, use backward difference time march approximation to avoid oscillations. "
                                             "Zero means no diffusion."));
     groupLayout->addWidget(lineDiffusionCoefficient,groupLayoutRow++,1);

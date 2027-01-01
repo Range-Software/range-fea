@@ -103,7 +103,7 @@ jest tą jedną liczbą, która decyduje o tym, czy model przepływu będzie si�
 dobrze zachowywał. Poniżej mniej więcej `Re = 1` człon konwekcyjny jest
 pomijalny, a problem niemal liniowy; do kilku tysięcy przepływ jest laminarny, a
 solver jest w swoim żywiole; znacznie powyżej tej wartości rzeczywisty przepływ
-jest turbulentny, a ten solver nie modeluje turbulencji - zob. rozdział 5.
+jest turbulentny i wymaga modelu turbulencji z punktu 1.12.
 
 ### 1.3 Dyskretyzacja metodą elementów skończonych i stabilizacja
 
@@ -140,6 +140,16 @@ tam, gdzie dominuje dyfuzja. Parametr LSIC wynosi `|v| * h / 2`. Te parametry
 należą do solvera przepływu; solver dyspersji używa własnego parametru SUPG
 ograniczonego krokiem czasowym, zob. podręcznik
 [Dyspersja zanieczyszczeń](theory_fluid_particle.md).
+
+W analizie nieustalonej parametr SUPG jest ograniczony także krokiem czasowym
+`dt`:
+
+```
+tau_SUPG = 1 / sqrt( 1 / tau^2 + 4 / dt^2 )
+```
+
+Bez tego ograniczenia rozwiązanie rosłoby bez końca w prawie nieruchomym płynie,
+który przepływa przez element przez wiele kroków czasowych.
 
 Parametr SUPG używa **lokalnej** prędkości elementu i długości elementu, więc
 dostosowuje się element po elemencie. Parametr PSPG używa natomiast **globalnej
@@ -359,6 +369,8 @@ dziennika:
 | `Convergence-R` | zmiana residuum od poprzedniej iteracji |
 | `Convergence-V` | względna wielkość przyrostu prędkości, `\|\|dv\|\| / \|\|v\|\|` |
 | `Convergence-P` | względna wielkość przyrostu ciśnienia, `\|\|dp\|\| / \|\|p\|\|` |
+| `Convergence-K` | względna wielkość przyrostu turbulentnej energii kinetycznej, tylko *k-epsilon*, zob. 1.12 |
+| `Convergence-E` | względna wielkość przyrostu szybkości jej dyssypacji, tylko *k-epsilon* |
 
 To z `Convergence-V` i `Convergence-P` porównywana jest wartość zbieżności. Obie
 są bezwymiarowe i obie maleją, gdy iteracja się stabilizuje: mierzą, jak duży
@@ -574,6 +586,170 @@ wzorcowy: doprowadź przepływ do zbieżności w stanie ustalonym, a następnie
 uruchom ponownie z włączonym solverem czasowym i zadaniem dyspersji - zob.
 podręcznik [Dyspersja zanieczyszczeń](theory_fluid_particle.md).
 
+### 1.12 Model turbulencji
+
+Powyżej pewnej liczby Reynoldsa, w rurze około `2300`, przepływ rozpada się na
+wiry znacznie mniejsze od elementów. Model turbulencji ich nie rozdziela.
+Oblicza przepływ średni i dodaje mieszanie przez wiry jako **lepkość
+turbulentną** `mu_t`, więc równania z sekcji 1.2 są rozwiązywane z
+
+```
+mu_eff = mu + mu_t
+```
+
+Modele różnią się sposobem wyznaczania `mu_t`:
+
+| Model | Dodatkowe równania | Odpowiedni dla |
+|---|---|---|
+| *None (laminar)* | brak | wolny przepływ, małe liczby Reynoldsa |
+| *Zero-equation* | brak | przepływ powietrza w pomieszczeniach, szybkie oszacowania |
+| *k-epsilon* | `k` i `epsilon` | strumienie i recyrkulacja, turbulencja przyniesiona z innego miejsca |
+
+*Model turbulencji* w grupie *Ustawienia przepływu płynów* na karcie problemu ma
+domyślnie wartość *None (laminar)*. *Zero-equation* dodaje w każdym elemencie
+lepkość turbulentną `mu_t` do lepkości materiału. Jest to model Chena i Xu
+(1998), który nie wymaga dodatkowych równań:
+
+```
+mu_t = 0.03874 * rho * |v| * L
+```
+
+gdzie `|v|` to lokalna prędkość, a `L` to odległość do najbliższej ściany
+(*Wall*). Ściana bez tarcia się nie liczy. Model bez ściany jest rozwiązywany
+jako laminarny, a w dzienniku pojawia się ostrzeżenie.
+
+**Traktowanie ścian.** Elementy przy ścianie są zwykle znacznie grubsze niż
+podwarstwa lepka, dlatego lepkość przyjmuje w nich wartość, przy której
+naprężenie styczne na ścianie spełnia prawo ściany (Spalding, ściana gładka):
+
+```
+mu + mu_t = mu * y+ / u+
+```
+
+Tutaj `tau_w` to naprężenie styczne na ścianie, `y` odległość pierwszych węzłów
+od ściany, a `|v|` ich prędkość. Obie wartości bezwymiarowe wynikają z prawa
+ściany:
+
+```
+y+ = rho * u_tau * y / mu      u+ = |v| / u_tau      u_tau = sqrt(tau_w / rho)
+
+y+ = u+ + exp(-0.41*5.0) * ( exp(s) - 1 - s - s^2/2 - s^3/6 ),   s = 0.41 * u+
+```
+
+Siatka nie musi odwzorowywać podwarstwy. Jeśli ją odwzorowuje, `y+ = u+` i nic
+nie jest dodawane.
+
+Zapisywane są dwa wyniki: *Turbulent viscosity* w `kg/(m*s)` na elementach,
+która przy ścianach zawiera część dodaną przez traktowanie ścian, oraz
+*Dimensionless wall distance y+* na węzłach ściany, która dotyczy pierwszych
+węzłów poza ścianą.
+
+**Zastosowanie.** Model jest przeznaczony do przepływu powietrza w
+pomieszczeniach i do szybkich oszacowań. W rozwiniętym przepływie przez płaski
+kanał dał spadek ciśnienia o 25 do 60 % większy niż korelacja Deana. Nie należy
+go używać do strat tarcia.
+
+**k-epsilon.** Standardowy model *k-epsilon* (Launder i Spalding, 1974)
+rozwiązuje dwa dodatkowe równania, dla turbulentnej energii kinetycznej `k` i
+szybkości jej dyssypacji `epsilon`. Turbulencja jest wtedy unoszona przez
+przepływ:
+
+```
+mu_t = 0.09 * rho * k^2 / epsilon
+```
+
+Oba równania mają postać
+
+```
+rho * ( dk/dt + v . grad(k) ) = div( (mu + mu_t) * grad(k) ) + P - rho * epsilon
+
+rho * ( depsilon/dt + v . grad(epsilon) ) = div( (mu + mu_t/1.3) * grad(epsilon) )
+                                          + ( 1.44 * P - 1.92 * rho * epsilon ) * epsilon / k
+
+P = 2 * mu_t * S:S,   S = ( grad(v) + grad(v)^T ) / 2
+```
+
+gdzie `P` to produkcja turbulencji przez gradienty prędkości. Jest ograniczona
+do `10 * rho * epsilon`, a wiry nigdy nie są większe niż przestrzeń między
+ścianami. Wypór nie wchodzi do równań.
+
+Na powierzchniach wlotowych `k = 1.5 * (I * |v|)^2`, gdzie `I` to *Intensywność
+turbulencji na wlocie* podana pod modelem turbulencji, domyślnie 5 %. Wielkość
+wirów wynika z wielkości otworu. Ściany są traktowane tak, jak opisano powyżej.
+
+Szybkość dyssypacji na powierzchniach wlotowych wynosi
+
+```
+epsilon = 0.09^(3/4) * k^(3/2) / l,   l = 0.07 * D
+```
+
+gdzie `D` to średnica hydrauliczna otworu, przyjęta jako podwojona największa
+odległość jego węzłów od ściany. W elementach stykających się ze ścianą
+produkcja i dyssypacja wynikają z prawa ściany, a pierwsze węzły poza ścianą
+otrzymują
+
+```
+epsilon = max( 0.09^(3/4) * k^(3/2) / (0.41 * y),  2 * mu * k / (rho * y^2) )
+```
+
+Pierwsza wartość dotyczy warstwy logarytmicznej, druga podwarstwy lepkiej. Na
+wylotach nic nie jest zadawane. `k` i `epsilon` są rozwiązywane raz w każdej
+iteracji przepływu, a `mu_t` podąża za nimi stopniowo. Zaczynają od
+intensywności turbulencji co najmniej 5 %. Ich konwekcja jest liczona pod prąd
+(upwind), co utrzymuje je dodatnie, ale wygładza je na rzadkich siatkach.
+
+Na węzłach zapisywane są dwa dodatkowe wyniki: *Turbulent kinetic energy* w
+`m^2/s^2` i *Turbulent dissipation rate* w `m^2/s^3`. Dziennik i plik zbieżności
+zawierają także `Convergence-K` i `Convergence-E`, a solver osiąga zbieżność
+dopiero wtedy, gdy również one są poniżej wartości zbieżności.
+
+W porównaniu z pomiarami w wentylowanym pomieszczeniu błąd prędkości wyniósł od
+7 do 9 % prędkości na wlocie, wobec 14 % z modelem *Zero-equation*, ale przepływ
+powrotny był nadal o 25 do 40 % silniejszy od zmierzonego. Spadek ciśnienia w
+płaskim kanale był o 5 do 36 % większy niż korelacja Deana, najmniej na
+najdrobniejszej siatce. Jedna iteracja trwa o około jedną trzecią dłużej.
+
+**Ciepło i zanieczyszczenia.** Wiry przenoszą także ciepło i zanieczyszczenia.
+Oba modele turbulencji dodają do przewodności cieplnej `k` i do współczynnika
+dyfuzji `D`
+
+```
+k_t = mu_t * c / 0.85      D_t = mu_t / (0.7 * rho)
+```
+
+gdzie `0.85` i `0.7` to turbulentne liczby Prandtla i Schmidta. W elementach
+przy ścianie strumień wynika z prawa ściany dla temperatury (Kader, 1981),
+wyznaczonego z `y+` oraz liczby Prandtla lub Schmidta płynu. Podczas
+rozwiązywania węzły ściany o zadanej temperaturze lub stężeniu mają wartość
+płynu przy ścianie; wyniki pokazują wartość samej ściany. To samo dotyczy ścian
+sprzężonych z ciałem stałym lub ogrzewanych warunkiem *Heat* albo
+promieniowaniem oraz zanieczyszczeń uwalnianych przez strumień cząstek lub
+przenikanie masy.
+
+W kanale płaskim wymiana ciepła z modelem *k-epsilon* zgadzała się z korelacją
+Gnielinskiego z dokładnością do 5 %, a z modelem *Zero-equation* była wyższa o
+13 do 37 %. Przenikanie zanieczyszczeń ze ścian było wyższe o około 45 %,
+ponieważ ich adwekcja jest liczona schematem pod prąd.
+
+**Solver macierzowy.** `GMRES` potrzebuje około 200 iteracji wewnętrznych, co
+jest wartością domyślną. Modele zapisane we wcześniejszych wersjach zachowują
+10, a w dużych modelach liczbę może ograniczyć pamięć. Gdy jest ich za mało,
+obliczenia kończą się z natężeniem przepływu, które zmienia się wzdłuż kanału; w
+takich modelach należy zwiększyć ich liczbę (zob. 2.6).
+
+**Bilans przepływu.** Na końcu każdego obliczenia, laminarnego lub turbulentnego,
+dziennik podaje dopływ i odpływ modelu i wyświetla ostrzeżenie, gdy różnią się
+o więcej niż 5 %. Takich wyników nie należy używać, nawet jeśli solver osiągnął
+zbieżność.
+
+**Liczba Reynoldsa.** Po obliczeniu laminarnym dziennik wyświetla ostrzeżenie,
+gdy `rho * |v| * y / mu` przekracza `2300` w dowolnym miejscu modelu, gdzie `y`
+to odległość do najbliższej ściany (*Wall*). W rozwiniętym przepływie laminarnym
+w rurze jest to zwykła liczba Reynoldsa. Przepływ jest wtedy prawdopodobnie
+turbulentny i warto rozważyć model turbulencji. To tylko oszacowanie: w szerokim
+kanale turbulencja zaczyna się przy niższej wartości, a wzdłuż ściany w
+swobodnym strumieniu przy znacznie wyższej. Bez ścian nic nie jest zgłaszane.
+
 ---
 
 ## 2. Interfejs graficzny
@@ -631,8 +807,8 @@ pozostaw go wyłączonym.
 | Liczba kroków czasowych | liczba kroków do obliczenia |
 | Częstotliwość zapisu | zapisuje plik wyników co N kroków; `0` zapisuje tylko ostatni krok |
 
-Typ problemu przepływu nie ma własnej grupy ustawień; grupa *Ustawienia
-dyspersji zanieczyszczeń* jest opisana w podręczniku [Dyspersja
+Grupa *Ustawienia przepływu płynów* wybiera model turbulencji, zob. 1.12. Grupa
+*Ustawienia dyspersji zanieczyszczeń* jest opisana w podręczniku [Dyspersja
 zanieczyszczeń](theory_fluid_particle.md). Wszystko inne przypisuje się do
 poszczególnych encji na kartach warunków, a liczba iteracji - która ma tu
 większe znaczenie niż gdziekolwiek indziej w Range FEA - znajduje się w oknie
@@ -948,14 +1124,14 @@ tych sprawdzeń z tego samego powodu.
 
 ### Ograniczenia modelowania
 
-- **Brak modelu turbulencji.** Solver całkuje laminarne równania
-  Naviera-Stokesa. Człony SUPG, PSPG i LSIC są stabilizacją numeryczną, a nie
-  domknięciem turbulencji - nie odwzorowują mieszania ani dodatkowej dyssypacji
-  przepływu turbulentnego. Powyżej mniej więcej `Re = 2300` w rurze rzeczywisty
-  przepływ jest turbulentny, a ten solver go nie modeluje: obliczenia mogą nadal
-  osiągnąć zbieżność, ale odpowiedź opisuje przepływ laminarny, który nie
-  istnieje. Nie ma modelu `k`-`e`, funkcji przyściennej ani sformułowania
-  wielkowirowego.
+- **Tylko proste modele turbulencji.** Domyślnie przepływ jest laminarny, a
+  powyżej mniej więcej `Re = 2300` w rurze taka odpowiedź opisuje przepływ,
+  który nie istnieje. Model zerorównaniowy z punktu 1.12 używa tylko wartości
+  lokalnych: nie uwzględnia turbulencji unoszonej przez przepływ, oderwanie jest
+  przybliżone, a tarcie w kanałach zawyżone. Model *k-epsilon* unosi turbulencję
+  z przepływem, jest jednak przeznaczony do przepływu w pełni turbulentnego, a
+  wypór nie wytwarza w nim ani nie tłumi turbulencji. Nie ma modelu `k`-`omega`
+  ani sformułowania wielkowirowego.
 - **Tylko płyny nieściśliwe i newtonowskie.** Bilans masy ma postać
   `div(v) = 0`, a naprężenie lepkie jest liniowe względem prędkości
   odkształcenia. Gęstość i lepkość mogą zależeć od temperatury, ale nie od
@@ -966,8 +1142,9 @@ tych sprawdzeń z tego samego powodu.
   konwekcję naturalną przez `rho(T)*g` (zob. 1.9), ale rozszerzalność cieplna
   nigdy nie wchodzi do bilansu masy. Jest to dokładne dla małych różnic gęstości
   konwekcji naturalnej, ale nie dla gazu ogrzanego o setki kelwinów. Przepływ
-  wyporowy jest laminarny jak każdy inny przepływ tutaj - smuga lub wnęka powyżej
-  liczby Rayleigha rzędu `1e8` do `1e9` jest w rzeczywistości turbulentna.
+  wyporowy jest domyślnie laminarny jak każdy inny przepływ tutaj - smuga lub
+  wnęka powyżej liczby Rayleigha rzędu `1e8` do `1e9` jest w rzeczywistości
+  turbulentna.
 - **Temperatura trafia do przepływu tylko z zadania wymiany ciepła.** Bez niego
   właściwości materiału są obliczane dla `293.15 K`; sam warunek otoczenia
   *Temperature* ich nie zmienia.

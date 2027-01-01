@@ -277,7 +277,7 @@ obmedzený pevným rozpočtom 256 MB pre dve Krylovove bázy. Nastavený reštar
 vždy iba zvyšuje, nikdy neznižuje, a zmena sa ohlási v logu riešiča:
 
 ```
-Increasing GMRES restart from 10 to 403 for the frequency domain system.
+Increasing GMRES restart from 200 to 403 for the frequency domain system.
 ```
 
 Harmonická analýza rozmieta zoznam frekvencií
@@ -454,10 +454,10 @@ nastavuje práve tá druhá.
 Prechodová akustická analýza používa položku **CG**, harmonická analýza položku
 **GMRES**.
 
-Predvolený reštart GMRES `10` je pre blokovú sústavu vo frekvenčnej oblasti
-príliš malý. Riešič ho zvýši automaticky, ale počet *vonkajších* iterácií a
-hodnota konvergencie sa preberajú tak, ako sú nastavené, takže ak harmonický
-výpočet nekonverguje, zvýšte ich tu.
+Predvolený reštart GMRES `200` môže byť pre blokovú sústavu vo frekvenčnej
+oblasti príliš malý. Riešič ho v prípade potreby zvýši automaticky, ale počet
+*vonkajších* iterácií a hodnota konvergencie sa preberajú tak, ako sú nastavené,
+takže ak harmonický výpočet nekonverguje, zvýšte ich tu.
 
 ### 2.7 Monitorovacie body
 
@@ -661,7 +661,7 @@ frekvenciu:
 ```
 Frequency:         1 of 20        | f =  5.000000e+01 [Hz]
 {
-    Increasing GMRES restart from 10 to ... for the frequency domain system.
+    Increasing GMRES restart from 200 to ... for the frequency domain system.
     ...
     Acoustic pressure [Pa]
     Sound pressure level [dB]

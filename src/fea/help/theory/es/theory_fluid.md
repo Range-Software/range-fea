@@ -103,11 +103,11 @@ velocidad `V`,
 Re = rho * V * L / mu
 ```
 
-es el número que decide por sí solo si un modelo de flujo se va a comportar bien.
-Por debajo de aproximadamente `Re = 1`, el término convectivo es despreciable y
-el problema es casi lineal; hasta unos pocos miles, el flujo es laminar y el
-solver está en su terreno; muy por encima, el flujo real es turbulento, y este
-solver no modela la turbulencia (véase la sección 5).
+es el número que decide por sí solo si un modelo de flujo se va a comportar
+bien. Por debajo de aproximadamente `Re = 1`, el término convectivo es
+despreciable y el problema es casi lineal; hasta unos pocos miles, el flujo es
+laminar y el solver está en su terreno; muy por encima, el flujo real es
+turbulento y necesita el modelo de turbulencia de la sección 1.12.
 
 ### 1.3 Discretización por elementos finitos y estabilización
 
@@ -143,6 +143,16 @@ parámetro LSIC es `|v| * h / 2`. Estos parámetros son propios del solver de
 flujo; el solver de dispersión utiliza su propio parámetro SUPG, limitado por el
 paso de tiempo (véase el manual
 [Dispersión de contaminantes](theory_fluid_particle.md)).
+
+En un análisis transitorio, el parámetro SUPG se limita además con el paso de
+tiempo `dt`:
+
+```
+tau_SUPG = 1 / sqrt( 1 / tau^2 + 4 / dt^2 )
+```
+
+Sin este límite, la solución crecería sin control en un fluido casi en reposo,
+que tarda muchos pasos de tiempo en atravesar un elemento.
 
 El parámetro SUPG utiliza la velocidad y la longitud **locales** del elemento, por
 lo que se adapta elemento a elemento. El parámetro PSPG utiliza en cambio una
@@ -366,6 +376,8 @@ convergencia y en el registro:
 | `Convergence-R` | variación del residuo desde la iteración anterior |
 | `Convergence-V` | tamaño relativo del incremento de velocidad, `\|\|dv\|\| / \|\|v\|\|` |
 | `Convergence-P` | tamaño relativo del incremento de presión, `\|\|dp\|\| / \|\|p\|\|` |
+| `Convergence-K` | tamaño relativo del incremento de la energía cinética turbulenta, solo *k-epsilon*, véase 1.12 |
+| `Convergence-E` | tamaño relativo del incremento de su tasa de disipación, solo *k-epsilon* |
 
 `Convergence-V` y `Convergence-P` son las que se comparan con el valor de
 convergencia. Ambas son adimensionales y ambas disminuyen a medida que la
@@ -589,6 +601,179 @@ fluidos* es el canónico: hacer converger el flujo en estacionario y reiniciar
 después con el solver temporal y la tarea de dispersión activados; véase el
 manual [Dispersión de contaminantes](theory_fluid_particle.md).
 
+### 1.12 Modelo de turbulencia
+
+Por encima de cierto número de Reynolds, unos `2300` en una tubería, el flujo se
+descompone en remolinos mucho menores que los elementos. Un modelo de
+turbulencia no los resuelve. Calcula el flujo medio y añade la mezcla de los
+remolinos como **viscosidad turbulenta** `mu_t`, de modo que las ecuaciones de
+la sección 1.2 se resuelven con
+
+```
+mu_eff = mu + mu_t
+```
+
+Los modelos se diferencian en cómo determinan `mu_t`:
+
+| Modelo | Ecuaciones adicionales | Adecuado para |
+|---|---|---|
+| *None (laminar)* | ninguna | flujo lento, números de Reynolds bajos |
+| *Zero-equation* | ninguna | flujo de aire en salas, estimaciones rápidas |
+| *k-epsilon* | `k` y `epsilon` | chorros y recirculación, turbulencia arrastrada desde otro lugar |
+
+El *Modelo de turbulencia* del grupo *Configuración del flujo de fluidos* de la
+pestaña del problema es *None (laminar)* de forma predeterminada.
+*Zero-equation* suma en cada elemento la viscosidad turbulenta `mu_t` a la
+viscosidad del material. Es el modelo de Chen y Xu (1998), que no necesita
+ecuaciones adicionales:
+
+```
+mu_t = 0.03874 * rho * |v| * L
+```
+
+donde `|v|` es la velocidad local y `L` la distancia a la pared (*Wall*) más
+cercana. Una pared sin fricción no cuenta. Un modelo sin pared se resuelve como
+laminar y el registro muestra una advertencia.
+
+**Tratamiento de pared.** Los elementos junto a una pared suelen ser mucho más
+gruesos que la subcapa viscosa, así que en ellos la viscosidad toma el valor con
+el que el esfuerzo cortante en la pared sigue la ley de pared (Spalding, pared
+lisa):
+
+```
+mu + mu_t = mu * y+ / u+
+```
+
+Aquí `tau_w` es la tensión tangencial en la pared, `y` la distancia de los
+primeros nodos a la pared y `|v|` su velocidad. Ambos valores adimensionales se
+obtienen de la ley de la pared:
+
+```
+y+ = rho * u_tau * y / mu      u+ = |v| / u_tau      u_tau = sqrt(tau_w / rho)
+
+y+ = u+ + exp(-0.41*5.0) * ( exp(s) - 1 - s - s^2/2 - s^3/6 ),   s = 0.41 * u+
+```
+
+La malla no tiene que resolver la subcapa. Si lo hace, `y+ = u+` y no se suma
+nada.
+
+Se guardan dos resultados: *Turbulent viscosity* en `kg/(m*s)` en los elementos,
+que junto a las paredes incluye la parte añadida por el tratamiento de pared, y
+*Dimensionless wall distance y+* en los nodos de pared, que corresponde a los
+primeros nodos fuera de ella.
+
+**Uso.** El modelo está hecho para el flujo de aire en habitaciones y para
+estimaciones rápidas. En el flujo desarrollado por un canal plano dio una caída
+de presión entre un 25 y un 60 % mayor que la correlación de Dean. No lo use
+para pérdidas por fricción.
+
+**k-epsilon.** El modelo estándar *k-epsilon* (Launder y Spalding, 1974)
+resuelve dos ecuaciones más, para la energía cinética turbulenta `k` y su tasa
+de disipación `epsilon`. El flujo transporta entonces la turbulencia:
+
+```
+mu_t = 0.09 * rho * k^2 / epsilon
+```
+
+Las dos ecuaciones son
+
+```
+rho * ( dk/dt + v . grad(k) ) = div( (mu + mu_t) * grad(k) ) + P - rho * epsilon
+
+rho * ( depsilon/dt + v . grad(epsilon) ) = div( (mu + mu_t/1.3) * grad(epsilon) )
+                                          + ( 1.44 * P - 1.92 * rho * epsilon ) * epsilon / k
+
+P = 2 * mu_t * S:S,   S = ( grad(v) + grad(v)^T ) / 2
+```
+
+donde `P` es la producción de turbulencia por los gradientes de velocidad. Está
+limitada a `10 * rho * epsilon`, y los remolinos nunca se consideran mayores que
+el espacio entre paredes. La flotabilidad no interviene en las ecuaciones.
+
+En las superficies de entrada `k = 1.5 * (I * |v|)^2`, donde `I` es la
+*Intensidad de turbulencia en la entrada* indicada debajo del modelo de
+turbulencia, 5 % de forma predeterminada. El tamaño de los remolinos se deduce
+del tamaño de la abertura. Las paredes se tratan como se describe arriba.
+
+La tasa de disipación en las superficies de entrada es
+
+```
+epsilon = 0.09^(3/4) * k^(3/2) / l,   l = 0.07 * D
+```
+
+donde `D` es el diámetro hidráulico de la abertura, tomado como el doble de la
+mayor distancia de sus nodos a una pared. En los elementos que tocan una pared,
+la producción y la disipación proceden de la ley de la pared, y los primeros
+nodos fuera de la pared reciben
+
+```
+epsilon = max( 0.09^(3/4) * k^(3/2) / (0.41 * y),  2 * mu * k / (rho * y^2) )
+```
+
+El primer valor corresponde a la capa logarítmica y el segundo a la subcapa
+viscosa. En las salidas no se prescribe nada. `k` y `epsilon` se resuelven una
+vez en cada iteración del flujo, y `mu_t` los sigue gradualmente. Parten de una
+intensidad de turbulencia de al menos el 5 %. Su convección se calcula a
+contracorriente (upwind), lo que los mantiene positivos pero los suaviza en
+mallas gruesas.
+
+Se guardan dos resultados más en los nodos: *Turbulent kinetic energy* en
+`m^2/s^2` y *Turbulent dissipation rate* en `m^2/s^3`. El registro y el archivo
+de convergencia contienen también `Convergence-K` y `Convergence-E`, y el solver
+solo ha convergido cuando estos también están por debajo del valor de
+convergencia.
+
+En comparación con mediciones en una habitación ventilada, el error de velocidad
+fue del 7 al 9 % de la velocidad de entrada, frente al 14 % con *Zero-equation*,
+pero el flujo de retorno seguía siendo entre un 25 y un 40 % más fuerte que el
+medido. La caída de presión de un canal plano fue entre un 5 y un 36 % mayor que
+la correlación de Dean, la menor diferencia en la malla más fina. Una iteración
+tarda aproximadamente un tercio más.
+
+**Calor y contaminantes.** Los remolinos transportan también calor y
+contaminantes. Ambos modelos de turbulencia añaden a la conductividad térmica
+`k` y al coeficiente de difusión `D`
+
+```
+k_t = mu_t * c / 0.85      D_t = mu_t / (0.7 * rho)
+```
+
+donde `0.85` y `0.7` son los números de Prandtl y de Schmidt turbulentos. En los
+elementos que tocan una pared, el flujo de calor o de contaminante se obtiene de
+la ley de la pared para la temperatura (Kader, 1981), a partir de `y+` y del
+número de Prandtl o de Schmidt del fluido. Durante la solución, los nodos de una
+pared con temperatura o concentración prescrita tienen el valor del fluido junto
+a ella; los resultados muestran el valor de la propia pared. Lo mismo vale para
+las paredes acopladas a un sólido o calentadas por una condición *Heat* o por
+radiación, y para los contaminantes liberados por flujo de partículas o
+transferencia de masa.
+
+En un canal plano, la transferencia de calor con *k-epsilon* coincidió con la
+correlación de Gnielinski con un error de hasta el 5 %, y con *Zero-equation*
+fue mayor en un 13 a 37 %. La transferencia de contaminantes desde las paredes
+fue mayor en un 45 % aproximadamente, porque su advección se calcula con un
+esquema upwind.
+
+**Solver de matrices.** `GMRES` necesita unas 200 iteraciones internas, que es
+el valor predeterminado. Los modelos guardados con versiones anteriores
+conservan 10, y en modelos grandes la memoria puede limitar el número. Con
+demasiado pocas, el cálculo termina con un caudal que cambia a lo largo del
+canal; aumente el número en esos modelos (véase 2.6).
+
+**Balance de caudal.** Al final de cada cálculo, laminar o turbulento, el registro
+indica el caudal de entrada y el de salida del modelo y muestra una advertencia
+cuando difieren en más del 5 %. No utilice esos resultados, aunque el solver haya
+convergido.
+
+**Número de Reynolds.** Tras un cálculo laminar, el registro muestra una
+advertencia cuando `rho * |v| * y / mu` supera `2300` en algún punto del modelo,
+donde `y` es la distancia a la pared (*Wall*) más cercana. En un flujo laminar
+desarrollado en una tubería es el número de Reynolds habitual. El flujo es
+entonces probablemente turbulento y conviene considerar un modelo de
+turbulencia. Es solo una estimación: en un canal ancho la turbulencia comienza
+con un valor menor, y a lo largo de una pared en una corriente libre con uno
+mucho mayor. Sin paredes no se avisa de nada.
+
 ---
 
 ## 2. Interfaz gráfica
@@ -647,12 +832,13 @@ estacionario.
 | Número de pasos de tiempo | cuántos pasos se calculan |
 | Frecuencia de salida | escribe un archivo de resultados cada N pasos; `0` solo escribe el último paso |
 
-El tipo de problema de flujo no tiene un grupo de configuración propio; el grupo
-*Configuración de la dispersión de contaminantes* se describe en el manual
-[Dispersión de contaminantes](theory_fluid_particle.md). Todo lo demás se asigna
-por entidad en las pestañas de condiciones, y el número de iteraciones (que aquí
-importa más que en ningún otro sitio de Range FEA) está en la ventana
-**Seleccionar problema** y no en esta pestaña.
+El grupo *Configuración del flujo de fluidos* selecciona el modelo de
+turbulencia, véase 1.12. El grupo *Configuración de la dispersión de
+contaminantes* se describe en el manual [Dispersión de
+contaminantes](theory_fluid_particle.md). Todo lo demás se asigna por entidad en
+las pestañas de condiciones, y el número de iteraciones (que aquí importa más
+que en ningún otro sitio de Range FEA) está en la ventana **Seleccionar
+problema** y no en esta pestaña.
 
 ### 2.3 Pestaña Material
 
@@ -977,14 +1163,15 @@ convergido fallará todas estas comprobaciones por el mismo motivo.
 
 ### Limitaciones de modelado
 
-- **Sin modelo de turbulencia.** El solver integra las ecuaciones de
-  Navier-Stokes laminares. Los términos SUPG, PSPG y LSIC son estabilización
-  numérica, no un cierre de turbulencia: no representan la mezcla ni la
-  disipación adicional de un flujo turbulento. Por encima de aproximadamente
-  `Re = 2300` en una tubería, el flujo real es turbulento y este solver no lo
-  modela: el cálculo puede converger igualmente, pero la respuesta describe un
-  flujo laminar que no existe. No hay modelo `k`-`e`, ni funciones de pared, ni
-  formulación de grandes remolinos.
+- **Solo modelos de turbulencia sencillos.** De forma predeterminada el flujo es
+  laminar, y por encima de aproximadamente `Re = 2300` en una tubería esa
+  respuesta describe un flujo que no existe. El modelo de cero ecuaciones de la
+  sección 1.12 usa solo valores locales: no conoce la turbulencia transportada
+  por el flujo, la separación es aproximada y la fricción en canales se
+  sobrestima. El modelo *k-epsilon* transporta la turbulencia con el flujo, pero
+  está hecho para flujo plenamente turbulento, y en él la flotabilidad no
+  produce ni amortigua turbulencia. No hay modelo `k`-`omega` ni formulación de
+  grandes remolinos.
 - **Solo incompresible y newtoniano.** El balance de masa es `div(v) = 0` y la
   tensión viscosa es lineal en la velocidad de deformación. La densidad y la
   viscosidad pueden depender de la temperatura, pero no de la presión. El flujo
@@ -996,8 +1183,9 @@ convergido fallará todas estas comprobaciones por el mismo motivo.
   pero la dilatación térmica nunca entra en el balance de masa. Esto es preciso
   para las pequeñas diferencias de densidad de la convección natural, pero no
   para un gas calentado cientos de kelvin. El flujo por flotabilidad es laminar
-  como cualquier otro flujo aquí: una pluma o una cavidad por encima de un número
-  de Rayleigh de aproximadamente `1e8` a `1e9` es turbulenta en la realidad.
+  de forma predeterminada como cualquier otro flujo aquí: una pluma o una
+  cavidad por encima de un número de Rayleigh de aproximadamente `1e8` a `1e9`
+  es turbulenta en la realidad.
 - **La temperatura solo llega al flujo desde una tarea de transferencia de
   calor.** Sin ella, las propiedades del material se evalúan a `293.15 K`; la
   condición de entorno *Temperature* por sí sola no las modifica.

@@ -49,7 +49,7 @@ FileHeader
 
 | Campo | Descrizione |
 |-------|-------------|
-| version | Versione del formato del file, attualmente `1.5.1` |
+| version | Versione del formato del file, attualmente `1.5.2` |
 | type | 1 - modello, 5 - collegamento. I file di altri tipi non sono modelli |
 | information | Percorso del file di destinazione in un collegamento, vuoto in un modello |
 
@@ -294,6 +294,7 @@ Setup
     acousticSetup           AcousticSetup           > 1.2.0
     particleSetup           ParticleSetup           > 1.3.1
     stressSetup             StressSetup             > 1.3.2
+    fluidSetup              FluidSetup              > 1.5.1
 
 RadiationSetup
     resolution              Int32
@@ -328,6 +329,10 @@ StressSetup
     transientType           Int32
     hhtAlpha                Float64
     lumpedMass              Bool
+
+FluidSetup
+    turbulenceModel         Int32
+    turbulenceIntensity     Float64
 ```
 
 ## 9. Risultati
@@ -386,6 +391,7 @@ Gli ultimi due valori sono stati aggiunti alla fine del file senza cambiare la v
 | > 1.3.2 | `stressSetup` |
 | > 1.4.0 | `drawBoundaryConditions` |
 | > 1.5.0 | `lineWidth` di una linea di flusso |
+| > 1.5.1 | `fluidSetup` |
 
 I file vengono sempre scritti nella versione attuale. Un file con una versione più recente di quella supportata dall'applicazione viene aperto con un avviso e potrebbe non essere letto correttamente.
 
@@ -394,7 +400,7 @@ I file vengono sempre scritti nella versione attuale. Un file con una versione p
 Di seguito è riportato il tetraedro in acciaio di [Specifica del file JSON del modello](general_Model_JSON_specification.md) come file `.ram`. I valori sono disposti in righe secondo il loro significato:
 
 ```
-1.5.1 1 ""
+1.5.2 1 ""
 "Tetrahedron" ""
 4
 0 0 0
@@ -449,6 +455,7 @@ Di seguito è riportato il tetraedro in acciaio di [Specifica del file JSON del 
 0 20 20 1 2e-05 0
 0 0
 0 0 0
+0
 4 2
 0
 0
@@ -460,7 +467,7 @@ Di seguito è riportato il tetraedro in acciaio di [Specifica del file JSON del 
 Un collegamento al file `model-00000012.ram` memorizzato nella stessa cartella:
 
 ```
-1.5.1
+1.5.2
 5
 "model-00000012.ram"
 ```

@@ -56,6 +56,9 @@ class ProblemTree : public QTreeWidget
         //! Acoustic setup has changed.
         void onAcousticSetupChanged(const RAcousticSetup &acousticSetup);
 
+        //! Fluid setup has changed.
+        void onFluidSetupChanged(const RFluidSetup &fluidSetup);
+
         //! Particle setup has changed.
         void onParticleSetupChanged(const RParticleSetup &particleSetup);
 

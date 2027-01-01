@@ -1560,53 +1560,53 @@
 <context>
     <name>CentralTabWidget</name>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="131"/>
+        <location filename="../src/central_tab_widget.cpp" line="148"/>
         <source>Tile windows</source>
         <translation>Organizar ventanas en mosaico</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="88"/>
-        <location filename="../src/central_tab_widget.cpp" line="107"/>
+        <location filename="../src/central_tab_widget.cpp" line="105"/>
+        <location filename="../src/central_tab_widget.cpp" line="124"/>
         <source>Max lines</source>
         <translation>Líneas máximas</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="90"/>
+        <location filename="../src/central_tab_widget.cpp" line="107"/>
         <source>Maximum number of lines kept in application output. Oldest lines are removed first.</source>
         <translation>Número máximo de líneas conservadas en la salida de la aplicación. Las líneas más antiguas se eliminan primero.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="109"/>
+        <location filename="../src/central_tab_widget.cpp" line="126"/>
         <source>Maximum number of lines kept in process output. Oldest lines are removed first.</source>
         <translation>Número máximo de líneas que se conservan en la salida del proceso. Las líneas más antiguas se eliminan primero.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="143"/>
+        <location filename="../src/central_tab_widget.cpp" line="160"/>
         <source>Windows</source>
         <translation>Ventanas</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="230"/>
+        <location filename="../src/central_tab_widget.cpp" line="247"/>
         <source>Model</source>
         <translation>Modelo</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="235"/>
+        <location filename="../src/central_tab_widget.cpp" line="252"/>
         <source>Application output</source>
         <translation>Salida de la aplicación</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="241"/>
+        <location filename="../src/central_tab_widget.cpp" line="258"/>
         <source>Process output</source>
         <translation>Salida del proceso</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="247"/>
+        <location filename="../src/central_tab_widget.cpp" line="264"/>
         <source>Pick details</source>
         <translation>Detalles de la selección</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="348"/>
+        <location filename="../src/central_tab_widget.cpp" line="355"/>
         <source>Notice</source>
         <translation>Aviso</translation>
     </message>
@@ -2644,6 +2644,39 @@
         <location filename="../src/fix_sliver_elements_dialog.cpp" line="63"/>
         <source>OK</source>
         <translation>Aceptar</translation>
+    </message>
+</context>
+<context>
+    <name>FluidSetupWidget</name>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="17"/>
+        <source>Fluid flow setup</source>
+        <translation>Configuración del flujo de fluidos</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="24"/>
+        <source>Turbulence model</source>
+        <translation>Modelo de turbulencia</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="33"/>
+        <source>Zero-equation model finds turbulent viscosity from local velocity and distance to the nearest wall. It is made for air flow in rooms and overestimates friction in channels and pipes. At least one wall is needed.</source>
+        <translation>El modelo de cero ecuaciones obtiene la viscosidad turbulenta de la velocidad local y la distancia a la pared más cercana. Está hecho para el flujo de aire en habitaciones y sobrestima la fricción en canales y tuberías. Se necesita al menos una pared.</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="37"/>
+        <source>k-epsilon model solves two more equations for turbulence carried by the flow. It is slower but more accurate, mainly in recirculating flow.</source>
+        <translation>El modelo k-epsilon resuelve dos ecuaciones más para la turbulencia transportada por el flujo. Es más lento pero más preciso, sobre todo en flujo con recirculación.</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="44"/>
+        <source>Turbulence intensity at inflow</source>
+        <translation>Intensidad de turbulencia en la entrada</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="49"/>
+        <source>Velocity fluctuation relative to the velocity at inflow surfaces. Usual values are from 1 to 10 %. It is used by k-epsilon model.</source>
+        <translation>Fluctuación de la velocidad respecto a la velocidad en las superficies de entrada. Los valores habituales van del 1 al 10 %. La usa el modelo k-epsilon.</translation>
     </message>
 </context>
 <context>
@@ -5202,8 +5235,8 @@
     </message>
     <message>
         <location filename="../src/particle_setup_widget.cpp" line="44"/>
-        <source>Effective diffusion coefficient of the contaminant in the fluid. Molecular diffusion (about 1e-5 m^2/s in gases, 1e-9 m^2/s in liquids) is negligible in most flows; mixing is dominated by turbulence, which can be estimated as turbulent viscosity divided by 0.7. When diffusion dominates, use backward difference time march approximation to avoid oscillations. Zero means no diffusion.</source>
-        <translation>Coeficiente de difusión efectivo del contaminante en el fluido. La difusión molecular (unos 1e-5 m^2/s en gases y 1e-9 m^2/s en líquidos) es despreciable en la mayoría de los flujos; la mezcla está dominada por la turbulencia, que puede estimarse como la viscosidad turbulenta dividida por 0.7. Cuando domina la difusión, utilice la aproximación en el tiempo por diferencias regresivas para evitar oscilaciones. Cero significa sin difusión.</translation>
+        <source>Diffusion coefficient of the contaminant in the fluid. Molecular diffusion is about 1e-5 m^2/s in gases and 1e-9 m^2/s in liquids. Mixing by turbulence is added when a turbulence model is selected for the flow. Otherwise enter an effective value, which can be estimated as turbulent kinematic viscosity divided by 0.7. When diffusion dominates, use backward difference time march approximation to avoid oscillations. Zero means no diffusion.</source>
+        <translation>Coeficiente de difusión del contaminante en el fluido. La difusión molecular es de unos 1e-5 m^2/s en gases y 1e-9 m^2/s en líquidos. La mezcla por turbulencia se añade cuando se selecciona un modelo de turbulencia para el flujo. En caso contrario, introduzca un valor efectivo, que puede estimarse como la viscosidad cinemática turbulenta dividida por 0.7. Cuando domina la difusión, utilice la aproximación en el tiempo por diferencias regresivas para evitar oscilaciones. Cero significa sin difusión.</translation>
     </message>
 </context>
 <context>
@@ -5487,27 +5520,27 @@
 <context>
     <name>ProblemTree</name>
     <message>
-        <location filename="../src/problem_tree.cpp" line="32"/>
+        <location filename="../src/problem_tree.cpp" line="33"/>
         <source>Problem setup</source>
         <translation>Configuración del problema</translation>
     </message>
     <message>
-        <location filename="../src/problem_tree.cpp" line="65"/>
+        <location filename="../src/problem_tree.cpp" line="66"/>
         <source>No model is selected!</source>
         <translation>¡No hay ningún modelo seleccionado!</translation>
     </message>
     <message>
-        <location filename="../src/problem_tree.cpp" line="72"/>
+        <location filename="../src/problem_tree.cpp" line="73"/>
         <source>Multiple models are selected!</source>
         <translation>¡Hay varios modelos seleccionados!</translation>
     </message>
     <message>
-        <location filename="../src/problem_tree.cpp" line="159"/>
+        <location filename="../src/problem_tree.cpp" line="168"/>
         <source>No problem is selected for this model.</source>
         <translation>No hay ningún problema seleccionado para este modelo.</translation>
     </message>
     <message>
-        <location filename="../src/problem_tree.cpp" line="163"/>
+        <location filename="../src/problem_tree.cpp" line="172"/>
         <source>Select problem</source>
         <translation>Seleccionar problema</translation>
     </message>

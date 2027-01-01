@@ -313,9 +313,11 @@ Drei Folgen sollte man im Blick behalten:
   einer stationären Analyse ist das die Anfangstemperatur, sodass der
   Koeffizient bei der falschen Temperaturdifferenz ausgewertet wird. Legen Sie
   die Aufgabe in eine Aufgabengruppe mit mehreren Iterationen, um ihn
-  konvergieren zu lassen, oder verwenden Sie *Simple convection* mit einem selbst
-  berechneten Koeffizienten. Eine verschwindende Temperaturdifferenz ergibt
-  `Nu = 1`.
+  konvergieren zu lassen, oder verwenden Sie *Simple convection* mit einem
+  selbst berechneten Koeffizienten. Eine verschwindende Temperaturdifferenz
+  ergibt `Nu = 1`. Das Protokoll warnt, wenn eine stationäre Analyse sie nur
+  einmal gelöst hat und die berechnete Temperatur den Koeffizienten um mehr als
+  1 % ändert.
 
 ### 1.6 Umgebungs-, Anfangs- und Kopplungsbedingungen
 
@@ -361,16 +363,27 @@ flächige Wärmequelle zurück. Legen Sie beide Aufgaben in eine Aufgabengruppe 
 lassen Sie die Gruppe iterieren: Der Strahlungslöser meldet Konvergenz und
 beendet die Gruppe, wenn sich die Wärme seiner Patches nicht mehr ändert.
 
+Die Differenz aus absorbierter und abgestrahlter Wärme wird flächenbezogen als
+*Heat - radiation part* in `W/m^2` gespeichert. Der Wärmelöser berücksichtigt
+auch, dass eine heißere Oberfläche mehr abstrahlt, sodass Strahlung allein eine
+Oberfläche bis ins Gleichgewicht kühlen kann. In einer stationären Analyse muss
+die Gruppe iterieren, um dieses Gleichgewicht zu erreichen; in einer
+transienten Analyse genügt meist ein Durchlauf pro Zeitschritt. Sichtfaktoren
+werden in einer Datei gespeichert und neu berechnet, wenn die Datei aus einer
+früheren Version stammt.
+
 **Joulesche Wärme** kommt auf dieselbe Weise aus einer Aufgabe
 *Electro-statics*, die vor der Wärmeaufgabe steht, sodass Widerstandserwärmung
 keine weitere Einrichtung erfordert.
 
-Sofern er nicht mit einem Fluid gekoppelt ist, meldet der Wärmelöser sich
-bedingungslos als konvergiert, sodass eine Aufgabengruppe, die nur eine
-Wärmeaufgabe enthält, immer nach einer Iteration anhält. Iterieren lohnt sich,
-wenn etwas, von dem die Wärmelösung abhängt, selbst nachläuft - Strahlungswärme,
-ein Koeffizient der natürlichen Konvektion oder eine stark temperaturabhängige
-Leitfähigkeit.
+Eine Aufgabengruppe, die nur eine Wärmeaufgabe enthält, wiederholt diese, wenn
+eine Oberfläche die Bedingung *Natural convection* trägt oder mit einem Fluid
+gekoppelt ist. Sie endet, wenn die relative Temperaturänderung unter den
+Konvergenzwert der Gruppe fällt; das Protokoll gibt sie aus. In allen anderen
+Fällen meldet sich der Wärmelöser nach einer Lösung als konvergiert. Die Gruppe
+läuft dann nur so lange weiter, wie ihre anderen Aufgaben, etwa die Strahlung,
+es benötigen, und eine stark temperaturabhängige Leitfähigkeit allein führt zu
+keiner Wiederholung.
 
 #### Konjugierte Wärmeübertragung
 

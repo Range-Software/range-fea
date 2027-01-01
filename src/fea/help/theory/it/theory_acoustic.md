@@ -288,7 +288,7 @@ fisso di 256 MB per le due basi di Krylov. Il riavvio configurato viene solo
 aumentato, mai ridotto, e la modifica è riportata nel log del solutore:
 
 ```
-Increasing GMRES restart from 10 to 403 for the frequency domain system.
+Increasing GMRES restart from 200 to 403 for the frequency domain system.
 ```
 
 Un'analisi armonica percorre un elenco di frequenze
@@ -476,11 +476,11 @@ imposta il campo di pressione iniziale.
 solutori iterativi. Un'analisi acustica transitoria usa la voce **CG**,
 un'analisi armonica usa la voce **GMRES**.
 
-Il riavvio predefinito di GMRES pari a `10` è decisamente troppo piccolo per il
+Il riavvio predefinito di GMRES pari a `200` può essere troppo piccolo per il
 sistema a blocchi nel dominio della frequenza. Il solutore lo aumenta
-automaticamente, ma il numero di iterazioni *esterne* e il valore di convergenza
-vengono presi come configurati, quindi aumentali qui se un'esecuzione armonica
-non converge.
+automaticamente quando serve, ma il numero di iterazioni *esterne* e il valore
+di convergenza vengono presi come configurati, quindi aumentali qui se
+un'esecuzione armonica non converge.
 
 ### 2.7 Punti di monitoraggio
 
@@ -690,7 +690,7 @@ frequenza:
 ```
 Frequency:         1 of 20        | f =  5.000000e+01 [Hz]
 {
-    Increasing GMRES restart from 10 to ... for the frequency domain system.
+    Increasing GMRES restart from 200 to ... for the frequency domain system.
     ...
     Acoustic pressure [Pa]
     Sound pressure level [dB]

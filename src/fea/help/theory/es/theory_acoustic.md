@@ -293,10 +293,10 @@ fijo de 256 MB para las dos bases de Krylov. El reinicio configurado solo se
 aumenta, nunca se reduce, y el cambio se notifica en el registro del solver:
 
 ```
-Increasing GMRES restart from 10 to 403 for the frequency domain system.
+Increasing GMRES restart from 200 to 403 for the frequency domain system.
 ```
 
-(«Aumento del reinicio de GMRES de 10 a 403 para el sistema en el dominio de la
+(«Aumento del reinicio de GMRES de 200 a 403 para el sistema en el dominio de la
 frecuencia».) Un análisis armónico recorre una lista de frecuencias
 
 ```
@@ -483,11 +483,11 @@ define el campo de presión inicial.
 solvers iterativos. Un análisis acústico transitorio utiliza la entrada **CG** y
 un análisis armónico la entrada **GMRES**.
 
-El reinicio predeterminado de GMRES, `10`, es demasiado pequeño para el sistema
-por bloques en el dominio de la frecuencia. El solver lo aumenta
-automáticamente, pero el número de iteraciones *externas* y el valor de
-convergencia se toman tal como están configurados, así que auméntelos aquí si un
-cálculo armónico no converge.
+El reinicio predeterminado de GMRES, `200`, puede ser demasiado pequeño para el
+sistema por bloques en el dominio de la frecuencia. El solver lo aumenta
+automáticamente cuando hace falta, pero el número de iteraciones *externas* y el
+valor de convergencia se toman tal como están configurados, así que auméntelos
+aquí si un cálculo armónico no converge.
 
 ### 2.7 Puntos de monitorización
 
@@ -696,7 +696,7 @@ frecuencia:
 ```
 Frequency:         1 of 20        | f =  5.000000e+01 [Hz]
 {
-    Increasing GMRES restart from 10 to ... for the frequency domain system.
+    Increasing GMRES restart from 200 to ... for the frequency domain system.
     ...
     Acoustic pressure [Pa]
     Sound pressure level [dB]

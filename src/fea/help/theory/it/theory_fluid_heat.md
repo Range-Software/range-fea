@@ -51,6 +51,21 @@ flusso e lo stesso avanzamento nel tempo a theta. La velocità `v` è **ricavata
 dal risultato del flusso** e non viene risolta qui - per questo il tipo di
 problema richiede un task *Incompressible viscous flow*.
 
+La stabilizzazione impedisce oscillazioni lungo il flusso, ma accanto a una
+variazione brusca, come un fronte caldo, la temperatura può ancora superare il
+valore corretto su una mesh grossolana. In un'analisi transitoria i nodi più
+caldi o più freddi di tutti i loro vicini vengono riportati verso questi,
+cosicché tali eccessi non crescono nel tempo.
+
+La mesh deve risolvere lo strato termico presso una parete riscaldata o
+raffreddata. Con due elementi attraverso lo strato il trasferimento di calore
+risultava troppo alto di circa il 5 %, con uno solo del 20-40 %.
+
+Se per il flusso è selezionato un modello di turbolenza, `k` viene aumentata del
+mescolamento dovuto ai vortici e lo scambio termico alle pareti segue la legge
+di parete, quindi la mesh non deve risolvere lo strato termico. Vedi la sezione
+1.12 del manuale [Flusso di fluidi](theory_fluid.md).
+
 | Simbolo | Significato | Unità | Origine |
 |---|---|---|---|
 | `T` | temperatura | `K` | incognita |
@@ -233,8 +248,9 @@ come vettore di elemento.
   flusso tramite `rho(T)` e `mu(T)` (vedi 1.6), ma la dilatazione termica del
   fluido non entra mai nel bilancio di massa `div(v) = 0`. Ciò è accurato per le
   piccole differenze di densità della convezione naturale, non per un gas
-  riscaldato di centinaia di kelvin. Il flusso di galleggiamento è laminare, come
-  ogni flusso in Range FEA.
+  riscaldato di centinaia di kelvin. Il flusso di galleggiamento è laminare a
+  meno che non sia selezionato un modello di turbolenza, e il galleggiamento non
+  produce né smorza turbolenza.
 - **L'accoppiamento è sfalsato, non monolitico.** Flusso e temperatura vengono
   risolti uno dopo l'altro e si scambiano dati tra i passaggi. Un flusso di
   galleggiamento stazionario richiede un gruppo con diverse iterazioni; con
@@ -251,6 +267,7 @@ come vettore di elemento.
   solutore termico. Lo scambio termico coniugato si imposta come task *Heat
   transfer* sul solido, le cui pareti con *Forced convection* leggono lo stato
   calcolato del fluido.
-- **Nessun modello di turbolenza.** Il flusso è laminare, vedi il manuale
-  [Flusso di fluidi](theory_fluid.md), quindi la trasmissione del calore
-  turbolenta non è rappresentata.
+- **Trasmissione del calore turbolenta approssimata.** I vortici trasportano
+  calore solo se è selezionato un modello di turbolenza (vedi 1.2); altrimenti
+  la trasmissione del calore di un flusso turbolento è sottostimata. La legge di
+  parete vale per pareti lisce e flusso aderente.

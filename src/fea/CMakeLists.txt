@@ -142,6 +142,7 @@ qt_add_executable(fea
     src/new_model_dialog.cpp
     src/open_model_dialog.cpp
     src/odf_document_writer.cpp
+    src/fluid_setup_widget.cpp
     src/particle_setup_widget.cpp
     src/pick_details_tree.cpp
     src/pick_item.cpp
@@ -154,6 +155,7 @@ qt_add_executable(fea
     src/problem_task_dialog.cpp
     src/problem_task_tree.cpp
     src/problem_tree.cpp
+    src/process_output.cpp
     src/push_button.cpp
     src/radiation_setup_widget.cpp
     src/reconstruct_surface_dialog.cpp
@@ -339,6 +341,7 @@ qt_add_executable(fea
     src/new_model_dialog.h
     src/open_model_dialog.h
     src/odf_document_writer.h
+    src/fluid_setup_widget.h
     src/particle_setup_widget.h
     src/pick_details_tree.h
     src/pick_item.h
@@ -351,6 +354,7 @@ qt_add_executable(fea
     src/problem_task_dialog.h
     src/problem_task_tree.h
     src/problem_tree.h
+    src/process_output.h
     src/push_button.h
     src/radiation_setup_widget.h
     src/reconstruct_surface_dialog.h
@@ -763,6 +767,15 @@ if(RANGE_BUILD_TESTS)
     target_include_directories(tst_material_library_loader PRIVATE src)
     target_link_libraries(tst_material_library_loader PRIVATE range-model-lib Qt6::Test)
     add_test(NAME tst_material_library_loader COMMAND tst_material_library_loader)
+
+    qt_add_executable(tst_process_output
+        tests/tst_process_output.cpp
+        src/process_output.cpp
+        src/process_output.h
+    )
+    target_include_directories(tst_process_output PRIVATE src)
+    target_link_libraries(tst_process_output PRIVATE range-base-lib Qt6::Test)
+    add_test(NAME tst_process_output COMMAND tst_process_output)
 
     qt_add_executable(tst_command_processor tests/tst_command_processor.cpp)
     target_link_libraries(tst_command_processor PRIVATE range-gui-lib Qt6::Test)

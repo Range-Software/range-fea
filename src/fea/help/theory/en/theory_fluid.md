@@ -102,8 +102,8 @@ Re = rho * V * L / mu
 is the one number that decides whether a flow model is going to behave. Below
 roughly `Re = 1` the convective term is negligible and the problem is nearly
 linear; up to a few thousand the flow is laminar and the solver is in its
-element; well beyond that the real flow is turbulent, and this solver does not
-model turbulence - see section 5.
+element; well beyond that the real flow is turbulent and needs the turbulence
+model of section 1.12.
 
 ### 1.3 Finite element discretisation and stabilisation
 
@@ -135,6 +135,16 @@ out where it is diffusion-dominated. The LSIC parameter is `|v| * h / 2`. These
 parameters belong to the flow solver; the dispersion solver uses its own,
 time-step limited SUPG parameter, see the
 [Contaminant dispersion](theory_fluid_particle.md) manual.
+
+In a transient analysis the SUPG parameter is limited by the time step `dt` as
+well:
+
+```
+tau_SUPG = 1 / sqrt( 1 / tau^2 + 4 / dt^2 )
+```
+
+Without the limit the solution would grow without bounds in nearly still fluid,
+which takes many time steps to cross an element.
 
 The SUPG parameter uses the **local** element velocity and element length, so it
 adapts element by element. The PSPG parameter uses a **global stream velocity**
@@ -342,6 +352,8 @@ to the log:
 | `Convergence-R` | change in the residual since the previous iteration |
 | `Convergence-V` | relative size of the velocity increment, `\|\|dv\|\| / \|\|v\|\|` |
 | `Convergence-P` | relative size of the pressure increment, `\|\|dp\|\| / \|\|p\|\|` |
+| `Convergence-K` | relative size of the increment of turbulent kinetic energy, *k-epsilon* only, see 1.12 |
+| `Convergence-E` | relative size of the increment of its dissipation rate, *k-epsilon* only |
 
 `Convergence-V` and `Convergence-P` are the ones the convergence value is
 compared against. Both are dimensionless and both fall as the iteration settles:
@@ -550,6 +562,165 @@ canonical one: converge the flow steady-state, then restart with the time solver
 and the dispersion task enabled - see the
 [Contaminant dispersion](theory_fluid_particle.md) manual.
 
+### 1.12 Turbulence model
+
+Above a certain Reynolds number, about `2300` in a pipe, a flow breaks up into
+eddies far smaller than the elements. A turbulence model does not resolve them.
+It solves for the mean flow and adds the mixing by eddies as **turbulent
+viscosity** `mu_t`, so that the equations of section 1.2 are solved with
+
+```
+mu_eff = mu + mu_t
+```
+
+The models differ in how they find `mu_t`:
+
+| Model | Additional equations | Suitable for |
+|---|---|---|
+| *None (laminar)* | none | slow flow, low Reynolds numbers |
+| *Zero-equation* | none | air flow in rooms, quick estimates |
+| *k-epsilon* | `k` and `epsilon` | jets and recirculating flow, turbulence carried from elsewhere |
+
+The *Turbulence model* in the *Fluid flow setup* group box of the `Problem` tab
+is *None (laminar)* by default. *Zero-equation* adds turbulent viscosity `mu_t`
+to the viscosity of the material in every element. It is the model of Chen and
+Xu (1998), which needs no additional equations:
+
+```
+mu_t = 0.03874 * rho * |v| * L
+```
+
+where `|v|` is the local speed and `L` the distance to the nearest *Wall*. A
+frictionless wall does not count. A model without a *Wall* is solved as laminar
+and the log shows a warning.
+
+**Wall treatment.** Elements touching a wall are usually far thicker than the
+viscous sublayer, so the viscosity in them is instead set to the value with
+which the wall shear stress follows the law of the wall (Spalding, smooth wall):
+
+```
+mu + mu_t = mu * y+ / u+
+```
+
+Here `tau_w` is the wall shear stress, `y` the distance of the first nodes from
+the wall and `|v|` their speed. Both dimensionless values follow from the law of
+the wall:
+
+```
+y+ = rho * u_tau * y / mu      u+ = |v| / u_tau      u_tau = sqrt(tau_w / rho)
+
+y+ = u+ + exp(-0.41*5.0) * ( exp(s) - 1 - s - s^2/2 - s^3/6 ),   s = 0.41 * u+
+```
+
+The mesh does not have to resolve the sublayer. If it does, `y+ = u+` and
+nothing is added.
+
+Two results are stored: *Turbulent viscosity* in `kg/(m*s)` on elements, which
+near walls contains the part added by the wall treatment, and *Dimensionless
+wall distance y+* on wall nodes, which belongs to the first nodes off the wall.
+
+**Use.** The model is made for air flow in rooms and for quick estimates. In
+developed flow through a plane channel it gave a pressure drop higher than the
+correlation of Dean by 25 to 60 %. Do not use it for friction losses.
+
+**k-epsilon.** The standard *k-epsilon* model (Launder and Spalding, 1974)
+solves two more equations, for the turbulent kinetic energy `k` and its
+dissipation rate `epsilon`. Turbulence is then carried by the flow:
+
+```
+mu_t = 0.09 * rho * k^2 / epsilon
+```
+
+The two equations are
+
+```
+rho * ( dk/dt + v . grad(k) ) = div( (mu + mu_t) * grad(k) ) + P - rho * epsilon
+
+rho * ( depsilon/dt + v . grad(epsilon) ) = div( (mu + mu_t/1.3) * grad(epsilon) )
+                                          + ( 1.44 * P - 1.92 * rho * epsilon ) * epsilon / k
+
+P = 2 * mu_t * S:S,   S = ( grad(v) + grad(v)^T ) / 2
+```
+
+where `P` is the production of turbulence by velocity gradients. It is limited
+to `10 * rho * epsilon`, and eddies are never taken larger than the space
+between walls. Buoyancy does not enter the equations.
+
+At inflow surfaces `k = 1.5 * (I * |v|)^2`, where `I` is the *Turbulence
+intensity at inflow* entered below the turbulence model, 5 % by default. The
+size of the eddies follows from the size of the opening. Walls are treated as
+described above.
+
+The dissipation rate at inflow surfaces is
+
+```
+epsilon = 0.09^(3/4) * k^(3/2) / l,   l = 0.07 * D
+```
+
+where `D` is the hydraulic diameter of the opening, taken as twice the largest
+distance of its nodes from a wall. In elements touching a wall, production and
+dissipation come from the law of the wall, and the first nodes off the wall get
+
+```
+epsilon = max( 0.09^(3/4) * k^(3/2) / (0.41 * y),  2 * mu * k / (rho * y^2) )
+```
+
+The first value belongs to the logarithmic layer, the second to the viscous
+sublayer. Nothing is prescribed at outflows. `k` and `epsilon` are solved once
+in every iteration of the flow, and `mu_t` follows them gradually. They start
+from a turbulence intensity of at least 5 %. Their advection is upwinded, which
+keeps them positive but smooths them on coarse meshes.
+
+Two more results are stored on nodes: *Turbulent kinetic energy* in `m^2/s^2`
+and *Turbulent dissipation rate* in `m^2/s^3`. The log and the convergence file
+also contain `Convergence-K` and `Convergence-E`, and the solver has converged
+only when these are below the convergence value too.
+
+Compared with measurements in a ventilated room, the velocity error was 7 to 9 %
+of the inlet velocity, against 14 % with *Zero-equation*, but the return flow
+was still stronger than measured by 25 to 40 %. The pressure drop of a plane
+channel was higher than the correlation of Dean by 5 to 36 %, least on the
+finest mesh. One iteration takes about a third longer.
+
+**Heat and contaminants.** Eddies carry heat and contaminants as well. Both
+turbulence models add to the thermal conductivity `k` and to the diffusion
+coefficient `D`
+
+```
+k_t = mu_t * c / 0.85      D_t = mu_t / (0.7 * rho)
+```
+
+where `0.85` and `0.7` are the turbulent Prandtl and Schmidt numbers. In
+elements touching a wall, the flux follows from the temperature law of the wall
+(Kader, 1981), found from `y+` and from the Prandtl or Schmidt number of the
+fluid. During the solution the nodes of a wall with a prescribed temperature or
+concentration hold the value of the fluid next to it; the results show the value
+of the wall itself. The same holds for walls coupled to a solid or heated by a
+*Heat* condition or radiation, and for contaminants released by particle flux or
+mass transfer.
+
+In a plane channel, the heat transfer with *k-epsilon* agreed with the
+correlation of Gnielinski within 5 %, and with *Zero-equation* it was higher by
+13 to 37 %. The transfer of contaminants from walls was higher by about 45 %,
+because their advection is upwinded.
+
+**Matrix solver.** `GMRES` needs about 200 inner iterations, which is the
+default. Models saved by earlier versions keep 10, and large models can be
+limited by memory. With too few of them the run stops with a flow rate which
+changes along the channel, so raise the number in such models (see 2.6).
+
+**Flow balance.** At the end of every solve, laminar or turbulent, the log lists
+the inflow and the outflow of the model and shows a warning when they differ by
+more than 5 %. Do not use such results, even if the solver has converged.
+
+**Reynolds number.** After a laminar solve the log shows a warning when
+`rho * |v| * y / mu` exceeds `2300` anywhere in the model, where `y` is the
+distance to the nearest *Wall*. In developed laminar flow through a pipe this is
+the usual Reynolds number. The flow is then probably turbulent and a turbulence
+model should be considered. It is only an estimate: in a wide channel turbulence
+starts at a lower value, and along a wall in an open stream at a much higher
+one. Nothing is reported without walls.
+
 ---
 
 ## 2. Graphical user interface
@@ -604,12 +775,12 @@ time-dependent. Leave it disabled for a steady-state flow run.
 | Number of time-steps | how many steps to compute |
 | Output frequency | write a result file every N steps; `0` writes only the last step |
 
-The flow problem type has no setup group box of its own; the *Contaminant
-dispersion setup* group box is described in the
-[Contaminant dispersion](theory_fluid_particle.md) manual.
-Everything else is assigned per entity in the condition tabs, and the iteration
-count - which matters more here than anywhere else in Range FEA - lives in the
-**Select problem** dialog rather than on this tab.
+The *Fluid flow setup* group box selects the turbulence model, see 1.12. The
+*Contaminant dispersion setup* group box is described in the [Contaminant
+dispersion](theory_fluid_particle.md) manual. Everything else is assigned per
+entity in the condition tabs, and the iteration count - which matters more here
+than anywhere else in Range FEA - lives in the **Select problem** dialog rather
+than on this tab.
 
 ### 2.3 Material tab
 
@@ -914,13 +1085,14 @@ every check here for the same reason.
 
 ### Modelling limitations
 
-- **No turbulence model.** The solver integrates the laminar Navier-Stokes
-  equations. The SUPG, PSPG and LSIC terms are numerical stabilisation, not a
-  turbulence closure - they do not represent the mixing or the extra dissipation
-  of a turbulent flow. Above roughly `Re = 2300` in a pipe the real flow is
-  turbulent and this solver does not model it: the run may still converge, but
-  the answer describes a laminar flow that does not exist. There is no `k`-`e`
-  model, no wall function and no large-eddy formulation.
+- **Only simple turbulence models.** By default the flow is laminar, and above
+  roughly `Re = 2300` in a pipe such an answer describes a flow that does not
+  exist. The zero-equation model of section 1.12 uses local values only: it
+  knows nothing about turbulence carried by the flow, separation is approximate
+  and friction in channels is overestimated. The *k-epsilon* model carries
+  turbulence with the flow, but it is made for fully turbulent flow, and
+  buoyancy neither produces nor damps turbulence in it. There is no `k`-`omega`
+  model and no large-eddy formulation.
 - **Incompressible and Newtonian only.** The mass balance is `div(v) = 0` and
   the viscous stress is linear in the strain rate. Density and viscosity may
   depend on temperature, but not on pressure. Compressible flow, Mach number
@@ -930,9 +1102,9 @@ every check here for the same reason.
   density drives natural convection through `rho(T)*g` (see 1.9), but the
   thermal expansion never enters the mass balance. That is accurate for the
   small density differences of natural convection, not for a gas heated by
-  hundreds of kelvin. Buoyant flow is laminar like every other flow here - a
-  plume or a cavity above a Rayleigh number of roughly `1e8` to `1e9` is
-  turbulent in reality.
+  hundreds of kelvin. Buoyant flow is laminar by default like every other flow
+  here - a plume or a cavity above a Rayleigh number of roughly `1e8` to `1e9`
+  is turbulent in reality.
 - **The temperature reaches the flow only from a heat transfer task.** Without
   one, the material properties are evaluated at `293.15 K`; the *Temperature*
   environment condition alone does not change them.

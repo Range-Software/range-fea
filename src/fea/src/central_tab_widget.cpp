@@ -376,9 +376,20 @@ void CentralTabWidget::onProcessReadyStandardOutput(const QString &message)
 
 void CentralTabWidget::onProcessReadyStandardError(const QString &message)
 {
-    appendText(this->processOutputBrowser,message,true,errorForeground,errorBackground);
-    this->setCurrentIndex(this->processOutputTabPosition);
-    this->setTabTitle(CentralTabWidget::ProcessOutput,RMessage::Type::Error);
+    // Process prints warnings to standard error output too. They only highlight the tab, errors also show it.
+    for (const ProcessOutput::Part &part : this->processErrorOutput.split(message))
+    {
+        if (part.type == RMessage::Type::Warning)
+        {
+            appendText(this->processOutputBrowser,part.text,true,warningForeground,warningBackground);
+        }
+        else
+        {
+            appendText(this->processOutputBrowser,part.text,true,errorForeground,errorBackground);
+            this->setCurrentIndex(this->processOutputTabPosition);
+        }
+        this->setTabTitle(CentralTabWidget::ProcessOutput,part.type);
+    }
 }
 
 void CentralTabWidget::onCurrentChanged(int tabPosition)
@@ -413,6 +424,7 @@ void CentralTabWidget::onPickLostChanged()
 
 void CentralTabWidget::onSolverJobStarted()
 {
+    this->processErrorOutput.clear();
     this->setCurrentIndex(this->processOutputTabPosition);
 }
 

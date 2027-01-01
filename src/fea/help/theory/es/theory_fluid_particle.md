@@ -78,10 +78,13 @@ dispersa por la difusión numérica de la estabilización, de modo que el solver
 responde a «adónde lo lleva el flujo y cuánto tarda», no a «qué anchura tiene la
 pluma». Un `D` positivo convierte la anchura de la pluma en un resultado físico.
 
-No hay modelo de turbulencia (sección 5), por lo que `D` es una difusividad
-**efectiva**: la mezcla de un flujo real está dominada por la turbulencia, que se
-puede estimar como `D ~ nu_t / Sc_t` con el número de Schmidt turbulento
-`Sc_t ~ 0.7`.
+Si se selecciona un modelo de turbulencia para el flujo (sección 1.12 del manual
+[Flujo de fluidos](theory_fluid.md)), el solver añade a `D` la mezcla por
+remolinos. Introduzca entonces solo la difusión **molecular**; de lo contrario,
+los remolinos se cuentan dos veces. Sin modelo de turbulencia, `D` debe ser una
+difusividad **efectiva**: la mezcla de un flujo real está dominada por la
+turbulencia, que se puede estimar como `D ~ nu_t / Sc_t` con el número de
+Schmidt turbulento `Sc_t ~ 0.7`.
 
 | Difusión molecular (la propiedad física) | `D [m^2/s]` |
 |---|---|
@@ -90,8 +93,8 @@ puede estimar como `D ~ nu_t / Sc_t` con el número de Schmidt turbulento
 | partículas de aerosol en el aire, movimiento browniano (10 nm `5e-8`, 0.1 um `7e-10`, 1 um `3e-11`) | `1e-11` - `1e-8` |
 
 A escalas de ingeniería, la difusión molecular es casi siempre despreciable
-frente al transporte por el flujo. El valor que normalmente se introduce es un
-valor efectivo:
+frente al transporte por el flujo. Sin modelo de turbulencia, normalmente se
+introduce un valor efectivo:
 
 | Difusión efectiva (turbulenta) | `D_eff [m^2/s]` |
 |---|---|
@@ -379,14 +382,14 @@ solvers iterativos. El solver de dispersión utiliza la entrada **GMRES**, ya qu
 su matriz no es simétrica.
 
 Una **dispersión de contaminantes estacionaria con difusión** requiere aquí
-atención. Es una única resolución lineal, por lo que no hay iteraciones del grupo
-de tareas en las que apoyarse, y un sistema dominado por la difusión converge
-lentamente con el límite predeterminado de GMRES de 10 iteraciones internas por
-10 externas. El solver matricial no avisa cuando alcanza su límite: lea su tabla
-de iteraciones en el registro del solver y, si llega a la última iteración
-externa con el residuo todavía muy por encima del valor de convergencia del
-solver, aumente el número de iteraciones externas. Una resolución no convergida
-da una respuesta errónea sin ninguna otra señal.
+atención. Es una única resolución lineal, por lo que no hay iteraciones del
+grupo de tareas en las que apoyarse, y un sistema dominado por la difusión
+converge lentamente. En una malla grande, o con las 10 iteraciones internas de
+los modelos guardados con versiones anteriores, GMRES puede alcanzar su límite.
+El registro del solver avisa entonces de que el solver matricial terminó con un
+error superior a su valor de convergencia. Aumente el número de iteraciones
+hasta que el aviso desaparezca, ya que el resultado de esa resolución puede ser
+erróneo.
 
 ### 2.7 Puntos de monitorización
 
@@ -562,13 +565,12 @@ motivo, y no se puede confiar en ningún transporte sobre él.
 
 ## 5. Limitaciones
 
-- **Sin modelo de turbulencia.** El flujo es laminar (véase el manual
-  [Flujo de fluidos](theory_fluid.md)), por lo que la mezcla de un flujo
-  turbulento debe introducirse como coeficiente de difusión efectivo.
-- **Difusión constante e isótropa.** El coeficiente de difusión es un único valor
-  para todo el modelo; no puede variar en el espacio ni en el tiempo, seguir la
-  dirección del flujo ni proceder de un modelo de turbulencia. Debe estimarse
-  como una difusividad efectiva (véase la sección 1.3).
+- **Difusión constante e isótropa.** El coeficiente de difusión es un único
+  valor para todo el modelo; no puede variar en el espacio ni en el tiempo, ni
+  seguir la dirección del flujo. La mezcla por remolinos se añade solo si se
+  selecciona un modelo de turbulencia, y es igual en todas las direcciones. En
+  caso contrario, el coeficiente debe estimarse como una difusividad efectiva
+  (véase la sección 1.3).
 - **Saturación máxima constante.** La saturación no sigue la temperatura de un
   resultado *Heat transfer in fluids* y solo limita una tasa de partículas o un
   flujo de partículas positivos. Las concentraciones impuestas por condiciones

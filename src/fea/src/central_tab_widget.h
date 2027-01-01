@@ -12,6 +12,7 @@
 #include <rgl_text_browser.h>
 
 #include "pick_details_tree.h"
+#include "process_output.h"
 
 class ActionList;
 class WelcomeWidget;
@@ -56,6 +57,8 @@ class CentralTabWidget : public QTabWidget
         RTextBrowser *applicationOutputBrowser;
         //! Process output browser.
         RTextBrowser *processOutputBrowser;
+        //! Splits standard error output of the process to warnings and errors.
+        ProcessOutput processErrorOutput;
         //! Pick Details tree.
         PickDetailsTree *pickDetailsTree;
         //! Tile windows button.

@@ -294,7 +294,7 @@ von 256 MB für die beiden Krylov-Basen. Der eingestellte Neustart wird nur
 erhöht, nie verringert, und die Änderung wird im Löserprotokoll gemeldet:
 
 ```
-Increasing GMRES restart from 10 to 403 for the frequency domain system.
+Increasing GMRES restart from 200 to 403 for the frequency domain system.
 ```
 
 Eine harmonische Analyse durchläuft eine Liste von Frequenzen
@@ -483,11 +483,11 @@ setzt das Anfangsdruckfeld.
 Löser. Eine transiente akustische Analyse verwendet den Eintrag **CG**, eine
 harmonische Analyse den Eintrag **GMRES**.
 
-Der Standard-Neustart von GMRES mit `10` ist für das Blocksystem im
-Frequenzbereich viel zu klein. Der Löser erhöht ihn automatisch, die Anzahl der
-*äußeren* Iterationen und der Konvergenzwert werden jedoch wie eingestellt
-übernommen; erhöhen Sie sie daher hier, wenn ein harmonischer Lauf nicht
-konvergiert.
+Der Standard-Neustart von GMRES mit `200` kann für das Blocksystem im
+Frequenzbereich zu klein sein. Der Löser erhöht ihn bei Bedarf automatisch, die
+Anzahl der *äußeren* Iterationen und der Konvergenzwert werden jedoch wie
+eingestellt übernommen; erhöhen Sie sie daher hier, wenn ein harmonischer Lauf
+nicht konvergiert.
 
 ### 2.7 Überwachungspunkte
 
@@ -703,7 +703,7 @@ Frequenz:
 ```
 Frequency:         1 of 20        | f =  5.000000e+01 [Hz]
 {
-    Increasing GMRES restart from 10 to ... for the frequency domain system.
+    Increasing GMRES restart from 200 to ... for the frequency domain system.
     ...
     Acoustic pressure [Pa]
     Sound pressure level [dB]

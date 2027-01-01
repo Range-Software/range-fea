@@ -294,10 +294,12 @@ Three consequences are worth keeping in mind:
 - Natural convection depends on the **wall temperature**, which is taken from
   the element temperature of the **previous** solve. On the first run of a
   steady-state analysis that is the initial temperature, so the coefficient is
-  evaluated at the wrong temperature difference. Wrap the task in a problem task
-  group with several iterations to converge it, or use *Simple convection* with
-  a coefficient you have computed yourself. A vanishing temperature difference
-  gives `Nu = 1`.
+  evaluated at the wrong temperature difference. Wrap the task in a problem
+  task group with several iterations to converge it, or use *Simple convection*
+  with a coefficient you have computed yourself. A vanishing temperature
+  difference gives `Nu = 1`. The log warns when a steady-state analysis solved
+  it only once and the computed temperature changes the coefficient by more
+  than 1 %.
 
 ### 1.6 Environment, initial and coupling conditions
 
@@ -341,14 +343,23 @@ the result back as a surface heat source. Add both tasks to one problem task
 group and let the group iterate: the radiative solver reports convergence and
 ends the group when its patch heat stops changing.
 
+Absorbed minus emitted heat is stored per area as *Heat - radiation part* in
+`W/m^2`. The heat solver also takes into account that a hotter surface emits
+more, so radiation alone can cool a surface to a balance. In a steady-state
+analysis the group has to iterate to reach that balance; in a transient
+analysis one pass per time step is usually enough. View factors are saved to a
+file and computed again when the file comes from an earlier version.
+
 **Joule heat** arrives the same way from an *Electro-statics* task placed before
 the heat task, so resistive heating needs no further setup.
 
-Unless it is coupled to a fluid, the heat solver reports itself as converged
-unconditionally, so a task group that contains only a heat task always stops
-after one iteration. Iterating is worthwhile when something the heat solve
-depends on is itself lagged - radiative heat, a natural convection coefficient,
-or a strongly temperature-dependent conductivity.
+A task group that contains only a heat task repeats it when a surface carries
+*Natural convection* or is coupled to a fluid. It ends when the relative change
+of temperature drops below the *Convergence value* of the group, which the log
+prints. In all other cases the heat solver reports itself as converged after
+one solve. A group then goes on only as long as its other tasks, such as
+radiative heat, need it, and a strongly temperature-dependent conductivity
+alone does not make it repeat.
 
 #### Conjugate heat transfer
 

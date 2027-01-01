@@ -1560,53 +1560,53 @@
 <context>
     <name>CentralTabWidget</name>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="131"/>
+        <location filename="../src/central_tab_widget.cpp" line="148"/>
         <source>Tile windows</source>
         <translation>Uspořádat okna vedle sebe</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="88"/>
-        <location filename="../src/central_tab_widget.cpp" line="107"/>
+        <location filename="../src/central_tab_widget.cpp" line="105"/>
+        <location filename="../src/central_tab_widget.cpp" line="124"/>
         <source>Max lines</source>
         <translation>Max. řádků</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="90"/>
+        <location filename="../src/central_tab_widget.cpp" line="107"/>
         <source>Maximum number of lines kept in application output. Oldest lines are removed first.</source>
         <translation>Maximální počet řádků uchovaných ve výstupu aplikace. Nejstarší řádky jsou odstraněny jako první.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="109"/>
+        <location filename="../src/central_tab_widget.cpp" line="126"/>
         <source>Maximum number of lines kept in process output. Oldest lines are removed first.</source>
         <translation>Maximální počet řádků uchovávaných ve výstupu procesu. Nejstarší řádky se odstraňují jako první.</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="143"/>
+        <location filename="../src/central_tab_widget.cpp" line="160"/>
         <source>Windows</source>
         <translation>Okna</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="230"/>
+        <location filename="../src/central_tab_widget.cpp" line="247"/>
         <source>Model</source>
         <translation>Model</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="235"/>
+        <location filename="../src/central_tab_widget.cpp" line="252"/>
         <source>Application output</source>
         <translation>Výstup aplikace</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="241"/>
+        <location filename="../src/central_tab_widget.cpp" line="258"/>
         <source>Process output</source>
         <translation>Výstup procesu</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="247"/>
+        <location filename="../src/central_tab_widget.cpp" line="264"/>
         <source>Pick details</source>
         <translation>Podrobnosti výběru</translation>
     </message>
     <message>
-        <location filename="../src/central_tab_widget.cpp" line="348"/>
+        <location filename="../src/central_tab_widget.cpp" line="355"/>
         <source>Notice</source>
         <translation>Upozornění</translation>
     </message>
@@ -2644,6 +2644,39 @@
         <location filename="../src/fix_sliver_elements_dialog.cpp" line="63"/>
         <source>OK</source>
         <translation>OK</translation>
+    </message>
+</context>
+<context>
+    <name>FluidSetupWidget</name>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="17"/>
+        <source>Fluid flow setup</source>
+        <translation>Nastavení proudění tekutin</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="24"/>
+        <source>Turbulence model</source>
+        <translation>Model turbulence</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="33"/>
+        <source>Zero-equation model finds turbulent viscosity from local velocity and distance to the nearest wall. It is made for air flow in rooms and overestimates friction in channels and pipes. At least one wall is needed.</source>
+        <translation>Model bez rovnic určuje turbulentní viskozitu z místní rychlosti a vzdálenosti k nejbližší stěně. Je určen pro proudění vzduchu v místnostech a v kanálech a trubkách nadhodnocuje tření. Je potřeba alespoň jedna stěna.</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="37"/>
+        <source>k-epsilon model solves two more equations for turbulence carried by the flow. It is slower but more accurate, mainly in recirculating flow.</source>
+        <translation>Model k-epsilon řeší dvě další rovnice pro turbulenci unášenou prouděním. Je pomalejší, ale přesnější, hlavně v recirkulujícím proudění.</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="44"/>
+        <source>Turbulence intensity at inflow</source>
+        <translation>Intenzita turbulence na přítoku</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="49"/>
+        <source>Velocity fluctuation relative to the velocity at inflow surfaces. Usual values are from 1 to 10 %. It is used by k-epsilon model.</source>
+        <translation>Kolísání rychlosti vzhledem k rychlosti na přítokových plochách. Obvyklé hodnoty jsou od 1 do 10 %. Používá ji model k-epsilon.</translation>
     </message>
 </context>
 <context>
@@ -5203,8 +5236,8 @@
     </message>
     <message>
         <location filename="../src/particle_setup_widget.cpp" line="44"/>
-        <source>Effective diffusion coefficient of the contaminant in the fluid. Molecular diffusion (about 1e-5 m^2/s in gases, 1e-9 m^2/s in liquids) is negligible in most flows; mixing is dominated by turbulence, which can be estimated as turbulent viscosity divided by 0.7. When diffusion dominates, use backward difference time march approximation to avoid oscillations. Zero means no diffusion.</source>
-        <translation>Efektivní koeficient difúze kontaminantu v tekutině. Molekulární difúze (přibližně 1e-5 m^2/s v plynech, 1e-9 m^2/s v kapalinách) je ve většině proudění zanedbatelná; míchání je určeno turbulencí, kterou lze odhadnout jako turbulentní viskozitu dělenou 0,7. Převládá-li difúze, použijte k zamezení oscilací zpětnou diferenci jako aproximaci časového kroku. Nula znamená bez difúze.</translation>
+        <source>Diffusion coefficient of the contaminant in the fluid. Molecular diffusion is about 1e-5 m^2/s in gases and 1e-9 m^2/s in liquids. Mixing by turbulence is added when a turbulence model is selected for the flow. Otherwise enter an effective value, which can be estimated as turbulent kinematic viscosity divided by 0.7. When diffusion dominates, use backward difference time march approximation to avoid oscillations. Zero means no diffusion.</source>
+        <translation>Koeficient difúze kontaminantu v tekutině. Molekulární difúze je přibližně 1e-5 m^2/s v plynech a 1e-9 m^2/s v kapalinách. Míchání turbulencí se přičítá, je-li pro proudění zvolen model turbulence. Jinak zadejte efektivní hodnotu, kterou lze odhadnout jako turbulentní kinematickou viskozitu dělenou 0,7. Převládá-li difúze, použijte k zamezení oscilací zpětnou diferenci jako aproximaci časového kroku. Nula znamená bez difúze.</translation>
     </message>
 </context>
 <context>
@@ -5488,27 +5521,27 @@
 <context>
     <name>ProblemTree</name>
     <message>
-        <location filename="../src/problem_tree.cpp" line="32"/>
+        <location filename="../src/problem_tree.cpp" line="33"/>
         <source>Problem setup</source>
         <translation>Nastavení úlohy</translation>
     </message>
     <message>
-        <location filename="../src/problem_tree.cpp" line="65"/>
+        <location filename="../src/problem_tree.cpp" line="66"/>
         <source>No model is selected!</source>
         <translation>Není vybrán žádný model!</translation>
     </message>
     <message>
-        <location filename="../src/problem_tree.cpp" line="72"/>
+        <location filename="../src/problem_tree.cpp" line="73"/>
         <source>Multiple models are selected!</source>
         <translation>Je vybráno více modelů!</translation>
     </message>
     <message>
-        <location filename="../src/problem_tree.cpp" line="159"/>
+        <location filename="../src/problem_tree.cpp" line="168"/>
         <source>No problem is selected for this model.</source>
         <translation>Pro tento model není vybrána žádná úloha.</translation>
     </message>
     <message>
-        <location filename="../src/problem_tree.cpp" line="163"/>
+        <location filename="../src/problem_tree.cpp" line="172"/>
         <source>Select problem</source>
         <translation>Vybrat úlohu</translation>
     </message>

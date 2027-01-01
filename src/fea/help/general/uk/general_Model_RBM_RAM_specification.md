@@ -49,7 +49,7 @@ FileHeader
 
 | Поле | Опис |
 |-------|-------------|
-| version | Версія формату файлу, наразі `1.5.1` |
+| version | Версія формату файлу, наразі `1.5.2` |
 | type | 1 - модель, 5 - посилання. Файли інших типів не є моделями |
 | information | Шлях до цільового файлу в посиланні, порожній у моделі |
 
@@ -294,6 +294,7 @@ Setup
     acousticSetup           AcousticSetup           > 1.2.0
     particleSetup           ParticleSetup           > 1.3.1
     stressSetup             StressSetup             > 1.3.2
+    fluidSetup              FluidSetup              > 1.5.1
 
 RadiationSetup
     resolution              Int32
@@ -328,6 +329,10 @@ StressSetup
     transientType           Int32
     hhtAlpha                Float64
     lumpedMass              Bool
+
+FluidSetup
+    turbulenceModel         Int32
+    turbulenceIntensity     Float64
 ```
 
 ## 9. Результати
@@ -386,6 +391,7 @@ SupportReaction
 | > 1.3.2 | `stressSetup` |
 | > 1.4.0 | `drawBoundaryConditions` |
 | > 1.5.0 | `lineWidth` лінії течії |
+| > 1.5.1 | `fluidSetup` |
 
 Файли завжди записуються в поточній версії. Файл із новішою версією, ніж підтримує програма, відкривається з попередженням і може бути прочитаний неправильно.
 
@@ -394,7 +400,7 @@ SupportReaction
 Нижче наведено сталевий тетраедр зі сторінки [Специфікація JSON-файлу моделі](general_Model_JSON_specification.md) як файл `.ram`. Значення розташовано в рядках за їхнім змістом:
 
 ```
-1.5.1 1 ""
+1.5.2 1 ""
 "Tetrahedron" ""
 4
 0 0 0
@@ -449,6 +455,7 @@ SupportReaction
 0 20 20 1 2e-05 0
 0 0
 0 0 0
+0
 4 2
 0
 0
@@ -460,7 +467,7 @@ SupportReaction
 Посилання на файл `model-00000012.ram`, збережений у тій самій папці:
 
 ```
-1.5.1
+1.5.2
 5
 "model-00000012.ram"
 ```

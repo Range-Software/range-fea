@@ -72,9 +72,12 @@ rozširuje sa iba numerickou difúziou stabilizácie, takže riešič odpovedá 
 otázku „kam ho prúdenie zanesie a ako dlho to trvá", nie „aký široký je oblak".
 Kladné `D` robí zo šírky oblaku fyzikálny výsledok.
 
-Model turbulencie neexistuje (časť 5), takže `D` je **efektívny** koeficient
-difúzie: miešanie v skutočnom prúdení je určené turbulenciou, ktorú možno
-odhadnúť ako `D ~ nu_t / Sc_t` s turbulentným Schmidtovým číslom `Sc_t ~ 0.7`.
+Ak je pre prúdenie zvolený model turbulencie (časť 1.12 manuálu [Prúdenie
+tekutín](theory_fluid.md)), riešič k `D` pripočíta miešanie vírmi. Vtedy zadajte
+iba **molekulovú** difúziu, inak sa víry započítajú dvakrát. Bez modelu
+turbulencie musí byť `D` **efektívny** koeficient difúzie: miešanie v skutočnom
+prúdení je určené turbulenciou, ktorú možno odhadnúť ako `D ~ nu_t / Sc_t` s
+turbulentným Schmidtovým číslom `Sc_t ~ 0.7`.
 
 | Molekulová difúzia (fyzikálna vlastnosť) | `D [m^2/s]` |
 |---|---|
@@ -82,8 +85,9 @@ odhadnúť ako `D ~ nu_t / Sc_t` s turbulentným Schmidtovým číslom `Sc_t ~ 0
 | rozpustené látky vo vode (O2 `2e-9`, soli približne `1.5e-9`) | `1e-10` - `1e-8` |
 | aerosólové častice vo vzduchu, Brownov pohyb (10 nm `5e-8`, 0.1 um `7e-10`, 1 um `3e-11`) | `1e-11` - `1e-8` |
 
-V inžinierskych mierkach je molekulová difúzia v porovnaní s transportom prúdením
-takmer vždy zanedbateľná. Zvyčajne sa zadáva efektívna hodnota:
+V inžinierskych mierkach je molekulová difúzia v porovnaní s transportom
+prúdením takmer vždy zanedbateľná. Bez modelu turbulencie sa zvyčajne zadáva
+efektívna hodnota:
 
 | Efektívna (turbulentná) difúzia | `D_eff [m^2/s]` |
 |---|---|
@@ -359,12 +363,11 @@ rozptylu používa položku **GMRES**, pretože jeho matica nie je symetrická.
 
 Pozornosť si tu vyžaduje **ustálený rozptyl kontaminantu s difúziou**. Ide o
 jediné lineárne riešenie, takže neexistujú iterácie skupiny, na ktoré by sa dalo
-spoľahnúť, a sústava s prevládajúcou difúziou konverguje pri predvolenom limite
-GMRES 10 vnútorných krát 10 vonkajších iterácií pomaly. Maticový riešič pri
-dosiahnutí limitu neupozorní: prečítajte si jeho tabuľku iterácií v logu riešiča
-a ak dobehne do poslednej vonkajšej iterácie s reziduom stále výrazne nad
-hodnotou konvergencie riešiča, zvýšte počet vonkajších iterácií. Nekonvergované
-riešenie dá nesprávnu odpoveď bez akéhokoľvek iného náznaku.
+spoľahnúť, a sústava s prevládajúcou difúziou konverguje pomaly. Na veľkej sieti
+alebo s 10 vnútornými iteráciami modelov uložených staršími verziami môže GMRES
+naraziť na svoj limit. Log riešiča potom upozorní, že maticový riešič skončil s
+chybou nad svojou konvergenčnou hodnotou. Zvyšujte počet iterácií, kým
+upozornenie nezmizne, pretože výsledok takého riešenia môže byť nesprávny.
 
 ### 2.7 Monitorovacie body
 
@@ -531,13 +534,11 @@ Nekonvergovaný model prúdenia z rovnakého dôvodu neprejde žiadnou kontrolou
 
 ## 5. Obmedzenia
 
-- **Žiadny model turbulencie.** Prúdenie je laminárne, pozri manuál
-  [Prúdenie tekutín](theory_fluid.md), takže miešanie turbulentného prúdenia
-  treba zadať ako efektívny koeficient difúzie.
 - **Konštantná izotropná difúzia.** Koeficient difúzie je jedna hodnota pre celý
-  model; nemôže sa meniť v priestore ani v čase, riadiť sa smerom prúdenia ani
-  pochádzať z modelu turbulencie. Treba ho odhadnúť ako efektívny koeficient
-  difúzie - pozri časť 1.3.
+  model; nemôže sa meniť v priestore ani v čase, ani sa riadiť smerom prúdenia.
+  Miešanie vírmi sa pripočíta iba pri zvolenom modeli turbulencie a je vo
+  všetkých smeroch rovnaké. Inak treba koeficient odhadnúť ako efektívny
+  koeficient difúzie - pozri časť 1.3.
 - **Konštantné maximálne nasýtenie.** Nasýtenie nesleduje teplotu z výsledku
   *Prestupu tepla v tekutinách* a obmedzuje iba kladnú rýchlosť tvorby častíc
   alebo kladný tok častíc. Koncentrácie predpísané podmienkami sa neobmedzujú a

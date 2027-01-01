@@ -72,9 +72,12 @@ stabilisation, so the solver answers "where does the flow take it, and how long
 does it take", not "how wide is the plume". A positive `D` makes the width of
 the plume a physical result.
 
-There is no turbulence model (section 5), so `D` is an **effective**
-diffusivity: the mixing of a real flow is dominated by turbulence, which can be
-estimated as `D ~ nu_t / Sc_t` with the turbulent Schmidt number `Sc_t ~ 0.7`.
+When a turbulence model is selected for the flow (section 1.12 of the [Fluid
+flow](theory_fluid.md) manual), mixing by eddies is added to `D` by the solver.
+Enter only the **molecular** diffusion then, otherwise the eddies are counted
+twice. Without a turbulence model `D` has to be an **effective** diffusivity:
+the mixing of a real flow is dominated by turbulence, which can be estimated as
+`D ~ nu_t / Sc_t` with the turbulent Schmidt number `Sc_t ~ 0.7`.
 
 | Molecular diffusion (the physical property) | `D [m^2/s]` |
 |---|---|
@@ -82,8 +85,9 @@ estimated as `D ~ nu_t / Sc_t` with the turbulent Schmidt number `Sc_t ~ 0.7`.
 | dissolved species in water (O2 `2e-9`, salts about `1.5e-9`) | `1e-10` - `1e-8` |
 | aerosol particles in air, Brownian motion (10 nm `5e-8`, 0.1 um `7e-10`, 1 um `3e-11`) | `1e-11` - `1e-8` |
 
-At engineering scales molecular diffusion is almost always negligible next to the
-transport by the flow. The value normally entered is an effective one:
+At engineering scales molecular diffusion is almost always negligible next to
+the transport by the flow. Without a turbulence model the value normally entered
+is an effective one:
 
 | Effective (turbulent) diffusion | `D_eff [m^2/s]` |
 |---|---|
@@ -359,12 +363,11 @@ symmetric.
 
 A **steady-state contaminant dispersion with diffusion** needs attention here.
 It is a single linear solve, so there are no task group iterations to fall back
-on, and a diffusion-dominated system converges slowly under the default GMRES
-limit of 10 inner times 10 outer iterations. The matrix solver does not warn
-when it reaches its limit: read its iteration table in the solver log, and if
-it runs to the last outer iteration with the residual still well above the
-solver convergence value, raise the number of outer iterations. An unconverged
-solve gives a wrong answer without any other sign.
+on, and a diffusion-dominated system converges slowly. On a large mesh, or with
+the 10 inner iterations of models saved by earlier versions, GMRES can reach its
+limit. The solver log then warns that the matrix solver stopped with an error
+above its convergence value. Raise the number of iterations until the warning is
+gone, since the result of such a solve can be wrong.
 
 ### 2.7 Monitoring points
 
@@ -529,13 +532,11 @@ on it can be trusted.
 
 ## 5. Limitations
 
-- **No turbulence model.** The flow is laminar, see the
-  [Fluid flow](theory_fluid.md) manual, so the mixing of a turbulent flow has to
-  be entered as an effective diffusion coefficient.
 - **Constant, isotropic diffusion.** The diffusion coefficient is a single value
-  for the whole model; it cannot vary in space or time, follow the direction of
-  the flow, or come from a turbulence model. It has to be estimated as an
-  effective diffusivity - see section 1.3.
+  for the whole model; it cannot vary in space or time, or follow the direction
+  of the flow. Mixing by eddies is added only when a turbulence model is
+  selected, and it is the same in all directions. Otherwise the coefficient has
+  to be estimated as an effective diffusivity - see section 1.3.
 - **Constant maximum saturation.** The saturation does not follow the
   temperature of a *Heat transfer in fluids* result, and it limits only a
   positive particle rate or particle flux. Concentrations prescribed by

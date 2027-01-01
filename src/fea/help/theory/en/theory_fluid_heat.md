@@ -48,6 +48,21 @@ the same theta time march. The velocity `v` is **recovered from the flow
 result**, not solved here - which is why the problem type requires an
 *Incompressible viscous flow* task.
 
+The stabilisation prevents oscillations along the flow, but next to a steep
+change, such as a hot front, the temperature can still overshoot on a coarse
+mesh. In a transient analysis nodes hotter or colder than all of their
+neighbours are pulled back towards them, so that overshoots do not grow with
+time.
+
+The mesh has to resolve the thermal layer at a heated or cooled wall. With two
+elements across the layer the heat transfer was too high by about 5 %, with a
+single one by 20 to 40 %.
+
+When a turbulence model is selected for the flow, `k` is increased by the mixing
+by eddies, and the heat transfer at walls follows the law of the wall, so the
+mesh does not have to resolve the thermal layer. See section 1.12 of the [Fluid
+flow](theory_fluid.md) manual.
+
 | Symbol | Meaning | Units | Source |
 |---|---|---|---|
 | `T` | temperature | `K` | solved for |
@@ -219,7 +234,8 @@ tab shows temperature as a node scalar and heat flux as an element vector.
   flow through `rho(T)` and `mu(T)` (see 1.6), but the thermal expansion of the
   fluid never enters the mass balance `div(v) = 0`. That is accurate for the
   small density differences of natural convection, not for a gas heated by
-  hundreds of kelvin. The buoyant flow is laminar, like every flow in Range FEA.
+  hundreds of kelvin. The buoyant flow is laminar unless a turbulence model is
+  selected, and buoyancy neither produces nor damps turbulence.
 - **The coupling is staggered, not monolithic.** Flow and temperature are solved
   one after the other and exchange data between passes. A steady-state
   buoyant flow needs a group of several iterations; with one iteration per time
@@ -233,6 +249,7 @@ tab shows temperature as a node scalar and heat flux as an element vector.
   convection* conditions belong to the plain heat solver. Conjugate heat
   transfer is set up as a *Heat transfer* task on the solid whose *Forced
   convection* walls read the computed fluid state.
-- **No turbulence model.** The flow is laminar, see the
-  [Fluid flow](theory_fluid.md) manual, so turbulent heat transfer is not
-  represented.
+- **Approximate turbulent heat transfer.** Eddies carry heat only when a
+  turbulence model is selected (see 1.2); otherwise the heat transfer of a
+  turbulent flow is underestimated. The law of the wall holds for smooth walls
+  and attached flow.

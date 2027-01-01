@@ -102,8 +102,8 @@ Re = rho * V * L / mu
 je jediné číslo, ktoré rozhoduje o tom, či sa model prúdenia bude správať
 rozumne. Približne pod `Re = 1` je konvekčný člen zanedbateľný a úloha je takmer
 lineárna; do niekoľkých tisíc je prúdenie laminárne a riešič je vo svojom živle;
-výrazne nad touto hodnotou je skutočné prúdenie turbulentné a tento riešič
-turbulenciu nemodeluje - pozri časť 5.
+výrazne nad touto hodnotou je skutočné prúdenie turbulentné a vyžaduje model
+turbulencie z časti 1.12.
 
 ### 1.3 Diskretizácia metódou konečných prvkov a stabilizácia
 
@@ -135,6 +135,15 @@ zaniká tam, kde prevláda difúzia. Parameter LSIC je `|v| * h / 2`. Tieto
 parametre patria riešiču prúdenia; riešič rozptylu kontaminantu používa vlastný
 parameter SUPG obmedzený časovým krokom, pozri manuál
 [Rozptyl kontaminantu](theory_fluid_particle.md).
+
+V prechodovej analýze je parameter SUPG obmedzený aj časovým krokom `dt`:
+
+```
+tau_SUPG = 1 / sqrt( 1 / tau^2 + 4 / dt^2 )
+```
+
+Bez tohto obmedzenia by v takmer nehybnej tekutine, ktorá prejde prvkom až za
+veľa časových krokov, riešenie rástlo nad všetky medze.
 
 Parameter SUPG používa **lokálnu** rýchlosť a dĺžku prvku, takže sa prispôsobuje
 prvok po prvku. Parameter PSPG namiesto toho používa **globálnu prúdovú
@@ -338,6 +347,8 @@ Po každej iterácii riešič zapíše do súboru konvergencie a do logu štyri 
 | `Convergence-R` | zmena rezidua od predchádzajúcej iterácie |
 | `Convergence-V` | relatívna veľkosť prírastku rýchlosti, `\|\|dv\|\| / \|\|v\|\|` |
 | `Convergence-P` | relatívna veľkosť prírastku tlaku, `\|\|dp\|\| / \|\|p\|\|` |
+| `Convergence-K` | relatívna veľkosť prírastku turbulentnej kinetickej energie, iba *k-epsilon*, pozri 1.12 |
+| `Convergence-E` | relatívna veľkosť prírastku rýchlosti jej disipácie, iba *k-epsilon* |
 
 S hodnotou konvergencie sa porovnávajú `Convergence-V` a `Convergence-P`. Obe sú
 bezrozmerné a obe klesajú, ako sa iterácia ustaľuje: merajú, aký veľký krok pole
@@ -541,6 +552,163 @@ Dvojkrokový postup z tutoriálu *Rozptyl kontaminantu v tekutinách* je
 zapnutým časovým riešičom a krokom rozptylu kontaminantu - pozri manuál
 [Rozptyl kontaminantu](theory_fluid_particle.md).
 
+### 1.12 Model turbulencie
+
+Nad určitým Reynoldsovým číslom, v potrubí asi `2300`, sa prúdenie rozpadá na
+víry oveľa menšie než elementy. Model turbulencie ich nerozlišuje. Rieši stredné
+prúdenie a miešanie vírmi pridáva ako **turbulentnú viskozitu** `mu_t`, takže
+rovnice z časti 1.2 sa riešia s
+
+```
+mu_eff = mu + mu_t
+```
+
+Modely sa líšia tým, ako `mu_t` určujú:
+
+| Model | Ďalšie rovnice | Vhodný pre |
+|---|---|---|
+| *None (laminar)* | žiadne | pomalé prúdenie, malé Reynoldsove čísla |
+| *Zero-equation* | žiadne | prúdenie vzduchu v miestnostiach, rýchle odhady |
+| *k-epsilon* | `k` a `epsilon` | prúdy a spätné prúdenie, turbulencia prinesená odinakiaľ |
+
+*Model turbulencie* v skupine *Nastavenia prúdenia tekutín* na záložke úlohy je
+predvolene *None (laminar)*. *Zero-equation* pripočíta v každom elemente k
+viskozite materiálu turbulentnú viskozitu `mu_t`. Je to model Chena a Xua
+(1998), ktorý nepotrebuje žiadne ďalšie rovnice:
+
+```
+mu_t = 0.03874 * rho * |v| * L
+```
+
+kde `|v|` je miestna rýchlosť a `L` vzdialenosť k najbližšej stene (*Wall*).
+Stena bez trenia sa nepočíta. Model bez steny sa rieši ako laminárny a v zázname
+sa objaví varovanie.
+
+**Ošetrenie stien.** Elementy pri stene sú zvyčajne oveľa hrubšie ako viskózna
+podvrstva, preto sa v nich viskozita nastaví tak, aby šmykové napätie na stene
+zodpovedalo zákonu steny (Spalding, hladká stena):
+
+```
+mu + mu_t = mu * y+ / u+
+```
+
+Tu `tau_w` je šmykové napätie na stene, `y` vzdialenosť prvých uzlov od steny a
+`|v|` ich rýchlosť. Obe bezrozmerné hodnoty vyplývajú zo zákona steny:
+
+```
+y+ = rho * u_tau * y / mu      u+ = |v| / u_tau      u_tau = sqrt(tau_w / rho)
+
+y+ = u+ + exp(-0.41*5.0) * ( exp(s) - 1 - s - s^2/2 - s^3/6 ),   s = 0.41 * u+
+```
+
+Sieť nemusí podvrstvu rozlíšiť. Ak ju rozlíši, platí `y+ = u+` a nič sa
+nepripočíta.
+
+Ukladajú sa dva výsledky: *Turbulent viscosity* v `kg/(m*s)` na elementoch,
+ktorá pri stenách obsahuje aj časť pridanú ošetrením stien, a *Dimensionless
+wall distance y+* na uzloch steny, ktorá patrí prvým uzlom mimo steny.
+
+**Použitie.** Model je určený pre prúdenie vzduchu v miestnostiach a na rýchle
+odhady. Vo vyvinutom prúdení rovinným kanálom dal tlakovú stratu o 25 až 60 %
+vyššiu ako Deanova korelácia. Nepoužívajte ho na straty trením.
+
+**k-epsilon.** Štandardný model *k-epsilon* (Launder a Spalding, 1974) rieši dve
+ďalšie rovnice, pre turbulentnú kinetickú energiu `k` a rýchlosť jej disipácie
+`epsilon`. Turbulencia je potom unášaná prúdením:
+
+```
+mu_t = 0.09 * rho * k^2 / epsilon
+```
+
+Obe rovnice sú
+
+```
+rho * ( dk/dt + v . grad(k) ) = div( (mu + mu_t) * grad(k) ) + P - rho * epsilon
+
+rho * ( depsilon/dt + v . grad(epsilon) ) = div( (mu + mu_t/1.3) * grad(epsilon) )
+                                          + ( 1.44 * P - 1.92 * rho * epsilon ) * epsilon / k
+
+P = 2 * mu_t * S:S,   S = ( grad(v) + grad(v)^T ) / 2
+```
+
+kde `P` je produkcia turbulencie gradientmi rýchlosti. Je obmedzená na
+`10 * rho * epsilon` a víry nie sú nikdy väčšie než priestor medzi stenami.
+Vztlak do rovníc nevstupuje.
+
+Na prítokových plochách je `k = 1.5 * (I * |v|)^2`, kde `I` je *Intenzita
+turbulencie na prítoku* zadaná pod modelom turbulencie, predvolene 5 %. Veľkosť
+vírov vyplýva z veľkosti otvoru. Steny sa ošetrujú, ako je opísané vyššie.
+
+Rýchlosť disipácie na prítokových plochách je
+
+```
+epsilon = 0.09^(3/4) * k^(3/2) / l,   l = 0.07 * D
+```
+
+kde `D` je hydraulický priemer otvoru, určený ako dvojnásobok najväčšej
+vzdialenosti jeho uzlov od steny. V elementoch pri stene sa produkcia a
+disipácia určujú zo zákona steny a prvé uzly mimo steny dostanú
+
+```
+epsilon = max( 0.09^(3/4) * k^(3/2) / (0.41 * y),  2 * mu * k / (rho * y^2) )
+```
+
+Prvá hodnota patrí logaritmickej vrstve, druhá viskóznej podvrstve. Na výtokoch
+sa nič nepredpisuje. `k` a `epsilon` sa riešia raz v každej iterácii prúdenia a
+`mu_t` ich sleduje postupne. Začínajú z intenzity turbulencie najmenej 5 %. Ich
+konvekcia sa počíta protiprúdovo, čo ich udržiava kladné, ale na hrubých sieťach
+ich vyhladzuje.
+
+Na uzloch sa ukladajú ďalšie dva výsledky: *Turbulent kinetic energy* v
+`m^2/s^2` a *Turbulent dissipation rate* v `m^2/s^3`. Log a súbor konvergencie
+obsahujú aj `Convergence-K` a `Convergence-E` a riešič skonverguje, až keď sú
+pod hodnotou konvergencie aj ony.
+
+V porovnaní s meraním vo vetranej miestnosti bola chyba rýchlosti 7 až 9 %
+vstupnej rýchlosti, oproti 14 % s modelom *Zero-equation*, spätné prúdenie však
+bolo stále o 25 až 40 % silnejšie ako namerané. Tlaková strata rovinného kanála
+bola o 5 až 36 % vyššia ako Deanova korelácia, najmenej na najjemnejšej sieti.
+Jedna iterácia trvá asi o tretinu dlhšie.
+
+**Teplo a kontaminanty.** Víry prenášajú aj teplo a kontaminanty. Oba modely
+turbulencie pripočítavajú k tepelnej vodivosti `k` a ku koeficientu difúzie `D`
+hodnoty
+
+```
+k_t = mu_t * c / 0.85      D_t = mu_t / (0.7 * rho)
+```
+
+kde `0.85` a `0.7` sú turbulentné Prandtlovo a Schmidtovo číslo. V prvkoch pri
+stene sa tok určí z teplotného zákona steny (Kader, 1981) podľa `y+` a
+Prandtlovho alebo Schmidtovho čísla tekutiny. Počas riešenia majú uzly steny s
+predpísanou teplotou alebo koncentráciou hodnotu tekutiny pri stene; výsledky
+ukazujú hodnotu samotnej steny. To isté platí pre steny spojené s pevným telesom
+alebo ohrievané podmienkou *Heat* či žiarením a pre kontaminanty uvoľňované
+tokom častíc alebo prestupom hmoty.
+
+V rovinnom kanáli sa prestup tepla s modelom *k-epsilon* zhodoval s Gnielinského
+koreláciou do 5 %, s modelom *Zero-equation* bol vyšší o 13 až 37 %. Prestup
+kontaminantov zo stien bol vyšší asi o 45 %, pretože ich advekcia sa počíta
+protiprúdovou schémou.
+
+**Maticový riešič.** `GMRES` potrebuje asi 200 vnútorných iterácií, čo je
+predvolená hodnota. Modely uložené staršími verziami si ponechajú 10 a pri
+veľkých modeloch môže počet obmedziť pamäť. Ak ich je málo, výpočet skončí s
+prietokom, ktorý sa pozdĺž kanála mení, preto v takých modeloch počet zvýšte
+(pozri 2.6).
+
+**Bilancia prietoku.** Na konci každého výpočtu, laminárneho aj turbulentného, log
+uvádza prítok a odtok modelu a zobrazí varovanie, keď sa líšia o viac ako 5 %.
+Takéto výsledky nepoužívajte, ani keď riešič skonvergoval.
+
+**Reynoldsovo číslo.** Po laminárnom výpočte log zobrazí varovanie, keď
+`rho * |v| * y / mu` kdekoľvek v modeli presiahne `2300`, kde `y` je vzdialenosť
+k najbližšej stene (*Wall*). Vo vyvinutom laminárnom prúdení potrubím je to
+obvyklé Reynoldsovo číslo. Prúdenie je potom pravdepodobne turbulentné a je
+vhodné zvážiť model turbulencie. Ide len o odhad: v širokom kanáli začína
+turbulencia pri nižšej hodnote a pozdĺž steny vo voľnom prúde pri oveľa vyššej.
+Bez stien sa nič nehlási.
+
 ---
 
 ## 2. Grafické používateľské rozhranie
@@ -598,11 +766,12 @@ vypnutý.
 | Počet časových krokov | koľko krokov sa má vypočítať |
 | Frekvencia výstupu | zapíše súbor výsledkov každých N krokov; `0` zapíše iba posledný krok |
 
-Typ úlohy prúdenia vlastnú skupinu nastavení nemá; skupinu *Nastavenia rozptylu
-kontaminantu* opisuje manuál [Rozptyl kontaminantu](theory_fluid_particle.md).
-Všetko ostatné sa priraďuje entitám na záložkách podmienok a počet iterácií - na
-ktorom tu záleží viac ako kdekoľvek inde v Range FEA - sa nastavuje v dialógu
-**Vybrať úlohu**, nie na tejto záložke.
+Skupina *Nastavenia prúdenia tekutín* vyberá model turbulencie, pozri 1.12.
+Skupinu *Nastavenia rozptylu kontaminantu* opisuje manuál [Rozptyl
+kontaminantu](theory_fluid_particle.md). Všetko ostatné sa priraďuje entitám na
+záložkách podmienok a počet iterácií - na ktorom tu záleží viac ako kdekoľvek
+inde v Range FEA - sa nastavuje v dialógu **Vybrať úlohu**, nie na tejto
+záložke.
 
 ### 2.3 Záložka Materiál
 
@@ -903,13 +1072,13 @@ neprejde žiadnou z týchto kontrol.
 
 ### Obmedzenia modelovania
 
-- **Žiadny model turbulencie.** Riešič integruje laminárne Navierove-Stokesove
-  rovnice. Členy SUPG, PSPG a LSIC sú numerickou stabilizáciou, nie uzáverom
-  turbulencie - nepredstavujú miešanie ani dodatočnú disipáciu turbulentného
-  prúdenia. Približne nad `Re = 2300` v rúre je skutočné prúdenie turbulentné a
-  tento riešič ho nemodeluje: výpočet môže aj tak konvergovať, ale odpoveď opisuje
-  laminárne prúdenie, ktoré neexistuje. Neexistuje model `k`-`e`, stenová
-  funkcia ani formulácia simulácie veľkých vírov.
+- **Iba jednoduché modely turbulencie.** Predvolene je prúdenie laminárne a
+  približne nad `Re = 2300` v rúre taká odpoveď opisuje prúdenie, ktoré
+  neexistuje. Model bez rovníc z časti 1.12 používa iba miestne hodnoty: nepozná
+  turbulenciu unášanú prúdením, odtrhnutie je len približné a trenie v kanáloch
+  je nadhodnotené. Model *k-epsilon* turbulenciu s prúdením unáša, je však
+  určený pre plne turbulentné prúdenie a vztlak v ňom turbulenciu nevytvára ani
+  netlmí. Neexistuje model `k`-`omega` ani formulácia simulácie veľkých vírov.
 - **Iba nestlačiteľné a newtonské.** Bilancia hmotnosti je `div(v) = 0` a
   viskózne napätie je lineárne v rýchlosti deformácie. Hustota a viskozita môžu
   závisieť od teploty, nie však od tlaku. Stlačiteľné prúdenie, vplyvy Machovho
@@ -918,8 +1087,9 @@ neprejde žiadnou z týchto kontrol.
   prirodzenú konvekciu cez `rho(T)*g` (pozri 1.9), tepelná rozťažnosť však nikdy
   nevstupuje do bilancie hmotnosti. To je presné pre malé rozdiely hustoty
   prirodzenej konvekcie, nie pre plyn ohriaty o stovky kelvinov. Vztlakové
-  prúdenie je laminárne ako každé iné prúdenie tu - vlečka alebo dutina nad
-  Rayleighovým číslom približne `1e8` až `1e9` je v skutočnosti turbulentná.
+  prúdenie je predvolene laminárne ako každé iné prúdenie tu - vlečka alebo
+  dutina nad Rayleighovým číslom približne `1e8` až `1e9` je v skutočnosti
+  turbulentná.
 - **Teplota sa k prúdeniu dostane iba z kroku prestupu tepla.** Bez neho sa
   vlastnosti materiálu vyhodnotia pri `293.15 K`; samotná environmentálna
   podmienka *Teplota* ich nezmení.

@@ -307,13 +307,15 @@ Conviene tener en cuenta tres consecuencias:
   característica de la correlación: es su único control sobre la geometría.
 - Un diámetro hidráulico nulo daría `h = 0`, es decir, una pared aislada, por lo
   que el solver se detiene en lugar de aceptarlo.
-- La convección natural depende de la **temperatura de la pared**, que se toma de
-  la temperatura del elemento de la resolución **anterior**. En el primer cálculo
-  de un análisis estacionario es la temperatura inicial, por lo que el coeficiente
-  se evalúa con una diferencia de temperatura incorrecta. Incluya la tarea en un
-  grupo de tareas del problema con varias iteraciones para hacerla converger, o
-  utilice *Simple convection* con un coeficiente calculado por usted. Una
-  diferencia de temperatura nula da `Nu = 1`.
+- La convección natural depende de la **temperatura de la pared**, que se toma
+  de la temperatura del elemento de la resolución **anterior**. En el primer
+  cálculo de un análisis estacionario es la temperatura inicial, por lo que el
+  coeficiente se evalúa con una diferencia de temperatura incorrecta. Incluya
+  la tarea en un grupo de tareas del problema con varias iteraciones para
+  hacerla converger, o utilice *Simple convection* con un coeficiente calculado
+  por usted. Una diferencia de temperatura nula da `Nu = 1`. El registro avisa
+  cuando un análisis estacionario la resolvió una sola vez y la temperatura
+  calculada cambia el coeficiente en más de un 1 %.
 
 ### 1.6 Condiciones de entorno, iniciales y de acoplamiento
 
@@ -359,16 +361,26 @@ superficial. Añada ambas tareas a un mismo grupo de tareas del problema y deje
 que el grupo itere: el solver de radiación indica la convergencia y termina el
 grupo cuando el calor de sus parches deja de cambiar.
 
+El calor absorbido menos el emitido se guarda por unidad de área como *Heat -
+radiation part* en `W/m^2`. El solver térmico también tiene en cuenta que una
+superficie más caliente emite más, por lo que la radiación por sí sola puede
+enfriar una superficie hasta el equilibrio. En un análisis estacionario el
+grupo debe iterar para alcanzar ese equilibrio; en un análisis transitorio
+suele bastar una pasada por paso de tiempo. Los factores de visión se guardan
+en un archivo y se calculan de nuevo cuando el archivo procede de una versión
+anterior.
+
 El **calor Joule** llega de la misma forma desde una tarea *Electro-statics*
 situada antes de la tarea térmica, por lo que el calentamiento resistivo no
 necesita más configuración.
 
-Salvo que esté acoplado a un fluido, el solver térmico se declara convergido
-incondicionalmente, por lo que un grupo de tareas que solo contenga una tarea
-térmica siempre se detiene tras una iteración. Iterar merece la pena cuando algo
-de lo que depende la resolución térmica va a su vez con retraso: calor radiado,
-un coeficiente de convección natural o una conductividad muy dependiente de la
-temperatura.
+Un grupo de tareas que solo contiene una tarea térmica la repite cuando alguna
+superficie lleva la condición *Natural convection* o está acoplada a un fluido.
+Termina cuando el cambio relativo de temperatura baja del valor de convergencia
+del grupo; el registro lo muestra. En todos los demás casos el solver térmico
+se declara convergido tras una resolución. El grupo continúa entonces solo
+mientras lo necesiten sus otras tareas, como la radiación, y una conductividad
+muy dependiente de la temperatura no provoca por sí sola la repetición.
 
 #### Transferencia de calor conjugada
 

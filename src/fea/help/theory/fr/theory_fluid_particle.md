@@ -79,10 +79,13 @@ question « où l'écoulement l'emmène-t-il, et en combien de temps », et non
 « quelle est la largeur du panache ». Un `D` positif fait de la largeur du
 panache un résultat physique.
 
-Il n'y a pas de modèle de turbulence (section 5) ; `D` est donc une diffusivité
-**effective** : le mélange d'un écoulement réel est dominé par la turbulence,
-que l'on peut estimer par `D ~ nu_t / Sc_t` avec le nombre de Schmidt turbulent
-`Sc_t ~ 0.7`.
+Lorsqu'un modèle de turbulence est sélectionné pour l'écoulement (section 1.12
+du manuel [Écoulement des fluides](theory_fluid.md)), le solveur ajoute à `D` le
+mélange par les tourbillons. Saisissez alors uniquement la diffusion
+**moléculaire**, sinon les tourbillons sont comptés deux fois. Sans modèle de
+turbulence, `D` doit être une diffusivité **effective** : le mélange d'un
+écoulement réel est dominé par la turbulence, que l'on peut estimer par
+`D ~ nu_t / Sc_t` avec le nombre de Schmidt turbulent `Sc_t ~ 0.7`.
 
 | Diffusion moléculaire (la propriété physique) | `D [m^2/s]` |
 |---|---|
@@ -91,8 +94,8 @@ que l'on peut estimer par `D ~ nu_t / Sc_t` avec le nombre de Schmidt turbulent
 | particules d'aérosol dans l'air, mouvement brownien (10 nm `5e-8`, 0.1 um `7e-10`, 1 um `3e-11`) | `1e-11` - `1e-8` |
 
 Aux échelles de l'ingénierie, la diffusion moléculaire est presque toujours
-négligeable devant le transport par l'écoulement. La valeur saisie normalement
-est une valeur effective :
+négligeable devant le transport par l'écoulement. Sans modèle de turbulence, on
+saisit normalement une valeur effective :
 
 | Diffusion effective (turbulente) | `D_eff [m^2/s]` |
 |---|---|
@@ -389,15 +392,14 @@ solveurs itératifs. Le solveur de dispersion utilise l'entrée **GMRES**, car s
 matrice n'est pas symétrique.
 
 Une **dispersion de contaminants stationnaire avec diffusion** demande ici de
-l'attention. C'est une seule résolution linéaire, il n'y a donc pas
-d'itérations du groupe de tâches sur lesquelles se rabattre, et un système
-dominé par la diffusion converge lentement avec la limite GMRES par défaut de 10
-itérations internes fois 10 itérations externes. Le solveur matriciel n'avertit
-pas lorsqu'il atteint sa limite : lisez son tableau d'itérations dans le journal
-du solveur et, s'il va jusqu'à la dernière itération externe avec un résidu
-encore bien au-dessus de la valeur de convergence du solveur, augmentez le
-nombre d'itérations externes. Une résolution non convergée donne une réponse
-fausse sans aucun autre signe.
+l'attention. C'est une seule résolution linéaire, il n'y a donc pas d'itérations
+du groupe de tâches sur lesquelles se rabattre, et un système dominé par la
+diffusion converge lentement. Sur un grand maillage, ou avec les 10 itérations
+internes des modèles enregistrés par des versions antérieures, GMRES peut
+atteindre sa limite. Le journal du solveur avertit alors que le solveur
+matriciel s'est arrêté avec une erreur supérieure à sa valeur de convergence.
+Augmentez le nombre d'itérations jusqu'à ce que l'avertissement disparaisse, car
+le résultat d'une telle résolution peut être faux.
 
 ### 2.7 Points de surveillance
 
@@ -574,15 +576,12 @@ celui-ci n'est fiable.
 
 ## 5. Limitations
 
-- **Pas de modèle de turbulence.** L'écoulement est laminaire, voir le manuel
-  [Écoulement des fluides](theory_fluid.md) ; le mélange d'un écoulement
-  turbulent doit donc être saisi sous forme de coefficient de diffusion
-  effectif.
 - **Diffusion constante et isotrope.** Le coefficient de diffusion est une
-  valeur unique pour tout le modèle ; il ne peut pas varier dans l'espace ou le
-  temps, suivre la direction de l'écoulement, ni provenir d'un modèle de
-  turbulence. Il doit être estimé comme une diffusivité effective - voir la
-  section 1.3.
+  valeur unique pour tout le modèle ; il ne peut ni varier dans l'espace ou le
+  temps, ni suivre la direction de l'écoulement. Le mélange par les tourbillons
+  n'est ajouté que si un modèle de turbulence est sélectionné, et il est le même
+  dans toutes les directions. Sinon, le coefficient doit être estimé comme une
+  diffusivité effective - voir la section 1.3.
 - **Saturation maximale constante.** La saturation ne suit pas la température
   d'un résultat *Heat transfer in fluids*, et elle ne limite qu'un taux de
   particules ou un flux de particules positif. Les concentrations imposées par

@@ -104,8 +104,8 @@ Re = rho * V * L / mu
 je tím jediným číslem, které rozhoduje, zda se model proudění bude chovat
 rozumně. Zhruba pod `Re = 1` je konvektivní člen zanedbatelný a úloha je téměř
 lineární; do několika tisíc je proudění laminární a řešič je ve svém živlu;
-daleko nad tím je skutečné proudění turbulentní a tento řešič turbulenci
-nemodeluje - viz část 5.
+daleko nad tím je skutečné proudění turbulentní a vyžaduje model turbulence z
+části 1.12.
 
 ### 1.3 Diskretizace metodou konečných prvků a stabilizace
 
@@ -137,6 +137,15 @@ upwinding je silný tam, kde v prvku převládá konvekce, a slábne tam, kde
 převládá difúze. Parametr LSIC je `|v| * h / 2`. Tyto parametry patří řešiči
 proudění; řešič rozptylu používá vlastní parametr SUPG omezený časovým krokem,
 viz příručka [Rozptyl kontaminantu](theory_fluid_particle.md).
+
+V přechodové analýze je parametr SUPG omezen také časovým krokem `dt`:
+
+```
+tau_SUPG = 1 / sqrt( 1 / tau^2 + 4 / dt^2 )
+```
+
+Bez tohoto omezení by v téměř nehybné tekutině, která projde prvkem až za mnoho
+časových kroků, řešení rostlo nade všechny meze.
 
 Parametr SUPG používá **místní** rychlost prvku a délku prvku, takže se
 přizpůsobuje prvek po prvku. Parametr PSPG místo toho používá **globální
@@ -341,6 +350,8 @@ Po každé iteraci zapíše řešič do souboru konvergence a do logu čtyři č
 | `Convergence-R` | změna rezidua od předchozí iterace |
 | `Convergence-V` | relativní velikost přírůstku rychlosti, `\|\|dv\|\| / \|\|v\|\|` |
 | `Convergence-P` | relativní velikost přírůstku tlaku, `\|\|dp\|\| / \|\|p\|\|` |
+| `Convergence-K` | relativní velikost přírůstku turbulentní kinetické energie, jen *k-epsilon*, viz 1.12 |
+| `Convergence-E` | relativní velikost přírůstku rychlosti její disipace, jen *k-epsilon* |
 
 S hodnotou konvergence se porovnávají `Convergence-V` a `Convergence-P`. Obě
 jsou bezrozměrné a obě klesají, jak se iterace ustaluje: měří, jak velký krok
@@ -546,6 +557,162 @@ kanonický: nechat ustálené proudění zkonvergovat a pak výpočet restartova
 zapnutým řešičem v čase a krokem rozptylu - viz příručka
 [Rozptyl kontaminantu](theory_fluid_particle.md).
 
+### 1.12 Model turbulence
+
+Nad určitým Reynoldsovým číslem, v potrubí asi `2300`, se proudění rozpadá na
+víry mnohem menší než elementy. Model turbulence je nerozlišuje. Řeší střední
+proudění a míchání víry přidává jako **turbulentní viskozitu** `mu_t`, takže
+rovnice z části 1.2 se řeší s
+
+```
+mu_eff = mu + mu_t
+```
+
+Modely se liší tím, jak `mu_t` určují:
+
+| Model | Další rovnice | Vhodný pro |
+|---|---|---|
+| *None (laminar)* | žádné | pomalé proudění, malá Reynoldsova čísla |
+| *Zero-equation* | žádné | proudění vzduchu v místnostech, rychlé odhady |
+| *k-epsilon* | `k` a `epsilon` | proudy a zpětné proudění, turbulence přinesená odjinud |
+
+*Model turbulence* ve skupině *Nastavení proudění tekutin* v záložce úlohy je ve
+výchozím stavu *None (laminar)*. *Zero-equation* přičítá v každém elementu k
+viskozitě materiálu turbulentní viskozitu `mu_t`. Jde o model Chena a Xua
+(1998), který nepotřebuje žádné další rovnice:
+
+```
+mu_t = 0.03874 * rho * |v| * L
+```
+
+kde `|v|` je místní rychlost a `L` vzdálenost k nejbližší stěně (*Wall*). Stěna
+bez tření se nepočítá. Model bez stěny se řeší jako laminární a v záznamu se
+objeví varování.
+
+**Ošetření stěn.** Elementy u stěny bývají mnohem tlustší než vazká podvrstva,
+proto se v nich viskozita nastaví tak, aby smykové napětí na stěně odpovídalo
+zákonu stěny (Spalding, hladká stěna):
+
+```
+mu + mu_t = mu * y+ / u+
+```
+
+Zde `tau_w` je smykové napětí na stěně, `y` vzdálenost prvních uzlů od stěny a
+`|v|` jejich rychlost. Obě bezrozměrné hodnoty plynou ze zákona stěny:
+
+```
+y+ = rho * u_tau * y / mu      u+ = |v| / u_tau      u_tau = sqrt(tau_w / rho)
+
+y+ = u+ + exp(-0.41*5.0) * ( exp(s) - 1 - s - s^2/2 - s^3/6 ),   s = 0.41 * u+
+```
+
+Síť nemusí podvrstvu rozlišit. Pokud ji rozliší, platí `y+ = u+` a nic se
+nepřičítá.
+
+Ukládají se dva výsledky: *Turbulent viscosity* v `kg/(m*s)` na elementech,
+která u stěn obsahuje i část přidanou ošetřením stěn, a *Dimensionless wall
+distance y+* na uzlech stěny, která patří prvním uzlům mimo stěnu.
+
+**Použití.** Model je určen pro proudění vzduchu v místnostech a pro rychlé
+odhady. Ve vyvinutém proudění rovinným kanálem dal tlakovou ztrátu o 25 až 60 %
+vyšší než Deanova korelace. Nepoužívejte ho pro ztráty třením.
+
+**k-epsilon.** Standardní model *k-epsilon* (Launder a Spalding, 1974) řeší dvě
+další rovnice, pro turbulentní kinetickou energii `k` a rychlost její disipace
+`epsilon`. Turbulence je pak unášena prouděním:
+
+```
+mu_t = 0.09 * rho * k^2 / epsilon
+```
+
+Obě rovnice jsou
+
+```
+rho * ( dk/dt + v . grad(k) ) = div( (mu + mu_t) * grad(k) ) + P - rho * epsilon
+
+rho * ( depsilon/dt + v . grad(epsilon) ) = div( (mu + mu_t/1.3) * grad(epsilon) )
+                                          + ( 1.44 * P - 1.92 * rho * epsilon ) * epsilon / k
+
+P = 2 * mu_t * S:S,   S = ( grad(v) + grad(v)^T ) / 2
+```
+
+kde `P` je produkce turbulence gradienty rychlosti. Je omezena na
+`10 * rho * epsilon` a víry nejsou nikdy větší než prostor mezi stěnami. Vztlak
+do rovnic nevstupuje.
+
+Na přítokových plochách je `k = 1.5 * (I * |v|)^2`, kde `I` je *Intenzita
+turbulence na přítoku* zadaná pod modelem turbulence, ve výchozím stavu 5 %.
+Velikost vírů vyplývá z velikosti otvoru. Stěny se ošetřují, jak je popsáno
+výše.
+
+Rychlost disipace na přítokových plochách je
+
+```
+epsilon = 0.09^(3/4) * k^(3/2) / l,   l = 0.07 * D
+```
+
+kde `D` je hydraulický průměr otvoru, určený jako dvojnásobek největší
+vzdálenosti jeho uzlů od stěny. V elementech u stěny se produkce a disipace
+určují ze zákona stěny a první uzly mimo stěnu dostanou
+
+```
+epsilon = max( 0.09^(3/4) * k^(3/2) / (0.41 * y),  2 * mu * k / (rho * y^2) )
+```
+
+První hodnota patří logaritmické vrstvě, druhá vazké podvrstvě. Na výtocích se
+nic nepředepisuje. `k` a `epsilon` se řeší jednou v každé iteraci proudění a
+`mu_t` je sleduje postupně. Začínají z intenzity turbulence nejméně 5 %. Jejich
+konvekce se počítá protiproudově, což je udržuje kladné, ale na hrubých sítích
+je vyhlazuje.
+
+Na uzlech se ukládají další dva výsledky: *Turbulent kinetic energy* v `m^2/s^2`
+a *Turbulent dissipation rate* v `m^2/s^3`. Log a soubor konvergence obsahují
+také `Convergence-K` a `Convergence-E` a řešič zkonverguje, až když jsou pod
+hodnotou konvergence i ony.
+
+Ve srovnání s měřením ve větrané místnosti byla chyba rychlosti 7 až 9 % vstupní
+rychlosti, oproti 14 % s modelem *Zero-equation*, zpětné proudění však bylo
+stále o 25 až 40 % silnější než naměřené. Tlaková ztráta rovinného kanálu byla o
+5 až 36 % vyšší než Deanova korelace, nejméně na nejjemnější síti. Jedna iterace
+trvá asi o třetinu déle.
+
+**Teplo a kontaminanty.** Víry přenášejí také teplo a kontaminanty. Oba modely
+turbulence přičítají k tepelné vodivosti `k` a ke koeficientu difúze `D` hodnoty
+
+```
+k_t = mu_t * c / 0.85      D_t = mu_t / (0.7 * rho)
+```
+
+kde `0.85` a `0.7` jsou turbulentní Prandtlovo a Schmidtovo číslo. V prvcích u
+stěny se tok určí z teplotního zákona stěny (Kader, 1981) podle `y+` a
+Prandtlova nebo Schmidtova čísla tekutiny. Během řešení mají uzly stěny s
+předepsanou teplotou nebo koncentrací hodnotu tekutiny u stěny; výsledky ukazují
+hodnotu samotné stěny. Totéž platí pro stěny spojené s pevným tělesem nebo
+ohřívané podmínkou *Heat* či zářením a pro kontaminanty uvolňované tokem částic
+nebo přestupem hmoty.
+
+V rovinném kanálu se přestup tepla s modelem *k-epsilon* shodoval s Gnielinského
+korelací do 5 %, s modelem *Zero-equation* byl vyšší o 13 až 37 %. Přestup
+kontaminantů ze stěn byl vyšší asi o 45 %, protože jejich advekce se počítá
+protiproudým schématem.
+
+**Maticový řešič.** `GMRES` potřebuje asi 200 vnitřních iterací, což je výchozí
+hodnota. Modely uložené staršími verzemi si ponechají 10 a u velkých modelů může
+počet omezit paměť. Je-li jich málo, výpočet skončí s průtokem, který se podél
+kanálu mění, proto v takových modelech počet zvyšte (viz 2.6).
+
+**Bilance průtoku.** Na konci každého výpočtu, laminárního i turbulentního, log
+uvádí přítok a odtok modelu a zobrazí varování, když se liší o více než 5 %.
+Takové výsledky nepoužívejte, ani když řešič zkonvergoval.
+
+**Reynoldsovo číslo.** Po laminárním výpočtu log zobrazí varování, když
+`rho * |v| * y / mu` kdekoli v modelu přesáhne `2300`, kde `y` je vzdálenost k
+nejbližší stěně (*Wall*). Ve vyvinutém laminárním proudění potrubím je to
+obvyklé Reynoldsovo číslo. Proudění je pak pravděpodobně turbulentní a je vhodné
+zvážit model turbulence. Jde jen o odhad: v širokém kanálu začíná turbulence při
+nižší hodnotě a podél stěny ve volném proudu při mnohem vyšší. Bez stěn se nic
+nehlásí.
+
 ---
 
 ## 2. Grafické uživatelské rozhraní
@@ -601,8 +768,8 @@ všechny jsou časově závislé. Pro ustálený výpočet proudění ho nechte 
 | Počet časových kroků | kolik kroků se má vypočítat |
 | Frekvence výstupu | zapsat soubor výsledků každých N kroků; `0` zapíše pouze poslední krok |
 
-Typ úlohy proudění nemá vlastní skupinu nastavení; skupinu *Nastavení rozptylu
-kontaminantu* popisuje příručka [Rozptyl
+Skupina *Nastavení proudění tekutin* vybírá model turbulence, viz 1.12. Skupinu
+*Nastavení rozptylu kontaminantu* popisuje příručka [Rozptyl
 kontaminantu](theory_fluid_particle.md). Vše ostatní se přiřazuje pro každou
 entitu v záložkách podmínek a počet iterací - na kterém zde záleží víc než
 kdekoli jinde v Range FEA - se nastavuje v dialogu **Vybrat úlohu**, nikoli v
@@ -908,13 +1075,13 @@ těchto kontrol ze stejného důvodu.
 
 ### Omezení modelování
 
-- **Žádný model turbulence.** Řešič integruje laminární Navierovy-Stokesovy
-  rovnice. Členy SUPG, PSPG a LSIC jsou numerickou stabilizací, nikoli
-  uzávěrem turbulence - nereprezentují míchání ani dodatečnou disipaci
-  turbulentního proudění. Zhruba nad `Re = 2300` v trubce je skutečné proudění
-  turbulentní a tento řešič ho nemodeluje: výpočet může stále zkonvergovat, ale
-  odpověď popisuje laminární proudění, které neexistuje. Neexistuje model
-  `k`-`e`, stěnová funkce ani formulace velkých vírů.
+- **Pouze jednoduché modely turbulence.** Ve výchozím stavu je proudění
+  laminární a zhruba nad `Re = 2300` v trubce taková odpověď popisuje proudění,
+  které neexistuje. Model bez rovnic z části 1.12 používá jen místní hodnoty:
+  nezná turbulenci unášenou prouděním, odtržení je jen přibližné a tření v
+  kanálech je nadhodnocené. Model *k-epsilon* turbulenci s prouděním unáší, je
+  však určen pro plně turbulentní proudění a vztlak v něm turbulenci nevytváří
+  ani netlumí. Neexistuje model `k`-`omega` ani formulace velkých vírů.
 - **Pouze nestlačitelné a newtonovské.** Bilance hmoty je `div(v) = 0` a
   viskózní napětí je lineární v rychlosti deformace. Hustota a viskozita mohou
   záviset na teplotě, ale ne na tlaku. Stlačitelné proudění, vlivy Machova čísla,
@@ -923,9 +1090,9 @@ těchto kontrol ze stejného důvodu.
   přirozenou konvekci prostřednictvím `rho(T)*g` (viz 1.9), ale tepelná
   roztažnost nikdy nevstupuje do bilance hmoty. To je přesné pro malé rozdíly
   hustoty u přirozené konvekce, nikoli pro plyn ohřátý o stovky kelvinů.
-  Vztlakové proudění je laminární jako každé jiné proudění zde - vlečka nebo
-  dutina nad Rayleighovým číslem zhruba `1e8` až `1e9` je ve skutečnosti
-  turbulentní.
+  Vztlakové proudění je ve výchozím stavu laminární jako každé jiné proudění zde
+  - vlečka nebo dutina nad Rayleighovým číslem zhruba `1e8` až `1e9` je ve
+  skutečnosti turbulentní.
 - **Teplota se k proudění dostane jen z kroku přenosu tepla.** Bez něj se
   materiálové vlastnosti vyhodnocují při `293.15 K`; samotná environmentální
   podmínka *Temperature* je nemění.

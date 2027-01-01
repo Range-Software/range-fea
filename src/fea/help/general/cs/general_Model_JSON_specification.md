@@ -337,7 +337,7 @@ Nejvyšší úloha je skupina, typy úloh jsou jejími potomky:
 | Pole | Typ | Výchozí | Popis |
 |-------|------|---------|-------------|
 | type | Celé číslo |  | 1 - metoda sdružených gradientů (CG), 2 - zobecněná metoda minimálních reziduí (GMRES) |
-| nInnerIterations | Celé číslo | 10 | Počet vnitřních iterací |
+| nInnerIterations | Celé číslo | 10 (CG), 200 (GMRES) | Počet vnitřních iterací |
 | nOuterIterations | Celé číslo | 1000 (CG), 10 (GMRES) | Počet vnějších iterací |
 | solverCvgValue | Číslo | 1e-10 | Hodnota konvergence |
 | outputFrequency | Celé číslo | 100 | Konvergence se zapisuje každou n-tou iteraci |
@@ -378,6 +378,8 @@ Objekt bez platného `type` se ignoruje. Řešič, který není uveden, si ponec
 | stressSetup | transientType | Celé číslo | 0 | 0 - dynamická, 1 - kvazistatická |
 | stressSetup | hhtAlpha | Číslo | 0 | Hilberův-Hughesův-Taylorův součinitel od -1/3 do 0 |
 | stressSetup | lumpedMass | Logická hodnota | false | Použít soustředěnou matici hmotnosti |
+| fluidSetup | turbulenceModel | Celé číslo | 0 | 0 - žádný (laminární), 1 - bez rovnic, 2 - k-epsilon |
+| fluidSetup | turbulenceIntensity | Číslo | 0.05 | Intenzita turbulence na přítoku od 0 do 1, používá ji k-epsilon |
 
 ## 9. Výsledky
 
@@ -505,7 +507,7 @@ Kód se používá v `problemTypeMask`. Například 96 (32 + 64) znamená přeno
 | `var-heat_flux_x` | Heat flux in X direction | `W/m^2` |
 | `var-heat_flux_y` | Heat flux in Y direction | `W/m^2` |
 | `var-heat_flux_z` | Heat flux in Z direction | `W/m^2` |
-| `var-heat_radiation` | Heat - radiation part | `W` |
+| `var-heat_radiation` | Heat - radiation part | `W/m^2` |
 | `var-heat_rate_area` | Heat per unit area | `W/m^2` |
 | `var-heat_rate_volume` | Heat per unit volume | `W/m^3` |
 | `var-heat_transfer_coefficientt` | Heat transfer coefficient | `W/(m^2*K)` |
@@ -562,6 +564,9 @@ Kód se používá v `problemTypeMask`. Například 96 (32 + 64) znamená přeno
 | `var-thermal_conductivity` | Thermal conductivity | `W/(m*K)` |
 | `var-thermal_expansion_coefficient` | Thermal expansion coefficient | `1/K` |
 | `var-time` | Time | `s` |
+| `var-turbulent_dissipation_rate` | Turbulent dissipation rate | `m^2/s^3` |
+| `var-turbulent_kinetic_energy` | Turbulent kinetic energy | `m^2/s^2` |
+| `var-turbulent_viscosity` | Turbulent viscosity | `kg/(m*s)` |
 | `var-velocity` | Velocity | `m/s` |
 | `var-velocity_x` | Velocity in X direction | `m/s` |
 | `var-velocity_y` | Velocity in Y direction | `m/s` |
@@ -570,6 +575,7 @@ Kód se používá v `problemTypeMask`. Například 96 (32 + 64) znamená přeno
 | `var-volume_flow_rate` | Volumetric flow rate | `m^3/s` |
 | `var-wave_displacement` | Wave displacement | - |
 | `var-weight` | Weight | `kg` |
+| `var-y_plus` | Dimensionless wall distance y+ | `N/A` |
 | `var-length` | Length | `m` |
 | `var-area` | Area | `m^2` |
 | `var-volume` | Volume | `m^3` |

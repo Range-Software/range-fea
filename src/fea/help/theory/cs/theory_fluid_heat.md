@@ -46,6 +46,18 @@ stejným časovým krokováním theta. Rychlost `v` se **získává z výsledku
 proudění**, zde se neřeší - proto tento typ úlohy vyžaduje krok
 *Nestlačitelné viskózní proudění*.
 
+Stabilizace brání oscilacím ve směru proudění, ale vedle prudké změny, například
+horkého čela, může teplota na hrubé síti stále překmitnout. V přechodové analýze
+se uzly teplejší nebo chladnější než všichni jejich sousedé přitahují zpět k
+nim, takže překmity s časem nerostou.
+
+Síť musí rozlišit tepelnou vrstvu u ohřívané nebo chlazené stěny. Se dvěma
+elementy přes vrstvu byl přestup tepla vyšší asi o 5 %, s jediným o 20 až 40 %.
+
+Je-li pro proudění zvolen model turbulence, `k` se zvětší o míchání víry a
+přestup tepla na stěnách se řídí zákonem stěny, takže síť nemusí teplotní vrstvu
+rozlišit. Viz část 1.12 příručky [Proudění tekutin](theory_fluid.md).
+
 | Symbol | Význam | Jednotky | Zdroj |
 |---|---|---|---|
 | `T` | teplota | `K` | řešená veličina |
@@ -220,7 +232,8 @@ prvkový vektor.
   `rho(T)` a `mu(T)` (viz 1.6), ale tepelná roztažnost tekutiny nikdy nevstupuje
   do bilance hmoty `div(v) = 0`. To je přesné pro malé rozdíly hustoty u
   přirozené konvekce, nikoli pro plyn ohřátý o stovky kelvinů. Vztlakové
-  proudění je laminární, jako každé proudění v Range FEA.
+  proudění je laminární, pokud není zvolen model turbulence, a vztlak turbulenci
+  ani nevytváří, ani netlumí.
 - **Vazba je střídavá, nikoli monolitická.** Proudění a teplota se řeší jedno
   po druhém a data si vyměňují mezi průchody. Ustálené vztlakové proudění
   potřebuje skupinu s několika iteracemi; při jedné iteraci na časový krok se
@@ -234,6 +247,6 @@ prvkový vektor.
   *Natural convection* patří obyčejnému tepelnému řešiči. Sdružený přenos tepla
   se nastavuje jako krok *Heat transfer* na pevné látce, jejíž stěny s podmínkou
   *Forced convection* čtou vypočtený stav tekutiny.
-- **Žádný model turbulence.** Proudění je laminární, viz příručka
-  [Proudění tekutin](theory_fluid.md), takže turbulentní přenos tepla není
-  zachycen.
+- **Přibližný turbulentní přenos tepla.** Víry přenášejí teplo jen při zvoleném
+  modelu turbulence (viz 1.2); jinak je přenos tepla v turbulentním proudění
+  podhodnocený. Zákon stěny platí pro hladké stěny a přilehlé proudění.

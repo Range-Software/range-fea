@@ -48,6 +48,21 @@ schematem czasowym theta. Prędkość `v` jest **pobierana z wyniku przepływu**
 nie rozwiązywana tutaj - dlatego ten typ problemu wymaga zadania
 *Incompressible viscous flow*.
 
+Stabilizacja zapobiega oscylacjom wzdłuż przepływu, ale obok gwałtownej zmiany,
+na przykład gorącego czoła, temperatura na rzadkiej siatce może nadal
+przekroczyć właściwą wartość. W analizie przejściowej węzły cieplejsze lub
+chłodniejsze od wszystkich sąsiadów są przyciągane z powrotem do nich, więc
+takie przekroczenia nie rosną z czasem.
+
+Siatka musi rozdzielać warstwę termiczną przy ogrzewanej lub chłodzonej ścianie.
+Przy dwóch elementach w poprzek warstwy wymiana ciepła była zawyżona o około
+5 %, przy jednym o 20 do 40 %.
+
+Gdy dla przepływu wybrano model turbulencji, `k` jest powiększane o mieszanie
+przez wiry, a wymiana ciepła na ścianach wynika z prawa ściany, więc siatka nie
+musi rozdzielać warstwy termicznej. Zob. punkt 1.12 podręcznika [Przepływ
+płynów](theory_fluid.md).
+
 | Symbol | Znaczenie | Jednostki | Źródło |
 |---|---|---|---|
 | `T` | temperatura | `K` | rozwiązywana |
@@ -226,7 +241,8 @@ jako wektor w elementach.
   `rho(T)` i `mu(T)` (zob. 1.6), ale rozszerzalność cieplna płynu nigdy nie
   wchodzi do bilansu masy `div(v) = 0`. Jest to dokładne dla małych różnic
   gęstości w konwekcji naturalnej, ale nie dla gazu ogrzanego o setki kelwinów.
-  Przepływ wyporowy jest laminarny, jak każdy przepływ w Range FEA.
+  Przepływ wyporowy jest laminarny, o ile nie wybrano modelu turbulencji, a
+  wypór ani nie wytwarza, ani nie tłumi turbulencji.
 - **Sprzężenie jest sekwencyjne, a nie monolityczne.** Przepływ i temperatura są
   rozwiązywane jedno po drugim i wymieniają dane między przebiegami. Ustalony
   przepływ wyporowy wymaga grupy z kilkoma iteracjami; przy jednej iteracji na
@@ -242,6 +258,7 @@ jako wektor w elementach.
   cieplnego. Sprzężoną wymianę ciepła konfiguruje się jako zadanie *Heat
   transfer* na ciele stałym, którego ściany z *Forced convection* odczytują
   obliczony stan płynu.
-- **Brak modelu turbulencji.** Przepływ jest laminarny (zob. podręcznik
-  [Przepływ płynów](theory_fluid.md)), więc turbulentna wymiana ciepła nie jest
-  odwzorowywana.
+- **Przybliżona turbulentna wymiana ciepła.** Wiry przenoszą ciepło tylko po
+  wybraniu modelu turbulencji (zob. 1.2); w przeciwnym razie wymiana ciepła w
+  przepływie turbulentnym jest zaniżona. Prawo ściany obowiązuje dla gładkich
+  ścian i przepływu przylegającego.

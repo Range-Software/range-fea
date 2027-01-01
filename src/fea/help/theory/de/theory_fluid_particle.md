@@ -79,10 +79,13 @@ trägt ihn die Strömung und wie lange dauert es“ beantwortet, nicht „wie br
 ist die Fahne“. Ein positives `D` macht die Breite der Fahne zu einem
 physikalischen Ergebnis.
 
-Es gibt kein Turbulenzmodell (Abschnitt 5), daher ist `D` eine **effektive**
-Diffusivität: Die Durchmischung einer realen Strömung wird von der Turbulenz
-dominiert, die als `D ~ nu_t / Sc_t` mit der turbulenten Schmidt-Zahl
-`Sc_t ~ 0.7` abgeschätzt werden kann.
+Ist für die Strömung ein Turbulenzmodell ausgewählt (Abschnitt 1.12 des
+Handbuchs [Fluidströmung](theory_fluid.md)), addiert der Löser die Durchmischung
+durch Wirbel zu `D`. Geben Sie dann nur die **molekulare** Diffusion ein, sonst
+werden die Wirbel doppelt gezählt. Ohne Turbulenzmodell muss `D` eine
+**effektive** Diffusivität sein: Die Durchmischung einer realen Strömung wird
+von der Turbulenz dominiert, die als `D ~ nu_t / Sc_t` mit der turbulenten
+Schmidt-Zahl `Sc_t ~ 0.7` abgeschätzt werden kann.
 
 | Molekulare Diffusion (die physikalische Eigenschaft) | `D [m^2/s]` |
 |---|---|
@@ -91,8 +94,8 @@ dominiert, die als `D ~ nu_t / Sc_t` mit der turbulenten Schmidt-Zahl
 | Aerosolpartikel in Luft, Brownsche Bewegung (10 nm `5e-8`, 0.1 um `7e-10`, 1 um `3e-11`) | `1e-11` - `1e-8` |
 
 In technischen Maßstäben ist die molekulare Diffusion gegenüber dem Transport
-durch die Strömung fast immer vernachlässigbar. Der normalerweise eingegebene
-Wert ist ein effektiver:
+durch die Strömung fast immer vernachlässigbar. Ohne Turbulenzmodell wird
+normalerweise ein effektiver Wert eingegeben:
 
 | Effektive (turbulente) Diffusion | `D_eff [m^2/s]` |
 |---|---|
@@ -388,13 +391,12 @@ nicht symmetrisch ist.
 Eine **stationäre Schadstoffausbreitung mit Diffusion** erfordert hier
 Aufmerksamkeit. Sie ist eine einzige lineare Lösung, daher gibt es keine
 Iterationen der Aufgabengruppe als Rückfallebene, und ein diffusionsdominiertes
-System konvergiert unter der Standardgrenze von GMRES mit 10 inneren mal 10
-äußeren Iterationen nur langsam. Der Matrixlöser warnt nicht, wenn er seine
-Grenze erreicht: Lesen Sie seine Iterationstabelle im Löserprotokoll, und wenn
-er bis zur letzten äußeren Iteration läuft, während das Residuum noch deutlich
-über dem Konvergenzwert des Lösers liegt, erhöhen Sie die Anzahl der äußeren
-Iterationen. Eine nicht konvergierte Lösung liefert ohne weiteres Anzeichen ein
-falsches Ergebnis.
+System konvergiert langsam. Auf einem großen Netz oder mit den 10 inneren
+Iterationen von Modellen aus früheren Versionen kann GMRES seine Grenze
+erreichen. Das Löserprotokoll warnt dann, dass der Matrixlöser mit einem Fehler
+über seinem Konvergenzwert endete. Erhöhen Sie die Anzahl der Iterationen, bis
+die Warnung verschwindet, denn das Ergebnis einer solchen Lösung kann falsch
+sein.
 
 ### 2.7 Überwachungspunkte
 
@@ -576,13 +578,12 @@ Grund keine Prüfung, und keinem Transport darauf kann vertraut werden.
 
 ## 5. Einschränkungen
 
-- **Kein Turbulenzmodell.** Die Strömung ist laminar, siehe Handbuch
-  [Fluidströmung](theory_fluid.md), daher muss die Durchmischung einer
-  turbulenten Strömung als effektiver Diffusionskoeffizient eingegeben werden.
 - **Konstante, isotrope Diffusion.** Der Diffusionskoeffizient ist ein einziger
-  Wert für das gesamte Modell; er kann weder räumlich noch zeitlich variieren,
-  der Strömungsrichtung folgen oder aus einem Turbulenzmodell stammen. Er muss
-  als effektive Diffusivität abgeschätzt werden - siehe Abschnitt 1.3.
+  Wert für das gesamte Modell; er kann weder räumlich noch zeitlich variieren
+  oder der Strömungsrichtung folgen. Die Durchmischung durch Wirbel wird nur mit
+  einem Turbulenzmodell addiert und ist in allen Richtungen gleich. Andernfalls
+  muss der Koeffizient als effektive Diffusivität abgeschätzt werden - siehe
+  Abschnitt 1.3.
 - **Konstante maximale Sättigung.** Die Sättigung folgt nicht der Temperatur
   eines Ergebnisses *Heat transfer in fluids* und begrenzt nur eine positive
   Partikelrate oder einen positiven Partikelstrom. Durch Bedingungen

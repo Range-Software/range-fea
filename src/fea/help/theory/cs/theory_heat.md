@@ -294,7 +294,9 @@ Stojí za to mít na paměti tři důsledky:
   teplota, takže se součinitel vyhodnotí při nesprávném rozdílu teplot. Abyste
   ho nechali zkonvergovat, zabalte krok do skupiny kroků úlohy s několika
   iteracemi, nebo použijte *Simple convection* se součinitelem, který jste
-  spočítali sami. Mizivý rozdíl teplot dává `Nu = 1`.
+  spočítali sami. Mizivý rozdíl teplot dává `Nu = 1`. Log upozorní, když ji
+  stacionární analýza řešila jen jednou a vypočtená teplota mění součinitel o
+  více než 1 %.
 
 ### 1.6 Environmentální, počáteční a vazební podmínky
 
@@ -337,15 +339,24 @@ materiálu a výsledek vrací jako povrchový zdroj tepla. Přidejte oba kroky d
 jedné skupiny kroků úlohy a nechte skupinu iterovat: řešič záření hlásí
 konvergenci a ukončí skupinu, jakmile se teplo jeho záplat přestane měnit.
 
+Rozdíl pohlceného a vyzářeného tepla se ukládá na jednotku plochy jako *Heat -
+radiation part* v `W/m^2`. Tepelný řešič také zohledňuje, že teplejší povrch
+vyzařuje více, takže záření samo dokáže ochladit povrch do rovnováhy. Ve
+stacionární analýze musí skupina iterovat, aby rovnováhy dosáhla; v časově
+závislé analýze obvykle stačí jeden průchod na časový krok. View-faktory se
+ukládají do souboru a počítají se znovu, pokud soubor pochází ze starší verze.
+
 **Jouleovo teplo** přichází stejným způsobem z kroku *Electro-statics*
 umístěného před tepelným krokem, takže odporový ohřev nevyžaduje žádné další
 nastavení.
 
-Pokud není svázán s tekutinou, hlásí se tepelný řešič jako zkonvergovaný
-bezpodmínečně, takže skupina kroků obsahující pouze tepelný krok se vždy zastaví
-po jedné iteraci. Iterace má smysl, když je zpožděno něco, na čem tepelné
-řešení závisí - teplo záření, součinitel přirozené konvekce nebo silně teplotně
-závislá vodivost.
+Skupina kroků obsahující pouze tepelný krok jej opakuje, pokud má některý
+povrch podmínku *Natural convection* nebo je svázán s tekutinou. Skončí, když
+relativní změna teploty klesne pod konvergenční hodnotu skupiny; změnu vypisuje
+log. Ve všech ostatních případech se tepelný řešič hlásí jako zkonvergovaný po
+jednom řešení. Skupina pak pokračuje, jen dokud to potřebují její ostatní
+kroky, například záření, a samotná silně teplotně závislá vodivost opakování
+nevyvolá.
 
 #### Sdružený přenos tepla
 

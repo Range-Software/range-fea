@@ -49,7 +49,7 @@ FileHeader
 
 | Field | Description |
 |-------|-------------|
-| version | Version of the file format, currently `1.5.1` |
+| version | Version of the file format, currently `1.5.2` |
 | type | 1 - model, 5 - link. Files of other types are not models |
 | information | Path to the target file in a link, empty in a model |
 
@@ -294,6 +294,7 @@ Setup
     acousticSetup           AcousticSetup           > 1.2.0
     particleSetup           ParticleSetup           > 1.3.1
     stressSetup             StressSetup             > 1.3.2
+    fluidSetup              FluidSetup              > 1.5.1
 
 RadiationSetup
     resolution              Int32
@@ -328,6 +329,10 @@ StressSetup
     transientType           Int32
     hhtAlpha                Float64
     lumpedMass              Bool
+
+FluidSetup
+    turbulenceModel         Int32
+    turbulenceIntensity     Float64
 ```
 
 ## 9. Results
@@ -386,6 +391,7 @@ The last two values were added to the end of the file without a change of the ve
 | > 1.3.2 | `stressSetup` |
 | > 1.4.0 | `drawBoundaryConditions` |
 | > 1.5.0 | `lineWidth` of a stream line |
+| > 1.5.1 | `fluidSetup` |
 
 Files are always written in the current version. A file with a newer version than the application supports is opened with a warning and may not be read correctly.
 
@@ -394,7 +400,7 @@ Files are always written in the current version. A file with a newer version tha
 Below is the steel tetrahedron from [Model JSON file specification](general_Model_JSON_specification.md) as a `.ram` file. Values are arranged into lines by their meaning:
 
 ```
-1.5.1 1 ""
+1.5.2 1 ""
 "Tetrahedron" ""
 4
 0 0 0
@@ -449,6 +455,7 @@ Below is the steel tetrahedron from [Model JSON file specification](general_Mode
 0 20 20 1 2e-05 0
 0 0
 0 0 0
+0
 4 2
 0
 0
@@ -460,7 +467,7 @@ Below is the steel tetrahedron from [Model JSON file specification](general_Mode
 A link to the file `model-00000012.ram` stored in the same folder:
 
 ```
-1.5.1
+1.5.2
 5
 "model-00000012.ram"
 ```

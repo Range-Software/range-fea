@@ -337,7 +337,7 @@ _Примітка: Ці поля не заповнюються за типом �
 | Поле | Тип | Типово | Опис |
 |-------|------|---------|-------------|
 | type | Ціле число |  | 1 - метод спряжених градієнтів (CG), 2 - узагальнений метод мінімальних нев’язок (GMRES) |
-| nInnerIterations | Ціле число | 10 | Кількість внутрішніх ітерацій |
+| nInnerIterations | Ціле число | 10 (CG), 200 (GMRES) | Кількість внутрішніх ітерацій |
 | nOuterIterations | Ціле число | 1000 (CG), 10 (GMRES) | Кількість зовнішніх ітерацій |
 | solverCvgValue | Число | 1e-10 | Порогове значення збіжності |
 | outputFrequency | Ціле число | 100 | Збіжність записується кожну n-ту ітерацію |
@@ -378,6 +378,8 @@ _Примітка: Ці поля не заповнюються за типом �
 | stressSetup | transientType | Ціле число | 0 | 0 - динамічний, 1 - квазістатичний |
 | stressSetup | hhtAlpha | Число | 0 | Коефіцієнт Гілбера-Г’юза-Тейлора від -1/3 до 0 |
 | stressSetup | lumpedMass | Логічне значення | false | Використовувати матрицю зосередженої маси |
+| fluidSetup | turbulenceModel | Ціле число | 0 | 0 - немає (ламінарний), 1 - без рівнянь, 2 - k-epsilon |
+| fluidSetup | turbulenceIntensity | Число | 0.05 | Інтенсивність турбулентності на вході від 0 до 1, використовується k-epsilon |
 
 ## 9. Результати
 
@@ -505,7 +507,7 @@ _Примітка: Загальну хвильову задачу (`prb-wave`) �
 | `var-heat_flux_x` | Heat flux in X direction | `W/m^2` |
 | `var-heat_flux_y` | Heat flux in Y direction | `W/m^2` |
 | `var-heat_flux_z` | Heat flux in Z direction | `W/m^2` |
-| `var-heat_radiation` | Heat - radiation part | `W` |
+| `var-heat_radiation` | Heat - radiation part | `W/m^2` |
 | `var-heat_rate_area` | Heat per unit area | `W/m^2` |
 | `var-heat_rate_volume` | Heat per unit volume | `W/m^3` |
 | `var-heat_transfer_coefficientt` | Heat transfer coefficient | `W/(m^2*K)` |
@@ -562,6 +564,9 @@ _Примітка: Загальну хвильову задачу (`prb-wave`) �
 | `var-thermal_conductivity` | Thermal conductivity | `W/(m*K)` |
 | `var-thermal_expansion_coefficient` | Thermal expansion coefficient | `1/K` |
 | `var-time` | Time | `s` |
+| `var-turbulent_dissipation_rate` | Turbulent dissipation rate | `m^2/s^3` |
+| `var-turbulent_kinetic_energy` | Turbulent kinetic energy | `m^2/s^2` |
+| `var-turbulent_viscosity` | Turbulent viscosity | `kg/(m*s)` |
 | `var-velocity` | Velocity | `m/s` |
 | `var-velocity_x` | Velocity in X direction | `m/s` |
 | `var-velocity_y` | Velocity in Y direction | `m/s` |
@@ -570,6 +575,7 @@ _Примітка: Загальну хвильову задачу (`prb-wave`) �
 | `var-volume_flow_rate` | Volumetric flow rate | `m^3/s` |
 | `var-wave_displacement` | Wave displacement | - |
 | `var-weight` | Weight | `kg` |
+| `var-y_plus` | Dimensionless wall distance y+ | `N/A` |
 | `var-length` | Length | `m` |
 | `var-area` | Area | `m^2` |
 | `var-volume` | Volume | `m^3` |

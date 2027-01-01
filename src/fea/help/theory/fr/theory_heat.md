@@ -314,11 +314,13 @@ Trois conséquences sont à garder à l'esprit :
   le solveur s'arrête donc au lieu de l'accepter.
 - La convection naturelle dépend de la **température de paroi**, prise à la
   température de l'élément de la résolution **précédente**. Au premier calcul
-  d'une analyse stationnaire, c'est la température initiale ; le coefficient est
-  donc évalué avec un écart de température erroné. Placez la tâche dans un
+  d'une analyse stationnaire, c'est la température initiale ; le coefficient
+  est donc évalué avec un écart de température erroné. Placez la tâche dans un
   groupe de tâches de problème avec plusieurs itérations pour la faire
   converger, ou utilisez *Simple convection* avec un coefficient que vous avez
-  calculé vous-même. Un écart de température nul donne `Nu = 1`.
+  calculé vous-même. Un écart de température nul donne `Nu = 1`. Le journal
+  avertit lorsqu'une analyse stationnaire ne l'a résolue qu'une seule fois et
+  que la température calculée modifie le coefficient de plus de 1 %.
 
 ### 1.6 Conditions d'environnement, initiales et de couplage
 
@@ -365,16 +367,27 @@ de problème et laissez le groupe itérer : le solveur de rayonnement indique la
 convergence et termine le groupe lorsque la chaleur de ses zones cesse de
 varier.
 
+La chaleur absorbée moins la chaleur émise est enregistrée par unité de surface
+sous *Heat - radiation part* en `W/m^2`. Le solveur thermique tient aussi
+compte du fait qu'une surface plus chaude émet davantage, de sorte que le
+rayonnement seul peut refroidir une surface jusqu'à l'équilibre. Dans une
+analyse stationnaire, le groupe doit itérer pour atteindre cet équilibre ; dans
+une analyse transitoire, un passage par pas de temps suffit généralement. Les
+facteurs de vue sont enregistrés dans un fichier et recalculés lorsque le
+fichier provient d'une version antérieure.
+
 La **chaleur Joule** arrive de la même manière d'une tâche *Electro-statics*
 placée avant la tâche thermique ; l'échauffement résistif ne nécessite donc
 aucune configuration supplémentaire.
 
-Sauf s'il est couplé à un fluide, le solveur thermique se déclare convergé sans
-condition ; un groupe de tâches qui ne contient qu'une tâche thermique s'arrête
-donc toujours après une itération. Itérer n'a d'intérêt que lorsqu'une grandeur
-dont dépend la résolution thermique est elle-même décalée - chaleur rayonnée,
-coefficient de convection naturelle ou conductivité fortement dépendante de la
-température.
+Un groupe de tâches qui ne contient qu'une tâche thermique la répète lorsqu'une
+surface porte la condition *Natural convection* ou est couplée à un fluide. Il
+se termine lorsque la variation relative de température passe sous la valeur de
+convergence du groupe ; le journal l'affiche. Dans tous les autres cas, le
+solveur thermique se déclare convergé après une résolution. Le groupe ne
+continue alors que tant que ses autres tâches, comme le rayonnement, en ont
+besoin, et une conductivité fortement dépendante de la température ne provoque
+pas à elle seule de répétition.
 
 #### Transfert de chaleur conjugué
 

@@ -49,7 +49,7 @@ FileHeader
 
 | Champ | Description |
 |-------|-------------|
-| version | Version du format de fichier, actuellement `1.5.1` |
+| version | Version du format de fichier, actuellement `1.5.2` |
 | type | 1 - modèle, 5 - lien. Les fichiers d'autres types ne sont pas des modèles |
 | information | Chemin du fichier cible dans un lien, vide dans un modèle |
 
@@ -294,6 +294,7 @@ Setup
     acousticSetup           AcousticSetup           > 1.2.0
     particleSetup           ParticleSetup           > 1.3.1
     stressSetup             StressSetup             > 1.3.2
+    fluidSetup              FluidSetup              > 1.5.1
 
 RadiationSetup
     resolution              Int32
@@ -328,6 +329,10 @@ StressSetup
     transientType           Int32
     hhtAlpha                Float64
     lumpedMass              Bool
+
+FluidSetup
+    turbulenceModel         Int32
+    turbulenceIntensity     Float64
 ```
 
 ## 9. Résultats
@@ -386,6 +391,7 @@ Les deux dernières valeurs ont été ajoutées à la fin du fichier sans change
 | > 1.3.2 | `stressSetup` |
 | > 1.4.0 | `drawBoundaryConditions` |
 | > 1.5.0 | `lineWidth` d'une ligne de courant |
+| > 1.5.1 | `fluidSetup` |
 
 Les fichiers sont toujours écrits dans la version actuelle. Un fichier d'une version plus récente que celle prise en charge par l'application est ouvert avec un avertissement et peut ne pas être lu correctement.
 
@@ -394,7 +400,7 @@ Les fichiers sont toujours écrits dans la version actuelle. Un fichier d'une ve
 Voici le tétraèdre en acier de [Spécification du fichier JSON de modèle](general_Model_JSON_specification.md) sous forme de fichier `.ram`. Les valeurs sont réparties en lignes selon leur signification :
 
 ```
-1.5.1 1 ""
+1.5.2 1 ""
 "Tetrahedron" ""
 4
 0 0 0
@@ -449,6 +455,7 @@ Voici le tétraèdre en acier de [Spécification du fichier JSON de modèle](gen
 0 20 20 1 2e-05 0
 0 0
 0 0 0
+0
 4 2
 0
 0
@@ -460,7 +467,7 @@ Voici le tétraèdre en acier de [Spécification du fichier JSON de modèle](gen
 Un lien vers le fichier `model-00000012.ram` enregistré dans le même dossier :
 
 ```
-1.5.1
+1.5.2
 5
 "model-00000012.ram"
 ```

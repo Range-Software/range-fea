@@ -337,7 +337,7 @@ La tâche supérieure est un groupe, les types de problèmes sont ses enfants :
 | Champ | Type | Par défaut | Description |
 |-------|------|---------|-------------|
 | type | Entier |  | 1 - gradient conjugué (CG), 2 - résidu minimal généralisé (GMRES) |
-| nInnerIterations | Entier | 10 | Nombre d'itérations internes |
+| nInnerIterations | Entier | 10 (CG), 200 (GMRES) | Nombre d'itérations internes |
 | nOuterIterations | Entier | 1000 (CG), 10 (GMRES) | Nombre d'itérations externes |
 | solverCvgValue | Nombre | 1e-10 | Valeur de convergence |
 | outputFrequency | Entier | 100 | La convergence est écrite toutes les n itérations |
@@ -378,6 +378,8 @@ Un objet sans `type` valide est ignoré. Un solveur non mentionné conserve sa c
 | stressSetup | transientType | Entier | 0 | 0 - dynamique, 1 - quasi statique |
 | stressSetup | hhtAlpha | Nombre | 0 | Coefficient de Hilber-Hughes-Taylor de -1/3 à 0 |
 | stressSetup | lumpedMass | Booléen | false | Utiliser la matrice de masse concentrée |
+| fluidSetup | turbulenceModel | Entier | 0 | 0 - aucun (laminaire), 1 - zéro équation, 2 - k-epsilon |
+| fluidSetup | turbulenceIntensity | Nombre | 0.05 | Intensité de turbulence à l'entrée de 0 à 1, utilisée par k-epsilon |
 
 ## 9. Résultats
 
@@ -505,7 +507,7 @@ Le code est utilisé dans `problemTypeMask`. Par exemple, 96 (32 + 64) désigne 
 | `var-heat_flux_x` | Heat flux in X direction | `W/m^2` |
 | `var-heat_flux_y` | Heat flux in Y direction | `W/m^2` |
 | `var-heat_flux_z` | Heat flux in Z direction | `W/m^2` |
-| `var-heat_radiation` | Heat - radiation part | `W` |
+| `var-heat_radiation` | Heat - radiation part | `W/m^2` |
 | `var-heat_rate_area` | Heat per unit area | `W/m^2` |
 | `var-heat_rate_volume` | Heat per unit volume | `W/m^3` |
 | `var-heat_transfer_coefficientt` | Heat transfer coefficient | `W/(m^2*K)` |
@@ -562,6 +564,9 @@ Le code est utilisé dans `problemTypeMask`. Par exemple, 96 (32 + 64) désigne 
 | `var-thermal_conductivity` | Thermal conductivity | `W/(m*K)` |
 | `var-thermal_expansion_coefficient` | Thermal expansion coefficient | `1/K` |
 | `var-time` | Time | `s` |
+| `var-turbulent_dissipation_rate` | Turbulent dissipation rate | `m^2/s^3` |
+| `var-turbulent_kinetic_energy` | Turbulent kinetic energy | `m^2/s^2` |
+| `var-turbulent_viscosity` | Turbulent viscosity | `kg/(m*s)` |
 | `var-velocity` | Velocity | `m/s` |
 | `var-velocity_x` | Velocity in X direction | `m/s` |
 | `var-velocity_y` | Velocity in Y direction | `m/s` |
@@ -570,6 +575,7 @@ Le code est utilisé dans `problemTypeMask`. Par exemple, 96 (32 + 64) désigne 
 | `var-volume_flow_rate` | Volumetric flow rate | `m^3/s` |
 | `var-wave_displacement` | Wave displacement | - |
 | `var-weight` | Weight | `kg` |
+| `var-y_plus` | Dimensionless wall distance y+ | `N/A` |
 | `var-length` | Length | `m` |
 | `var-area` | Area | `m^2` |
 | `var-volume` | Volume | `m^3` |

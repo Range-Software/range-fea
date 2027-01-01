@@ -49,7 +49,7 @@ FileHeader
 
 | Feld | Beschreibung |
 |-------|-------------|
-| version | Version des Dateiformats, derzeit `1.5.1` |
+| version | Version des Dateiformats, derzeit `1.5.2` |
 | type | 1 - Modell, 5 - Verknüpfung. Dateien anderer Typen sind keine Modelle |
 | information | Pfad zur Zieldatei in einer Verknüpfung, in einem Modell leer |
 
@@ -294,6 +294,7 @@ Setup
     acousticSetup           AcousticSetup           > 1.2.0
     particleSetup           ParticleSetup           > 1.3.1
     stressSetup             StressSetup             > 1.3.2
+    fluidSetup              FluidSetup              > 1.5.1
 
 RadiationSetup
     resolution              Int32
@@ -328,6 +329,10 @@ StressSetup
     transientType           Int32
     hhtAlpha                Float64
     lumpedMass              Bool
+
+FluidSetup
+    turbulenceModel         Int32
+    turbulenceIntensity     Float64
 ```
 
 ## 9. Ergebnisse
@@ -386,6 +391,7 @@ Die letzten beiden Werte wurden ohne Änderung der Version am Ende der Datei hin
 | > 1.3.2 | `stressSetup` |
 | > 1.4.0 | `drawBoundaryConditions` |
 | > 1.5.0 | `lineWidth` einer Stromlinie |
+| > 1.5.1 | `fluidSetup` |
 
 Dateien werden immer in der aktuellen Version geschrieben. Eine Datei mit einer neueren Version, als die Anwendung unterstützt, wird mit einer Warnung geöffnet und möglicherweise nicht korrekt gelesen.
 
@@ -394,7 +400,7 @@ Dateien werden immer in der aktuellen Version geschrieben. Eine Datei mit einer 
 Unten steht das Stahltetraeder aus [Spezifikation der Modell-JSON-Datei](general_Model_JSON_specification.md) als `.ram`-Datei. Die Werte sind nach ihrer Bedeutung in Zeilen angeordnet:
 
 ```
-1.5.1 1 ""
+1.5.2 1 ""
 "Tetrahedron" ""
 4
 0 0 0
@@ -449,6 +455,7 @@ Unten steht das Stahltetraeder aus [Spezifikation der Modell-JSON-Datei](general
 0 20 20 1 2e-05 0
 0 0
 0 0 0
+0
 4 2
 0
 0
@@ -460,7 +467,7 @@ Unten steht das Stahltetraeder aus [Spezifikation der Modell-JSON-Datei](general
 Eine Verknüpfung zur Datei `model-00000012.ram` im selben Ordner:
 
 ```
-1.5.1
+1.5.2
 5
 "model-00000012.ram"
 ```

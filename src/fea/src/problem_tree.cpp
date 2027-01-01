@@ -5,6 +5,7 @@
 #include "problem_tree.h"
 #include "acoustic_setup_widget.h"
 #include "application.h"
+#include "fluid_setup_widget.h"
 #include "mesh_setup_widget.h"
 #include "modal_setup_widget.h"
 #include "particle_setup_widget.h"
@@ -116,6 +117,14 @@ void ProblemTree::populate()
         QObject::connect(acousticSetupWidget,&AcousticSetupWidget::changed,this,&ProblemTree::onAcousticSetupChanged);
     }
 
+    if (rModel.getProblemTaskTree().getProblemTypeMask() & R_PROBLEM_FLUID)
+    {
+        QTreeWidgetItem *fluidSetup = new QTreeWidgetItem(this);
+        FluidSetupWidget *fluidSetupWidget = new FluidSetupWidget(rModel.getProblemSetup().getFluidSetup());
+        this->setItemWidget(fluidSetup,PROBLEM_TREE_COLUMN_1,fluidSetupWidget);
+        QObject::connect(fluidSetupWidget,&FluidSetupWidget::changed,this,&ProblemTree::onFluidSetupChanged);
+    }
+
     if (rModel.getProblemTaskTree().getProblemTypeMask() & R_PROBLEM_FLUID_PARTICLE)
     {
         QTreeWidgetItem *particleSetup = new QTreeWidgetItem(this);
@@ -147,7 +156,7 @@ void ProblemTree::populate()
 bool ProblemTree::hasSettings(RProblemTypeMask problemTypeMask)
 {
     return RProblem::getTimeSolverEnabled(problemTypeMask) ||
-           (problemTypeMask & (R_PROBLEM_STRESS_MODAL | R_PROBLEM_ACOUSTICS | R_PROBLEM_FLUID_PARTICLE | R_PROBLEM_RADIATIVE_HEAT | R_PROBLEM_MESH));
+           (problemTypeMask & (R_PROBLEM_STRESS_MODAL | R_PROBLEM_ACOUSTICS | R_PROBLEM_FLUID | R_PROBLEM_FLUID_PARTICLE | R_PROBLEM_RADIATIVE_HEAT | R_PROBLEM_MESH));
 }
 
 void ProblemTree::populateNoProblem(uint modelID)
@@ -238,6 +247,17 @@ void ProblemTree::onAcousticSetupChanged(const RAcousticSetup &acousticSetup)
     for (int i=0;i<modelIDs.size();i++)
     {
         Application::instance()->getSession()->getModel(modelIDs[i]).getProblemSetup().setAcousticSetup(acousticSetup);
+        Application::instance()->getSession()->setProblemChanged(modelIDs[i]);
+    }
+}
+
+void ProblemTree::onFluidSetupChanged(const RFluidSetup &fluidSetup)
+{
+    QList<uint> modelIDs = Application::instance()->getSession()->getSelectedModelIDs();
+
+    for (int i=0;i<modelIDs.size();i++)
+    {
+        Application::instance()->getSession()->getModel(modelIDs[i]).getProblemSetup().setFluidSetup(fluidSetup);
         Application::instance()->getSession()->setProblemChanged(modelIDs[i]);
     }
 }

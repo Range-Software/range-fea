@@ -51,6 +51,21 @@ et le même schéma temporel theta. La vitesse `v` est **reprise du résultat de
 l'écoulement** et n'est pas résolue ici - c'est pourquoi ce type de problème
 nécessite une tâche *Incompressible viscous flow*.
 
+La stabilisation empêche les oscillations le long de l'écoulement, mais près
+d'une variation brusque, comme un front chaud, la température peut encore
+dépasser sa valeur sur un maillage grossier. Dans une analyse transitoire, les
+nœuds plus chauds ou plus froids que tous leurs voisins sont ramenés vers
+ceux-ci, de sorte que ces dépassements ne croissent pas avec le temps.
+
+Le maillage doit résoudre la couche thermique près d'une paroi chauffée ou
+refroidie. Avec deux éléments à travers la couche, le transfert de chaleur était
+trop élevé d'environ 5 %, avec un seul de 20 à 40 %.
+
+Lorsqu'un modèle de turbulence est sélectionné pour l'écoulement, `k` est
+augmenté du mélange par les tourbillons et le transfert de chaleur aux parois
+suit la loi de paroi ; le maillage n'a donc pas à résoudre la couche thermique.
+Voir la section 1.12 du manuel [Écoulement des fluides](theory_fluid.md).
+
 | Symbole | Signification | Unités | Origine |
 |---|---|---|---|
 | `T` | température | `K` | inconnue résolue |
@@ -239,7 +254,8 @@ nœuds et le flux de chaleur comme vecteur aux éléments.
   du fluide n'intervient jamais dans le bilan de masse `div(v) = 0`. C'est exact
   pour les faibles différences de masse volumique de la convection naturelle,
   mais pas pour un gaz chauffé de plusieurs centaines de kelvins. L'écoulement
-  par flottabilité est laminaire, comme tout écoulement dans Range FEA.
+  par flottabilité est laminaire sauf si un modèle de turbulence est
+  sélectionné, et la flottabilité ne produit ni n'amortit la turbulence.
 - **Le couplage est séquentiel, non monolithique.** L'écoulement et la
   température sont résolus l'un après l'autre et échangent des données entre les
   passages. Un écoulement stationnaire avec flottabilité nécessite un groupe de
@@ -255,6 +271,7 @@ nœuds et le flux de chaleur comme vecteur aux éléments.
   thermique simple. Le transfert de chaleur conjugué se configure comme une
   tâche *Heat transfer* sur le solide, dont les parois *Forced convection*
   lisent l'état calculé du fluide.
-- **Pas de modèle de turbulence.** L'écoulement est laminaire, voir le manuel
-  [Écoulement des fluides](theory_fluid.md) ; le transfert de chaleur turbulent
-  n'est donc pas représenté.
+- **Transfert de chaleur turbulent approché.** Les tourbillons ne transportent
+  la chaleur que si un modèle de turbulence est sélectionné (voir 1.2) ; sinon,
+  le transfert de chaleur d'un écoulement turbulent est sous-estimé. La loi de
+  paroi est valable pour des parois lisses et un écoulement attaché.

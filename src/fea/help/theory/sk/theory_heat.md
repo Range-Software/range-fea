@@ -288,11 +288,13 @@ Tri dôsledky stojí za to mať na pamäti:
 - Nulový hydraulický priemer by dal `h = 0`, teda izolovanú stenu, takže riešič
   sa radšej zastaví, než by ho prijal.
 - Prirodzená konvekcia závisí od **teploty steny**, ktorá sa berie z teploty
-  prvku z **predchádzajúceho** riešenia. Pri prvom výpočte ustálenej analýzy je to
-  počiatočná teplota, takže súčiniteľ sa vyhodnotí pri nesprávnom rozdiele
+  prvku z **predchádzajúceho** riešenia. Pri prvom výpočte ustálenej analýzy je
+  to počiatočná teplota, takže súčiniteľ sa vyhodnotí pri nesprávnom rozdiele
   teplôt. Na jeho dokonvergovanie zabaľte krok do skupiny krokov úloh s
   niekoľkými iteráciami, alebo použite *Jednoduchú konvekciu* so súčiniteľom,
-  ktorý ste vypočítali sami. Nulový rozdiel teplôt dáva `Nu = 1`.
+  ktorý ste vypočítali sami. Nulový rozdiel teplôt dáva `Nu = 1`. Log upozorní,
+  keď ju stacionárna analýza riešila iba raz a vypočítaná teplota mení
+  súčiniteľ o viac ako 1 %.
 
 ### 1.6 Environmentálne, počiatočné a väzobné podmienky
 
@@ -336,14 +338,24 @@ pridajte do jednej skupiny krokov úloh a nechajte skupinu iterovať: riešič
 sálania hlási konvergenciu a skupinu ukončí, keď sa teplo jeho záplat prestane
 meniť.
 
+Rozdiel pohlteného a vyžiareného tepla sa ukladá na jednotku plochy ako *Teplo
+- časť od sálania* v `W/m^2`. Tepelný riešič zohľadňuje aj to, že teplejší
+povrch vyžaruje viac, takže samotné sálanie dokáže ochladiť povrch do
+rovnováhy. V stacionárnej analýze musí skupina iterovať, aby rovnováhu
+dosiahla; v časovo závislej analýze zvyčajne stačí jeden prechod na časový
+krok. Faktory vzájomného ožiarenia sa ukladajú do súboru a počítajú sa znova,
+ak súbor pochádza zo staršej verzie.
+
 **Joulovo teplo** prichádza rovnako z kroku *Elektrostatika* zaradeného pred
 krok prestupu tepla, takže odporový ohrev nepotrebuje žiadne ďalšie nastavenie.
 
-Pokiaľ nie je spriahnutý s tekutinou, tepelný riešič hlási konvergenciu
-bezpodmienečne, takže skupina krokov obsahujúca iba krok prestupu tepla sa vždy
-zastaví po jednej iterácii. Iterovať sa oplatí, keď je niečo, od čoho tepelné
-riešenie závisí, samo oneskorené - teplo zo sálania, súčiniteľ prirodzenej
-konvekcie alebo silne teplotne závislá vodivosť.
+Skupina krokov obsahujúca iba krok prestupu tepla ho opakuje, ak má niektorý
+povrch podmienku *Prirodzená konvekcia* alebo je spriahnutý s tekutinou.
+Skončí, keď relatívna zmena teploty klesne pod konvergenčnú hodnotu skupiny;
+zmenu vypisuje log. Vo všetkých ostatných prípadoch tepelný riešič hlási
+konvergenciu po jednom riešení. Skupina potom pokračuje, len kým to potrebujú
+jej ostatné kroky, napríklad sálanie, a samotná silne teplotne závislá vodivosť
+opakovanie nevyvolá.
 
 #### Združený prestup tepla
 

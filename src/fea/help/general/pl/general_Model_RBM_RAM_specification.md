@@ -49,7 +49,7 @@ FileHeader
 
 | Pole | Opis |
 |-------|-------------|
-| version | Wersja formatu pliku, obecnie `1.5.1` |
+| version | Wersja formatu pliku, obecnie `1.5.2` |
 | type | 1 - model, 5 - odnośnik. Pliki innych typów nie są modelami |
 | information | Ścieżka do pliku docelowego w odnośniku, w modelu pusta |
 
@@ -294,6 +294,7 @@ Setup
     acousticSetup           AcousticSetup           > 1.2.0
     particleSetup           ParticleSetup           > 1.3.1
     stressSetup             StressSetup             > 1.3.2
+    fluidSetup              FluidSetup              > 1.5.1
 
 RadiationSetup
     resolution              Int32
@@ -328,6 +329,10 @@ StressSetup
     transientType           Int32
     hhtAlpha                Float64
     lumpedMass              Bool
+
+FluidSetup
+    turbulenceModel         Int32
+    turbulenceIntensity     Float64
 ```
 
 ## 9. Wyniki
@@ -386,6 +391,7 @@ Dwie ostatnie wartości dodano na końcu pliku bez zmiany wersji. Starsze pliki 
 | > 1.3.2 | `stressSetup` |
 | > 1.4.0 | `drawBoundaryConditions` |
 | > 1.5.0 | `lineWidth` linii prądu |
+| > 1.5.1 | `fluidSetup` |
 
 Pliki są zawsze zapisywane w bieżącej wersji. Plik o wersji nowszej niż obsługiwana przez aplikację jest otwierany z ostrzeżeniem i może nie zostać poprawnie odczytany.
 
@@ -394,7 +400,7 @@ Pliki są zawsze zapisywane w bieżącej wersji. Plik o wersji nowszej niż obs�
 Poniżej znajduje się stalowy czworościan, który zawiera [Specyfikacja pliku JSON modelu](general_Model_JSON_specification.md), jako plik `.ram`. Wartości są ułożone w wiersze według znaczenia:
 
 ```
-1.5.1 1 ""
+1.5.2 1 ""
 "Tetrahedron" ""
 4
 0 0 0
@@ -449,6 +455,7 @@ Poniżej znajduje się stalowy czworościan, który zawiera [Specyfikacja pliku 
 0 20 20 1 2e-05 0
 0 0
 0 0 0
+0
 4 2
 0
 0
@@ -460,7 +467,7 @@ Poniżej znajduje się stalowy czworościan, który zawiera [Specyfikacja pliku 
 Odnośnik do pliku `model-00000012.ram` zapisanego w tym samym folderze:
 
 ```
-1.5.1
+1.5.2
 5
 "model-00000012.ram"
 ```

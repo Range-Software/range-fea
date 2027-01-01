@@ -304,9 +304,11 @@ Warto pamiętać o trzech konsekwencjach:
   temperatury elementu z **poprzedniego** rozwiązania. Przy pierwszym
   uruchomieniu analizy w stanie ustalonym jest to temperatura początkowa, więc
   współczynnik jest obliczany dla niewłaściwej różnicy temperatur. Umieść
-  zadanie w grupie zadań problemów z kilkoma iteracjami, aby osiągnąć zbieżność,
-  lub użyj *Simple convection* ze współczynnikiem obliczonym samodzielnie.
-  Zanikająca różnica temperatur daje `Nu = 1`.
+  zadanie w grupie zadań problemów z kilkoma iteracjami, aby osiągnąć
+  zbieżność, lub użyj *Simple convection* ze współczynnikiem obliczonym
+  samodzielnie. Zanikająca różnica temperatur daje `Nu = 1`. Dziennik ostrzega,
+  gdy analiza w stanie ustalonym rozwiązała ją tylko raz, a obliczona
+  temperatura zmienia współczynnik o więcej niż 1 %.
 
 ### 1.6 Warunki otoczenia, początkowe i sprzężenia
 
@@ -351,15 +353,25 @@ powierzchniowe źródło ciepła. Dodaj oba zadania do jednej grupy zadań probl
 i pozwól grupie iterować: solver radiacyjny zgłasza zbieżność i kończy grupę, gdy
 ciepło jego łat przestaje się zmieniać.
 
+Ciepło pochłonięte pomniejszone o wyemitowane jest zapisywane na jednostkę
+powierzchni jako *Heat - radiation part* w `W/m^2`. Solver cieplny uwzględnia
+także, że gorętsza powierzchnia emituje więcej, więc samo promieniowanie może
+ochłodzić powierzchnię do stanu równowagi. W analizie stacjonarnej grupa musi
+iterować, aby osiągnąć tę równowagę; w analizie niestacjonarnej zwykle
+wystarcza jedno przejście na krok czasowy. Współczynniki widzenia są zapisywane
+w pliku i obliczane ponownie, gdy plik pochodzi z wcześniejszej wersji.
+
 **Joule heat** (ciepło Joule'a) przychodzi w ten sam sposób z zadania
 *Electro-statics* umieszczonego przed zadaniem cieplnym, więc nagrzewanie
 rezystancyjne nie wymaga dalszej konfiguracji.
 
-O ile nie jest sprzężony z płynem, solver cieplny bezwarunkowo zgłasza
-zbieżność, więc grupa zadań zawierająca tylko zadanie cieplne zawsze kończy się
-po jednej iteracji. Iterowanie ma sens, gdy coś, od czego zależy rozwiązanie
-cieplne, samo jest opóźnione - ciepło promieniowania, współczynnik konwekcji
-naturalnej lub silnie zależna od temperatury przewodność.
+Grupa zadań zawierająca tylko zadanie cieplne powtarza je, gdy któraś
+powierzchnia ma warunek *Natural convection* lub jest sprzężona z płynem.
+Kończy się, gdy względna zmiana temperatury spadnie poniżej wartości zbieżności
+grupy; zmianę podaje dziennik. We wszystkich innych przypadkach solver cieplny
+zgłasza zbieżność po jednym rozwiązaniu. Grupa działa wtedy dalej tylko tak
+długo, jak potrzebują tego jej inne zadania, na przykład promieniowanie, a sama
+silnie zależna od temperatury przewodność nie powoduje powtórzeń.
 
 #### Sprzężona wymiana ciepła
 

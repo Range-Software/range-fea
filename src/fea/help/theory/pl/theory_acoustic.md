@@ -284,10 +284,10 @@ Kryłowa. Skonfigurowany restart jest tylko zwiększany, nigdy zmniejszany, a
 zmiana jest zgłaszana w dzienniku solvera:
 
 ```
-Increasing GMRES restart from 10 to 403 for the frequency domain system.
+Increasing GMRES restart from 200 to 403 for the frequency domain system.
 ```
 
-(„Zwiększanie restartu GMRES z 10 do 403 dla układu w dziedzinie
+(„Zwiększanie restartu GMRES z 200 do 403 dla układu w dziedzinie
 częstotliwości”.) Analiza harmoniczna przemiata listę częstotliwości
 
 ```
@@ -467,10 +467,11 @@ początkowe pole ciśnienia.
 iteracyjne. Przejściowa analiza akustyczna używa pozycji **CG**, a analiza
 harmoniczna pozycji **GMRES**.
 
-Domyślny restart GMRES równy `10` jest znacznie za mały dla układu blokowego w
-dziedzinie częstotliwości. Solver zwiększa go automatycznie, ale liczba iteracji
-*zewnętrznych* i wartość zbieżności są przyjmowane zgodnie z konfiguracją, więc
-zwiększ je tutaj, jeśli obliczenia harmoniczne nie są zbieżne.
+Domyślny restart GMRES równy `200` może być za mały dla układu blokowego w
+dziedzinie częstotliwości. Solver w razie potrzeby zwiększa go automatycznie,
+ale liczba iteracji *zewnętrznych* i wartość zbieżności są przyjmowane zgodnie z
+konfiguracją, więc zwiększ je tutaj, jeśli obliczenia harmoniczne nie są
+zbieżne.
 
 ### 2.7 Punkty monitorowania
 
@@ -672,7 +673,7 @@ częstotliwość:
 ```
 Frequency:         1 of 20        | f =  5.000000e+01 [Hz]
 {
-    Increasing GMRES restart from 10 to ... for the frequency domain system.
+    Increasing GMRES restart from 200 to ... for the frequency domain system.
     ...
     Acoustic pressure [Pa]
     Sound pressure level [dB]

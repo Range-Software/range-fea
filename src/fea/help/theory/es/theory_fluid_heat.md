@@ -51,6 +51,21 @@ el mismo esquema temporal theta. La velocidad `v` se **toma del resultado del
 flujo** y no se resuelve aquí; por eso este tipo de problema requiere una tarea
 *Incompressible viscous flow*.
 
+La estabilización evita oscilaciones a lo largo del flujo, pero junto a un
+cambio brusco, como un frente caliente, la temperatura aún puede sobrepasar su
+valor en una malla gruesa. En un análisis transitorio, los nodos más calientes o
+más fríos que todos sus vecinos se acercan de nuevo a ellos, de modo que estos
+excesos no crecen con el tiempo.
+
+La malla debe resolver la capa térmica junto a una pared calentada o enfriada.
+Con dos elementos a través de la capa, la transferencia de calor resultó
+alrededor de un 5 % demasiado alta; con uno solo, de un 20 a un 40 %.
+
+Si se selecciona un modelo de turbulencia para el flujo, `k` aumenta con la
+mezcla por remolinos y la transferencia de calor en las paredes sigue la ley de
+la pared, por lo que la malla no tiene que resolver la capa térmica. Véase la
+sección 1.12 del manual [Flujo de fluidos](theory_fluid.md).
+
 | Símbolo | Significado | Unidades | Origen |
 |---|---|---|---|
 | `T` | temperatura | `K` | incógnita resuelta |
@@ -229,11 +244,12 @@ flujo de calor como vector en los elementos.
 ## 3. Limitaciones
 
 - **Flotabilidad sin dilatación del fluido.** La temperatura modifica el flujo a
-  través de `rho(T)` y `mu(T)` (véase 1.6), pero la dilatación térmica del fluido
-  nunca entra en el balance de masa `div(v) = 0`. Esto es preciso para las
-  pequeñas diferencias de densidad de la convección natural, pero no para un gas
-  calentado cientos de kelvin. El flujo por flotabilidad es laminar, como todos
-  los flujos en Range FEA.
+  través de `rho(T)` y `mu(T)` (véase 1.6), pero la dilatación térmica del
+  fluido nunca entra en el balance de masa `div(v) = 0`. Esto es preciso para
+  las pequeñas diferencias de densidad de la convección natural, pero no para un
+  gas calentado cientos de kelvin. El flujo por flotabilidad es laminar salvo
+  que se seleccione un modelo de turbulencia, y la flotabilidad no produce ni
+  amortigua turbulencia.
 - **El acoplamiento es escalonado, no monolítico.** El flujo y la temperatura se
   resuelven uno tras otro e intercambian datos entre pasadas. Un flujo
   estacionario con flotabilidad necesita un grupo de varias iteraciones; con una
@@ -249,6 +265,7 @@ flujo de calor como vector en los elementos.
   térmico simple. La transferencia de calor conjugada se configura como una
   tarea *Heat transfer* sobre el sólido, cuyas paredes *Forced convection* leen
   el estado calculado del fluido.
-- **Sin modelo de turbulencia.** El flujo es laminar (véase el manual
-  [Flujo de fluidos](theory_fluid.md)), por lo que no se representa la
-  transferencia de calor turbulenta.
+- **Transferencia de calor turbulenta aproximada.** Los remolinos transportan
+  calor solo si se selecciona un modelo de turbulencia (véase 1.2); en caso
+  contrario, la transferencia de calor de un flujo turbulento se subestima. La
+  ley de la pared es válida para paredes lisas y flujo adherido.

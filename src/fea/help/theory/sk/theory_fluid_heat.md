@@ -44,6 +44,18 @@ s rovnakou stabilizáciou SUPG konvekčného člena ako riešič prúdenia a s r
 theta schémou v čase. Rýchlosť `v` sa **preberá z výsledku prúdenia**, nerieši sa
 tu - preto tento typ úlohy vyžaduje krok *Nestlačiteľné viskózne prúdenie*.
 
+Stabilizácia bráni osciláciám v smere prúdenia, ale vedľa prudkej zmeny,
+napríklad horúceho čela, môže teplota na hrubej sieti stále prekmitnúť. V
+prechodovej analýze sa uzly teplejšie alebo chladnejšie než všetci ich susedia
+priťahujú späť k nim, takže prekmity s časom nerastú.
+
+Sieť musí rozlíšiť tepelnú vrstvu pri ohrievanej alebo chladenej stene. S dvoma
+elementmi cez vrstvu bol prestup tepla vyšší asi o 5 %, s jediným o 20 až 40 %.
+
+Ak je pre prúdenie zvolený model turbulencie, `k` sa zväčší o miešanie vírmi a
+prestup tepla na stenách sa riadi zákonom steny, takže sieť nemusí teplotnú
+vrstvu rozlíšiť. Pozri časť 1.12 manuálu [Prúdenie tekutín](theory_fluid.md).
+
 | Symbol | Význam | Jednotky | Zdroj |
 |---|---|---|---|
 | `T` | teplota | `K` | riešená |
@@ -218,7 +230,8 @@ symetrická.
   `mu(T)` (pozri 1.6), tepelná rozťažnosť tekutiny však nikdy nevstupuje do
   bilancie hmotnosti `div(v) = 0`. To je presné pre malé rozdiely hustoty
   prirodzenej konvekcie, nie pre plyn ohriaty o stovky kelvinov. Vztlakové
-  prúdenie je laminárne ako každé prúdenie v Range FEA.
+  prúdenie je laminárne, ak nie je zvolený model turbulencie, a vztlak
+  turbulenciu ani nevytvára, ani netlmí.
 - **Väzba je postupná, nie monolitická.** Prúdenie a teplota sa riešia jedno po
   druhom a údaje si vymieňajú medzi prechodmi. Ustálené vztlakové prúdenie
   potrebuje skupinu s niekoľkými iteráciami; pri jednej iterácii na časový krok
@@ -232,6 +245,6 @@ symetrická.
   *Nútená* a *Prirodzená konvekcia* patria obyčajnému tepelnému riešiču. Združený
   prestup tepla sa nastavuje ako krok *Prestup tepla* na pevnej látke, ktorej
   steny s *Nútenou konvekciou* čítajú vypočítaný stav tekutiny.
-- **Žiadny model turbulencie.** Prúdenie je laminárne, pozri manuál
-  [Prúdenie tekutín](theory_fluid.md), takže turbulentný prestup tepla nie je
-  zachytený.
+- **Približný turbulentný prestup tepla.** Víry prenášajú teplo iba pri zvolenom
+  modeli turbulencie (pozri 1.2); inak je prestup tepla v turbulentnom prúdení
+  podhodnotený. Zákon steny platí pre hladké steny a priľnuté prúdenie.

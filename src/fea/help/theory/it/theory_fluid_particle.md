@@ -78,10 +78,13 @@ numerica della stabilizzazione, quindi il solutore risponde alla domanda «dove
 lo porta il flusso e in quanto tempo», non «quanto è larga la nube». Un `D`
 positivo rende la larghezza della nube un risultato fisico.
 
-Non c'è un modello di turbolenza (sezione 5), quindi `D` è una diffusività
-**efficace**: il mescolamento di un flusso reale è dominato dalla turbolenza, che
-si può stimare come `D ~ nu_t / Sc_t` con il numero di Schmidt turbolento
-`Sc_t ~ 0.7`.
+Se per il flusso è selezionato un modello di turbolenza (sezione 1.12 del
+manuale [Flusso di fluidi](theory_fluid.md)), il solutore aggiunge a `D` il
+mescolamento dovuto ai vortici. Inserire allora solo la diffusione
+**molecolare**, altrimenti i vortici vengono contati due volte. Senza modello di
+turbolenza `D` deve essere una diffusività **efficace**: il mescolamento di un
+flusso reale è dominato dalla turbolenza, che si può stimare come
+`D ~ nu_t / Sc_t` con il numero di Schmidt turbolento `Sc_t ~ 0.7`.
 
 | Diffusione molecolare (la proprietà fisica) | `D [m^2/s]` |
 |---|---|
@@ -90,8 +93,8 @@ si può stimare come `D ~ nu_t / Sc_t` con il numero di Schmidt turbolento
 | particelle di aerosol in aria, moto browniano (10 nm `5e-8`, 0.1 um `7e-10`, 1 um `3e-11`) | `1e-11` - `1e-8` |
 
 Alle scale ingegneristiche la diffusione molecolare è quasi sempre trascurabile
-rispetto al trasporto dovuto al flusso. Il valore che si inserisce di solito è
-quello efficace:
+rispetto al trasporto dovuto al flusso. Senza modello di turbolenza si inserisce
+di solito il valore efficace:
 
 | Diffusione efficace (turbolenta) | `D_eff [m^2/s]` |
 |---|---|
@@ -379,12 +382,12 @@ sua matrice non è simmetrica.
 Una **dispersione di contaminanti stazionaria con diffusione** richiede qui
 attenzione. È una singola soluzione lineare, quindi non ci sono iterazioni del
 gruppo di task su cui ripiegare, e un sistema dominato dalla diffusione converge
-lentamente con il limite predefinito di GMRES di 10 iterazioni interne per 10
-esterne. Il solutore matriciale non avvisa quando raggiunge il limite: leggi la
-sua tabella delle iterazioni nel log del solutore e, se arriva all'ultima
-iterazione esterna con il residuo ancora ben sopra il valore di convergenza del
-solutore, aumenta il numero di iterazioni esterne. Una soluzione non convergente
-dà una risposta sbagliata senza alcun altro segnale.
+lentamente. Su una mesh grande, o con le 10 iterazioni interne dei modelli
+salvati con versioni precedenti, GMRES può raggiungere il suo limite. Il log del
+solutore avvisa allora che il solutore matriciale si è fermato con un errore
+superiore al suo valore di convergenza. Aumenta il numero di iterazioni finché
+l'avviso non scompare, perché il risultato di una tale soluzione può essere
+sbagliato.
 
 ### 2.7 Punti di monitoraggio
 
@@ -558,13 +561,12 @@ nessun trasporto su di esso è affidabile.
 
 ## 5. Limitazioni
 
-- **Nessun modello di turbolenza.** Il flusso è laminare, vedi il manuale
-  [Flusso di fluidi](theory_fluid.md), quindi il mescolamento di un flusso
-  turbolento deve essere inserito come coefficiente di diffusione efficace.
 - **Diffusione costante e isotropa.** Il coefficiente di diffusione è un unico
-  valore per l'intero modello; non può variare nello spazio o nel tempo, seguire
-  la direzione del flusso o derivare da un modello di turbolenza. Deve essere
-  stimato come diffusività efficace - vedi la sezione 1.3.
+  valore per l'intero modello; non può variare nello spazio o nel tempo, né
+  seguire la direzione del flusso. Il mescolamento dovuto ai vortici viene
+  aggiunto solo se è selezionato un modello di turbolenza, ed è uguale in tutte
+  le direzioni. Altrimenti il coefficiente deve essere stimato come diffusività
+  efficace - vedi la sezione 1.3.
 - **Saturazione massima costante.** La saturazione non segue la temperatura di un
   risultato *Heat transfer in fluids* e limita solo un particle rate o un
   particle flux positivi. Le concentrazioni prescritte dalle condizioni non sono

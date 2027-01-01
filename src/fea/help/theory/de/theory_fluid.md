@@ -106,8 +106,7 @@ ist die eine Zahl, die entscheidet, ob sich ein Strömungsmodell gutartig
 verhalten wird. Unterhalb von etwa `Re = 1` ist der konvektive Term
 vernachlässigbar und das Problem nahezu linear; bis zu einigen Tausend ist die
 Strömung laminar und der Löser in seinem Element; weit darüber ist die reale
-Strömung turbulent, und dieser Löser modelliert keine Turbulenz - siehe
-Abschnitt 5.
+Strömung turbulent und braucht das Turbulenzmodell aus Abschnitt 1.12.
 
 ### 1.3 Finite-Elemente-Diskretisierung und Stabilisierung
 
@@ -142,6 +141,16 @@ Parameter von LSIC ist `|v| * h / 2`. Diese Parameter gehören zum
 Strömungslöser; der Ausbreitungslöser verwendet einen eigenen, durch den
 Zeitschritt begrenzten SUPG-Parameter, siehe Handbuch
 [Schadstoffausbreitung](theory_fluid_particle.md).
+
+In einer transienten Analyse wird der SUPG-Parameter zusätzlich durch den
+Zeitschritt `dt` begrenzt:
+
+```
+tau_SUPG = 1 / sqrt( 1 / tau^2 + 4 / dt^2 )
+```
+
+Ohne diese Begrenzung würde die Lösung in nahezu ruhendem Fluid, das für ein
+Element viele Zeitschritte braucht, unbegrenzt anwachsen.
 
 Der SUPG-Parameter verwendet die **lokale** Elementgeschwindigkeit und
 Elementlänge und passt sich daher Element für Element an. Der PSPG-Parameter
@@ -374,6 +383,8 @@ ins Protokoll:
 | `Convergence-R` | Änderung des Residuums seit der vorherigen Iteration |
 | `Convergence-V` | relative Größe des Geschwindigkeitsinkrements, `\|\|dv\|\| / \|\|v\|\|` |
 | `Convergence-P` | relative Größe des Druckinkrements, `\|\|dp\|\| / \|\|p\|\|` |
+| `Convergence-K` | relative Größe des Inkrements der turbulenten kinetischen Energie, nur *k-epsilon*, siehe 1.12 |
+| `Convergence-E` | relative Größe des Inkrements ihrer Dissipationsrate, nur *k-epsilon* |
 
 `Convergence-V` und `Convergence-P` werden mit dem Konvergenzwert verglichen.
 Beide sind dimensionslos, und beide fallen, wenn sich die Iteration einpendelt:
@@ -603,6 +614,175 @@ ist der kanonische: die Strömung stationär konvergieren lassen und dann mit
 aktiviertem Zeitlöser und aktivierter Ausbreitungsaufgabe neu starten - siehe
 Handbuch [Schadstoffausbreitung](theory_fluid_particle.md).
 
+### 1.12 Turbulenzmodell
+
+Oberhalb einer bestimmten Reynoldszahl, in einem Rohr etwa `2300`, zerfällt eine
+Strömung in Wirbel, die viel kleiner als die Elemente sind. Ein Turbulenzmodell
+löst sie nicht auf. Es berechnet die mittlere Strömung und fügt die Vermischung
+durch Wirbel als **turbulente Viskosität** `mu_t` hinzu, sodass die Gleichungen
+aus Abschnitt 1.2 gelöst werden mit
+
+```
+mu_eff = mu + mu_t
+```
+
+Die Modelle unterscheiden sich darin, wie sie `mu_t` bestimmen:
+
+| Modell | Zusätzliche Gleichungen | Geeignet für |
+|---|---|---|
+| *None (laminar)* | keine | langsame Strömung, kleine Reynoldszahlen |
+| *Zero-equation* | keine | Luftströmung in Räumen, schnelle Abschätzungen |
+| *k-epsilon* | `k` und `epsilon` | Strahlen und Rückströmung, von anderswo mitgeführte Turbulenz |
+
+Das *Turbulenzmodell* im Gruppenfeld *Einstellungen der Fluidströmung* der
+Problem-Registerkarte ist standardmäßig *None (laminar)*. *Zero-equation*
+addiert in jedem Element die turbulente Viskosität `mu_t` zur Viskosität des
+Materials. Es ist das Modell von Chen und Xu (1998), das keine zusätzlichen
+Gleichungen braucht:
+
+```
+mu_t = 0.03874 * rho * |v| * L
+```
+
+wobei `|v|` die lokale Geschwindigkeit und `L` der Abstand zur nächsten Wand
+(*Wall*) ist. Eine reibungsfreie Wand zählt nicht. Ein Modell ohne Wand wird
+laminar gelöst, und das Protokoll zeigt eine Warnung.
+
+**Wandbehandlung.** Elemente an einer Wand sind meist viel dicker als die
+viskose Unterschicht. Die Viskosität wird in ihnen daher auf den Wert gesetzt,
+mit dem die Wandschubspannung dem Wandgesetz folgt (Spalding, glatte Wand):
+
+```
+mu + mu_t = mu * y+ / u+
+```
+
+Hier ist `tau_w` die Wandschubspannung, `y` der Abstand der ersten Knoten von
+der Wand und `|v|` ihre Geschwindigkeit. Beide dimensionslosen Werte folgen aus
+dem Wandgesetz:
+
+```
+y+ = rho * u_tau * y / mu      u+ = |v| / u_tau      u_tau = sqrt(tau_w / rho)
+
+y+ = u+ + exp(-0.41*5.0) * ( exp(s) - 1 - s - s^2/2 - s^3/6 ),   s = 0.41 * u+
+```
+
+Das Netz muss die Unterschicht nicht auflösen. Löst es sie auf, gilt `y+ = u+`,
+und nichts wird addiert.
+
+Zwei Ergebnisse werden gespeichert: *Turbulent viscosity* in `kg/(m*s)` auf
+Elementen, die an Wänden auch den Anteil der Wandbehandlung enthält, und
+*Dimensionless wall distance y+* auf Wandknoten, die zu den ersten Knoten neben
+der Wand gehört.
+
+**Verwendung.** Das Modell ist für Luftströmungen in Räumen und für schnelle
+Abschätzungen gedacht. In der ausgebildeten Strömung durch einen ebenen Kanal
+ergab es einen um 25 bis 60 % höheren Druckverlust als die Korrelation von Dean.
+Verwenden Sie es nicht für Reibungsverluste.
+
+**k-epsilon.** Das Standardmodell *k-epsilon* (Launder und Spalding, 1974) löst
+zwei weitere Gleichungen, für die turbulente kinetische Energie `k` und ihre
+Dissipationsrate `epsilon`. Die Turbulenz wird dann von der Strömung mitgeführt:
+
+```
+mu_t = 0.09 * rho * k^2 / epsilon
+```
+
+Die beiden Gleichungen lauten
+
+```
+rho * ( dk/dt + v . grad(k) ) = div( (mu + mu_t) * grad(k) ) + P - rho * epsilon
+
+rho * ( depsilon/dt + v . grad(epsilon) ) = div( (mu + mu_t/1.3) * grad(epsilon) )
+                                          + ( 1.44 * P - 1.92 * rho * epsilon ) * epsilon / k
+
+P = 2 * mu_t * S:S,   S = ( grad(v) + grad(v)^T ) / 2
+```
+
+wobei `P` die Produktion von Turbulenz durch Geschwindigkeitsgradienten ist. Sie
+ist auf `10 * rho * epsilon` begrenzt, und Wirbel sind nie größer als der Raum
+zwischen den Wänden. Auftrieb geht in die Gleichungen nicht ein.
+
+An Einlassflächen gilt `k = 1.5 * (I * |v|)^2`, wobei `I` die
+*Turbulenzintensität am Einlass* ist, die unter dem Turbulenzmodell eingegeben
+wird, standardmäßig 5 %. Die Größe der Wirbel ergibt sich aus der Größe der
+Öffnung. Wände werden wie oben beschrieben behandelt.
+
+Die Dissipationsrate an Einlassflächen ist
+
+```
+epsilon = 0.09^(3/4) * k^(3/2) / l,   l = 0.07 * D
+```
+
+wobei `D` der hydraulische Durchmesser der Öffnung ist, angenommen als das
+Doppelte des größten Abstands ihrer Knoten von einer Wand. In Elementen an einer
+Wand stammen Produktion und Dissipation aus dem Wandgesetz, und die ersten
+Knoten neben der Wand erhalten
+
+```
+epsilon = max( 0.09^(3/4) * k^(3/2) / (0.41 * y),  2 * mu * k / (rho * y^2) )
+```
+
+Der erste Wert gehört zur logarithmischen Schicht, der zweite zur viskosen
+Unterschicht. An Auslässen wird nichts vorgeschrieben. `k` und `epsilon` werden
+in jeder Iteration der Strömung einmal gelöst, und `mu_t` folgt ihnen
+allmählich. Sie beginnen mit einer Turbulenzintensität von mindestens 5 %. Ihre
+Konvektion wird stromaufwärts gewichtet, was sie positiv hält, auf groben Netzen
+aber glättet.
+
+Zwei weitere Ergebnisse werden auf Knoten gespeichert: *Turbulent kinetic
+energy* in `m^2/s^2` und *Turbulent dissipation rate* in `m^2/s^3`. Protokoll
+und Konvergenzdatei enthalten auch `Convergence-K` und `Convergence-E`, und der
+Löser ist erst konvergiert, wenn auch diese unter dem Konvergenzwert liegen.
+
+Im Vergleich mit Messungen in einem belüfteten Raum betrug der
+Geschwindigkeitsfehler 7 bis 9 % der Einlassgeschwindigkeit, gegenüber 14 % mit
+*Zero-equation*; die Rückströmung war jedoch immer noch um 25 bis 40 % stärker
+als gemessen. Der Druckverlust eines ebenen Kanals lag um 5 bis 36 % über der
+Korrelation von Dean, am wenigsten auf dem feinsten Netz. Eine Iteration dauert
+etwa ein Drittel länger.
+
+**Wärme und Schadstoffe.** Wirbel transportieren auch Wärme und Schadstoffe.
+Beide Turbulenzmodelle addieren zur Wärmeleitfähigkeit `k` und zum
+Diffusionskoeffizienten `D`
+
+```
+k_t = mu_t * c / 0.85      D_t = mu_t / (0.7 * rho)
+```
+
+wobei `0.85` und `0.7` die turbulente Prandtl- und Schmidt-Zahl sind. In
+Elementen an einer Wand folgt der Strom aus dem Temperatur-Wandgesetz (Kader,
+1981), bestimmt aus `y+` und der Prandtl- oder Schmidt-Zahl des Fluids. Während
+der Lösung haben die Knoten einer Wand mit vorgegebener Temperatur oder
+Konzentration den Wert des Fluids neben ihr; die Ergebnisse zeigen den Wert der
+Wand selbst. Dasselbe gilt für Wände, die mit einem Festkörper gekoppelt sind
+oder durch eine *Heat*-Bedingung oder Strahlung erwärmt werden, und für
+Schadstoffe, die durch Partikelstrom oder Stoffübergang freigesetzt werden.
+
+In einem ebenen Kanal stimmte der Wärmeübergang mit *k-epsilon* auf 5 % mit der
+Korrelation von Gnielinski überein, mit *Zero-equation* war er um 13 bis 37 %
+höher. Der Übergang von Schadstoffen von Wänden war um etwa 45 % höher, weil
+ihre Advektion mit einem Upwind-Verfahren berechnet wird.
+
+**Matrixlöser.** `GMRES` braucht etwa 200 innere Iterationen, was die
+Standardeinstellung ist. Mit früheren Versionen gespeicherte Modelle behalten
+10, und bei großen Modellen kann der Speicher die Anzahl begrenzen. Bei zu
+wenigen endet der Lauf mit einem Durchfluss, der sich entlang des Kanals ändert;
+erhöhen Sie die Anzahl in solchen Modellen (siehe 2.6).
+
+**Durchflussbilanz.** Am Ende jeder Berechnung, laminar oder turbulent, nennt das
+Protokoll den Zufluss und den Abfluss des Modells und zeigt eine Warnung, wenn
+sie sich um mehr als 5 % unterscheiden. Verwenden Sie solche Ergebnisse nicht,
+auch wenn der Löser konvergiert ist.
+
+**Reynoldszahl.** Nach einer laminaren Berechnung zeigt das Protokoll eine
+Warnung, wenn `rho * |v| * y / mu` irgendwo im Modell `2300` überschreitet,
+wobei `y` der Abstand zur nächsten Wand (*Wall*) ist. In ausgebildeter laminarer
+Rohrströmung ist das die übliche Reynoldszahl. Die Strömung ist dann
+wahrscheinlich turbulent, und ein Turbulenzmodell sollte erwogen werden. Es ist
+nur eine Abschätzung: In einem breiten Kanal beginnt Turbulenz bei einem
+niedrigeren Wert, entlang einer Wand in freier Strömung bei einem viel höheren.
+Ohne Wände wird nichts gemeldet.
+
 ---
 
 ## 2. Grafische Benutzeroberfläche
@@ -662,12 +842,12 @@ deaktiviert.
 | Anzahl der Zeitschritte | wie viele Schritte berechnet werden |
 | Ausgabefrequenz | schreibt alle N Schritte eine Ergebnisdatei; `0` schreibt nur den letzten Schritt |
 
-Der Strömungs-Problemtyp hat kein eigenes Einstellungs-Gruppenfeld; das
-Gruppenfeld *Einstellungen der Schadstoffausbreitung* wird im Handbuch
-[Schadstoffausbreitung](theory_fluid_particle.md) beschrieben. Alles andere wird
-pro Entität auf den Registerkarten der Bedingungen zugewiesen, und die Anzahl
-der Iterationen - die hier wichtiger ist als irgendwo sonst in Range FEA -
-befindet sich im Dialog **Problem auswählen** und nicht auf dieser
+Das Gruppenfeld *Einstellungen der Fluidströmung* wählt das Turbulenzmodell,
+siehe 1.12. Das Gruppenfeld *Einstellungen der Schadstoffausbreitung* wird im
+Handbuch [Schadstoffausbreitung](theory_fluid_particle.md) beschrieben. Alles
+andere wird pro Entität auf den Registerkarten der Bedingungen zugewiesen, und
+die Anzahl der Iterationen - die hier wichtiger ist als irgendwo sonst in Range
+FEA - befindet sich im Dialog **Problem auswählen** und nicht auf dieser
 Registerkarte.
 
 ### 2.3 Registerkarte Material
@@ -1001,14 +1181,15 @@ Grund keine dieser Prüfungen.
 
 ### Einschränkungen der Modellierung
 
-- **Kein Turbulenzmodell.** Der Löser integriert die laminaren
-  Navier-Stokes-Gleichungen. Die Terme SUPG, PSPG und LSIC sind numerische
-  Stabilisierung, keine Turbulenzschließung - sie bilden weder die Durchmischung
-  noch die zusätzliche Dissipation einer turbulenten Strömung ab. Oberhalb von
-  etwa `Re = 2300` in einem Rohr ist die reale Strömung turbulent, und dieser
-  Löser modelliert sie nicht: Der Lauf mag trotzdem konvergieren, aber das
-  Ergebnis beschreibt eine laminare Strömung, die es nicht gibt. Es gibt kein
-  `k`-`e`-Modell, keine Wandfunktion und keine Grobstruktur-Formulierung.
+- **Nur einfache Turbulenzmodelle.** Standardmäßig ist die Strömung laminar, und
+  oberhalb von etwa `Re = 2300` in einem Rohr beschreibt ein solches Ergebnis
+  eine Strömung, die es nicht gibt. Das Nullgleichungsmodell aus Abschnitt 1.12
+  verwendet nur lokale Werte: Es kennt keine von der Strömung mitgeführte
+  Turbulenz, Ablösung ist nur angenähert, und die Reibung in Kanälen wird
+  überschätzt. Das Modell *k-epsilon* führt die Turbulenz mit der Strömung mit,
+  ist aber für voll turbulente Strömung gedacht, und Auftrieb erzeugt oder
+  dämpft in ihm keine Turbulenz. Es gibt kein `k`-`omega`-Modell und keine
+  Grobstruktur-Formulierung.
 - **Nur inkompressibel und newtonsch.** Die Massenbilanz ist `div(v) = 0`, und
   die viskose Spannung ist linear in der Verzerrungsrate. Dichte und Viskosität
   dürfen von der Temperatur abhängen, aber nicht vom Druck. Kompressible
@@ -1018,8 +1199,8 @@ Grund keine dieser Prüfungen.
   treibt über `rho(T)*g` die natürliche Konvektion an (siehe 1.9), aber die
   Wärmeausdehnung geht nie in die Massenbilanz ein. Das ist für die kleinen
   Dichteunterschiede der natürlichen Konvektion genau, nicht jedoch für ein um
-  Hunderte Kelvin erhitztes Gas. Die Auftriebsströmung ist laminar wie jede
-  andere Strömung hier - eine Fahne oder ein Hohlraum oberhalb einer
+  Hunderte Kelvin erhitztes Gas. Die Auftriebsströmung ist standardmäßig laminar
+  wie jede andere Strömung hier - eine Fahne oder ein Hohlraum oberhalb einer
   Rayleigh-Zahl von etwa `1e8` bis `1e9` ist in Wirklichkeit turbulent.
 - **Die Temperatur erreicht die Strömung nur über eine
   Wärmeübertragungsaufgabe.** Ohne eine solche werden die Materialeigenschaften
