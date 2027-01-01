@@ -2,6 +2,7 @@
 #define DRAW_ENGINE_INPUT_H
 
 #include <cfloat>
+#include <climits>
 
 #include <rbl_local_direction.h>
 

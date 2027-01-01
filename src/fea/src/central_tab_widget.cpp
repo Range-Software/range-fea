@@ -377,7 +377,7 @@ void CentralTabWidget::onProcessReadyStandardOutput(const QString &message)
 void CentralTabWidget::onProcessReadyStandardError(const QString &message)
 {
     // Process prints warnings to standard error output too. They only highlight the tab, errors also show it.
-    for (const ProcessOutput::Part &part : this->processErrorOutput.split(message))
+    for (const ::ProcessOutput::Part &part : this->processErrorOutput.split(message))
     {
         if (part.type == RMessage::Type::Warning)
         {

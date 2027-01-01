@@ -58,7 +58,7 @@ class CentralTabWidget : public QTabWidget
         //! Process output browser.
         RTextBrowser *processOutputBrowser;
         //! Splits standard error output of the process to warnings and errors.
-        ProcessOutput processErrorOutput;
+        ::ProcessOutput processErrorOutput;
         //! Pick Details tree.
         PickDetailsTree *pickDetailsTree;
         //! Tile windows button.
