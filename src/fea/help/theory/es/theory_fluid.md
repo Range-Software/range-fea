@@ -154,13 +154,15 @@ tau_SUPG = 1 / sqrt( 1 / tau^2 + 4 / dt^2 )
 Sin este límite, la solución crecería sin control en un fluido casi en reposo,
 que tarda muchos pasos de tiempo en atravesar un elemento.
 
-El parámetro SUPG utiliza la velocidad y la longitud **locales** del elemento, por
-lo que se adapta elemento a elemento. El parámetro PSPG utiliza en cambio una
-**velocidad de corriente global** y una escala de longitud de elemento global, lo
-que mantiene uniforme la estabilización de la presión en toda la malla. La
-velocidad de corriente se toma de las condiciones de entrada en la primera pasada
-de cada resolución (en cada paso de tiempo en un cálculo transitorio), y no del
-campo que se está resolviendo,
+El parámetro SUPG utiliza la velocidad y la longitud **locales** del elemento,
+por lo que se adapta elemento a elemento. El parámetro PSPG se obtiene del mismo
+modo a partir de la longitud del elemento deducida de su volumen, pero su
+velocidad nunca es menor que una **velocidad de corriente global**. En un fluido
+casi en reposo, la estabilización de la presión crecería de otro modo hasta
+perder masa. En un análisis transitorio está limitado por el paso de tiempo,
+igual que el parámetro SUPG. La velocidad de corriente se toma de las
+condiciones de entrada en la primera pasada de cada resolución (en cada paso de
+tiempo en un cálculo transitorio), y no del campo que se está resolviendo,
 
 ```
 V_stream = sum( |Q| over inflow surfaces ) / sum( area of inflow surfaces )
@@ -170,17 +172,16 @@ V_stream = sum( |Q| over inflow surfaces ) / sum( area of inflow surfaces )
 surfaces` = área de las superficies de entrada), es decir, la velocidad media de
 entrada ponderada por el área, con `1 m/s` como valor por defecto cuando el modelo
 no tiene ninguna condición de entrada. La escala de longitud del elemento se
-deduce de su volumen: `cbrt(6*V/pi)` para un tetraedro y `cbrt(V)` para un
-hexaedro.
+deduce de su volumen: `cbrt(6*V/pi)`.
 
 **Elementos admitidos.** Las ecuaciones del flujo se ensamblan **solo en
-elementos de volumen**, y solo en **tetraedros lineales** (`TETRA1`) y
-**hexaedros lineales** (`HEXA1`). Cualquier otro tipo de elemento de volumen
-detiene el cálculo con un error que indica el tipo. Los elementos de superficie
-solo intervienen donde llevan una condición *Pressure (implicit)*, en la que
-aportan una tracción de presión y nada más. Las entidades de punto y de línea no
-aportan nada en absoluto: a diferencia de un modelo térmico, no son conductores
-de menor dimensión, simplemente no existen para el flujo.
+elementos de volumen**, y solo en **tetraedros lineales** (`TETRA1`). Los
+hexaedros (`HEXA1`) y las cuñas (`WEDGE1`) detienen el cálculo con un error que
+indica el tipo. Los elementos de superficie solo intervienen donde llevan una
+condición *Pressure (implicit)*, en la que aportan una tracción de presión y
+nada más. Las entidades de punto y de línea no aportan nada en absoluto: a
+diferencia de un modelo térmico, no son conductores de menor dimensión,
+simplemente no existen para el flujo.
 
 Esta es la diferencia práctica más marcada respecto a las demás físicas de
 Range FEA: un modelo de fluido tiene que ser un **volumen mallado**. Genere la
@@ -352,6 +353,14 @@ mantiene en `1` en un cálculo que nunca se pasa de largo: un modelo de flujo qu
 comporta bien nunca nota que el mecanismo existe. `omega` se restablece a `1` al
 inicio de cada resolución, lo que en un cálculo transitorio significa en cada paso
 de tiempo.
+
+**Un flujo laminar estacionario se amortigua con un pseudopaso de tiempo.**
+Partiendo de un fluido en reposo, incluso un paso amortiguado divergiría con
+números de Reynolds más altos. Por eso la matriz lleva un término de masa
+adicional, como si el flujo avanzara un paso de tiempo en el que cruza cinco
+elementos. El paso crece a medida que baja el residuo, de modo que el
+amortiguamiento desaparece cerca de la solución. El término no forma parte del
+residuo y la solución no depende de él.
 
 De ello se derivan dos consecuencias que determinan todo el procedimiento de un
 modelo de flujo:
@@ -774,6 +783,51 @@ turbulencia. Es solo una estimación: en un canal ancho la turbulencia comienza
 con un valor menor, y a lo largo de una pared en una corriente libre con uno
 mucho mayor. Sin paredes no se avisa de nada.
 
+### 1.13 Dos fluidos
+
+El flujo de dos fluidos que no se mezclan, como agua y aire, se calcula cuando
+en el grupo *Configuración del flujo de fluidos* de la pestaña `Problem` está
+seleccionado *Seguir la interfaz de dos fluidos*. Los fluidos se determinan a
+partir de los materiales de los volúmenes. Un volumen solo indica qué fluido lo
+llena al principio; después cada fluido puede circular por todos los volúmenes.
+
+El solucionador calcula en los nodos la fracción de volumen `f` del fluido más
+denso, que es transportada por el flujo. La interfaz está donde `f` vale un
+medio. Se reparte en unos tres elementos, en los que la densidad y la viscosidad
+se mezclan:
+
+```
+rho = f * rho_1 + (1 - f) * rho_2        1/mu = f / mu_1 + (1 - f) / mu_2
+```
+
+El resultado *Volume fraction* es `100 %` en el fluido más denso y `0 %` en el
+más ligero. Una isosuperficie a `50 %` muestra la interfaz. El registro muestra
+el volumen de ambos fluidos después de cada paso de tiempo. `Convergence-I`, en
+el registro y en el archivo de convergencia, es el mayor cambio de `f` entre
+iteraciones, y el solucionador solo ha convergido cuando está por debajo de
+`0.001`.
+
+Conviene tener en cuenta:
+
+- El solucionador temporal tiene que estar activado, el flujo ser laminar y los
+  volúmenes contener exactamente dos fluidos. De lo contrario, el solucionador
+  se detiene con un error.
+- El paso de tiempo tiene que ser corto comparado con las ondas de la interfaz,
+  como máximo unos `0.3 * sqrt(h/g)`, donde `h` es el tamaño del elemento. Si es
+  más largo, el registro muestra una advertencia.
+- El fluido que entra por una abertura es el que estaba allí al principio.
+- *Pressure (implicit)* sigue el peso de ambos fluidos por encima de cada punto
+  de la abertura.
+- La tensión superficial no está incluida.
+- En una pared con fricción el fluido no se mueve, por lo que la interfaz queda
+  adherida a ella. Use una pared sin fricción donde deba deslizarse.
+
+En una columna de agua que se derrumba, el frente siguió las mediciones de
+Martin y Moyce (1952) con un error de tiempo de hasta el 3 %, una vez alineados
+ambos en el primer punto, y el volumen de agua cambió un 0,02 %. El flujo a lo
+largo de la interfaz de fluidos con viscosidades 50:1 se desvió entre un 6 y un
+9 % en mallas gruesas.
+
 ---
 
 ## 2. Interfaz gráfica
@@ -833,12 +887,12 @@ estacionario.
 | Frecuencia de salida | escribe un archivo de resultados cada N pasos; `0` solo escribe el último paso |
 
 El grupo *Configuración del flujo de fluidos* selecciona el modelo de
-turbulencia, véase 1.12. El grupo *Configuración de la dispersión de
-contaminantes* se describe en el manual [Dispersión de
-contaminantes](theory_fluid_particle.md). Todo lo demás se asigna por entidad en
-las pestañas de condiciones, y el número de iteraciones (que aquí importa más
-que en ningún otro sitio de Range FEA) está en la ventana **Seleccionar
-problema** y no en esta pestaña.
+turbulencia, véase 1.12, y el seguimiento de la interfaz de dos fluidos, véase
+1.13. El grupo *Configuración de la dispersión de contaminantes* se describe en
+el manual [Dispersión de contaminantes](theory_fluid_particle.md). Todo lo demás
+se asigna por entidad en las pestañas de condiciones, y el número de iteraciones
+(que aquí importa más que en ningún otro sitio de Range FEA) está en la ventana
+**Seleccionar problema** y no en esta pestaña.
 
 ### 2.3 Pestaña Material
 
@@ -1086,7 +1140,7 @@ sube, la respuesta no es una solución y debe consultar la sección 5.
 | El resultado parece la primera iteración | la tarea no se colocó en un grupo de tareas, por lo que se ejecutó una sola vez |
 | El cálculo se detuvo mucho antes del número de iteraciones | ha convergido: tanto los incrementos como el residuo cumplieron la prueba de 1.6 |
 | El cálculo nunca se detiene antes, por muy holgado que sea el valor de convergencia | el residuo no está bajando: lea `Residual ratio` en el registro y considere no convergido el campo de flujo |
-| *Failed to calculate element scales. Unsupported element type* (no se han podido calcular las escalas de los elementos; tipo de elemento no admitido) | la malla contiene elementos de volumen distintos de tetraedros o hexaedros lineales |
+| *Unsupported element type* (tipo de elemento no admitido) | la malla contiene elementos de volumen distintos de tetraedros |
 | No se resolvió nada | no se generó ninguna malla de volumen, o al material le falta la densidad o la viscosidad |
 | El caudal de entrada y el de salida impuestos no se equilibran | un fluido incompresible no puede acumularse: utilice *Pressure (implicit)* en la salida |
 
@@ -1175,9 +1229,8 @@ convergido fallará todas estas comprobaciones por el mismo motivo.
 - **Solo incompresible y newtoniano.** El balance de masa es `div(v) = 0` y la
   tensión viscosa es lineal en la velocidad de deformación. La densidad y la
   viscosidad pueden depender de la temperatura, pero no de la presión. El flujo
-  compresible, los efectos del número de Mach, las superficies libres, las
-  múltiples fases y el comportamiento no newtoniano quedan fuera de la
-  formulación.
+  compresible, los efectos del número de Mach, la tensión superficial, más de
+  dos fluidos y el comportamiento no newtoniano quedan fuera de la formulación.
 - **Flotabilidad sin dilatación del fluido.** Una densidad dependiente de la
   temperatura impulsa la convección natural a través de `rho(T)*g` (véase 1.9),
   pero la dilatación térmica nunca entra en el balance de masa. Esto es preciso
@@ -1192,11 +1245,10 @@ convergido fallará todas estas comprobaciones por el mismo motivo.
 - **La dispersión de contaminantes es unidireccional.** El flujo transporta el
   contaminante; la concentración nunca modifica el flujo. Las limitaciones de los
   tipos de problema asociados se indican en sus propios manuales.
-- **Solo elementos de volumen, y solo tetraedros y hexaedros lineales.** Un modelo
-  de flujo debe ser un volumen mallado con elementos `TETRA1` o `HEXA1`; cualquier
-  otro detiene el cálculo. Las superficies solo intervienen para llevar una
-  tracción *Pressure (implicit)*, y las entidades de punto y de línea no aportan
-  nada.
+- **Solo elementos de volumen, y solo tetraedros lineales.** Un modelo de flujo
+  debe ser un volumen mallado con elementos `TETRA1`; los hexaedros y las cuñas
+  detienen el cálculo. Las superficies solo intervienen para llevar una tracción
+  *Pressure (implicit)*, y las entidades de punto y de línea no aportan nada.
 - **La pared sin rozamiento está alineada con los ejes.** Restringe la única
   componente global dominante de la normal de cada elemento, por lo que solo es
   exacta en una superficie cuya normal esté dirigida según `x`, `y` o `z`.
@@ -1207,19 +1259,18 @@ convergido fallará todas estas comprobaciones por el mismo motivo.
 
 ### Limitaciones del solver
 
-- **La iteración es un esquema de Newton modificado**, por lo que la convergencia
-  cerca de la solución es lineal y no cuadrática. Cuente con cientos de
-  iteraciones para un cálculo estacionario y fije el número de iteraciones del
-  grupo de tareas lo bastante alto para que lo que termine el cálculo sea el valor
-  de convergencia y no el número. El amortiguamiento de 1.6 mantiene en descenso
-  un cálculo así, pero no puede hacerlo cuadrático.
-- **El esquema de diferencias centradas del solver de flujo no es
-  Crank-Nicolson.** La ponderación theta se aplica a la matriz pero no al residuo,
-  por lo que *Central difference (accurate)* resuelve un residuo de Euler
-  implícito con una matriz de media rigidez. La respuesta es la de diferencias
-  regresivas, alcanzada más despacio. Utilice *Backward difference (stable)* para
-  el flujo hasta que esto se corrija. El solver de dispersión de contaminantes no
-  se ve afectado: es lineal y su esquema es un auténtico Crank-Nicolson.
+- **La iteración es un esquema de Newton modificado**, por lo que la
+  convergencia cerca de la solución es lineal y no cuadrática. Cuente con
+  decenas a cientos de iteraciones para un cálculo estacionario y fije el número
+  de iteraciones del grupo de tareas lo bastante alto para que lo que termine el
+  cálculo sea el valor de convergencia y no el número. El amortiguamiento de 1.6
+  mantiene en descenso un cálculo así, pero no puede hacerlo cuadrático.
+- **El flujo avanza siempre con Euler implícito.** El solver de flujo toma las
+  ecuaciones al final del paso de tiempo sea cual sea la aproximación elegida,
+  de modo que *Central difference (accurate)* y *Forward difference (fast)* dan
+  la respuesta de *Backward difference (stable)* con el mismo número de
+  iteraciones. El solver de dispersión de contaminantes es distinto: es lineal y
+  su esquema de diferencias centradas es un auténtico Crank-Nicolson.
 - **Los parámetros de estabilización no se derivan.** `Tsupg`, `Tpspg`, `Tlsic` y
   la longitud del elemento dependen todos de la velocidad, y todos entran en la
   matriz como constantes evaluadas en el campo actual. Es la práctica habitual

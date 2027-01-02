@@ -49,7 +49,7 @@ FileHeader
 
 | Pole | Popis |
 |-------|-------------|
-| version | Verzia formátu súboru, aktuálne `1.5.2` |
+| version | Verzia formátu súboru, aktuálne `1.5.3` |
 | type | 1 - model, 5 - odkaz. Súbory iných typov nie sú modely |
 | information | Cesta k cieľovému súboru v odkaze, v modeli prázdna |
 
@@ -333,6 +333,7 @@ StressSetup
 FluidSetup
     turbulenceModel         Int32
     turbulenceIntensity     Float64
+    interfaceTracking       Bool
 ```
 
 ## 9. Výsledky
@@ -392,6 +393,7 @@ Posledné dve hodnoty boli pridané na koniec súboru bez zmeny verzie. Staršie
 | > 1.4.0 | `drawBoundaryConditions` |
 | > 1.5.0 | `lineWidth` prúdnice |
 | > 1.5.1 | `fluidSetup` |
+| > 1.5.2 | `interfaceTracking` |
 
 Súbory sa vždy zapisujú v aktuálnej verzii. Súbor s novšou verziou, než akú aplikácia podporuje, sa otvorí s upozornením a nemusí sa načítať správne.
 
@@ -400,7 +402,7 @@ Súbory sa vždy zapisujú v aktuálnej verzii. Súbor s novšou verziou, než a
 Nižšie je oceľový štvorsten, ktorý obsahuje [Špecifikácia JSON súboru modelu](general_Model_JSON_specification.md), ako súbor `.ram`. Hodnoty sú usporiadané do riadkov podľa významu:
 
 ```
-1.5.2 1 ""
+1.5.3 1 ""
 "Tetrahedron" ""
 4
 0 0 0
@@ -455,7 +457,7 @@ Nižšie je oceľový štvorsten, ktorý obsahuje [Špecifikácia JSON súboru m
 0 20 20 1 2e-05 0
 0 0
 0 0 0
-0
+0 0.05 0
 4 2
 0
 0
@@ -467,7 +469,7 @@ Nižšie je oceľový štvorsten, ktorý obsahuje [Špecifikácia JSON súboru m
 Odkaz na súbor `model-00000012.ram` uložený v tom istom priečinku:
 
 ```
-1.5.2
+1.5.3
 5
 "model-00000012.ram"
 ```

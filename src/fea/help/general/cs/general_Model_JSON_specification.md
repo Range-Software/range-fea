@@ -380,6 +380,7 @@ Objekt bez platného `type` se ignoruje. Řešič, který není uveden, si ponec
 | stressSetup | lumpedMass | Logická hodnota | false | Použít soustředěnou matici hmotnosti |
 | fluidSetup | turbulenceModel | Celé číslo | 0 | 0 - žádný (laminární), 1 - bez rovnic, 2 - k-epsilon |
 | fluidSetup | turbulenceIntensity | Číslo | 0.05 | Intenzita turbulence na přítoku od 0 do 1, používá ji k-epsilon |
+| fluidSetup | interfaceTracking | Logická hodnota | false | Sledovat rozhraní dvou tekutin |
 
 ## 9. Výsledky
 
@@ -571,7 +572,7 @@ Kód se používá v `problemTypeMask`. Například 96 (32 + 64) znamená přeno
 | `var-velocity_x` | Velocity in X direction | `m/s` |
 | `var-velocity_y` | Velocity in Y direction | `m/s` |
 | `var-velocity_z` | Velocity in Z direction | `m/s` |
-| `var-vof` | Volume of fraction | `%` |
+| `var-vof` | Volume fraction | `%` |
 | `var-volume_flow_rate` | Volumetric flow rate | `m^3/s` |
 | `var-wave_displacement` | Wave displacement | - |
 | `var-weight` | Weight | `kg` |

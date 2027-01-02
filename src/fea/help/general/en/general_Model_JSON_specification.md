@@ -380,6 +380,7 @@ An object without a valid `type` is ignored. A solver which is not listed keeps 
 | stressSetup | lumpedMass | Boolean | false | Use lumped mass matrix |
 | fluidSetup | turbulenceModel | Integer | 0 | 0 - none (laminar), 1 - zero-equation, 2 - k-epsilon |
 | fluidSetup | turbulenceIntensity | Number | 0.05 | Turbulence intensity at inflow from 0 to 1, used by k-epsilon |
+| fluidSetup | interfaceTracking | Boolean | false | Track interface of two fluids |
 
 ## 9. Results
 
@@ -571,7 +572,7 @@ The code is used in `problemTypeMask`. For example 96 (32 + 64) stands for both 
 | `var-velocity_x` | Velocity in X direction | `m/s` |
 | `var-velocity_y` | Velocity in Y direction | `m/s` |
 | `var-velocity_z` | Velocity in Z direction | `m/s` |
-| `var-vof` | Volume of fraction | `%` |
+| `var-vof` | Volume fraction | `%` |
 | `var-volume_flow_rate` | Volumetric flow rate | `m^3/s` |
 | `var-wave_displacement` | Wave displacement | - |
 | `var-weight` | Weight | `kg` |

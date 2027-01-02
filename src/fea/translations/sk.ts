@@ -2649,34 +2649,49 @@
 <context>
     <name>FluidSetupWidget</name>
     <message>
-        <location filename="../src/fluid_setup_widget.cpp" line="17"/>
+        <location filename="../src/fluid_setup_widget.cpp" line="18"/>
         <source>Fluid flow setup</source>
         <translation>Nastavenia prúdenia tekutín</translation>
     </message>
     <message>
-        <location filename="../src/fluid_setup_widget.cpp" line="24"/>
+        <location filename="../src/fluid_setup_widget.cpp" line="25"/>
         <source>Turbulence model</source>
         <translation>Model turbulencie</translation>
     </message>
     <message>
-        <location filename="../src/fluid_setup_widget.cpp" line="33"/>
+        <location filename="../src/fluid_setup_widget.cpp" line="34"/>
         <source>Zero-equation model finds turbulent viscosity from local velocity and distance to the nearest wall. It is made for air flow in rooms and overestimates friction in channels and pipes. At least one wall is needed.</source>
         <translation>Model bez rovníc určuje turbulentnú viskozitu z miestnej rýchlosti a vzdialenosti k najbližšej stene. Je určený pre prúdenie vzduchu v miestnostiach a v kanáloch a rúrach nadhodnocuje trenie. Potrebná je aspoň jedna stena.</translation>
     </message>
     <message>
-        <location filename="../src/fluid_setup_widget.cpp" line="37"/>
+        <location filename="../src/fluid_setup_widget.cpp" line="38"/>
         <source>k-epsilon model solves two more equations for turbulence carried by the flow. It is slower but more accurate, mainly in recirculating flow.</source>
         <translation>Model k-epsilon rieši dve ďalšie rovnice pre turbulenciu unášanú prúdením. Je pomalší, ale presnejší, hlavne v recirkulujúcom prúdení.</translation>
     </message>
     <message>
-        <location filename="../src/fluid_setup_widget.cpp" line="44"/>
+        <location filename="../src/fluid_setup_widget.cpp" line="45"/>
         <source>Turbulence intensity at inflow</source>
         <translation>Intenzita turbulencie na prítoku</translation>
     </message>
     <message>
-        <location filename="../src/fluid_setup_widget.cpp" line="49"/>
+        <location filename="../src/fluid_setup_widget.cpp" line="50"/>
         <source>Velocity fluctuation relative to the velocity at inflow surfaces. Usual values are from 1 to 10 %. It is used by k-epsilon model.</source>
         <translation>Kolísanie rýchlosti vzhľadom na rýchlosť na prítokových plochách. Obvyklé hodnoty sú od 1 do 10 %. Používa ju model k-epsilon.</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="58"/>
+        <source>Track interface of two fluids</source>
+        <translation>Sledovať rozhranie dvoch tekutín</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="60"/>
+        <source>Computes flow of two fluids which do not mix, such as water and air. Materials of volumes say where each of the fluids is at the beginning. The flow has to be laminar and the time solver enabled.</source>
+        <translation>Počíta prúdenie dvoch tekutín, ktoré sa nemiešajú, napríklad vody a vzduchu. Materiály objemov hovoria, kde je ktorá tekutina na začiatku. Prúdenie musí byť laminárne a časový riešič zapnutý.</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="64"/>
+        <source>Surface tension is not included.</source>
+        <translation>Povrchové napätie nie je zahrnuté.</translation>
     </message>
 </context>
 <context>

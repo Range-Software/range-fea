@@ -5,6 +5,7 @@
 
 #include <rml_fluid_setup.h>
 
+class QCheckBox;
 class QLabel;
 class ValueLineEdit;
 
@@ -19,6 +20,8 @@ class FluidSetupWidget : public QWidget
         //! Turbulence intensity input, used by k-epsilon model only.
         QLabel *labelTurbulenceIntensity;
         ValueLineEdit *lineTurbulenceIntensity;
+        //! Interface tracking, available for laminar flow only.
+        QCheckBox *checkInterfaceTracking;
 
     public:
 
@@ -40,6 +43,8 @@ class FluidSetupWidget : public QWidget
         void onTurbulenceModelChanged(int index);
 
         void onTurbulenceIntensityChanged(double turbulenceIntensity);
+
+        void onInterfaceTrackingToggled(bool checked);
 
 };
 

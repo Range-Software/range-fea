@@ -154,9 +154,12 @@ Element viele Zeitschritte braucht, unbegrenzt anwachsen.
 
 Der SUPG-Parameter verwendet die **lokale** Elementgeschwindigkeit und
 Elementlänge und passt sich daher Element für Element an. Der PSPG-Parameter
-verwendet stattdessen eine **globale Strömungsgeschwindigkeit** und eine globale
-Elementlängenskala, wodurch die Druckstabilisierung über das Netz gleichmäßig
-bleibt. Die Strömungsgeschwindigkeit wird beim ersten Durchlauf jeder Lösung -
+wird ebenso aus der volumenbasierten Elementlänge bestimmt, seine
+Geschwindigkeit ist aber nie kleiner als eine **globale
+Strömungsgeschwindigkeit**. In nahezu ruhendem Fluid würde die
+Druckstabilisierung sonst anwachsen, bis Masse verloren geht. In einer
+transienten Analyse wird er wie der SUPG-Parameter durch den Zeitschritt
+begrenzt. Die Strömungsgeschwindigkeit wird beim ersten Durchlauf jeder Lösung -
 bei einem transienten Lauf jedes Zeitschritts - aus den Zuflussbedingungen
 übernommen und nicht aus dem zu lösenden Feld,
 
@@ -168,16 +171,16 @@ V_stream = sum( |Q| over inflow surfaces ) / sum( area of inflow surfaces )
 Fläche der Zuflussflächen), also die flächengewichtete mittlere
 Zuflussgeschwindigkeit, mit `1 m/s` als Ersatzwert, wenn das Modell überhaupt
 keine Zuflussbedingung hat. Die Elementlängenskala wird aus dem Elementvolumen
-abgeleitet: `cbrt(6*V/pi)` für einen Tetraeder, `cbrt(V)` für einen Hexaeder.
+abgeleitet: `cbrt(6*V/pi)`.
 
 **Unterstützte Elemente.** Die Strömungsgleichungen werden **nur auf
-Volumenelementen** assembliert, und nur auf **linearen Tetraedern** (`TETRA1`)
-und **linearen Hexaedern** (`HEXA1`). Jeder andere Volumenelementtyp hält den
-Lauf mit einem Fehler an, der den Typ nennt. Flächenelemente sind nur beteiligt,
-wo sie eine Bedingung *Pressure (implicit)* tragen; dort tragen sie eine
-Druckspannung bei und sonst nichts. Punkt- und Linienentitäten tragen überhaupt
-nichts bei - anders als in einem Wärmemodell sind sie keine niederdimensionalen
-Leiter, sie sind einfach nicht vorhanden.
+Volumenelementen** assembliert, und nur auf **linearen Tetraedern** (`TETRA1`).
+Hexaeder (`HEXA1`) und Keile (`WEDGE1`) halten den Lauf mit einem Fehler an, der
+den Typ nennt. Flächenelemente sind nur beteiligt, wo sie eine Bedingung
+*Pressure (implicit)* tragen; dort tragen sie eine Druckspannung bei und sonst
+nichts. Punkt- und Linienentitäten tragen überhaupt nichts bei - anders als in
+einem Wärmemodell sind sie keine niederdimensionalen Leiter, sie sind einfach
+nicht vorhanden.
 
 Dies ist der deutlichste praktische Unterschied zu den anderen Physiken in Range
 FEA: Ein Fluidmodell muss ein **vernetztes Volumen** sein. Erzeugen Sie das
@@ -358,6 +361,14 @@ Protokoll als `Relaxation` ausgegeben und bleibt bei einem Lauf, der nie
 überschießt, bei `1` - ein gutartiges Strömungsmodell bemerkt den Mechanismus
 nie. `omega` wird zu Beginn jeder Lösung auf `1` zurückgesetzt, bei einem
 transienten Lauf also zu Beginn jedes Zeitschritts.
+
+**Eine stationäre laminare Strömung wird durch einen Pseudozeitschritt
+gedämpft.** Aus einem ruhenden Fluid würde bei höheren Reynolds-Zahlen selbst
+ein gedämpfter Schritt divergieren. Die Matrix enthält deshalb einen
+zusätzlichen Massenterm, als ob die Strömung um einen Zeitschritt fortschritte,
+in dem sie fünf Elemente durchquert. Der Schritt wächst mit fallendem Residuum,
+sodass die Dämpfung nahe der Lösung verschwindet. Der Term ist nicht Teil des
+Residuums, und die Lösung hängt nicht von ihm ab.
 
 Daraus folgen zwei Konsequenzen, die den gesamten Arbeitsablauf eines
 Strömungsmodells bestimmen:
@@ -783,6 +794,52 @@ nur eine Abschätzung: In einem breiten Kanal beginnt Turbulenz bei einem
 niedrigeren Wert, entlang einer Wand in freier Strömung bei einem viel höheren.
 Ohne Wände wird nichts gemeldet.
 
+### 1.13 Zwei Fluide
+
+Die Strömung zweier Fluide, die sich nicht mischen, etwa Wasser und Luft, wird
+berechnet, wenn im Gruppenfeld *Einstellungen der Fluidströmung* auf der
+Registerkarte `Problem` *Grenzfläche zweier Fluide verfolgen* ausgewählt ist.
+Die Fluide ergeben sich aus den Materialien der Volumen. Ein Volumen gibt nur
+an, welches Fluid es am Anfang füllt; später kann jedes Fluid durch alle Volumen
+strömen.
+
+Der Löser berechnet an den Knoten den Volumenanteil `f` des dichteren Fluids,
+den die Strömung mitführt. Die Grenzfläche liegt dort, wo `f` ein halb ist. Sie
+erstreckt sich über etwa drei Elemente, in denen Dichte und Viskosität gemischt
+werden:
+
+```
+rho = f * rho_1 + (1 - f) * rho_2        1/mu = f / mu_1 + (1 - f) / mu_2
+```
+
+Das Ergebnis *Volume fraction* ist `100 %` im dichteren Fluid und `0 %` im
+leichteren. Eine Isofläche bei `50 %` zeigt die Grenzfläche. Das Protokoll nennt
+nach jedem Zeitschritt das Volumen beider Fluide. `Convergence-I` im Protokoll
+und in der Konvergenzdatei ist die größte Änderung von `f` zwischen den
+Iterationen, und der Löser ist erst konvergiert, wenn sie unter `0.001` liegt.
+
+Zu beachten ist:
+
+- Der Zeitlöser muss aktiviert, die Strömung laminar sein, und die Volumen
+  müssen genau zwei Fluide enthalten. Sonst bricht der Löser mit einem Fehler
+  ab.
+- Der Zeitschritt muss kurz gegenüber den Wellen auf der Grenzfläche sein,
+  höchstens etwa `0.3 * sqrt(h/g)`, wobei `h` die Elementgröße ist. Ist er
+  länger, zeigt das Protokoll eine Warnung.
+- Durch eine Öffnung tritt das Fluid ein, das am Anfang dort war.
+- *Pressure (implicit)* folgt dem Gewicht beider Fluide über jedem Punkt der
+  Öffnung.
+- Die Oberflächenspannung ist nicht enthalten.
+- An einer Wand mit Reibung bewegt sich das Fluid nicht, daher haftet die
+  Grenzfläche an ihr. Wo sie gleiten soll, ist eine reibungsfreie Wand zu
+  verwenden.
+
+Bei einer zusammenfallenden Wassersäule folgte die Front den Messungen von
+Martin und Moyce (1952) mit höchstens 3 % Zeitabweichung, wenn beide im ersten
+Punkt abgeglichen wurden, und das Wasservolumen änderte sich um 0,02 %. Die
+Strömung entlang der Grenzfläche von Fluiden mit einem Viskositätsverhältnis von
+50:1 wich auf groben Netzen um 6 bis 9 % ab.
+
 ---
 
 ## 2. Grafische Benutzeroberfläche
@@ -843,11 +900,12 @@ deaktiviert.
 | Ausgabefrequenz | schreibt alle N Schritte eine Ergebnisdatei; `0` schreibt nur den letzten Schritt |
 
 Das Gruppenfeld *Einstellungen der Fluidströmung* wählt das Turbulenzmodell,
-siehe 1.12. Das Gruppenfeld *Einstellungen der Schadstoffausbreitung* wird im
-Handbuch [Schadstoffausbreitung](theory_fluid_particle.md) beschrieben. Alles
-andere wird pro Entität auf den Registerkarten der Bedingungen zugewiesen, und
-die Anzahl der Iterationen - die hier wichtiger ist als irgendwo sonst in Range
-FEA - befindet sich im Dialog **Problem auswählen** und nicht auf dieser
+siehe 1.12, und die Verfolgung der Grenzfläche zweier Fluide, siehe 1.13. Das
+Gruppenfeld *Einstellungen der Schadstoffausbreitung* wird im Handbuch
+[Schadstoffausbreitung](theory_fluid_particle.md) beschrieben. Alles andere wird
+pro Entität auf den Registerkarten der Bedingungen zugewiesen, und die Anzahl
+der Iterationen - die hier wichtiger ist als irgendwo sonst in Range FEA -
+befindet sich im Dialog **Problem auswählen** und nicht auf dieser
 Registerkarte.
 
 ### 2.3 Registerkarte Material
@@ -1102,7 +1160,7 @@ keine Lösung, und Abschnitt 5 ist die richtige Anlaufstelle.
 | Das Ergebnis sieht aus wie die erste Iteration | die Aufgabe wurde nicht in eine Aufgabengruppe gelegt und lief daher einmal |
 | Der Lauf hielt weit vor Erreichen der Iterationsanzahl an | er ist konvergiert - sowohl die Inkremente als auch das Residuum haben die Prüfung aus 1.6 erfüllt |
 | Der Lauf hält nie vorzeitig an, wie locker der Konvergenzwert auch ist | das Residuum sinkt nicht - lesen Sie `Residual ratio` im Protokoll und betrachten Sie das Strömungsfeld als nicht konvergiert |
-| *Failed to calculate element scales. Unsupported element type* | das Netz enthält andere Volumenelemente als lineare Tetraeder oder Hexaeder |
+| *Unsupported element type* | das Netz enthält andere Volumenelemente als Tetraeder |
 | Es wurde überhaupt nichts gelöst | es wurde kein Volumennetz erzeugt, oder dem Material fehlen Dichte oder Viskosität |
 | Vorgeschriebener Zu- und Abfluss gleichen sich nicht aus | ein inkompressibles Fluid kann sich nicht anstauen - verwenden Sie am Auslass *Pressure (implicit)* |
 
@@ -1193,7 +1251,7 @@ Grund keine dieser Prüfungen.
 - **Nur inkompressibel und newtonsch.** Die Massenbilanz ist `div(v) = 0`, und
   die viskose Spannung ist linear in der Verzerrungsrate. Dichte und Viskosität
   dürfen von der Temperatur abhängen, aber nicht vom Druck. Kompressible
-  Strömung, Effekte der Mach-Zahl, freie Oberflächen, mehrere Phasen und
+  Strömung, Effekte der Mach-Zahl, Oberflächenspannung, mehr als zwei Fluide und
   nichtnewtonsches Verhalten liegen außerhalb der Formulierung.
 - **Auftrieb ohne Ausdehnung des Fluids.** Eine temperaturabhängige Dichte
   treibt über `rho(T)*g` die natürliche Konvektion an (siehe 1.9), aber die
@@ -1209,11 +1267,10 @@ Grund keine dieser Prüfungen.
 - **Die Schadstoffausbreitung ist einseitig.** Die Strömung trägt den Schadstoff;
   die Konzentration verändert die Strömung nie. Die Einschränkungen der
   begleitenden Problemtypen sind in deren eigenen Handbüchern aufgeführt.
-- **Nur Volumenelemente, nur lineare Tetraeder und Hexaeder.** Ein
-  Strömungsmodell muss ein vernetztes Volumen aus Elementen `TETRA1` oder
-  `HEXA1` sein; alles andere hält den Lauf an. Flächen sind nur beteiligt, um
-  eine Spannung *Pressure (implicit)* zu tragen, und Punkt- und Linienentitäten
-  tragen nichts bei.
+- **Nur Volumenelemente, nur lineare Tetraeder.** Ein Strömungsmodell muss ein
+  vernetztes Volumen aus Elementen `TETRA1` sein; Hexaeder und Keile halten den
+  Lauf an. Flächen sind nur beteiligt, um eine Spannung *Pressure (implicit)* zu
+  tragen, und Punkt- und Linienentitäten tragen nichts bei.
 - **Die reibungsfreie Wand ist achsenausgerichtet.** Sie schränkt die einzelne
   dominante globale Komponente jeder Elementnormale ein und ist daher nur auf
   einer Fläche exakt, deren Normale entlang `x`, `y` oder `z` liegt.
@@ -1226,18 +1283,18 @@ Grund keine dieser Prüfungen.
 
 - **Die Iteration ist ein modifiziertes Newton-Verfahren**, daher ist die
   Konvergenz in der Nähe der Lösung linear statt quadratisch. Rechnen Sie bei
-  einem stationären Lauf mit Hunderten von Iterationen und setzen Sie die Anzahl
-  der Iterationen der Aufgabengruppe so hoch, dass der Konvergenzwert und nicht
-  die Anzahl den Lauf beendet. Die Dämpfung aus 1.6 hält einen solchen Lauf auf
-  Abstiegskurs, kann ihn aber nicht quadratisch machen.
-- **Das Verfahren mit zentraler Differenz des Strömungslösers ist kein
-  Crank-Nicolson-Verfahren.** Die Theta-Gewichtung wird auf die Matrix, aber
-  nicht auf das Residuum angewendet, sodass *Central difference (accurate)* ein
-  Residuum des Rückwärts-Euler-Verfahrens mit einer Matrix halber Steifigkeit
-  löst. Das Ergebnis ist das der Rückwärtsdifferenz, nur langsamer erreicht.
-  Verwenden Sie für die Strömung *Backward difference (stable)*, bis dies
-  behoben ist. Der Löser für Schadstoffausbreitung ist nicht betroffen - er ist
-  linear, und sein Verfahren ist ein echtes Crank-Nicolson-Verfahren.
+  einem stationären Lauf mit Dutzenden bis Hunderten von Iterationen und setzen
+  Sie die Anzahl der Iterationen der Aufgabengruppe so hoch, dass der
+  Konvergenzwert und nicht die Anzahl den Lauf beendet. Die Dämpfung aus 1.6
+  hält einen solchen Lauf auf Abstiegskurs, kann ihn aber nicht quadratisch
+  machen.
+- **Die Strömung wird immer mit dem Rückwärts-Euler-Verfahren fortgeschritten.**
+  Der Strömungslöser wertet die Gleichungen am Ende des Zeitschritts aus,
+  unabhängig von der gewählten Approximation. *Central difference (accurate)*
+  und *Forward difference (fast)* liefern daher das Ergebnis von *Backward
+  difference (stable)* mit gleich vielen Iterationen. Der Löser für
+  Schadstoffausbreitung verhält sich anders - er ist linear, und sein Verfahren
+  mit zentraler Differenz ist ein echtes Crank-Nicolson-Verfahren.
 - **Die Stabilisierungsparameter werden nicht differenziert.** `Tsupg`,
   `Tpspg`, `Tlsic` und die Elementlänge hängen alle von der Geschwindigkeit ab
   und gehen alle als beim aktuellen Feld ausgewertete Konstanten in die Matrix

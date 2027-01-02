@@ -146,11 +146,13 @@ Bez tohto obmedzenia by v takmer nehybnej tekutine, ktorá prejde prvkom až za
 veľa časových krokov, riešenie rástlo nad všetky medze.
 
 Parameter SUPG používa **lokálnu** rýchlosť a dĺžku prvku, takže sa prispôsobuje
-prvok po prvku. Parameter PSPG namiesto toho používa **globálnu prúdovú
-rýchlosť** a globálnu mierku dĺžky prvku, čo udržuje tlakovú stabilizáciu v celej
-sieti rovnomernú. Prúdová rýchlosť sa berie z podmienok prítoku pri prvom
-prechode každého riešenia - v prechodovom výpočte pri každom časovom kroku - a
-nie z riešeného poľa,
+prvok po prvku. Parameter PSPG sa určuje rovnako z dĺžky prvku odvodenej z
+objemu, jeho rýchlosť však nikdy nie je nižšia ako **globálna prúdová
+rýchlosť**. V takmer stojacej tekutine by inak tlaková stabilizácia rástla, až
+by sa strácala hmotnosť. V prechodovom výpočte je obmedzený časovým krokom
+rovnako ako parameter SUPG. Prúdová rýchlosť sa berie z podmienok prítoku pri
+prvom prechode každého riešenia - v prechodovom výpočte pri každom časovom
+kroku - a nie z riešeného poľa,
 
 ```
 V_stream = sum( |Q| over inflow surfaces ) / sum( area of inflow surfaces )
@@ -159,15 +161,15 @@ V_stream = sum( |Q| over inflow surfaces ) / sum( area of inflow surfaces )
 teda plochou vážená stredná rýchlosť prítoku (súčet `|Q|` cez plochy prítoku
 delený súčtom ich plôch), s náhradnou hodnotou `1 m/s`, ak model nemá žiadnu
 podmienku prítoku. Mierka dĺžky prvku sa odvodzuje z objemu prvku:
-`cbrt(6*V/pi)` pre tetrahedrón, `cbrt(V)` pre hexahedrón.
+`cbrt(6*V/pi)`.
 
 **Podporované prvky.** Rovnice prúdenia sa zostavujú **iba na objemových
-prvkoch**, a to iba na **lineárnych tetrahedrónoch** (`TETRA1`) a **lineárnych
-hexahedrónoch** (`HEXA1`). Akýkoľvek iný typ objemového prvku zastaví výpočet s
-chybou, ktorá daný typ uvádza. Plošné prvky sa zúčastňujú iba tam, kde nesú
-podmienku *Tlak (implicitný)*, a prispievajú tlakovou silou a ničím iným. Bodové
-a čiarové entity neprispievajú vôbec - na rozdiel od tepelného modelu nie sú
-vodičmi nižšej dimenzie, jednoducho chýbajú.
+prvkoch**, a to iba na **lineárnych tetrahedrónoch** (`TETRA1`). Hexahedróny
+(`HEXA1`) a kliny (`WEDGE1`) zastavia výpočet s chybou, ktorá daný typ uvádza.
+Plošné prvky sa zúčastňujú iba tam, kde nesú podmienku *Tlak (implicitný)*, a
+prispievajú tlakovou silou a ničím iným. Bodové a čiarové entity neprispievajú
+vôbec - na rozdiel od tepelného modelu nie sú vodičmi nižšej dimenzie,
+jednoducho chýbajú.
 
 Toto je najvýraznejší praktický rozdiel oproti ostatným fyzikálnym úlohám v
 Range FEA: model tekutiny musí byť **objem so sieťou**. Pred tým, než od riešenia
@@ -327,6 +329,13 @@ Platná hodnota sa v logu vypisuje ako `Relaxation` a pri výpočte, ktorý nikd
 neprestrelí, zostáva `1` - dobre sa správajúci model prúdenia o tomto mechanizme
 ani nevie. `omega` sa na začiatku každého riešenia, v prechodovom výpočte teda pri
 každom časovom kroku, nastaví späť na `1`.
+
+**Ustálené laminárne prúdenie tlmí pseudočasový krok.** Z tekutiny v pokoji by
+pri vyšších Reynoldsových číslach divergoval aj tlmený krok. Matica preto
+obsahuje ďalší hmotnostný člen, akoby prúdenie postupovalo o časový krok, za
+ktorý prejde cez päť prvkov. Krok rastie s klesajúcim reziduom, takže tlmenie
+blízko riešenia zmizne. Člen nie je súčasťou rezidua a riešenie od neho
+nezávisí.
 
 Z toho vyplývajú dva dôsledky, ktoré určujú celý postup práce s modelom prúdenia:
 
@@ -709,6 +718,46 @@ vhodné zvážiť model turbulencie. Ide len o odhad: v širokom kanáli začín
 turbulencia pri nižšej hodnote a pozdĺž steny vo voľnom prúde pri oveľa vyššej.
 Bez stien sa nič nehlási.
 
+### 1.13 Dve tekutiny
+
+Prúdenie dvoch tekutín, ktoré sa nemiešajú, napríklad vody a vzduchu, sa počíta,
+keď je v skupine *Nastavenia prúdenia tekutín* na záložke `Problem` vybrané
+*Sledovať rozhranie dvoch tekutín*. Tekutiny sa určia z materiálov objemov.
+Objem iba hovorí, ktorá tekutina ho na začiatku vypĺňa; neskôr môže každá
+tekutina pretekať všetkými objemami.
+
+Riešič počíta v uzloch objemový podiel `f` hustejšej tekutiny, ktorý unáša
+prúdenie. Rozhranie je tam, kde je `f` jedna polovica. Je rozložené približne na
+tri elementy, v ktorých sa hustota a viskozita miešajú:
+
+```
+rho = f * rho_1 + (1 - f) * rho_2        1/mu = f / mu_1 + (1 - f) / mu_2
+```
+
+Výsledok *Volume fraction* je `100 %` v hustejšej tekutine a `0 %` v ľahšej.
+Rozhranie ukáže izoplocha pri `50 %`. Protokol uvádza po každom časovom kroku
+objem oboch tekutín. `Convergence-I` v protokole a v súbore konvergencie je
+najväčšia zmena `f` medzi iteráciami a riešič skonvergoval až vtedy, keď je pod
+`0.001`.
+
+Na čo myslieť:
+
+- Časový riešič musí byť zapnutý, prúdenie laminárne a objemy musia obsahovať
+  práve dve tekutiny. Inak sa riešič zastaví s chybou.
+- Časový krok musí byť krátky v porovnaní s vlnami na rozhraní, najviac asi
+  `0.3 * sqrt(h/g)`, kde `h` je veľkosť elementu. Keď je dlhší, protokol zobrazí
+  varovanie.
+- Otvorom priteká tá tekutina, ktorá tam bola na začiatku.
+- *Pressure (implicit)* sleduje tiaž oboch tekutín nad každým bodom otvoru.
+- Povrchové napätie nie je zahrnuté.
+- Na stene s trením sa tekutina nepohybuje, takže sa na nej rozhranie drží. Tam,
+  kde má kĺzať, použite stenu bez trenia.
+
+Pri rúcajúcom sa stĺpci vody sledovalo čelo merania Martina a Moycea (1952) s
+odchýlkou času do 3 %, keď boli obe zladené v prvom bode, a objem vody sa zmenil
+o 0,02 %. Prúdenie pozdĺž rozhrania tekutín s pomerom viskozít 50:1 sa na
+hrubých sieťach líšilo o 6 až 9 %.
+
 ---
 
 ## 2. Grafické používateľské rozhranie
@@ -766,12 +815,12 @@ vypnutý.
 | Počet časových krokov | koľko krokov sa má vypočítať |
 | Frekvencia výstupu | zapíše súbor výsledkov každých N krokov; `0` zapíše iba posledný krok |
 
-Skupina *Nastavenia prúdenia tekutín* vyberá model turbulencie, pozri 1.12.
-Skupinu *Nastavenia rozptylu kontaminantu* opisuje manuál [Rozptyl
-kontaminantu](theory_fluid_particle.md). Všetko ostatné sa priraďuje entitám na
-záložkách podmienok a počet iterácií - na ktorom tu záleží viac ako kdekoľvek
-inde v Range FEA - sa nastavuje v dialógu **Vybrať úlohu**, nie na tejto
-záložke.
+Skupina *Nastavenia prúdenia tekutín* vyberá model turbulencie, pozri 1.12, a
+sledovanie rozhrania dvoch tekutín, pozri 1.13. Skupinu *Nastavenia rozptylu
+kontaminantu* opisuje manuál [Rozptyl kontaminantu](theory_fluid_particle.md).
+Všetko ostatné sa priraďuje entitám na záložkách podmienok a počet iterácií - na
+ktorom tu záleží viac ako kdekoľvek inde v Range FEA - sa nastavuje v dialógu
+**Vybrať úlohu**, nie na tejto záložke.
 
 ### 2.3 Záložka Materiál
 
@@ -1001,7 +1050,7 @@ odpoveď nie je riešením a treba sa pozrieť do časti 5.
 | Výsledok vyzerá ako prvá iterácia | krok nebol umiestnený v skupine krokov úlohy, takže prebehol raz |
 | Výpočet sa zastavil ďaleko pred počtom iterácií | konvergoval - prírastky aj reziduum splnili test z 1.6 |
 | Výpočet sa nikdy nezastaví skôr, nech je hodnota konvergencie akokoľvek voľná | reziduum neklesá - prečítajte si v logu `Residual ratio` a považujte prúdové pole za nekonvergované |
-| *Failed to calculate element scales. Unsupported element type* | sieť obsahuje iné objemové prvky ako lineárne tetrahedróny alebo hexahedróny |
+| *Unsupported element type* | sieť obsahuje iné objemové prvky ako tetrahedróny |
 | Nevyriešilo sa vôbec nič | nebola vygenerovaná objemová sieť alebo materiálu chýba hustota alebo viskozita |
 | Predpísaný prítok a odtok nie sú v rovnováhe | nestlačiteľná tekutina sa nemôže hromadiť - na výstupe použite *Tlak (implicitný)* |
 
@@ -1082,7 +1131,8 @@ neprejde žiadnou z týchto kontrol.
 - **Iba nestlačiteľné a newtonské.** Bilancia hmotnosti je `div(v) = 0` a
   viskózne napätie je lineárne v rýchlosti deformácie. Hustota a viskozita môžu
   závisieť od teploty, nie však od tlaku. Stlačiteľné prúdenie, vplyvy Machovho
-  čísla, voľné hladiny, viac fáz a nenewtonské správanie sú mimo formulácie.
+  čísla, povrchové napätie, viac ako dve tekutiny a nenewtonské správanie sú
+  mimo formulácie.
 - **Vztlak bez rozťažnosti tekutiny.** Hustota závislá od teploty poháňa
   prirodzenú konvekciu cez `rho(T)*g` (pozri 1.9), tepelná rozťažnosť však nikdy
   nevstupuje do bilancie hmotnosti. To je presné pre malé rozdiely hustoty
@@ -1096,10 +1146,10 @@ neprejde žiadnou z týchto kontrol.
 - **Rozptyl kontaminantu je jednosmerný.** Prúdenie unáša kontaminant;
   koncentrácia nikdy nemení prúdenie. Obmedzenia sprievodných typov úloh
   uvádzajú ich vlastné manuály.
-- **Iba objemové prvky, iba lineárne tetrahedróny a hexahedróny.** Model prúdenia
-  musí byť objem so sieťou z prvkov `TETRA1` alebo `HEXA1`; čokoľvek iné výpočet
-  zastaví. Plochy sa zúčastňujú iba ako nositelia tlakovej sily *Tlaku
-  (implicitného)* a bodové a čiarové entity neprispievajú ničím.
+- **Iba objemové prvky, iba lineárne tetrahedróny.** Model prúdenia musí byť
+  objem so sieťou z prvkov `TETRA1`; hexahedróny a kliny výpočet zastavia.
+  Plochy sa zúčastňujú iba ako nositelia tlakovej sily *Tlaku (implicitného)* a
+  bodové a čiarové entity neprispievajú ničím.
 - **Stena bez trenia je zarovnaná s osami.** Obmedzuje jedinú dominantnú globálnu
   zložku normály každého prvku, takže je presná iba na ploche, ktorej normála
   leží pozdĺž `x`, `y` alebo `z`.
@@ -1111,15 +1161,16 @@ neprejde žiadnou z týchto kontrol.
 
 - **Iterácia je modifikovanou Newtonovou schémou**, takže konvergencia v
   blízkosti riešenia je lineárna, nie kvadratická. Pri ustálenom výpočte
-  očakávajte stovky iterácií a počet iterácií skupiny krokov nastavte tak vysoko,
-  aby výpočet ukončila hodnota konvergencie, a nie počet. Tlmenie z časti 1.6
-  udržuje taký výpočet klesajúci, ale kvadratickým ho urobiť nedokáže.
-- **Centrálna diferencia riešiča prúdenia nie je Crankova-Nicolsonova schéma.**
-  Theta váhovanie sa aplikuje na maticu, ale nie na reziduum, takže *Centrálna
-  diferencia* rieši reziduum spätného Eulera s maticou s polovičnou tuhosťou.
-  Odpoveďou je odpoveď spätnej diferencie, dosiahnutá pomalšie. Pre prúdenie
-  používajte *Spätnú diferenciu*, kým sa to neopraví. Riešiča rozptylu
-  kontaminantu sa to netýka - je lineárny a jeho schéma je skutočne Crankova-Nicolsonova.
+  očakávajte desiatky až stovky iterácií a počet iterácií skupiny krokov
+  nastavte tak vysoko, aby výpočet ukončila hodnota konvergencie, a nie počet.
+  Tlmenie z časti 1.6 udržuje taký výpočet klesajúci, ale kvadratickým ho urobiť
+  nedokáže.
+- **Prúdenie sa v čase vždy krokuje spätným Eulerom.** Riešič prúdenia berie
+  rovnice na konci časového kroku bez ohľadu na zvolenú aproximáciu, takže
+  *Centrálna diferencia* aj *Dopredná diferencia* dávajú odpoveď *Spätnej
+  diferencie* za rovnaký počet iterácií. Riešič rozptylu kontaminantu sa líši -
+  je lineárny a jeho schéma centrálnej diferencie je skutočne
+  Crankova-Nicolsonova.
 - **Stabilizačné parametre sa nederivujú.** `Tsupg`, `Tpspg`, `Tlsic` aj dĺžka
   prvku závisia od rýchlosti a všetky vstupujú do matice ako konštanty
   vyhodnotené pri aktuálnom poli. Je to bežná prax pri stabilizovanej formulácii

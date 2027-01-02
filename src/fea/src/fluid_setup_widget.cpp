@@ -1,3 +1,4 @@
+#include <QCheckBox>
 #include <QComboBox>
 #include <QGridLayout>
 #include <QGroupBox>
@@ -53,6 +54,18 @@ FluidSetupWidget::FluidSetupWidget(const RFluidSetup &fluidSetup, QWidget *paren
 
     QObject::connect(this->lineTurbulenceIntensity,&ValueLineEdit::valueChanged,this,&FluidSetupWidget::onTurbulenceIntensityChanged);
 
+    // Interface tracking
+    this->checkInterfaceTracking = new QCheckBox(tr("Track interface of two fluids"));
+    this->checkInterfaceTracking->setChecked(this->fluidSetup.getInterfaceTracking());
+    this->checkInterfaceTracking->setToolTip(tr("Computes flow of two fluids which do not mix, such as water and air. "
+                                                "Materials of volumes say where each of the fluids is at the beginning. "
+                                                "The flow has to be laminar and the time solver enabled.")
+                                             + "\n\n"
+                                             + tr("Surface tension is not included."));
+    groupLayout->addWidget(this->checkInterfaceTracking,2,0,1,2);
+
+    QObject::connect(this->checkInterfaceTracking,&QCheckBox::toggled,this,&FluidSetupWidget::onInterfaceTrackingToggled);
+
     this->updateInputs();
 }
 
@@ -61,6 +74,10 @@ void FluidSetupWidget::updateInputs()
     const bool enabled = (this->fluidSetup.getTurbulenceModel() == R_TURBULENCE_MODEL_K_EPSILON);
     this->labelTurbulenceIntensity->setEnabled(enabled);
     this->lineTurbulenceIntensity->setEnabled(enabled);
+
+    // A setting which can not be computed has to stay available to be switched off.
+    this->checkInterfaceTracking->setEnabled(this->fluidSetup.getTurbulenceModel() == R_TURBULENCE_MODEL_NONE ||
+                                             this->fluidSetup.getInterfaceTracking());
 }
 
 void FluidSetupWidget::onTurbulenceModelChanged(int index)
@@ -73,5 +90,12 @@ void FluidSetupWidget::onTurbulenceModelChanged(int index)
 void FluidSetupWidget::onTurbulenceIntensityChanged(double turbulenceIntensity)
 {
     this->fluidSetup.setTurbulenceIntensity(0.01 * turbulenceIntensity);
+    emit this->changed(this->fluidSetup);
+}
+
+void FluidSetupWidget::onInterfaceTrackingToggled(bool checked)
+{
+    this->fluidSetup.setInterfaceTracking(checked);
+    this->updateInputs();
     emit this->changed(this->fluidSetup);
 }

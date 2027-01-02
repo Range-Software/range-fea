@@ -380,6 +380,7 @@ Ein Objekt ohne gültigen `type` wird ignoriert. Ein nicht aufgeführter Löser 
 | stressSetup | lumpedMass | Boolesch | false | Konzentrierte Massenmatrix verwenden |
 | fluidSetup | turbulenceModel | Ganzzahl | 0 | 0 - keines (laminar), 1 - Nullgleichungsmodell, 2 - k-epsilon |
 | fluidSetup | turbulenceIntensity | Zahl | 0.05 | Turbulenzintensität am Einlass von 0 bis 1, verwendet von k-epsilon |
+| fluidSetup | interfaceTracking | Boolesch | false | Grenzfläche zweier Fluide verfolgen |
 
 ## 9. Ergebnisse
 
@@ -571,7 +572,7 @@ Der Code wird in `problemTypeMask` verwendet. Zum Beispiel steht 96 (32 + 64) so
 | `var-velocity_x` | Velocity in X direction | `m/s` |
 | `var-velocity_y` | Velocity in Y direction | `m/s` |
 | `var-velocity_z` | Velocity in Z direction | `m/s` |
-| `var-vof` | Volume of fraction | `%` |
+| `var-vof` | Volume fraction | `%` |
 | `var-volume_flow_rate` | Volumetric flow rate | `m^3/s` |
 | `var-wave_displacement` | Wave displacement | - |
 | `var-weight` | Weight | `kg` |

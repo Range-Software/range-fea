@@ -147,11 +147,13 @@ Without the limit the solution would grow without bounds in nearly still fluid,
 which takes many time steps to cross an element.
 
 The SUPG parameter uses the **local** element velocity and element length, so it
-adapts element by element. The PSPG parameter uses a **global stream velocity**
-and a global element length scale instead, which keeps the pressure
-stabilisation uniform across the mesh. The stream velocity is taken from the
-inflow conditions at the first pass of each solve - each time step in a
-transient run - rather than from the field being solved,
+adapts element by element. The PSPG parameter is found the same way from the
+volume-based element length, but its velocity is never lower than a **global
+stream velocity**. In nearly still fluid the pressure stabilisation would
+otherwise grow until it loses mass. In a transient analysis it is limited by the
+time step like the SUPG parameter. The stream velocity is taken from the inflow
+conditions at the first pass of each solve - each time step in a transient run -
+rather than from the field being solved,
 
 ```
 V_stream = sum( |Q| over inflow surfaces ) / sum( area of inflow surfaces )
@@ -159,15 +161,15 @@ V_stream = sum( |Q| over inflow surfaces ) / sum( area of inflow surfaces )
 
 that is the area-weighted mean inflow speed, falling back to `1 m/s` when the
 model has no inflow condition at all. The element length scale is derived from
-the element volume: `cbrt(6*V/pi)` for a tetrahedron, `cbrt(V)` for a hexahedron.
+the element volume: `cbrt(6*V/pi)`.
 
 **Element support.** The flow equations are assembled on **volume elements
-only**, and only on **linear tetrahedra** (`TETRA1`) and **linear hexahedra**
-(`HEXA1`). Any other volume element type stops the run with an error naming the
-type. Surface elements take part only where they carry a *Pressure (implicit)*
-condition, where they contribute a pressure traction and nothing else. Point and
-line entities contribute nothing at all - unlike a heat model, they are not
-lower-dimensional conductors, they are simply absent.
+only**, and only on **linear tetrahedra** (`TETRA1`). Hexahedra (`HEXA1`) and
+wedges (`WEDGE1`) stop the run with an error naming the type. Surface elements
+take part only where they carry a *Pressure (implicit)* condition, where they
+contribute a pressure traction and nothing else. Point and line entities
+contribute nothing at all - unlike a heat model, they are not lower-dimensional
+conductors, they are simply absent.
 
 This is the sharpest practical difference from the other physics in Range FEA:
 a fluid model must be a **meshed volume**. Generate the tetrahedral mesh with
@@ -330,6 +332,13 @@ is printed as `Relaxation` in the log, and it stays at `1` on a run which never
 overshoots - a well behaved flow model never notices the mechanism is there.
 `omega` is reset to `1` at the start of each solve, which in a transient run
 means at each time step.
+
+**A steady laminar flow is damped by a pseudo time step.** From a fluid at rest
+even a damped step would diverge at higher Reynolds numbers. The matrix
+therefore carries an additional mass term, as if the flow advanced by a time
+step in which it crosses five elements. The step grows as the residual falls, so
+the damping disappears near the solution. The term is not a part of the residual
+and the solution does not depend on it.
 
 Two consequences follow, and they drive the whole workflow of a flow model:
 
@@ -721,6 +730,47 @@ model should be considered. It is only an estimate: in a wide channel turbulence
 starts at a lower value, and along a wall in an open stream at a much higher
 one. Nothing is reported without walls.
 
+### 1.13 Two fluids
+
+Flow of two fluids which do not mix, such as water and air, is computed when
+*Track interface of two fluids* is selected in the *Fluid flow setup* group box
+of the `Problem` tab. The fluids are found from the materials of the volumes. A
+volume only says which fluid fills it at the beginning; later each fluid can
+flow through all volumes.
+
+The solver computes the volume fraction `f` of the denser fluid on nodes, and
+the flow carries it. The interface is where `f` is one half. It is spread over
+about three elements, in which density and viscosity are mixed:
+
+```
+rho = f * rho_1 + (1 - f) * rho_2        1/mu = f / mu_1 + (1 - f) / mu_2
+```
+
+The result *Volume fraction* is `100 %` in the denser fluid and `0 %` in the
+lighter one. An isosurface at `50 %` shows the interface. The log shows the
+volume of both fluids after each time step. `Convergence-I` in the log and in
+the convergence file is the largest change of `f` between iterations, and the
+solver has converged only when it is below `0.001`.
+
+Things to keep in mind:
+
+- The time solver has to be enabled, the flow has to be laminar and the volumes
+  have to contain exactly two fluids. Otherwise the solver stops with an error.
+- The time step has to be short compared with waves on the interface, up to
+  about `0.3 * sqrt(h/g)`, where `h` is the element size. The log shows a
+  warning when it is longer.
+- Fluid entering through an opening is the one which was there at the beginning.
+- *Pressure (implicit)* follows the weight of both fluids above each point of
+  the opening.
+- Surface tension is not included.
+- On a wall with friction the fluid does not move, so the interface stays
+  attached to it. Use a frictionless wall where it should slide.
+
+For a collapsing column of water the front followed the measurements of Martin
+and Moyce (1952) within 3 % of time when both were aligned at the first point,
+and the volume of water changed by 0.02 %. Flow along the interface of fluids
+with viscosities 50:1 was 6 to 9 % off on coarse meshes.
+
 ---
 
 ## 2. Graphical user interface
@@ -775,8 +825,9 @@ time-dependent. Leave it disabled for a steady-state flow run.
 | Number of time-steps | how many steps to compute |
 | Output frequency | write a result file every N steps; `0` writes only the last step |
 
-The *Fluid flow setup* group box selects the turbulence model, see 1.12. The
-*Contaminant dispersion setup* group box is described in the [Contaminant
+The *Fluid flow setup* group box selects the turbulence model, see 1.12, and
+tracking of the interface of two fluids, see 1.13. The *Contaminant dispersion
+setup* group box is described in the [Contaminant
 dispersion](theory_fluid_particle.md) manual. Everything else is assigned per
 entity in the condition tabs, and the iteration count - which matters more here
 than anywhere else in Range FEA - lives in the **Select problem** dialog rather
@@ -1014,7 +1065,7 @@ look.
 | The result looks like the first iteration | the task was not placed in a task group, so it ran once |
 | The run stopped far short of the iteration count | it converged - both the increments and the residual met the test of 1.6 |
 | The run never stops early, however loose the convergence value | the residual is not coming down - read `Residual ratio` in the log, and treat the flow field as unconverged |
-| *Failed to calculate element scales. Unsupported element type* | the mesh contains volume elements other than linear tetrahedra or hexahedra |
+| *Unsupported element type* | the mesh contains volume elements other than tetrahedra |
 | Nothing was solved at all | no volume mesh was generated, or the material is missing density or viscosity |
 | The prescribed inflow and outflow do not balance | an incompressible fluid cannot accumulate - use *Pressure (implicit)* at the outlet |
 
@@ -1096,7 +1147,7 @@ every check here for the same reason.
 - **Incompressible and Newtonian only.** The mass balance is `div(v) = 0` and
   the viscous stress is linear in the strain rate. Density and viscosity may
   depend on temperature, but not on pressure. Compressible flow, Mach number
-  effects, free surfaces, multiple phases and non-Newtonian behaviour are
+  effects, surface tension, more than two fluids and non-Newtonian behaviour are
   outside the formulation.
 - **Buoyancy without the expansion of the fluid.** A temperature-dependent
   density drives natural convection through `rho(T)*g` (see 1.9), but the
@@ -1111,10 +1162,10 @@ every check here for the same reason.
 - **Contaminant dispersion is one-way.** The flow carries the contaminant; the
   concentration never changes the flow. The limitations of the companion
   problem types are listed in their own manuals.
-- **Volume elements only, linear tetrahedra and hexahedra only.** A flow model
-  must be a meshed volume of `TETRA1` or `HEXA1` elements; anything else stops
-  the run. Surfaces take part only to carry a *Pressure (implicit)* traction,
-  and point and line entities contribute nothing.
+- **Volume elements only, linear tetrahedra only.** A flow model must be a
+  meshed volume of `TETRA1` elements; hexahedra and wedges stop the run.
+  Surfaces take part only to carry a *Pressure (implicit)* traction, and point
+  and line entities contribute nothing.
 - **The frictionless wall is axis-aligned.** It constrains the single dominant
   global component of each element normal, so it is exact only on a surface
   whose normal lies along `x`, `y` or `z`.
@@ -1125,17 +1176,16 @@ every check here for the same reason.
 ### Solver limitations
 
 - **The iteration is a modified Newton scheme**, so convergence near the answer
-  is linear rather than quadratic. Expect hundreds of iterations for a
+  is linear rather than quadratic. Expect tens to hundreds of iterations for a
   steady-state run, and set the iteration count of the task group high enough
   that the convergence value, rather than the count, is what ends the run. The
   damping of 1.6 keeps such a run descending, but it cannot make it quadratic.
-- **The central difference march of the flow solver is not Crank-Nicolson.** The
-  theta weighting is applied to the matrix but not to the residual, so *Central
-  difference (accurate)* solves a backward Euler residual with a half-stiffness
-  matrix. The answer is the backward difference answer, reached more slowly. Use
-  *Backward difference (stable)* for the flow until this is put right. The
-  contaminant dispersion solver is not affected - it is linear and its march is
-  a genuine Crank-Nicolson one.
+- **The flow is always marched by backward Euler.** The flow solver takes the
+  equations at the end of the time step whichever approximation is selected, so
+  *Central difference (accurate)* and *Forward difference (fast)* give the
+  answer of *Backward difference (stable)* in the same number of iterations. The
+  contaminant dispersion solver is different - it is linear and its central
+  difference march is a genuine Crank-Nicolson one.
 - **The stabilisation parameters are not differentiated.** `Tsupg`, `Tpspg`,
   `Tlsic` and the element length all depend on the velocity, and all enter the
   matrix as constants evaluated at the current field. This is the usual practice

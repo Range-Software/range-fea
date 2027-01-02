@@ -380,6 +380,7 @@ _Примітка: Ці поля не заповнюються за типом �
 | stressSetup | lumpedMass | Логічне значення | false | Використовувати матрицю зосередженої маси |
 | fluidSetup | turbulenceModel | Ціле число | 0 | 0 - немає (ламінарний), 1 - без рівнянь, 2 - k-epsilon |
 | fluidSetup | turbulenceIntensity | Число | 0.05 | Інтенсивність турбулентності на вході від 0 до 1, використовується k-epsilon |
+| fluidSetup | interfaceTracking | Логічне значення | false | Відстежувати межу двох рідин |
 
 ## 9. Результати
 
@@ -571,7 +572,7 @@ _Примітка: Загальну хвильову задачу (`prb-wave`) �
 | `var-velocity_x` | Velocity in X direction | `m/s` |
 | `var-velocity_y` | Velocity in Y direction | `m/s` |
 | `var-velocity_z` | Velocity in Z direction | `m/s` |
-| `var-vof` | Volume of fraction | `%` |
+| `var-vof` | Volume fraction | `%` |
 | `var-volume_flow_rate` | Volumetric flow rate | `m^3/s` |
 | `var-wave_displacement` | Wave displacement | - |
 | `var-weight` | Weight | `kg` |

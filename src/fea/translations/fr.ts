@@ -2649,34 +2649,49 @@
 <context>
     <name>FluidSetupWidget</name>
     <message>
-        <location filename="../src/fluid_setup_widget.cpp" line="17"/>
+        <location filename="../src/fluid_setup_widget.cpp" line="18"/>
         <source>Fluid flow setup</source>
         <translation>Paramètres de l&apos;écoulement des fluides</translation>
     </message>
     <message>
-        <location filename="../src/fluid_setup_widget.cpp" line="24"/>
+        <location filename="../src/fluid_setup_widget.cpp" line="25"/>
         <source>Turbulence model</source>
         <translation>Modèle de turbulence</translation>
     </message>
     <message>
-        <location filename="../src/fluid_setup_widget.cpp" line="33"/>
+        <location filename="../src/fluid_setup_widget.cpp" line="34"/>
         <source>Zero-equation model finds turbulent viscosity from local velocity and distance to the nearest wall. It is made for air flow in rooms and overestimates friction in channels and pipes. At least one wall is needed.</source>
         <translation>Le modèle à zéro équation tire la viscosité turbulente de la vitesse locale et de la distance à la paroi la plus proche. Il est fait pour l&apos;écoulement de l&apos;air dans les pièces et surestime le frottement dans les canaux et les tubes. Au moins une paroi est nécessaire.</translation>
     </message>
     <message>
-        <location filename="../src/fluid_setup_widget.cpp" line="37"/>
+        <location filename="../src/fluid_setup_widget.cpp" line="38"/>
         <source>k-epsilon model solves two more equations for turbulence carried by the flow. It is slower but more accurate, mainly in recirculating flow.</source>
         <translation>Le modèle k-epsilon résout deux équations de plus pour la turbulence transportée par l&apos;écoulement. Il est plus lent mais plus précis, surtout dans un écoulement avec recirculation.</translation>
     </message>
     <message>
-        <location filename="../src/fluid_setup_widget.cpp" line="44"/>
+        <location filename="../src/fluid_setup_widget.cpp" line="45"/>
         <source>Turbulence intensity at inflow</source>
         <translation>Intensité de turbulence à l&apos;entrée</translation>
     </message>
     <message>
-        <location filename="../src/fluid_setup_widget.cpp" line="49"/>
+        <location filename="../src/fluid_setup_widget.cpp" line="50"/>
         <source>Velocity fluctuation relative to the velocity at inflow surfaces. Usual values are from 1 to 10 %. It is used by k-epsilon model.</source>
         <translation>Fluctuation de la vitesse par rapport à la vitesse sur les surfaces d&apos;entrée. Les valeurs usuelles vont de 1 à 10 %. Elle est utilisée par le modèle k-epsilon.</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="58"/>
+        <source>Track interface of two fluids</source>
+        <translation>Suivre l&apos;interface de deux fluides</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="60"/>
+        <source>Computes flow of two fluids which do not mix, such as water and air. Materials of volumes say where each of the fluids is at the beginning. The flow has to be laminar and the time solver enabled.</source>
+        <translation>Calcule l&apos;écoulement de deux fluides qui ne se mélangent pas, comme l&apos;eau et l&apos;air. Les matériaux des volumes indiquent où se trouve chaque fluide au début. L&apos;écoulement doit être laminaire et le solveur temporel activé.</translation>
+    </message>
+    <message>
+        <location filename="../src/fluid_setup_widget.cpp" line="64"/>
+        <source>Surface tension is not included.</source>
+        <translation>La tension superficielle n&apos;est pas prise en compte.</translation>
     </message>
 </context>
 <context>

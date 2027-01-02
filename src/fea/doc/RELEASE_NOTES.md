@@ -10,8 +10,8 @@
 - The solver is started with the model file as a plain argument instead of
   `--file=<PATH>`. A solver set in the application settings must be the fea-solver
   1.5.0 that comes with this version
-- The model file format is raised to **1.5.2**, as the thickness of stream lines and the
-  turbulence model are saved with the model. Models saved by this version cannot be opened
+- The model file format is raised to **1.5.3**, as the thickness of stream lines, the
+  turbulence model and the tracking of two fluids are saved with the model. Models saved by this version cannot be opened
   correctly by earlier ones; older models open as before
 - Files of time steps have 8 digits in their names instead of 5, such as
   `Beam-00000012.rbm`. Files of earlier versions are still found; earlier versions do not
@@ -34,6 +34,7 @@
 - **Much faster work with large models** - neighbor search, intersection checks and
   transformations
 - **Turbulence model** for incompressible viscous flow
+- **Two fluids** with a moving interface, such as water and air, in incompressible viscous flow
 - **Start page, reorganized application settings** and **screenshot options**
 - **AI chat** - ask an AI agent about Range FEA, with answers based on the help of the
   selected topic
@@ -126,6 +127,25 @@
   by more than 5 %
 - A warning is shown when flow was computed as laminar, but its Reynolds number suggests that it
   is turbulent. Results are not changed
+
+#### Two fluids
+
+- **Flow of two fluids which do not mix**, such as water and air, can be computed with *Track interface
+  of two fluids* in the *Fluid flow setup* of the problem tab. Materials of volumes say where each of
+  the fluids is at the beginning. The flow has to be transient and laminar, and surface tension is not
+  included
+- New result *Volume fraction* of the denser fluid. An isosurface at 50 % shows the interface
+- The log shows the volume of both fluids, and a warning when the time step is too long
+
+#### Laminar flow
+
+- Laminar incompressible viscous flow converges in far fewer iterations, both steady-state and
+  transient. The number of iterations no longer depends on the selected *Time march approximation*.
+  Results of all flow computations change slightly, and runs which ended at the limit of iterations
+  before can change a lot
+- Fluids of different densities at rest, such as water under air, stay at rest
+- Fluid at rest no longer flows through a vertical opening with *Pressure (implicit)* when gravity
+  is present
 
 #### JSON model files
 
@@ -237,6 +257,9 @@
 
 #### Models and solution
 
+- Models with hexahedral or wedge volume elements stop with an error. They were solved without
+  any warning and results were zero. Help on incompressible viscous flow stated that hexahedral
+  elements were supported
 - **Natural convection** gives correct heat, results of earlier versions should be computed again:
   - the heat transfer coefficient depended on the size of the model and was correct only when its largest
     dimension was 1 m. Smaller models were cooled too little, larger ones too much

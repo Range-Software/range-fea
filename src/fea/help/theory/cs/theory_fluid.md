@@ -148,11 +148,13 @@ Bez tohoto omezení by v téměř nehybné tekutině, která projde prvkem až z
 časových kroků, řešení rostlo nade všechny meze.
 
 Parametr SUPG používá **místní** rychlost prvku a délku prvku, takže se
-přizpůsobuje prvek po prvku. Parametr PSPG místo toho používá **globální
-rychlost proudu** a globální měřítko délky prvku, což udržuje tlakovou
-stabilizaci v celé síti rovnoměrnou. Rychlost proudu se bere z podmínek přítoku
-v prvním průchodu každého řešení - v každém časovém kroku přechodového výpočtu -
-nikoli z řešeného pole,
+přizpůsobuje prvek po prvku. Parametr PSPG se určuje stejně z délky prvku
+odvozené z objemu, jeho rychlost ale nikdy není nižší než **globální rychlost
+proudu**. V téměř stojící tekutině by jinak tlaková stabilizace rostla, až by se
+ztrácela hmota. V přechodovém výpočtu je omezen časovým krokem stejně jako
+parametr SUPG. Rychlost proudu se bere z podmínek přítoku v prvním průchodu
+každého řešení - v každém časovém kroku přechodového výpočtu - nikoli z řešeného
+pole,
 
 ```
 V_stream = sum( |Q| over inflow surfaces ) / sum( area of inflow surfaces )
@@ -161,15 +163,15 @@ V_stream = sum( |Q| over inflow surfaces ) / sum( area of inflow surfaces )
 (součet `|Q|` přes přítokové povrchy dělený součtem jejich ploch), tedy plochou
 vážená střední rychlost přítoku, s náhradní hodnotou `1 m/s`, pokud model nemá
 vůbec žádnou podmínku přítoku. Měřítko délky prvku se odvozuje z objemu prvku:
-`cbrt(6*V/pi)` pro čtyřstěn, `cbrt(V)` pro šestistěn.
+`cbrt(6*V/pi)`.
 
 **Podporované prvky.** Rovnice proudění se sestavují **pouze na objemových
-prvcích** a pouze na **lineárních čtyřstěnech** (`TETRA1`) a **lineárních
-šestistěnech** (`HEXA1`). Jakýkoli jiný typ objemového prvku zastaví výpočet s
-chybou, která typ uvede. Povrchové prvky se účastní jen tam, kde nesou podmínku
-*Pressure (implicit)*, kde přispívají tlakovým zatížením a ničím jiným. Bodové a
-čárové entity nepřispívají vůbec ničím - na rozdíl od tepelného modelu nejsou
-vodiči nižší dimenze, prostě chybějí.
+prvcích** a pouze na **lineárních čtyřstěnech** (`TETRA1`). Šestistěny (`HEXA1`)
+a klíny (`WEDGE1`) zastaví výpočet s chybou, která typ uvede. Povrchové prvky se
+účastní jen tam, kde nesou podmínku *Pressure (implicit)*, kde přispívají
+tlakovým zatížením a ničím jiným. Bodové a čárové entity nepřispívají vůbec
+ničím - na rozdíl od tepelného modelu nejsou vodiči nižší dimenze, prostě
+chybějí.
 
 To je nejvýraznější praktický rozdíl oproti ostatním fyzikám v Range FEA: model
 tekutiny musí být **vysíťovaný objem**. Než budete od řešení proudění cokoli
@@ -330,6 +332,12 @@ vypisuje jako `Relaxation` a u výpočtu, který nikdy nepřestřelí, zůstáv�
 - dobře se chovající model proudění si mechanismu ani nevšimne. `omega` se
 nastaví zpět na `1` na začátku každého řešení, což v přechodovém výpočtu znamená
 v každém časovém kroku.
+
+**Ustálené laminární proudění tlumí pseudočasový krok.** Z tekutiny v klidu by
+při vyšších Reynoldsových číslech divergoval i tlumený krok. Matice proto
+obsahuje další hmotnostní člen, jako by proudění postupovalo o časový krok, za
+který projde pěti prvky. Krok roste s klesajícím reziduem, takže tlumení blízko
+řešení zmizí. Člen není součástí rezidua a řešení na něm nezávisí.
 
 Plynou z toho dva důsledky, které řídí celý postup práce s modelem proudění:
 
@@ -713,6 +721,46 @@ zvážit model turbulence. Jde jen o odhad: v širokém kanálu začíná turbul
 nižší hodnotě a podél stěny ve volném proudu při mnohem vyšší. Bez stěn se nic
 nehlásí.
 
+### 1.13 Dvě tekutiny
+
+Proudění dvou tekutin, které se nemísí, například vody a vzduchu, se počítá,
+když je ve skupině *Nastavení proudění tekutin* na záložce `Problem` vybráno
+*Sledovat rozhraní dvou tekutin*. Tekutiny se určí z materiálů objemů. Objem
+pouze říká, která tekutina ho na začátku vyplňuje; později může každá tekutina
+protékat všemi objemy.
+
+Řešič počítá v uzlech objemový podíl `f` hustší tekutiny, který je unášen
+prouděním. Rozhraní je tam, kde je `f` jedna polovina. Je rozprostřeno přibližně
+přes tři elementy, ve kterých se hustota a viskozita míchají:
+
+```
+rho = f * rho_1 + (1 - f) * rho_2        1/mu = f / mu_1 + (1 - f) / mu_2
+```
+
+Výsledek *Volume fraction* je `100 %` v hustší tekutině a `0 %` v lehčí.
+Rozhraní ukáže izoplocha při `50 %`. Protokol uvádí po každém časovém kroku
+objem obou tekutin. `Convergence-I` v protokolu a v souboru konvergence je
+největší změna `f` mezi iteracemi a řešič zkonvergoval teprve tehdy, když je pod
+`0.001`.
+
+Na co myslet:
+
+- Časový řešič musí být zapnutý, proudění laminární a objemy musí obsahovat
+  právě dvě tekutiny. Jinak se řešič zastaví s chybou.
+- Časový krok musí být krátký ve srovnání s vlnami na rozhraní, nejvýše asi
+  `0.3 * sqrt(h/g)`, kde `h` je velikost elementu. Když je delší, protokol
+  zobrazí varování.
+- Otvorem přitéká ta tekutina, která tam byla na začátku.
+- *Pressure (implicit)* sleduje tíhu obou tekutin nad každým bodem otvoru.
+- Povrchové napětí není zahrnuto.
+- Na stěně s třením se tekutina nepohybuje, takže se na ní rozhraní drží. Tam,
+  kde má klouzat, použijte stěnu bez tření.
+
+U hroutícího se sloupce vody sledovalo čelo měření Martina a Moyce (1952) s
+odchylkou času do 3 %, když byla obě sladěna v prvním bodě, a objem vody se
+změnil o 0,02 %. Proudění podél rozhraní tekutin s poměrem viskozit 50:1 se na
+hrubých sítích lišilo o 6 až 9 %.
+
 ---
 
 ## 2. Grafické uživatelské rozhraní
@@ -768,8 +816,9 @@ všechny jsou časově závislé. Pro ustálený výpočet proudění ho nechte 
 | Počet časových kroků | kolik kroků se má vypočítat |
 | Frekvence výstupu | zapsat soubor výsledků každých N kroků; `0` zapíše pouze poslední krok |
 
-Skupina *Nastavení proudění tekutin* vybírá model turbulence, viz 1.12. Skupinu
-*Nastavení rozptylu kontaminantu* popisuje příručka [Rozptyl
+Skupina *Nastavení proudění tekutin* vybírá model turbulence, viz 1.12, a
+sledování rozhraní dvou tekutin, viz 1.13. Skupinu *Nastavení rozptylu
+kontaminantu* popisuje příručka [Rozptyl
 kontaminantu](theory_fluid_particle.md). Vše ostatní se přiřazuje pro každou
 entitu v záložkách podmínek a počet iterací - na kterém zde záleží víc než
 kdekoli jinde v Range FEA - se nastavuje v dialogu **Vybrat úlohu**, nikoli v
@@ -1003,7 +1052,7 @@ odpověď není řešením a hledat je třeba v části 5.
 | Výsledek vypadá jako první iterace | krok nebyl umístěn do skupiny kroků, takže proběhl jednou |
 | Výpočet se zastavil daleko před počtem iterací | zkonvergoval - přírůstky i reziduum splnily test z 1.6 |
 | Výpočet se nikdy nezastaví dříve, ať je hodnota konvergence jakkoli volná | reziduum neklesá - přečtěte v logu `Residual ratio` a považujte proudové pole za nezkonvergované |
-| *Failed to calculate element scales. Unsupported element type* | síť obsahuje jiné objemové prvky než lineární čtyřstěny nebo šestistěny |
+| *Unsupported element type* | síť obsahuje jiné objemové prvky než čtyřstěny |
 | Nic se nevyřešilo | nebyla vygenerována objemová síť, nebo materiálu chybí hustota nebo viskozita |
 | Předepsaný přítok a odtok se nevyrovnávají | nestlačitelná tekutina se nemůže hromadit - na výstupu použijte *Pressure (implicit)* |
 
@@ -1084,8 +1133,9 @@ těchto kontrol ze stejného důvodu.
   ani netlumí. Neexistuje model `k`-`omega` ani formulace velkých vírů.
 - **Pouze nestlačitelné a newtonovské.** Bilance hmoty je `div(v) = 0` a
   viskózní napětí je lineární v rychlosti deformace. Hustota a viskozita mohou
-  záviset na teplotě, ale ne na tlaku. Stlačitelné proudění, vlivy Machova čísla,
-  volné hladiny, více fází a nenewtonovské chování jsou mimo formulaci.
+  záviset na teplotě, ale ne na tlaku. Stlačitelné proudění, vlivy Machova
+  čísla, povrchové napětí, více než dvě tekutiny a nenewtonovské chování jsou
+  mimo formulaci.
 - **Vztlak bez roztažnosti tekutiny.** Teplotně závislá hustota pohání
   přirozenou konvekci prostřednictvím `rho(T)*g` (viz 1.9), ale tepelná
   roztažnost nikdy nevstupuje do bilance hmoty. To je přesné pro malé rozdíly
@@ -1099,10 +1149,10 @@ těchto kontrol ze stejného důvodu.
 - **Rozptyl kontaminantu je jednosměrný.** Proudění nese kontaminant;
   koncentrace proudění nikdy nemění. Omezení doprovodných typů úloh uvádějí
   jejich vlastní příručky.
-- **Pouze objemové prvky, pouze lineární čtyřstěny a šestistěny.** Model
-  proudění musí být vysíťovaným objemem z prvků `TETRA1` nebo `HEXA1`; cokoli
-  jiného výpočet zastaví. Povrchy se účastní jen k nesení zatížení
-  *Pressure (implicit)* a bodové a čárové entity nepřispívají ničím.
+- **Pouze objemové prvky, pouze lineární čtyřstěny.** Model proudění musí být
+  vysíťovaným objemem z prvků `TETRA1`; šestistěny a klíny výpočet zastaví.
+  Povrchy se účastní jen k nesení zatížení *Pressure (implicit)* a bodové a
+  čárové entity nepřispívají ničím.
 - **Stěna bez tření je zarovnaná s osami.** Váže jedinou dominantní globální
   složku normály každého prvku, takže je přesná jen na povrchu, jehož normála
   leží podél `x`, `y` nebo `z`.
@@ -1113,17 +1163,16 @@ těchto kontrol ze stejného důvodu.
 ### Omezení řešiče
 
 - **Iterace je modifikovaným Newtonovým schématem**, takže konvergence poblíž
-  odpovědi je lineární, nikoli kvadratická. U ustáleného výpočtu počítejte se
-  stovkami iterací a nastavte počet iterací skupiny kroků dost vysoko, aby
-  výpočet ukončila hodnota konvergence, a ne počet. Tlumení z 1.6 udrží takový
-  výpočet v sestupu, ale kvadratickým ho udělat nedokáže.
-- **Centrální diference řešiče proudění není Crankovo-Nicolsonové schéma.** Váha
-  theta se uplatňuje na matici, ale ne na reziduum, takže
-  *Central difference (accurate)* řeší reziduum zpětné Eulerovy metody s maticí
-  poloviční tuhosti. Odpovědí je odpověď zpětné diference, dosažená pomaleji.
-  Dokud to nebude opraveno, používejte pro proudění
-  *Backward difference (stable)*. Řešiče rozptylu kontaminantu se to netýká -
-  je lineární a jeho krokování je skutečným Crankovým-Nicolsonovým schématem.
+  odpovědi je lineární, nikoli kvadratická. U ustáleného výpočtu počítejte s
+  desítkami až stovkami iterací a nastavte počet iterací skupiny kroků dost
+  vysoko, aby výpočet ukončila hodnota konvergence, a ne počet. Tlumení z 1.6
+  udrží takový výpočet v sestupu, ale kvadratickým ho udělat nedokáže.
+- **Proudění se v čase vždy krokuje zpětnou Eulerovou metodou.** Řešič proudění
+  bere rovnice na konci časového kroku bez ohledu na zvolenou aproximaci, takže
+  *Central difference (accurate)* i *Forward difference (fast)* dávají odpověď
+  *Backward difference (stable)* za stejný počet iterací. Řešič rozptylu
+  kontaminantu se liší - je lineární a jeho krokování centrální diferencí je
+  skutečným Crankovým-Nicolsonovým schématem.
 - **Stabilizační parametry se nederivují.** `Tsupg`, `Tpspg`, `Tlsic` a délka
   prvku všechny závisí na rychlosti a všechny vstupují do matice jako konstanty
   vyhodnocené při aktuálním poli. To je u stabilizované formulace obvyklá praxe

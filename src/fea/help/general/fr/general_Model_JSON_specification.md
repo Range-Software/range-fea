@@ -380,6 +380,7 @@ Un objet sans `type` valide est ignoré. Un solveur non mentionné conserve sa c
 | stressSetup | lumpedMass | Booléen | false | Utiliser la matrice de masse concentrée |
 | fluidSetup | turbulenceModel | Entier | 0 | 0 - aucun (laminaire), 1 - zéro équation, 2 - k-epsilon |
 | fluidSetup | turbulenceIntensity | Nombre | 0.05 | Intensité de turbulence à l'entrée de 0 à 1, utilisée par k-epsilon |
+| fluidSetup | interfaceTracking | Booléen | false | Suivre l'interface de deux fluides |
 
 ## 9. Résultats
 
@@ -571,7 +572,7 @@ Le code est utilisé dans `problemTypeMask`. Par exemple, 96 (32 + 64) désigne 
 | `var-velocity_x` | Velocity in X direction | `m/s` |
 | `var-velocity_y` | Velocity in Y direction | `m/s` |
 | `var-velocity_z` | Velocity in Z direction | `m/s` |
-| `var-vof` | Volume of fraction | `%` |
+| `var-vof` | Volume fraction | `%` |
 | `var-volume_flow_rate` | Volumetric flow rate | `m^3/s` |
 | `var-wave_displacement` | Wave displacement | - |
 | `var-weight` | Weight | `kg` |

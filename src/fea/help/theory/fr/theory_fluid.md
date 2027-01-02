@@ -156,13 +156,15 @@ tau_SUPG = 1 / sqrt( 1 / tau^2 + 4 / dt^2 )
 Sans cette limite, la solution croîtrait indéfiniment dans un fluide presque
 immobile, qui met de nombreux pas de temps à traverser un élément.
 
-Le paramètre SUPG utilise la vitesse et la longueur **locales** de l'élément ; il
-s'adapte donc élément par élément. Le paramètre PSPG utilise à la place une
-**vitesse d'écoulement globale** et une échelle de longueur d'élément globale,
-ce qui maintient une stabilisation de la pression uniforme sur tout le maillage.
-La vitesse d'écoulement est tirée des conditions d'entrée au premier passage de
-chaque résolution - à chaque pas de temps dans un calcul transitoire - et non du
-champ en cours de résolution,
+Le paramètre SUPG utilise la vitesse et la longueur **locales** de l'élément ;
+il s'adapte donc élément par élément. Le paramètre PSPG est obtenu de la même
+façon à partir de la longueur d'élément déduite du volume, mais sa vitesse n'est
+jamais inférieure à une **vitesse d'écoulement globale**. Dans un fluide presque
+immobile, la stabilisation de la pression croîtrait sinon jusqu'à perdre de la
+masse. Dans une analyse transitoire, il est limité par le pas de temps comme le
+paramètre SUPG. La vitesse d'écoulement est tirée des conditions d'entrée au
+premier passage de chaque résolution - à chaque pas de temps dans un calcul
+transitoire - et non du champ en cours de résolution,
 
 ```
 V_stream = sum( |Q| over inflow surfaces ) / sum( area of inflow surfaces )
@@ -172,17 +174,17 @@ V_stream = sum( |Q| over inflow surfaces ) / sum( area of inflow surfaces )
 aire des surfaces d'entrée), c'est-à-dire la vitesse d'entrée moyenne pondérée
 par l'aire, avec un repli sur `1 m/s` lorsque le modèle n'a aucune condition
 d'entrée. L'échelle de longueur d'élément est déduite du volume de l'élément :
-`cbrt(6*V/pi)` pour un tétraèdre, `cbrt(V)` pour un hexaèdre.
+`cbrt(6*V/pi)`.
 
 **Éléments pris en charge.** Les équations de l'écoulement ne sont assemblées
 que sur les **éléments volumiques**, et uniquement sur les **tétraèdres
-linéaires** (`TETRA1`) et les **hexaèdres linéaires** (`HEXA1`). Tout autre type
-d'élément volumique arrête le calcul avec une erreur nommant le type. Les
-éléments surfaces n'interviennent que là où ils portent une condition *Pressure
-(implicit)*, où ils apportent une traction de pression et rien d'autre. Les
-entités points et lignes n'apportent rien du tout - contrairement à un modèle
-thermique, ce ne sont pas des conducteurs de dimension inférieure, elles sont
-simplement absentes.
+linéaires** (`TETRA1`). Les hexaèdres (`HEXA1`) et les prismes (`WEDGE1`)
+arrêtent le calcul avec une erreur nommant le type. Les éléments surfaces
+n'interviennent que là où ils portent une condition *Pressure (implicit)*, où
+ils apportent une traction de pression et rien d'autre. Les entités points et
+lignes n'apportent rien du tout - contrairement à un modèle thermique, ce ne
+sont pas des conducteurs de dimension inférieure, elles sont simplement
+absentes.
 
 C'est la différence pratique la plus nette avec les autres physiques de
 Range FEA : un modèle de fluide doit être un **volume maillé**. Générez le
@@ -363,6 +365,14 @@ et elle reste à `1` pour un calcul qui ne dépasse jamais - un modèle
 d'écoulement qui se comporte bien ne remarque jamais la présence du mécanisme.
 `omega` est remis à `1` au début de chaque résolution, ce qui, dans un calcul
 transitoire, signifie à chaque pas de temps.
+
+**Un écoulement laminaire stationnaire est amorti par un pseudo-pas de temps.**
+À partir d'un fluide au repos, même un pas amorti divergerait aux nombres de
+Reynolds plus élevés. La matrice contient donc un terme de masse supplémentaire,
+comme si l'écoulement avançait d'un pas de temps pendant lequel il traverse cinq
+éléments. Le pas croît à mesure que le résidu diminue, si bien que
+l'amortissement disparaît près de la solution. Ce terme ne fait pas partie du
+résidu et la solution n'en dépend pas.
 
 Deux conséquences en découlent, et elles dictent tout le déroulement d'un modèle
 d'écoulement :
@@ -794,6 +804,52 @@ large, la turbulence commence à une valeur plus faible, et le long d'une paroi
 dans un courant libre à une valeur bien plus élevée. Sans parois, rien n'est
 signalé.
 
+### 1.13 Deux fluides
+
+L'écoulement de deux fluides qui ne se mélangent pas, comme l'eau et l'air, est
+calculé lorsque *Suivre l'interface de deux fluides* est sélectionné dans le
+groupe *Paramètres de l'écoulement des fluides* de l'onglet `Problem`. Les
+fluides sont déterminés à partir des matériaux des volumes. Un volume indique
+seulement quel fluide le remplit au début ; ensuite, chaque fluide peut
+traverser tous les volumes.
+
+Le solveur calcule aux nœuds la fraction volumique `f` du fluide le plus dense,
+transportée par l'écoulement. L'interface se trouve là où `f` vale un demi. Elle
+s'étend sur environ trois éléments, dans lesquels la masse volumique et la
+viscosité sont mélangées :
+
+```
+rho = f * rho_1 + (1 - f) * rho_2        1/mu = f / mu_1 + (1 - f) / mu_2
+```
+
+Le résultat *Volume fraction* vaut `100 %` dans le fluide le plus dense et `0 %`
+dans le plus léger. Une isosurface à `50 %` montre l'interface. Le journal
+indique le volume des deux fluides après chaque pas de temps. `Convergence-I`,
+dans le journal et dans le fichier de convergence, est la plus grande variation
+de `f` entre les itérations, et le solveur n'a convergé que lorsqu'elle est
+inférieure à `0.001`.
+
+À retenir :
+
+- Le solveur temporel doit être activé, l'écoulement laminaire, et les volumes
+  doivent contenir exactement deux fluides. Sinon, le solveur s'arrête avec une
+  erreur.
+- Le pas de temps doit être court par rapport aux ondes de l'interface, au plus
+  environ `0.3 * sqrt(h/g)`, où `h` est la taille de l'élément. S'il est plus
+  long, le journal affiche un avertissement.
+- Le fluide qui entre par une ouverture est celui qui s'y trouvait au début.
+- *Pressure (implicit)* suit le poids des deux fluides au-dessus de chaque point
+  de l'ouverture.
+- La tension superficielle n'est pas prise en compte.
+- Sur une paroi avec frottement le fluide ne bouge pas, l'interface y reste donc
+  attachée. Utilisez une paroi sans frottement là où elle doit glisser.
+
+Pour une colonne d'eau qui s'effondre, le front a suivi les mesures de Martin et
+Moyce (1952) avec un écart de temps d'au plus 3 %, une fois les deux alignés au
+premier point, et le volume d'eau a varié de 0,02 %. L'écoulement le long de
+l'interface de fluides de viscosités 50:1 s'écartait de 6 à 9 % sur des
+maillages grossiers.
+
 ---
 
 ## 2. Interface graphique
@@ -855,12 +911,12 @@ stationnaire.
 | Fréquence de sortie | écrit un fichier de résultats tous les N pas ; `0` n'écrit que le dernier pas |
 
 Le groupe *Paramètres de l'écoulement des fluides* choisit le modèle de
-turbulence, voir 1.12. Le groupe *Paramètres de la dispersion de contaminants*
-est décrit dans le manuel [Dispersion de
-contaminants](theory_fluid_particle.md). Tout le reste s'affecte par entité dans
-les onglets des conditions, et le nombre d'itérations - qui compte ici plus que
-partout ailleurs dans Range FEA - se trouve dans la fenêtre **Sélectionner le
-problème** et non dans cet onglet.
+turbulence, voir 1.12, et le suivi de l'interface de deux fluides, voir 1.13. Le
+groupe *Paramètres de la dispersion de contaminants* est décrit dans le manuel
+[Dispersion de contaminants](theory_fluid_particle.md). Tout le reste s'affecte
+par entité dans les onglets des conditions, et le nombre d'itérations - qui
+compte ici plus que partout ailleurs dans Range FEA - se trouve dans la fenêtre
+**Sélectionner le problème** et non dans cet onglet.
 
 ### 2.3 Onglet Matériau
 
@@ -1111,7 +1167,7 @@ la section 5 qu'il faut consulter.
 | Le résultat ressemble à la première itération | la tâche n'a pas été placée dans un groupe de tâches, elle ne s'est donc exécutée qu'une fois |
 | Le calcul s'est arrêté bien avant le nombre d'itérations | il a convergé - les incréments et le résidu ont tous deux satisfait le test de 1.6 |
 | Le calcul ne s'arrête jamais plus tôt, quelle que soit la souplesse de la valeur de convergence | le résidu ne diminue pas - lisez `Residual ratio` dans le journal, et considérez le champ d'écoulement comme non convergé |
-| *Failed to calculate element scales. Unsupported element type* (impossible de calculer les échelles des éléments, type d'élément non pris en charge) | le maillage contient des éléments volumiques autres que des tétraèdres ou hexaèdres linéaires |
+| *Unsupported element type* (type d'élément non pris en charge) | le maillage contient des éléments volumiques autres que des tétraèdres |
 | Rien n'a été résolu | aucun maillage volumique n'a été généré, ou il manque au matériau la masse volumique ou la viscosité |
 | Les débits imposés en entrée et en sortie ne s'équilibrent pas | un fluide incompressible ne peut pas s'accumuler - utilisez *Pressure (implicit)* à la sortie |
 
@@ -1201,12 +1257,12 @@ même raison.
   l'écoulement, mais il est fait pour un écoulement pleinement turbulent, et la
   flottabilité n'y produit ni n'amortit la turbulence. Il n'y a ni modèle
   `k`-`omega`, ni formulation des grandes échelles.
-- **Incompressible et newtonien uniquement.** Le bilan de masse est
-  `div(v) = 0` et la contrainte visqueuse est linéaire en fonction du taux de
-  déformation. La masse volumique et la viscosité peuvent dépendre de la
-  température, mais pas de la pression. Les écoulements compressibles, les
-  effets du nombre de Mach, les surfaces libres, les écoulements multiphasiques
-  et le comportement non newtonien sont hors de la formulation.
+- **Incompressible et newtonien uniquement.** Le bilan de masse est `div(v) = 0`
+  et la contrainte visqueuse est linéaire en fonction du taux de déformation. La
+  masse volumique et la viscosité peuvent dépendre de la température, mais pas
+  de la pression. Les écoulements compressibles, les effets du nombre de Mach,
+  la tension superficielle, plus de deux fluides et le comportement non
+  newtonien sont hors de la formulation.
 - **Flottabilité sans dilatation du fluide.** Une masse volumique dépendant de
   la température entraîne la convection naturelle par `rho(T)*g` (voir 1.9),
   mais la dilatation thermique n'entre jamais dans le bilan de masse. C'est
@@ -1222,11 +1278,11 @@ même raison.
   le contaminant ; la concentration ne modifie jamais l'écoulement. Les
   limitations des types de problèmes associés sont listées dans leurs propres
   manuels.
-- **Éléments volumiques uniquement, tétraèdres et hexaèdres linéaires
-  uniquement.** Un modèle d'écoulement doit être un volume maillé d'éléments
-  `TETRA1` ou `HEXA1` ; tout autre élément arrête le calcul. Les surfaces
-  n'interviennent que pour porter une traction *Pressure (implicit)*, et les
-  entités points et lignes n'apportent rien.
+- **Éléments volumiques uniquement, tétraèdres linéaires uniquement.** Un modèle
+  d'écoulement doit être un volume maillé d'éléments `TETRA1` ; les hexaèdres et
+  les prismes arrêtent le calcul. Les surfaces n'interviennent que pour porter
+  une traction *Pressure (implicit)*, et les entités points et lignes
+  n'apportent rien.
 - **La paroi sans frottement est alignée sur les axes.** Elle bloque la seule
   composante globale dominante de la normale de chaque élément ; elle n'est donc
   exacte que sur une surface dont la normale est dirigée selon `x`, `y` ou `z`.
@@ -1238,19 +1294,19 @@ même raison.
 ### Limitations du solveur
 
 - **L'itération est un schéma de Newton modifié** ; la convergence près de la
-  solution est donc linéaire et non quadratique. Attendez-vous à des centaines
-  d'itérations pour un calcul stationnaire, et réglez le nombre d'itérations du
-  groupe de tâches assez haut pour que ce soit la valeur de convergence, et non
-  le nombre, qui termine le calcul. L'amortissement de 1.6 maintient un tel
-  calcul en descente, mais il ne peut pas le rendre quadratique.
-- **Le schéma aux différences centrées du solveur d'écoulement n'est pas un
-  Crank-Nicolson.** La pondération theta est appliquée à la matrice mais pas au
-  résidu ; *Central difference (accurate)* résout donc un résidu d'Euler
-  implicite avec une matrice de demi-rigidité. La réponse est celle des
-  différences arrière, obtenue plus lentement. Utilisez *Backward difference
-  (stable)* pour l'écoulement jusqu'à ce que ce point soit corrigé. Le solveur
-  de dispersion de contaminants n'est pas concerné - il est linéaire et son
-  schéma est un véritable Crank-Nicolson.
+  solution est donc linéaire et non quadratique. Attendez-vous à des dizaines,
+  voire des centaines d'itérations pour un calcul stationnaire, et réglez le
+  nombre d'itérations du groupe de tâches assez haut pour que ce soit la valeur
+  de convergence, et non le nombre, qui termine le calcul. L'amortissement de
+  1.6 maintient un tel calcul en descente, mais il ne peut pas le rendre
+  quadratique.
+- **L'écoulement avance toujours par Euler implicite.** Le solveur d'écoulement
+  prend les équations à la fin du pas de temps quelle que soit l'approximation
+  choisie ; *Central difference (accurate)* et *Forward difference (fast)*
+  donnent donc la réponse de *Backward difference (stable)* avec le même nombre
+  d'itérations. Le solveur de dispersion de contaminants est différent - il est
+  linéaire et son schéma aux différences centrées est un véritable
+  Crank-Nicolson.
 - **Les paramètres de stabilisation ne sont pas dérivés.** `Tsupg`, `Tpspg`,
   `Tlsic` et la longueur d'élément dépendent tous de la vitesse, et tous entrent
   dans la matrice comme des constantes évaluées pour le champ courant. C'est la

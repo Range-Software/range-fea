@@ -152,12 +152,14 @@ Bez tego ograniczenia rozwiązanie rosłoby bez końca w prawie nieruchomym pły
 który przepływa przez element przez wiele kroków czasowych.
 
 Parametr SUPG używa **lokalnej** prędkości elementu i długości elementu, więc
-dostosowuje się element po elemencie. Parametr PSPG używa natomiast **globalnej
-prędkości strumienia** i globalnej skali długości elementu, co utrzymuje
-jednolitą stabilizację ciśnienia w całej siatce. Prędkość strumienia jest
-pobierana z warunków wlotowych przy pierwszym przejściu każdego rozwiązania -
-każdego kroku czasowego w obliczeniach przejściowych - a nie z rozwiązywanego
-pola,
+dostosowuje się element po elemencie. Parametr PSPG jest wyznaczany tak samo z
+długości elementu wyprowadzonej z objętości, ale jego prędkość nigdy nie jest
+mniejsza niż **globalna prędkość strumienia**. W niemal nieruchomym płynie
+stabilizacja ciśnienia rosłaby w przeciwnym razie aż do utraty masy. W analizie
+przejściowej jest ograniczony krokiem czasowym tak jak parametr SUPG. Prędkość
+strumienia jest pobierana z warunków wlotowych przy pierwszym przejściu każdego
+rozwiązania - każdego kroku czasowego w obliczeniach przejściowych - a nie z
+rozwiązywanego pola,
 
 ```
 V_stream = sum( |Q| over inflow surfaces ) / sum( area of inflow surfaces )
@@ -167,16 +169,15 @@ V_stream = sum( |Q| over inflow surfaces ) / sum( area of inflow surfaces )
 = pole powierzchni wlotowych.) Jest to więc średnia ważona polem prędkość
 wlotowa, z wartością zastępczą `1 m/s`, gdy model w ogóle nie ma warunku
 wlotowego. Skala długości elementu jest wyprowadzana z objętości elementu:
-`cbrt(6*V/pi)` dla czworościanu, `cbrt(V)` dla sześciościanu.
+`cbrt(6*V/pi)`.
 
 **Obsługiwane elementy.** Równania przepływu są składane **tylko na elementach
-objętościowych** i tylko na **liniowych czworościanach** (`TETRA1`) i
-**liniowych sześciościanach** (`HEXA1`). Każdy inny typ elementu objętościowego
-zatrzymuje obliczenia z błędem podającym ten typ. Elementy powierzchniowe biorą
-udział tylko tam, gdzie mają warunek *Pressure (implicit)*, wnosząc wtedy
-obciążenie ciśnieniem i nic więcej. Encje punktów i linii nie wnoszą niczego - w
-przeciwieństwie do modelu cieplnego nie są przewodnikami niższego wymiaru, po
-prostu ich nie ma.
+objętościowych** i tylko na **liniowych czworościanach** (`TETRA1`).
+Sześciościany (`HEXA1`) i kliny (`WEDGE1`) zatrzymują obliczenia z błędem
+podającym ten typ. Elementy powierzchniowe biorą udział tylko tam, gdzie mają
+warunek *Pressure (implicit)*, wnosząc wtedy obciążenie ciśnieniem i nic więcej.
+Encje punktów i linii nie wnoszą niczego - w przeciwieństwie do modelu cieplnego
+nie są przewodnikami niższego wymiaru, po prostu ich nie ma.
 
 To najbardziej wyraźna praktyczna różnica w stosunku do innych fizyk w Range FEA:
 model płynu musi być **siatkowaną objętością**. Wygeneruj siatkę czworościenną za
@@ -345,6 +346,13 @@ rozważny. Obowiązująca wartość jest wypisywana w dzienniku jako `Relaxation
 przestrzeliwują - dobrze zachowujący się model przepływu w ogóle nie zauważa, że
 ten mechanizm istnieje. `omega` jest ustawiana z powrotem na `1` na początku każdego
 rozwiązania, co w obliczeniach przejściowych oznacza każdy krok czasowy.
+
+**Ustalony przepływ laminarny jest tłumiony pseudokrokiem czasowym.** Od płynu w
+spoczynku nawet tłumiony krok byłby rozbieżny przy większych liczbach Reynoldsa.
+Macierz zawiera więc dodatkowy człon masowy, jakby przepływ postępował o krok
+czasowy, w którym przechodzi przez pięć elementów. Krok rośnie wraz ze spadkiem
+residuum, więc w pobliżu rozwiązania tłumienie zanika. Człon nie jest częścią
+residuum i rozwiązanie od niego nie zależy.
 
 Wynikają z tego dwie konsekwencje, które kształtują cały przebieg pracy z modelem
 przepływu:
@@ -750,6 +758,47 @@ turbulentny i warto rozważyć model turbulencji. To tylko oszacowanie: w szerok
 kanale turbulencja zaczyna się przy niższej wartości, a wzdłuż ściany w
 swobodnym strumieniu przy znacznie wyższej. Bez ścian nic nie jest zgłaszane.
 
+### 1.13 Dwa płyny
+
+Przepływ dwóch płynów, które się nie mieszają, na przykład wody i powietrza,
+jest obliczany, gdy w grupie *Ustawienia przepływu płynów* na karcie `Problem`
+zaznaczono *Śledź granicę dwóch płynów*. Płyny są ustalane na podstawie
+materiałów objętości. Objętość określa tylko, który płyn wypełnia ją na
+początku; później każdy płyn może przepływać przez wszystkie objętości.
+
+Solver oblicza w węzłach udział objętościowy `f` gęstszego płynu, który jest
+unoszony przez przepływ. Granica znajduje się tam, gdzie `f` wynosi jedną drugą.
+Jest rozłożona na około trzy elementy, w których gęstość i lepkość są mieszane:
+
+```
+rho = f * rho_1 + (1 - f) * rho_2        1/mu = f / mu_1 + (1 - f) / mu_2
+```
+
+Wynik *Volume fraction* wynosi `100 %` w gęstszym płynie i `0 %` w lżejszym.
+Granicę pokazuje izopowierzchnia przy `50 %`. Dziennik podaje po każdym kroku
+czasowym objętość obu płynów. `Convergence-I` w dzienniku i w pliku zbieżności
+to największa zmiana `f` między iteracjami, a solver osiąga zbieżność dopiero
+wtedy, gdy jest ona poniżej `0.001`.
+
+O czym pamiętać:
+
+- Solver czasowy musi być włączony, przepływ laminarny, a objętości muszą
+  zawierać dokładnie dwa płyny. W przeciwnym razie solver zatrzymuje się z
+  błędem.
+- Krok czasowy musi być krótki w porównaniu z falami na granicy, najwyżej około
+  `0.3 * sqrt(h/g)`, gdzie `h` to rozmiar elementu. Gdy jest dłuższy, dziennik
+  pokazuje ostrzeżenie.
+- Przez otwór wpływa ten płyn, który był tam na początku.
+- *Pressure (implicit)* uwzględnia ciężar obu płynów nad każdym punktem otworu.
+- Napięcie powierzchniowe nie jest uwzględnione.
+- Na ścianie z tarciem płyn się nie porusza, więc granica pozostaje do niej
+  przyczepiona. Tam, gdzie ma się ślizgać, należy użyć ściany bez tarcia.
+
+Dla zapadającej się kolumny wody czoło odpowiadało pomiarom Martina i Moyce'a
+(1952) z odchyłką czasu do 3 %, gdy oba przebiegi wyrównano w pierwszym punkcie,
+a objętość wody zmieniła się o 0,02 %. Przepływ wzdłuż granicy płynów o stosunku
+lepkości 50:1 różnił się na rzadkich siatkach o 6 do 9 %.
+
 ---
 
 ## 2. Interfejs graficzny
@@ -807,8 +856,9 @@ pozostaw go wyłączonym.
 | Liczba kroków czasowych | liczba kroków do obliczenia |
 | Częstotliwość zapisu | zapisuje plik wyników co N kroków; `0` zapisuje tylko ostatni krok |
 
-Grupa *Ustawienia przepływu płynów* wybiera model turbulencji, zob. 1.12. Grupa
-*Ustawienia dyspersji zanieczyszczeń* jest opisana w podręczniku [Dyspersja
+Grupa *Ustawienia przepływu płynów* wybiera model turbulencji, zob. 1.12, oraz
+śledzenie granicy dwóch płynów, zob. 1.13. Grupa *Ustawienia dyspersji
+zanieczyszczeń* jest opisana w podręczniku [Dyspersja
 zanieczyszczeń](theory_fluid_particle.md). Wszystko inne przypisuje się do
 poszczególnych encji na kartach warunków, a liczba iteracji - która ma tu
 większe znaczenie niż gdziekolwiek indziej w Range FEA - znajduje się w oknie
@@ -1052,7 +1102,7 @@ rozwiązaniem i należy zajrzeć do rozdziału 5.
 | Wynik wygląda jak pierwsza iteracja | zadanie nie zostało umieszczone w grupie zadań, więc wykonało się raz |
 | Obliczenia zatrzymały się daleko przed liczbą iteracji | osiągnęły zbieżność - zarówno przyrosty, jak i residuum spełniły test z 1.6 |
 | Obliczenia nigdy nie zatrzymują się wcześniej, niezależnie od tego, jak luźna jest wartość zbieżności | residuum nie maleje - odczytaj `Residual ratio` w dzienniku i traktuj pole przepływu jako niezbieżne |
-| *Failed to calculate element scales. Unsupported element type* | siatka zawiera elementy objętościowe inne niż liniowe czworościany lub sześciościany |
+| *Unsupported element type* | siatka zawiera elementy objętościowe inne niż czworościany |
 | Nic nie zostało rozwiązane | nie wygenerowano siatki objętościowej lub materiałowi brakuje gęstości lub lepkości |
 | Zadany wpływ i wypływ się nie równoważą | płyn nieściśliwy nie może się gromadzić - użyj *Pressure (implicit)* na wylocie |
 
@@ -1135,8 +1185,8 @@ tych sprawdzeń z tego samego powodu.
 - **Tylko płyny nieściśliwe i newtonowskie.** Bilans masy ma postać
   `div(v) = 0`, a naprężenie lepkie jest liniowe względem prędkości
   odkształcenia. Gęstość i lepkość mogą zależeć od temperatury, ale nie od
-  ciśnienia. Przepływ ściśliwy, efekty liczby Macha, swobodne powierzchnie,
-  przepływy wielofazowe i zachowanie nienewtonowskie wykraczają poza
+  ciśnienia. Przepływ ściśliwy, efekty liczby Macha, napięcie powierzchniowe,
+  więcej niż dwa płyny i zachowanie nienewtonowskie wykraczają poza
   sformułowanie.
 - **Wypór bez rozszerzalności płynu.** Gęstość zależna od temperatury wywołuje
   konwekcję naturalną przez `rho(T)*g` (zob. 1.9), ale rozszerzalność cieplna
@@ -1151,11 +1201,10 @@ tych sprawdzeń z tego samego powodu.
 - **Dyspersja zanieczyszczeń jest jednokierunkowa.** Przepływ unosi
   zanieczyszczenie; stężenie nigdy nie zmienia przepływu. Ograniczenia
   towarzyszących typów problemów są wymienione w ich własnych podręcznikach.
-- **Tylko elementy objętościowe, tylko liniowe czworościany i sześciościany.**
-  Model przepływu musi być siatkowaną objętością z elementów `TETRA1` lub
-  `HEXA1`; cokolwiek innego zatrzymuje obliczenia. Powierzchnie biorą udział
-  tylko po to, by przenosić obciążenie *Pressure (implicit)*, a encje punktów i
-  linii nie wnoszą niczego.
+- **Tylko elementy objętościowe, tylko liniowe czworościany.** Model przepływu
+  musi być siatkowaną objętością z elementów `TETRA1`; sześciościany i kliny
+  zatrzymują obliczenia. Powierzchnie biorą udział tylko po to, by przenosić
+  obciążenie *Pressure (implicit)*, a encje punktów i linii nie wnoszą niczego.
 - **Ściana bez tarcia jest wyrównana z osiami.** Wiąże jedną dominującą składową
   globalną normalnej każdego elementu, więc jest dokładna tylko na powierzchni,
   której normalna leży wzdłuż `x`, `y` lub `z`.
@@ -1166,19 +1215,17 @@ tych sprawdzeń z tego samego powodu.
 ### Ograniczenia solvera
 
 - **Iteracja jest zmodyfikowanym schematem Newtona**, więc zbieżność w pobliżu
-  rozwiązania jest liniowa, a nie kwadratowa. Spodziewaj się setek iteracji w
-  obliczeniach w stanie ustalonym i ustaw liczbę iteracji grupy zadań na tyle
-  wysoko, aby obliczenia kończyła wartość zbieżności, a nie liczba iteracji.
-  Tłumienie z punktu 1.6 utrzymuje spadek w takich obliczeniach, ale nie może
-  uczynić zbieżności kwadratową.
-- **Schemat różnic centralnych solvera przepływu nie jest schematem
-  Cranka-Nicolson.** Ważenie theta jest stosowane do macierzy, ale nie do
-  residuum, więc *Central difference (accurate)* rozwiązuje residuum wstecznego
-  schematu Eulera z macierzą o połowie sztywności. Odpowiedź jest odpowiedzią
-  różnicy wstecznej, osiąganą wolniej. Dopóki nie zostanie to poprawione, używaj
-  dla przepływu *Backward difference (stable)*. Nie dotyczy to solvera dyspersji
-  zanieczyszczeń - jest liniowy, a jego schemat jest prawdziwym schematem
-  Cranka-Nicolson.
+  rozwiązania jest liniowa, a nie kwadratowa. Spodziewaj się od dziesiątek do
+  setek iteracji w obliczeniach w stanie ustalonym i ustaw liczbę iteracji grupy
+  zadań na tyle wysoko, aby obliczenia kończyła wartość zbieżności, a nie liczba
+  iteracji. Tłumienie z punktu 1.6 utrzymuje spadek w takich obliczeniach, ale
+  nie może uczynić zbieżności kwadratową.
+- **Przepływ jest zawsze całkowany wstecznym schematem Eulera.** Solver
+  przepływu bierze równania na końcu kroku czasowego niezależnie od wybranej
+  aproksymacji, więc *Central difference (accurate)* i *Forward difference
+  (fast)* dają odpowiedź *Backward difference (stable)* w tej samej liczbie
+  iteracji. Solver dyspersji zanieczyszczeń działa inaczej - jest liniowy, a
+  jego schemat różnic centralnych jest prawdziwym schematem Cranka-Nicolson.
 - **Parametry stabilizacji nie są różniczkowane.** `Tsupg`, `Tpspg`, `Tlsic` i
   długość elementu zależą od prędkości i wszystkie wchodzą do macierzy jako stałe
   obliczone w bieżącym polu. Jest to zwykła praktyka dla sformułowania

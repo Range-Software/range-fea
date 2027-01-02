@@ -380,6 +380,7 @@ Obiekt bez prawidłowego `type` jest ignorowany. Solver, którego nie podano, za
 | stressSetup | lumpedMass | Wartość logiczna | false | Użyj skupionej macierzy mas |
 | fluidSetup | turbulenceModel | Liczba całkowita | 0 | 0 - brak (laminarny), 1 - zerorównaniowy, 2 - k-epsilon |
 | fluidSetup | turbulenceIntensity | Liczba | 0.05 | Intensywność turbulencji na wlocie od 0 do 1, używana przez k-epsilon |
+| fluidSetup | interfaceTracking | Wartość logiczna | false | Śledź granicę dwóch płynów |
 
 ## 9. Wyniki
 
@@ -571,7 +572,7 @@ Kod jest używany w `problemTypeMask`. Na przykład 96 (32 + 64) oznacza zarówn
 | `var-velocity_x` | Velocity in X direction | `m/s` |
 | `var-velocity_y` | Velocity in Y direction | `m/s` |
 | `var-velocity_z` | Velocity in Z direction | `m/s` |
-| `var-vof` | Volume of fraction | `%` |
+| `var-vof` | Volume fraction | `%` |
 | `var-volume_flow_rate` | Volumetric flow rate | `m^3/s` |
 | `var-wave_displacement` | Wave displacement | - |
 | `var-weight` | Weight | `kg` |
