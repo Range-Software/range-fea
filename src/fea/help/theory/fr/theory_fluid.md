@@ -202,6 +202,7 @@ résolution d'écoulement.
 | Volumetric flow rate (inflow) | explicite | surface | Volumetric flow rate `[m^3/s]` |
 | Pressure (explicit) | explicite | surface | Pressure `[Pa]` |
 | Pressure (implicit) | naturelle, traction | surface | Pressure `[Pa]` |
+| Volume fraction (inflow) | explicite | surface | Volume fraction `[%]` |
 
 **Wall** (paroi) est la condition d'adhérence. Pour chaque nœud de l'entité, les
 trois composantes de la vitesse sont retirées du système et maintenues à zéro.
@@ -837,12 +838,20 @@ inférieure à `0.001`.
 - Le pas de temps doit être court par rapport aux ondes de l'interface, au plus
   environ `0.3 * sqrt(h/g)`, où `h` est la taille de l'élément. S'il est plus
   long, le journal affiche un avertissement.
-- Le fluide qui entre par une ouverture est celui qui s'y trouvait au début.
+- Le fluide qui entre par une ouverture est celui qui s'y trouvait au début. La
+  condition aux limites *Volume fraction (inflow)* ajoutée à l'ouverture en
+  choisit un autre : `100 %` est le fluide le plus dense, `0 %` le plus léger. La
+  valeur peut varier dans le temps.
 - *Pressure (implicit)* suit le poids des deux fluides au-dessus de chaque point
   de l'ouverture.
 - La tension superficielle n'est pas prise en compte.
-- Sur une paroi avec frottement le fluide ne bouge pas, l'interface y reste donc
-  attachée. Utilisez une paroi sans frottement là où elle doit glisser.
+- Le transfert de chaleur dans les fluides et la dispersion de contaminants ne
+  peuvent pas être calculés avec deux fluides. Le solveur s'arrête avec une
+  erreur.
+- Sur une paroi avec frottement le fluide ne bouge pas, mais l'interface y glisse
+  à la vitesse du fluide situé un élément plus loin. Utilisez un maillage fin aux
+  parois où la hauteur de l'interface est importante. L'angle de contact n'est pas
+  pris en compte.
 
 Pour une colonne d'eau qui s'effondre, le front a suivi les mesures de Martin et
 Moyce (1952) avec un écart de temps d'au plus 3 %, une fois les deux alignés au

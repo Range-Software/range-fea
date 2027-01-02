@@ -194,6 +194,7 @@ zaczniesz oczekiwać, że rozwiązanie przepływu cokolwiek zrobi.
 | Volumetric flow rate (inflow) | jawny | powierzchnia | Volumetric flow rate `[m^3/s]` |
 | Pressure (explicit) | jawny | powierzchnia | Pressure `[Pa]` |
 | Pressure (implicit) | naturalny, obciążenie | powierzchnia | Pressure `[Pa]` |
+| Volume fraction (inflow) | jawny | powierzchnia | Volume fraction `[%]` |
 
 **Wall** (ściana) jest warunkiem braku poślizgu. W każdym węźle encji wszystkie
 trzy składowe prędkości są usuwane z układu i utrzymywane na zerze. Warunek nie
@@ -788,11 +789,17 @@ O czym pamiętać:
 - Krok czasowy musi być krótki w porównaniu z falami na granicy, najwyżej około
   `0.3 * sqrt(h/g)`, gdzie `h` to rozmiar elementu. Gdy jest dłuższy, dziennik
   pokazuje ostrzeżenie.
-- Przez otwór wpływa ten płyn, który był tam na początku.
+- Przez otwór wpływa ten płyn, który był tam na początku. Inny wybiera warunek
+  brzegowy *Volume fraction (inflow)* dodany do otworu: `100 %` to płyn gęstszy,
+  `0 %` lżejszy. Wartość może zmieniać się w czasie.
 - *Pressure (implicit)* uwzględnia ciężar obu płynów nad każdym punktem otworu.
 - Napięcie powierzchniowe nie jest uwzględnione.
-- Na ścianie z tarciem płyn się nie porusza, więc granica pozostaje do niej
-  przyczepiona. Tam, gdzie ma się ślizgać, należy użyć ściany bez tarcia.
+- Wymiany ciepła w płynach i dyspersji zanieczyszczeń nie można obliczać razem z
+  dwoma płynami. Solver kończy pracę z błędem.
+- Na ścianie z tarciem płyn się nie porusza, ale granica ślizga się po niej z
+  prędkością, jaką płyn ma o jeden element dalej. Przy ścianach, gdzie ważna jest
+  wysokość granicy, należy użyć gęstej siatki. Kąt zwilżania nie jest
+  uwzględniony.
 
 Dla zapadającej się kolumny wody czoło odpowiadało pomiarom Martina i Moyce'a
 (1952) z odchyłką czasu do 3 %, gdy oba przebiegi wyrównano w pierwszym punkcie,

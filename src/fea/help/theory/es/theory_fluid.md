@@ -198,6 +198,7 @@ antes de esperar que una resolución de flujo haga algo.
 | Volumetric flow rate (inflow) | explícita | superficie | Volumetric flow rate `[m^3/s]` |
 | Pressure (explicit) | explícita | superficie | Pressure `[Pa]` |
 | Pressure (implicit) | natural, tracción | superficie | Pressure `[Pa]` |
+| Volume fraction (inflow) | explícita | superficie | Volume fraction `[%]` |
 
 **Wall** (pared) es la condición de adherencia. En cada nodo de la entidad, las
 tres componentes de la velocidad se eliminan del sistema y se mantienen en cero.
@@ -815,12 +816,20 @@ Conviene tener en cuenta:
 - El paso de tiempo tiene que ser corto comparado con las ondas de la interfaz,
   como máximo unos `0.3 * sqrt(h/g)`, donde `h` es el tamaño del elemento. Si es
   más largo, el registro muestra una advertencia.
-- El fluido que entra por una abertura es el que estaba allí al principio.
+- El fluido que entra por una abertura es el que estaba allí al principio. Otro
+  se elige con la condición de contorno *Volume fraction (inflow)* añadida a la
+  abertura: `100 %` es el fluido más denso y `0 %` el más ligero. El valor puede
+  cambiar con el tiempo.
 - *Pressure (implicit)* sigue el peso de ambos fluidos por encima de cada punto
   de la abertura.
 - La tensión superficial no está incluida.
-- En una pared con fricción el fluido no se mueve, por lo que la interfaz queda
-  adherida a ella. Use una pared sin fricción donde deba deslizarse.
+- La transferencia de calor en fluidos y la dispersión de contaminantes no se
+  pueden calcular junto con dos fluidos. El solucionador se
+  detiene con un error.
+- En una pared con fricción el fluido no se mueve, pero la interfaz se desliza por
+  ella con la velocidad que tiene el fluido un elemento más allá. Use una malla
+  fina en las paredes donde importe la altura de la interfaz. El ángulo de
+  contacto no está incluido.
 
 En una columna de agua que se derrumba, el frente siguió las mediciones de
 Martin y Moyce (1952) con un error de tiempo de hasta el 3 %, una vez alineados

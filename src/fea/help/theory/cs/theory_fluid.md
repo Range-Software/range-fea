@@ -188,6 +188,7 @@ očekávat, vygenerujte čtyřstěnnou síť pomocí `Geometrie` -> `Objem` ->
 | Volumetric flow rate (inflow) | explicitní | povrch | Volumetric flow rate `[m^3/s]` |
 | Pressure (explicit) | explicitní | povrch | Pressure `[Pa]` |
 | Pressure (implicit) | přirozená, zatížení | povrch | Pressure `[Pa]` |
+| Volume fraction (inflow) | explicitní | povrch | Volume fraction `[%]` |
 
 **Wall** (stěna) je podmínka nulového skluzu. Každému uzlu entity se ze
 soustavy odstraní všechny tři složky rychlosti a drží se na nule. Nemá žádné
@@ -750,11 +751,16 @@ Na co myslet:
 - Časový krok musí být krátký ve srovnání s vlnami na rozhraní, nejvýše asi
   `0.3 * sqrt(h/g)`, kde `h` je velikost elementu. Když je delší, protokol
   zobrazí varování.
-- Otvorem přitéká ta tekutina, která tam byla na začátku.
+- Otvorem přitéká ta tekutina, která tam byla na začátku. Jinou vybere okrajová
+  podmínka *Volume fraction (inflow)* přidaná k otvoru: `100 %` je hustší
+  tekutina, `0 %` lehčí. Hodnota se může měnit v čase.
 - *Pressure (implicit)* sleduje tíhu obou tekutin nad každým bodem otvoru.
 - Povrchové napětí není zahrnuto.
-- Na stěně s třením se tekutina nepohybuje, takže se na ní rozhraní drží. Tam,
-  kde má klouzat, použijte stěnu bez tření.
+- Přenos tepla v tekutinách a rozptyl kontaminantu nelze počítat současně se
+  dvěma tekutinami. Řešič skončí s chybou.
+- Na stěně s třením se tekutina nepohybuje, ale rozhraní po ní klouže rychlostí,
+  kterou má tekutina o element dál. U stěn, kde na výšce rozhraní záleží,
+  použijte jemnou síť. Kontaktní úhel není zahrnut.
 
 U hroutícího se sloupce vody sledovalo čelo měření Martina a Moyce (1952) s
 odchylkou času do 3 %, když byla obě sladěna v prvním bodě, a objem vody se

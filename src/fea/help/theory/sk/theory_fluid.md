@@ -186,6 +186,7 @@ prúdenia budete niečo očakávať, vygenerujte tetrahedrónovú sieť pomocou
 | Objemový prietok (prítok) (*Volumetric flow rate (inflow)*) | explicitná | plocha | Objemový prietok `[m^3/s]` |
 | Tlak (explicitný) (*Pressure (explicit)*) | explicitná | plocha | Tlak `[Pa]` |
 | Tlak (implicitný) (*Pressure (implicit)*) | prirodzená, silová | plocha | Tlak `[Pa]` |
+| Volume fraction (inflow) | explicitná | plocha | Volume fraction `[%]` |
 
 **Stena** je podmienka nulového sklzu (no-slip). Každému uzlu entity sa zo
 sústavy odoberú všetky tri zložky rýchlosti a držia sa na nule. Nemá žiadne
@@ -747,11 +748,16 @@ Na čo myslieť:
 - Časový krok musí byť krátky v porovnaní s vlnami na rozhraní, najviac asi
   `0.3 * sqrt(h/g)`, kde `h` je veľkosť elementu. Keď je dlhší, protokol zobrazí
   varovanie.
-- Otvorom priteká tá tekutina, ktorá tam bola na začiatku.
+- Otvorom priteká tá tekutina, ktorá tam bola na začiatku. Inú vyberie okrajová
+  podmienka *Volume fraction (inflow)* pridaná k otvoru: `100 %` je hustejšia
+  tekutina, `0 %` ľahšia. Hodnota sa môže meniť v čase.
 - *Pressure (implicit)* sleduje tiaž oboch tekutín nad každým bodom otvoru.
 - Povrchové napätie nie je zahrnuté.
-- Na stene s trením sa tekutina nepohybuje, takže sa na nej rozhranie drží. Tam,
-  kde má kĺzať, použite stenu bez trenia.
+- Prestup tepla v tekutinách a rozptyl kontaminantu nemožno počítať súčasne s
+  dvoma tekutinami. Riešič skončí s chybou.
+- Na stene s trením sa tekutina nepohybuje, ale rozhranie po nej kĺže rýchlosťou,
+  ktorú má tekutina o element ďalej. Pri stenách, kde na výške rozhrania záleží,
+  použite jemnú sieť. Kontaktný uhol nie je zahrnutý.
 
 Pri rúcajúcom sa stĺpci vody sledovalo čelo merania Martina a Moycea (1952) s
 odchýlkou času do 3 %, keď boli obe zladené v prvom bode, a objem vody sa zmenil

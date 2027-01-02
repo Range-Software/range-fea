@@ -134,6 +134,11 @@
   of two fluids* in the *Fluid flow setup* of the problem tab. Materials of volumes say where each of
   the fluids is at the beginning. The flow has to be transient and laminar, and surface tension is not
   included
+- *Heat transfer in fluids* and *Contaminant dispersion* cannot be computed together with two fluids.
+  The solver stops with an error
+- New boundary condition *Volume fraction (inflow)* says which of the fluids enters through an opening,
+  and can change in time. Without it the fluid which was there at the beginning enters
+- The interface slides along walls with friction
 - New result *Volume fraction* of the denser fluid. An isosurface at 50 % shows the interface
 - The log shows the volume of both fluids, and a warning when the time step is too long
 

@@ -195,6 +195,7 @@ aspettarti che una soluzione del flusso faccia qualcosa.
 | Volumetric flow rate (inflow) | esplicita | superficie | Volumetric flow rate `[m^3/s]` |
 | Pressure (explicit) | esplicita | superficie | Pressure `[Pa]` |
 | Pressure (implicit) | naturale, trazione | superficie | Pressure `[Pa]` |
+| Volume fraction (inflow) | esplicita | superficie | Volume fraction `[%]` |
 
 **Wall** è la condizione di aderenza. In ogni nodo dell'entità tutte e tre le
 componenti della velocità vengono rimosse dal sistema e mantenute a zero. Non ha
@@ -809,12 +810,20 @@ Da tenere presente:
 - Il passo temporale deve essere breve rispetto alle onde sull'interfaccia, al
   massimo circa `0.3 * sqrt(h/g)`, dove `h` è la dimensione dell'elemento. Se è
   più lungo, il registro mostra un avviso.
-- Il fluido che entra da un'apertura è quello che vi si trovava all'inizio.
+- Il fluido che entra da un'apertura è quello che vi si trovava all'inizio. Un
+  altro si sceglie con la condizione al contorno *Volume fraction (inflow)*
+  aggiunta all'apertura: `100 %` è il fluido più denso, `0 %` il più leggero. Il
+  valore può cambiare nel tempo.
 - *Pressure (implicit)* segue il peso di entrambi i fluidi sopra ogni punto
   dell'apertura.
 - La tensione superficiale non è inclusa.
-- Su una parete con attrito il fluido non si muove, quindi l'interfaccia vi
-  resta attaccata. Usare una parete senza attrito dove deve scorrere.
+- La trasmissione del calore nei fluidi e la dispersione di contaminanti non
+  possono essere calcolate insieme a due fluidi. Il risolutore si ferma con un
+  errore.
+- Su una parete con attrito il fluido non si muove, ma l'interfaccia vi scorre con
+  la velocità che il fluido ha un elemento più in là. Usare una mesh fine alle
+  pareti dove conta l'altezza dell'interfaccia. L'angolo di contatto non è
+  incluso.
 
 Per una colonna d'acqua che crolla, il fronte ha seguito le misure di Martin e
 Moyce (1952) con uno scarto di tempo fino al 3 %, una volta allineati entrambi

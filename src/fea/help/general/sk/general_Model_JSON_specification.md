@@ -230,6 +230,7 @@ Stĺpec **Na** uvádza entity, na ktoré možno podmienku použiť: bod (P), či
 | `bc-temperature` | Temperature | P, L, S, V | true | 96 | `var-temperature` |
 | `bc-velocity` | Velocity | P, L, S | false | 1 | `var-velocity` |
 | `bc-velocity_potential` | Velocity potential | P, L, S | true | 1 | `var-potential` |
+| `bc-volume_fraction` | Volume fraction (inflow) | S | true | 16 | `var-vof` |
 | `bc-wall` | Wall | P, L, S | true | 16 | - |
 | `bc-wall_frictionless` | Wall (frictionless) | P, L, S | true | 16 | - |
 | `bc-wave_displacement` | Wave displacement | P, L, S, V | true | 2048 | `var-wave_displacement` |

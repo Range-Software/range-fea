@@ -143,6 +143,7 @@ QString GLBoundaryConditions::getTag(RBoundaryConditionType type)
         case R_BOUNDARY_CONDITION_TEMPERATURE:            return "T";
         case R_BOUNDARY_CONDITION_VELOCITY_NORMAL:        return "v_n";
         case R_BOUNDARY_CONDITION_VELOCITY_POTENTIAL:     return "phi";
+        case R_BOUNDARY_CONDITION_VOLUME_FRACTION:        return "f";
         case R_BOUNDARY_CONDITION_WALL:                   return "Wall";
         case R_BOUNDARY_CONDITION_WALL_FRICTIONLESS:      return "Wall_f";
         case R_BOUNDARY_CONDITION_WAVE_DISPLACEMENT:      return "u_w";

@@ -186,6 +186,7 @@ solve to do anything.
 | Volumetric flow rate (inflow) | explicit | surface | Volumetric flow rate `[m^3/s]` |
 | Pressure (explicit) | explicit | surface | Pressure `[Pa]` |
 | Pressure (implicit) | natural, traction | surface | Pressure `[Pa]` |
+| Volume fraction (inflow) | explicit | surface | Volume fraction `[%]` |
 
 **Wall** is the no-slip condition. Every node of the entity has all three
 velocity components removed from the system and held at zero. It takes no
@@ -760,11 +761,17 @@ Things to keep in mind:
   about `0.3 * sqrt(h/g)`, where `h` is the element size. The log shows a
   warning when it is longer.
 - Fluid entering through an opening is the one which was there at the beginning.
+  Another one is chosen by the boundary condition *Volume fraction (inflow)*
+  added to the opening: `100 %` is the denser fluid, `0 %` the lighter one. The
+  value can change in time.
 - *Pressure (implicit)* follows the weight of both fluids above each point of
   the opening.
 - Surface tension is not included.
-- On a wall with friction the fluid does not move, so the interface stays
-  attached to it. Use a frictionless wall where it should slide.
+- Heat transfer in fluids and contaminant dispersion cannot be computed together
+  with two fluids. The solver stops with an error.
+- On a wall with friction the fluid does not move, but the interface slides along
+  it with the velocity the fluid has one element away. Use a fine mesh at walls
+  where the level of the interface matters. Contact angle is not included.
 
 For a collapsing column of water the front followed the measurements of Martin
 and Moyce (1952) within 3 % of time when both were aligned at the first point,

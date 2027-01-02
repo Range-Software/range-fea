@@ -197,6 +197,7 @@ Sie erwarten, dass eine Strömungslösung etwas bewirkt.
 | Volumetric flow rate (inflow) | explizit | Fläche | Volumetric flow rate `[m^3/s]` |
 | Pressure (explicit) | explizit | Fläche | Pressure `[Pa]` |
 | Pressure (implicit) | natürlich, Spannung | Fläche | Pressure `[Pa]` |
+| Volume fraction (inflow) | explizit | Fläche | Volume fraction `[%]` |
 
 **Wall** ist die Haftbedingung. In jedem Knoten der Entität werden alle drei
 Geschwindigkeitskomponenten aus dem System entfernt und auf null gehalten. Sie
@@ -826,13 +827,19 @@ Zu beachten ist:
 - Der Zeitschritt muss kurz gegenüber den Wellen auf der Grenzfläche sein,
   höchstens etwa `0.3 * sqrt(h/g)`, wobei `h` die Elementgröße ist. Ist er
   länger, zeigt das Protokoll eine Warnung.
-- Durch eine Öffnung tritt das Fluid ein, das am Anfang dort war.
+- Durch eine Öffnung tritt das Fluid ein, das am Anfang dort war. Ein anderes
+  wählt die Randbedingung *Volume fraction (inflow)*, die der Öffnung
+  hinzugefügt wird: `100 %` ist das dichtere Fluid, `0 %` das leichtere. Der
+  Wert kann sich mit der Zeit ändern.
 - *Pressure (implicit)* folgt dem Gewicht beider Fluide über jedem Punkt der
   Öffnung.
 - Die Oberflächenspannung ist nicht enthalten.
-- An einer Wand mit Reibung bewegt sich das Fluid nicht, daher haftet die
-  Grenzfläche an ihr. Wo sie gleiten soll, ist eine reibungsfreie Wand zu
-  verwenden.
+- Wärmeübertragung in Fluiden und Schadstoffausbreitung können nicht zusammen mit
+  zwei Fluiden berechnet werden. Der Löser bricht mit einem Fehler ab.
+- An einer Wand mit Reibung bewegt sich das Fluid nicht, die Grenzfläche gleitet
+  aber an ihr mit der Geschwindigkeit, die das Fluid ein Element weiter hat. An
+  Wänden, an denen die Höhe der Grenzfläche wichtig ist, ist ein feines Netz zu
+  verwenden. Der Kontaktwinkel ist nicht enthalten.
 
 Bei einer zusammenfallenden Wassersäule folgte die Front den Messungen von
 Martin und Moyce (1952) mit höchstens 3 % Zeitabweichung, wenn beide im ersten
